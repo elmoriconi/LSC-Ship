@@ -61,6 +61,17 @@ export default function HeaderUserV1() {
         <div className="px-2 font-bold">
           <Link to="/admin/users/create">UserCreate</Link>
         </div> 
+
+        <div className="px-2 font-bold">
+          <Link to="/admin/destinations/">DestinationsList</Link>
+        </div>
+        <div className="px-2 font-bold">
+          <Link to="/admin/destinations/1">DestinationDetail</Link>
+        </div>
+
+        <div className="px-2 font-bold">
+          <Link to="/admin/destinations/create">DestinationCreate</Link>
+        </div> 
       </nav>
 
       <div>

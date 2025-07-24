@@ -21,6 +21,7 @@ import { Route as GuestLayoutRegisterRouteImport } from './routes/_guestLayout/r
 import { Route as GuestLayoutLoginRouteImport } from './routes/_guestLayout/login'
 import { Route as ExampleGuitarsIndexRouteImport } from './routes/example.guitars/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
+import { Route as AdminDestinationsIndexRouteImport } from './routes/admin/destinations/index'
 import { Route as AdminCruisesIndexRouteImport } from './routes/admin/cruises/index'
 import { Route as ExampleGuitarsGuitarIdRouteImport } from './routes/example.guitars/$guitarId'
 import { Route as DemoStartServerFuncsRouteImport } from './routes/demo.start.server-funcs'
@@ -29,6 +30,8 @@ import { Route as DemoFormSimpleRouteImport } from './routes/demo.form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo.form.address'
 import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
 import { Route as AdminUsersIdRouteImport } from './routes/admin/users/$id'
+import { Route as AdminDestinationsCreateRouteImport } from './routes/admin/destinations/create'
+import { Route as AdminDestinationsIdRouteImport } from './routes/admin/destinations/$id'
 import { Route as AdminCruisesCreateRouteImport } from './routes/admin/cruises/create'
 import { Route as AdminCruisesCruiseIdRouteImport } from './routes/admin/cruises/$cruiseId'
 import { ServerRoute as ApiSseServerRouteImport } from './routes/api.sse'
@@ -86,6 +89,11 @@ const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminDestinationsIndexRoute = AdminDestinationsIndexRouteImport.update({
+  id: '/destinations/',
+  path: '/destinations/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminCruisesIndexRoute = AdminCruisesIndexRouteImport.update({
   id: '/cruises/',
   path: '/cruises/',
@@ -126,6 +134,16 @@ const AdminUsersIdRoute = AdminUsersIdRouteImport.update({
   path: '/users/$id',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminDestinationsCreateRoute = AdminDestinationsCreateRouteImport.update({
+  id: '/destinations/create',
+  path: '/destinations/create',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDestinationsIdRoute = AdminDestinationsIdRouteImport.update({
+  id: '/destinations/$id',
+  path: '/destinations/$id',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminCruisesCreateRoute = AdminCruisesCreateRouteImport.update({
   id: '/cruises/create',
   path: '/cruises/create',
@@ -162,6 +180,8 @@ export interface FileRoutesByFullPath {
   '/': typeof GuestLayoutIndexRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
+  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/create': typeof AdminDestinationsCreateRoute
   '/admin/users/$id': typeof AdminUsersIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/demo/form/address': typeof DemoFormAddressRoute
@@ -170,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof ExampleGuitarsGuitarIdRoute
   '/admin/cruises': typeof AdminCruisesIndexRoute
+  '/admin/destinations': typeof AdminDestinationsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
   '/example/guitars': typeof ExampleGuitarsIndexRoute
 }
@@ -183,6 +204,8 @@ export interface FileRoutesByTo {
   '/': typeof GuestLayoutIndexRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
+  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/create': typeof AdminDestinationsCreateRoute
   '/admin/users/$id': typeof AdminUsersIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/demo/form/address': typeof DemoFormAddressRoute
@@ -191,6 +214,7 @@ export interface FileRoutesByTo {
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof ExampleGuitarsGuitarIdRoute
   '/admin/cruises': typeof AdminCruisesIndexRoute
+  '/admin/destinations': typeof AdminDestinationsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
   '/example/guitars': typeof ExampleGuitarsIndexRoute
 }
@@ -206,6 +230,8 @@ export interface FileRoutesById {
   '/_guestLayout/': typeof GuestLayoutIndexRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
+  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/create': typeof AdminDestinationsCreateRoute
   '/admin/users/$id': typeof AdminUsersIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/demo/form/address': typeof DemoFormAddressRoute
@@ -214,6 +240,7 @@ export interface FileRoutesById {
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof ExampleGuitarsGuitarIdRoute
   '/admin/cruises/': typeof AdminCruisesIndexRoute
+  '/admin/destinations/': typeof AdminDestinationsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
   '/example/guitars/': typeof ExampleGuitarsIndexRoute
 }
@@ -229,6 +256,8 @@ export interface FileRouteTypes {
     | '/'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
+    | '/admin/destinations/$id'
+    | '/admin/destinations/create'
     | '/admin/users/$id'
     | '/admin/users/create'
     | '/demo/form/address'
@@ -237,6 +266,7 @@ export interface FileRouteTypes {
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
     | '/admin/cruises'
+    | '/admin/destinations'
     | '/admin/users'
     | '/example/guitars'
   fileRoutesByTo: FileRoutesByTo
@@ -250,6 +280,8 @@ export interface FileRouteTypes {
     | '/'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
+    | '/admin/destinations/$id'
+    | '/admin/destinations/create'
     | '/admin/users/$id'
     | '/admin/users/create'
     | '/demo/form/address'
@@ -258,6 +290,7 @@ export interface FileRouteTypes {
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
     | '/admin/cruises'
+    | '/admin/destinations'
     | '/admin/users'
     | '/example/guitars'
   id:
@@ -272,6 +305,8 @@ export interface FileRouteTypes {
     | '/_guestLayout/'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
+    | '/admin/destinations/$id'
+    | '/admin/destinations/create'
     | '/admin/users/$id'
     | '/admin/users/create'
     | '/demo/form/address'
@@ -280,6 +315,7 @@ export interface FileRouteTypes {
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
     | '/admin/cruises/'
+    | '/admin/destinations/'
     | '/admin/users/'
     | '/example/guitars/'
   fileRoutesById: FileRoutesById
@@ -399,6 +435,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/destinations/': {
+      id: '/admin/destinations/'
+      path: '/destinations'
+      fullPath: '/admin/destinations'
+      preLoaderRoute: typeof AdminDestinationsIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/cruises/': {
       id: '/admin/cruises/'
       path: '/cruises'
@@ -453,6 +496,20 @@ declare module '@tanstack/react-router' {
       path: '/users/$id'
       fullPath: '/admin/users/$id'
       preLoaderRoute: typeof AdminUsersIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/destinations/create': {
+      id: '/admin/destinations/create'
+      path: '/destinations/create'
+      fullPath: '/admin/destinations/create'
+      preLoaderRoute: typeof AdminDestinationsCreateRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/destinations/$id': {
+      id: '/admin/destinations/$id'
+      path: '/destinations/$id'
+      fullPath: '/admin/destinations/$id'
+      preLoaderRoute: typeof AdminDestinationsIdRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/cruises/create': {
@@ -515,18 +572,24 @@ const GuestLayoutRouteRouteWithChildren =
 interface AdminRouteRouteChildren {
   AdminCruisesCruiseIdRoute: typeof AdminCruisesCruiseIdRoute
   AdminCruisesCreateRoute: typeof AdminCruisesCreateRoute
+  AdminDestinationsIdRoute: typeof AdminDestinationsIdRoute
+  AdminDestinationsCreateRoute: typeof AdminDestinationsCreateRoute
   AdminUsersIdRoute: typeof AdminUsersIdRoute
   AdminUsersCreateRoute: typeof AdminUsersCreateRoute
   AdminCruisesIndexRoute: typeof AdminCruisesIndexRoute
+  AdminDestinationsIndexRoute: typeof AdminDestinationsIndexRoute
   AdminUsersIndexRoute: typeof AdminUsersIndexRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCruisesCruiseIdRoute: AdminCruisesCruiseIdRoute,
   AdminCruisesCreateRoute: AdminCruisesCreateRoute,
+  AdminDestinationsIdRoute: AdminDestinationsIdRoute,
+  AdminDestinationsCreateRoute: AdminDestinationsCreateRoute,
   AdminUsersIdRoute: AdminUsersIdRoute,
   AdminUsersCreateRoute: AdminUsersCreateRoute,
   AdminCruisesIndexRoute: AdminCruisesIndexRoute,
+  AdminDestinationsIndexRoute: AdminDestinationsIndexRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,
 }
 
