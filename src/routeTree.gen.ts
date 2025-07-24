@@ -11,8 +11,17 @@
 import { createServerRootRoute } from '@tanstack/react-start/server'
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as ShipsRouteRouteImport } from './routes/ships/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShipsIndexRouteImport } from './routes/ships/index'
+import { Route as ReservationsIndexRouteImport } from './routes/reservations/index'
+import { Route as ItinerariesIndexRouteImport } from './routes/itineraries/index'
 import { Route as CruisesIndexRouteImport } from './routes/cruises/index'
+import { Route as ShipsCreateShipRouteImport } from './routes/ships/createShip'
+import { Route as ShipsShipIdRouteImport } from './routes/ships/$shipId'
+import { Route as ReservationsReservationIdRouteImport } from './routes/reservations/$reservationId'
+import { Route as ItinerariesItineraryNameRouteImport } from './routes/itineraries/$itineraryName'
 import { Route as ExampleChatRouteImport } from './routes/example.chat'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo.tanstack-query'
 import { Route as DemoStoreRouteImport } from './routes/demo.store'
@@ -29,9 +38,33 @@ import { ServerRoute as ApiDemoNamesServerRouteImport } from './routes/api.demo-
 
 const rootServerRouteImport = createServerRootRoute()
 
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShipsRouteRoute = ShipsRouteRouteImport.update({
+  id: '/ships',
+  path: '/ships',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShipsIndexRoute = ShipsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShipsRouteRoute,
+} as any)
+const ReservationsIndexRoute = ReservationsIndexRouteImport.update({
+  id: '/reservations/',
+  path: '/reservations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ItinerariesIndexRoute = ItinerariesIndexRouteImport.update({
+  id: '/itineraries/',
+  path: '/itineraries/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CruisesIndexRoute = CruisesIndexRouteImport.update({
@@ -39,6 +72,28 @@ const CruisesIndexRoute = CruisesIndexRouteImport.update({
   path: '/cruises/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShipsCreateShipRoute = ShipsCreateShipRouteImport.update({
+  id: '/createShip',
+  path: '/createShip',
+  getParentRoute: () => ShipsRouteRoute,
+} as any)
+const ShipsShipIdRoute = ShipsShipIdRouteImport.update({
+  id: '/$shipId',
+  path: '/$shipId',
+  getParentRoute: () => ShipsRouteRoute,
+} as any)
+const ReservationsReservationIdRoute =
+  ReservationsReservationIdRouteImport.update({
+    id: '/reservations/$reservationId',
+    path: '/reservations/$reservationId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ItinerariesItineraryNameRoute =
+  ItinerariesItineraryNameRouteImport.update({
+    id: '/itineraries/$itineraryName',
+    path: '/itineraries/$itineraryName',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExampleChatRoute = ExampleChatRouteImport.update({
   id: '/example/chat',
   path: '/example/chat',
@@ -107,11 +162,19 @@ const ApiDemoNamesServerRoute = ApiDemoNamesServerRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ships': typeof ShipsRouteRouteWithChildren
   '/cruises/$cruiseId': typeof CruisesCruiseIdRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/example/chat': typeof ExampleChatRoute
+  '/itineraries/$itineraryName': typeof ItinerariesItineraryNameRoute
+  '/reservations/$reservationId': typeof ReservationsReservationIdRoute
+  '/ships/$shipId': typeof ShipsShipIdRoute
+  '/ships/createShip': typeof ShipsCreateShipRoute
   '/cruises': typeof CruisesIndexRoute
+  '/itineraries': typeof ItinerariesIndexRoute
+  '/reservations': typeof ReservationsIndexRoute
+  '/ships/': typeof ShipsIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
@@ -125,7 +188,14 @@ export interface FileRoutesByTo {
   '/demo/store': typeof DemoStoreRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/example/chat': typeof ExampleChatRoute
+  '/itineraries/$itineraryName': typeof ItinerariesItineraryNameRoute
+  '/reservations/$reservationId': typeof ReservationsReservationIdRoute
+  '/ships/$shipId': typeof ShipsShipIdRoute
+  '/ships/createShip': typeof ShipsCreateShipRoute
   '/cruises': typeof CruisesIndexRoute
+  '/itineraries': typeof ItinerariesIndexRoute
+  '/reservations': typeof ReservationsIndexRoute
+  '/ships': typeof ShipsIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
@@ -136,11 +206,20 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ships': typeof ShipsRouteRouteWithChildren
+  '/_auth': typeof AuthRoute
   '/cruises/$cruiseId': typeof CruisesCruiseIdRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/example/chat': typeof ExampleChatRoute
+  '/itineraries/$itineraryName': typeof ItinerariesItineraryNameRoute
+  '/reservations/$reservationId': typeof ReservationsReservationIdRoute
+  '/ships/$shipId': typeof ShipsShipIdRoute
+  '/ships/createShip': typeof ShipsCreateShipRoute
   '/cruises/': typeof CruisesIndexRoute
+  '/itineraries/': typeof ItinerariesIndexRoute
+  '/reservations/': typeof ReservationsIndexRoute
+  '/ships/': typeof ShipsIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
@@ -152,11 +231,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ships'
     | '/cruises/$cruiseId'
     | '/demo/store'
     | '/demo/tanstack-query'
     | '/example/chat'
+    | '/itineraries/$itineraryName'
+    | '/reservations/$reservationId'
+    | '/ships/$shipId'
+    | '/ships/createShip'
     | '/cruises'
+    | '/itineraries'
+    | '/reservations'
+    | '/ships/'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/start/api-request'
@@ -170,7 +257,14 @@ export interface FileRouteTypes {
     | '/demo/store'
     | '/demo/tanstack-query'
     | '/example/chat'
+    | '/itineraries/$itineraryName'
+    | '/reservations/$reservationId'
+    | '/ships/$shipId'
+    | '/ships/createShip'
     | '/cruises'
+    | '/itineraries'
+    | '/reservations'
+    | '/ships'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/start/api-request'
@@ -180,11 +274,20 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ships'
+    | '/_auth'
     | '/cruises/$cruiseId'
     | '/demo/store'
     | '/demo/tanstack-query'
     | '/example/chat'
+    | '/itineraries/$itineraryName'
+    | '/reservations/$reservationId'
+    | '/ships/$shipId'
+    | '/ships/createShip'
     | '/cruises/'
+    | '/itineraries/'
+    | '/reservations/'
+    | '/ships/'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/start/api-request'
@@ -195,11 +298,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ShipsRouteRoute: typeof ShipsRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CruisesCruiseIdRoute: typeof CruisesCruiseIdRoute
   DemoStoreRoute: typeof DemoStoreRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   ExampleChatRoute: typeof ExampleChatRoute
+  ItinerariesItineraryNameRoute: typeof ItinerariesItineraryNameRoute
+  ReservationsReservationIdRoute: typeof ReservationsReservationIdRoute
   CruisesIndexRoute: typeof CruisesIndexRoute
+  ItinerariesIndexRoute: typeof ItinerariesIndexRoute
+  ReservationsIndexRoute: typeof ReservationsIndexRoute
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
   DemoStartApiRequestRoute: typeof DemoStartApiRequestRoute
@@ -239,6 +348,20 @@ export interface RootServerRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ships': {
+      id: '/ships'
+      path: '/ships'
+      fullPath: '/ships'
+      preLoaderRoute: typeof ShipsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -246,11 +369,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ships/': {
+      id: '/ships/'
+      path: '/'
+      fullPath: '/ships/'
+      preLoaderRoute: typeof ShipsIndexRouteImport
+      parentRoute: typeof ShipsRouteRoute
+    }
+    '/reservations/': {
+      id: '/reservations/'
+      path: '/reservations'
+      fullPath: '/reservations'
+      preLoaderRoute: typeof ReservationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/itineraries/': {
+      id: '/itineraries/'
+      path: '/itineraries'
+      fullPath: '/itineraries'
+      preLoaderRoute: typeof ItinerariesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cruises/': {
       id: '/cruises/'
       path: '/cruises'
       fullPath: '/cruises'
       preLoaderRoute: typeof CruisesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ships/createShip': {
+      id: '/ships/createShip'
+      path: '/createShip'
+      fullPath: '/ships/createShip'
+      preLoaderRoute: typeof ShipsCreateShipRouteImport
+      parentRoute: typeof ShipsRouteRoute
+    }
+    '/ships/$shipId': {
+      id: '/ships/$shipId'
+      path: '/$shipId'
+      fullPath: '/ships/$shipId'
+      preLoaderRoute: typeof ShipsShipIdRouteImport
+      parentRoute: typeof ShipsRouteRoute
+    }
+    '/reservations/$reservationId': {
+      id: '/reservations/$reservationId'
+      path: '/reservations/$reservationId'
+      fullPath: '/reservations/$reservationId'
+      preLoaderRoute: typeof ReservationsReservationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/itineraries/$itineraryName': {
+      id: '/itineraries/$itineraryName'
+      path: '/itineraries/$itineraryName'
+      fullPath: '/itineraries/$itineraryName'
+      preLoaderRoute: typeof ItinerariesItineraryNameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/example/chat': {
@@ -351,13 +523,35 @@ declare module '@tanstack/react-start/server' {
   }
 }
 
+interface ShipsRouteRouteChildren {
+  ShipsShipIdRoute: typeof ShipsShipIdRoute
+  ShipsCreateShipRoute: typeof ShipsCreateShipRoute
+  ShipsIndexRoute: typeof ShipsIndexRoute
+}
+
+const ShipsRouteRouteChildren: ShipsRouteRouteChildren = {
+  ShipsShipIdRoute: ShipsShipIdRoute,
+  ShipsCreateShipRoute: ShipsCreateShipRoute,
+  ShipsIndexRoute: ShipsIndexRoute,
+}
+
+const ShipsRouteRouteWithChildren = ShipsRouteRoute._addFileChildren(
+  ShipsRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ShipsRouteRoute: ShipsRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   CruisesCruiseIdRoute: CruisesCruiseIdRoute,
   DemoStoreRoute: DemoStoreRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   ExampleChatRoute: ExampleChatRoute,
+  ItinerariesItineraryNameRoute: ItinerariesItineraryNameRoute,
+  ReservationsReservationIdRoute: ReservationsReservationIdRoute,
   CruisesIndexRoute: CruisesIndexRoute,
+  ItinerariesIndexRoute: ItinerariesIndexRoute,
+  ReservationsIndexRoute: ReservationsIndexRoute,
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
   DemoStartApiRequestRoute: DemoStartApiRequestRoute,
