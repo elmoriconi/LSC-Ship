@@ -14,6 +14,7 @@ export const createRouter = () => {
       routeTree,
       context: {
         ...TanstackQuery.getContext(),
+        auth: undefined!,
       },
       scrollRestoration: true,
       defaultPreloadStaleTime: 0,
