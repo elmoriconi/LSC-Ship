@@ -1,4 +1,5 @@
 import React from "react"
+import useLocalStorage from "./hooks/useLocalStorage"
 
 
 export interface AuthContext {
@@ -14,20 +15,9 @@ const AuthContext = React.createContext<AuthContext | null>(null)
 
 const key = 'tanstack.auth.user'
 
-function getStoredUser() {
-  return localStorage.getItem(key)
-}
-
-function setStoredUser(user: string | null) {
-  if (user) {
-    localStorage.setItem(key, user)
-  } else {
-    localStorage.removeItem(key)
-  }
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode}) {
-    const [user, setUser] = React.useState<string | null>(getStoredUser())
+    const [storedUser, setStoredUser] = useLocalStorage(key,null)
+    const [user, setUser] = React.useState<string | null>(storedUser as string | null)
     const isAuthenticated = !!user
 
     const logout = React.useCallback(async () =>  {
@@ -41,7 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
   }, [])
 
   React.useEffect(() => {
-    setUser(getStoredUser())
+    setUser(storedUser)
   }, [])
 
   return (

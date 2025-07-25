@@ -1,8 +1,19 @@
 import HeaderUserV1 from '@/components/HeaderUserV1'
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/admin')({
   component: RouteComponent,
+
+   beforeLoad: ({ context, location }) => {
+        if (!context.auth.isAuthenticated) {
+          throw redirect({
+            to: '/login',
+            search: {
+              redirect: location.href,
+            },
+          })
+        }
+      },
 })
 
 function RouteComponent() {

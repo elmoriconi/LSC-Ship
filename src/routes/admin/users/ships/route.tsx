@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/ships')({
+export const Route = createFileRoute('/admin/users/ships')({
   component: RouteComponent,
   beforeLoad: ({ context, location }) => {
       if (!context.auth.isAuthenticated) {

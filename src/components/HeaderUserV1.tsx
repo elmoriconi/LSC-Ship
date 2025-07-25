@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
 
-import TanStackChatHeaderUser from '../integrations/tanchat/header-user.tsx'
 
 export default function HeaderUserV1() {
   return (
@@ -74,9 +73,9 @@ export default function HeaderUserV1() {
         </div> 
       </nav>
 
-      <div>
-        <TanStackChatHeaderUser />
-      </div>
+      <div className="px-2 font-bold">
+          <Link to="/admin">home</Link>
+      </div> 
         
     </header>
   )

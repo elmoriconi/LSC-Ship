@@ -1,64 +1,15 @@
+import { useAuth } from '@/auth'
 import { Link } from '@tanstack/react-router'
 
-import TanStackChatHeaderUser from '../integrations/tanchat/header-user.tsx'
 
-export default function Header() {
+export default function Header(){
 
-
+  const {login, user, isAuthenticated, logout} = useAuth()
 
   return (
     <header className="p-2 flex gap-2 bg-white text-black justify-between">
       <nav className="flex flex-row">
-        <div className="px-2 font-bold">
-          <Link to="/">Home</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/demo/tanstack-query">TanStack Query</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/demo/form/simple">Simple Form</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/demo/form/address">Address Form</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/example/chat">Chat</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/example/guitars">Guitar Demo</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/demo/start/server-funcs">Start - Server Functions</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/demo/start/api-request">Start - API Request</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/demo/store">Store</Link>
-        </div>
-
-        <div className="px-2 font-bold">
-          <Link to="/ships/list">Ships List</Link>
-        </div>
-        <div className="px-2 font-bold">
-          <Link to="/ships/123">Ship Detail</Link>
-        </div>
-        <div className="px-2 font-bold">
-          <Link to="/itineraries/list">Itineraries List</Link>
-        </div>
-        <div className="px-2 font-bold">
-          <Link to="/itineraries/123">Itineraries Detail</Link>
-        </div>
-      </nav>
-
+       
       
       <div className="px-2 font-bold">
           <Link to="/login">Login</Link>
@@ -66,9 +17,15 @@ export default function Header() {
       <div className="px-2 font-bold">
           <Link to="/register">Register</Link>
       </div> 
-    <div>
-        <TanStackChatHeaderUser />
-      </div>
+
+      <div className="px-2 font-bold">
+          <Link to="/">home</Link>
+      </div> 
+
+    </nav>
+    {isAuthenticated ? <button className='rounded bg-red-500 py-2 px-4' onClick={() => logout()} type='button'>Logout</button> : <button className='rounded bg-cyan-500 py-2 px-4' onClick={() => login("pippo tanto")} type='button'>Login</button>} 
+    
+    <p>{user}</p>
     </header>
   )
 }

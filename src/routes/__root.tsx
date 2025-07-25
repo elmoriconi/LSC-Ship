@@ -1,19 +1,17 @@
 import {
-  Outlet,
   HeadContent,
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
-import Header from '../components/Header'
-
 import TanStackQueryLayout from '../integrations/tanstack-query/layout.tsx'
 
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
-import type { AuthContext } from '@/auth.tsx'
+import { AuthProvider, type AuthContext } from '@/auth.tsx'
+import { InnerApp } from '@/router.tsx'
 
 interface MyRouterContext {
   auth: AuthContext
@@ -42,10 +40,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
     ],
   }),
-
   component: () => (
     <RootDocument>
-      <Outlet />
+      <AuthProvider> 
+          <InnerApp />
+      </AuthProvider>
+
       <TanStackRouterDevtools />
 
       <TanStackQueryLayout />

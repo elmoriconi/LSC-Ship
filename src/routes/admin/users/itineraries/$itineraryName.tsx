@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/itineraries/$itineraryName')({
+export const Route = createFileRoute('/admin/users/itineraries/$itineraryName')({
   component: RouteComponent,
 })
 
