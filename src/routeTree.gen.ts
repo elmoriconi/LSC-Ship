@@ -11,6 +11,7 @@
 import { createServerRootRoute } from '@tanstack/react-start/server'
 
 import { Route as rootRouteImport } from './routes/__root'
+<<<<<<< HEAD
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as ShipsRouteRouteImport } from './routes/ships/route'
 import { Route as IndexRouteImport } from './routes/index'
@@ -22,22 +23,38 @@ import { Route as ShipsCreateShipRouteImport } from './routes/ships/createShip'
 import { Route as ShipsShipIdRouteImport } from './routes/ships/$shipId'
 import { Route as ReservationsReservationIdRouteImport } from './routes/reservations/$reservationId'
 import { Route as ItinerariesItineraryNameRouteImport } from './routes/itineraries/$itineraryName'
+=======
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as GuestLayoutRouteRouteImport } from './routes/_guestLayout/route'
+import { Route as GuestLayoutIndexRouteImport } from './routes/_guestLayout/index'
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
 import { Route as ExampleChatRouteImport } from './routes/example.chat'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo.tanstack-query'
 import { Route as DemoStoreRouteImport } from './routes/demo.store'
-import { Route as CruisesCruiseIdRouteImport } from './routes/cruises/$cruiseId'
+import { Route as GuestLayoutRegisterRouteImport } from './routes/_guestLayout/register'
+import { Route as GuestLayoutLoginRouteImport } from './routes/_guestLayout/login'
 import { Route as ExampleGuitarsIndexRouteImport } from './routes/example.guitars/index'
+import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
+import { Route as AdminDestinationsIndexRouteImport } from './routes/admin/destinations/index'
+import { Route as AdminCruisesIndexRouteImport } from './routes/admin/cruises/index'
 import { Route as ExampleGuitarsGuitarIdRouteImport } from './routes/example.guitars/$guitarId'
 import { Route as DemoStartServerFuncsRouteImport } from './routes/demo.start.server-funcs'
 import { Route as DemoStartApiRequestRouteImport } from './routes/demo.start.api-request'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo.form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo.form.address'
+import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
+import { Route as AdminUsersIdRouteImport } from './routes/admin/users/$id'
+import { Route as AdminDestinationsCreateRouteImport } from './routes/admin/destinations/create'
+import { Route as AdminDestinationsIdRouteImport } from './routes/admin/destinations/$id'
+import { Route as AdminCruisesCreateRouteImport } from './routes/admin/cruises/create'
+import { Route as AdminCruisesCruiseIdRouteImport } from './routes/admin/cruises/$cruiseId'
 import { ServerRoute as ApiSseServerRouteImport } from './routes/api.sse'
 import { ServerRoute as ApiMessagesServerRouteImport } from './routes/api.messages'
 import { ServerRoute as ApiDemoNamesServerRouteImport } from './routes/api.demo-names'
 
 const rootServerRouteImport = createServerRootRoute()
 
+<<<<<<< HEAD
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
@@ -94,6 +111,22 @@ const ItinerariesItineraryNameRoute =
     path: '/itineraries/$itineraryName',
     getParentRoute: () => rootRouteImport,
   } as any)
+=======
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestLayoutRouteRoute = GuestLayoutRouteRouteImport.update({
+  id: '/_guestLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestLayoutIndexRoute = GuestLayoutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuestLayoutRouteRoute,
+} as any)
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
 const ExampleChatRoute = ExampleChatRouteImport.update({
   id: '/example/chat',
   path: '/example/chat',
@@ -109,15 +142,35 @@ const DemoStoreRoute = DemoStoreRouteImport.update({
   path: '/demo/store',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CruisesCruiseIdRoute = CruisesCruiseIdRouteImport.update({
-  id: '/cruises/$cruiseId',
-  path: '/cruises/$cruiseId',
-  getParentRoute: () => rootRouteImport,
+const GuestLayoutRegisterRoute = GuestLayoutRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => GuestLayoutRouteRoute,
+} as any)
+const GuestLayoutLoginRoute = GuestLayoutLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => GuestLayoutRouteRoute,
 } as any)
 const ExampleGuitarsIndexRoute = ExampleGuitarsIndexRouteImport.update({
   id: '/example/guitars/',
   path: '/example/guitars/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDestinationsIndexRoute = AdminDestinationsIndexRouteImport.update({
+  id: '/destinations/',
+  path: '/destinations/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCruisesIndexRoute = AdminCruisesIndexRouteImport.update({
+  id: '/cruises/',
+  path: '/cruises/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const ExampleGuitarsGuitarIdRoute = ExampleGuitarsGuitarIdRouteImport.update({
   id: '/example/guitars/$guitarId',
@@ -144,6 +197,36 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   path: '/demo/form/address',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminUsersCreateRoute = AdminUsersCreateRouteImport.update({
+  id: '/users/create',
+  path: '/users/create',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersIdRoute = AdminUsersIdRouteImport.update({
+  id: '/users/$id',
+  path: '/users/$id',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDestinationsCreateRoute = AdminDestinationsCreateRouteImport.update({
+  id: '/destinations/create',
+  path: '/destinations/create',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDestinationsIdRoute = AdminDestinationsIdRouteImport.update({
+  id: '/destinations/$id',
+  path: '/destinations/$id',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCruisesCreateRoute = AdminCruisesCreateRouteImport.update({
+  id: '/cruises/create',
+  path: '/cruises/create',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCruisesCruiseIdRoute = AdminCruisesCruiseIdRouteImport.update({
+  id: '/cruises/$cruiseId',
+  path: '/cruises/$cruiseId',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const ApiSseServerRoute = ApiSseServerRouteImport.update({
   id: '/api/sse',
   path: '/api/sse',
@@ -161,6 +244,7 @@ const ApiDemoNamesServerRoute = ApiDemoNamesServerRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+<<<<<<< HEAD
   '/': typeof IndexRoute
   '/ships': typeof ShipsRouteRouteWithChildren
   '/cruises/$cruiseId': typeof CruisesCruiseIdRoute
@@ -175,19 +259,39 @@ export interface FileRoutesByFullPath {
   '/itineraries': typeof ItinerariesIndexRoute
   '/reservations': typeof ReservationsIndexRoute
   '/ships/': typeof ShipsIndexRoute
+=======
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/login': typeof GuestLayoutLoginRoute
+  '/register': typeof GuestLayoutRegisterRoute
+  '/demo/store': typeof DemoStoreRoute
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/example/chat': typeof ExampleChatRoute
+  '/': typeof GuestLayoutIndexRoute
+  '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
+  '/admin/cruises/create': typeof AdminCruisesCreateRoute
+  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/create': typeof AdminDestinationsCreateRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/users/create': typeof AdminUsersCreateRoute
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof ExampleGuitarsGuitarIdRoute
+  '/admin/cruises': typeof AdminCruisesIndexRoute
+  '/admin/destinations': typeof AdminDestinationsIndexRoute
+  '/admin/users': typeof AdminUsersIndexRoute
   '/example/guitars': typeof ExampleGuitarsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/cruises/$cruiseId': typeof CruisesCruiseIdRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/login': typeof GuestLayoutLoginRoute
+  '/register': typeof GuestLayoutRegisterRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/example/chat': typeof ExampleChatRoute
+<<<<<<< HEAD
   '/itineraries/$itineraryName': typeof ItinerariesItineraryNameRoute
   '/reservations/$reservationId': typeof ReservationsReservationIdRoute
   '/ships/$shipId': typeof ShipsShipIdRoute
@@ -196,15 +300,28 @@ export interface FileRoutesByTo {
   '/itineraries': typeof ItinerariesIndexRoute
   '/reservations': typeof ReservationsIndexRoute
   '/ships': typeof ShipsIndexRoute
+=======
+  '/': typeof GuestLayoutIndexRoute
+  '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
+  '/admin/cruises/create': typeof AdminCruisesCreateRoute
+  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/create': typeof AdminDestinationsCreateRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/users/create': typeof AdminUsersCreateRoute
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof ExampleGuitarsGuitarIdRoute
+  '/admin/cruises': typeof AdminCruisesIndexRoute
+  '/admin/destinations': typeof AdminDestinationsIndexRoute
+  '/admin/users': typeof AdminUsersIndexRoute
   '/example/guitars': typeof ExampleGuitarsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+<<<<<<< HEAD
   '/': typeof IndexRoute
   '/ships': typeof ShipsRouteRouteWithChildren
   '/_auth': typeof AuthRoute
@@ -220,16 +337,36 @@ export interface FileRoutesById {
   '/itineraries/': typeof ItinerariesIndexRoute
   '/reservations/': typeof ReservationsIndexRoute
   '/ships/': typeof ShipsIndexRoute
+=======
+  '/_guestLayout': typeof GuestLayoutRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/_guestLayout/login': typeof GuestLayoutLoginRoute
+  '/_guestLayout/register': typeof GuestLayoutRegisterRoute
+  '/demo/store': typeof DemoStoreRoute
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/example/chat': typeof ExampleChatRoute
+  '/_guestLayout/': typeof GuestLayoutIndexRoute
+  '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
+  '/admin/cruises/create': typeof AdminCruisesCreateRoute
+  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/create': typeof AdminDestinationsCreateRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/users/create': typeof AdminUsersCreateRoute
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof ExampleGuitarsGuitarIdRoute
+  '/admin/cruises/': typeof AdminCruisesIndexRoute
+  '/admin/destinations/': typeof AdminDestinationsIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
   '/example/guitars/': typeof ExampleGuitarsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+<<<<<<< HEAD
     | '/'
     | '/ships'
     | '/cruises/$cruiseId'
@@ -244,19 +381,39 @@ export interface FileRouteTypes {
     | '/itineraries'
     | '/reservations'
     | '/ships/'
+=======
+    | '/admin'
+    | '/login'
+    | '/register'
+    | '/demo/store'
+    | '/demo/tanstack-query'
+    | '/example/chat'
+    | '/'
+    | '/admin/cruises/$cruiseId'
+    | '/admin/cruises/create'
+    | '/admin/destinations/$id'
+    | '/admin/destinations/create'
+    | '/admin/users/$id'
+    | '/admin/users/create'
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
+    | '/admin/cruises'
+    | '/admin/destinations'
+    | '/admin/users'
     | '/example/guitars'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/cruises/$cruiseId'
+    | '/admin'
+    | '/login'
+    | '/register'
     | '/demo/store'
     | '/demo/tanstack-query'
     | '/example/chat'
+<<<<<<< HEAD
     | '/itineraries/$itineraryName'
     | '/reservations/$reservationId'
     | '/ships/$shipId'
@@ -265,14 +422,27 @@ export interface FileRouteTypes {
     | '/itineraries'
     | '/reservations'
     | '/ships'
+=======
+    | '/'
+    | '/admin/cruises/$cruiseId'
+    | '/admin/cruises/create'
+    | '/admin/destinations/$id'
+    | '/admin/destinations/create'
+    | '/admin/users/$id'
+    | '/admin/users/create'
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
+    | '/admin/cruises'
+    | '/admin/destinations'
+    | '/admin/users'
     | '/example/guitars'
   id:
     | '__root__'
+<<<<<<< HEAD
     | '/'
     | '/ships'
     | '/_auth'
@@ -288,15 +458,35 @@ export interface FileRouteTypes {
     | '/itineraries/'
     | '/reservations/'
     | '/ships/'
+=======
+    | '/_guestLayout'
+    | '/admin'
+    | '/_guestLayout/login'
+    | '/_guestLayout/register'
+    | '/demo/store'
+    | '/demo/tanstack-query'
+    | '/example/chat'
+    | '/_guestLayout/'
+    | '/admin/cruises/$cruiseId'
+    | '/admin/cruises/create'
+    | '/admin/destinations/$id'
+    | '/admin/destinations/create'
+    | '/admin/users/$id'
+    | '/admin/users/create'
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
+    | '/admin/cruises/'
+    | '/admin/destinations/'
+    | '/admin/users/'
     | '/example/guitars/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+<<<<<<< HEAD
   IndexRoute: typeof IndexRoute
   ShipsRouteRoute: typeof ShipsRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
@@ -309,6 +499,13 @@ export interface RootRouteChildren {
   CruisesIndexRoute: typeof CruisesIndexRoute
   ItinerariesIndexRoute: typeof ItinerariesIndexRoute
   ReservationsIndexRoute: typeof ReservationsIndexRoute
+=======
+  GuestLayoutRouteRoute: typeof GuestLayoutRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  DemoStoreRoute: typeof DemoStoreRoute
+  DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  ExampleChatRoute: typeof ExampleChatRoute
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
   DemoStartApiRequestRoute: typeof DemoStartApiRequestRoute
@@ -348,6 +545,7 @@ export interface RootServerRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+<<<<<<< HEAD
     '/_auth': {
       id: '/_auth'
       path: ''
@@ -424,6 +622,28 @@ declare module '@tanstack/react-router' {
       fullPath: '/itineraries/$itineraryName'
       preLoaderRoute: typeof ItinerariesItineraryNameRouteImport
       parentRoute: typeof rootRouteImport
+=======
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_guestLayout': {
+      id: '/_guestLayout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof GuestLayoutRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_guestLayout/': {
+      id: '/_guestLayout/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof GuestLayoutIndexRouteImport
+      parentRoute: typeof GuestLayoutRouteRoute
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
     }
     '/example/chat': {
       id: '/example/chat'
@@ -446,12 +666,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoStoreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cruises/$cruiseId': {
-      id: '/cruises/$cruiseId'
-      path: '/cruises/$cruiseId'
-      fullPath: '/cruises/$cruiseId'
-      preLoaderRoute: typeof CruisesCruiseIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_guestLayout/register': {
+      id: '/_guestLayout/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof GuestLayoutRegisterRouteImport
+      parentRoute: typeof GuestLayoutRouteRoute
+    }
+    '/_guestLayout/login': {
+      id: '/_guestLayout/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof GuestLayoutLoginRouteImport
+      parentRoute: typeof GuestLayoutRouteRoute
     }
     '/example/guitars/': {
       id: '/example/guitars/'
@@ -459,6 +686,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/example/guitars'
       preLoaderRoute: typeof ExampleGuitarsIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/users/': {
+      id: '/admin/users/'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/destinations/': {
+      id: '/admin/destinations/'
+      path: '/destinations'
+      fullPath: '/admin/destinations'
+      preLoaderRoute: typeof AdminDestinationsIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/cruises/': {
+      id: '/admin/cruises/'
+      path: '/cruises'
+      fullPath: '/admin/cruises'
+      preLoaderRoute: typeof AdminCruisesIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/example/guitars/$guitarId': {
       id: '/example/guitars/$guitarId'
@@ -495,6 +743,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoFormAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/users/create': {
+      id: '/admin/users/create'
+      path: '/users/create'
+      fullPath: '/admin/users/create'
+      preLoaderRoute: typeof AdminUsersCreateRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users/$id': {
+      id: '/admin/users/$id'
+      path: '/users/$id'
+      fullPath: '/admin/users/$id'
+      preLoaderRoute: typeof AdminUsersIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/destinations/create': {
+      id: '/admin/destinations/create'
+      path: '/destinations/create'
+      fullPath: '/admin/destinations/create'
+      preLoaderRoute: typeof AdminDestinationsCreateRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/destinations/$id': {
+      id: '/admin/destinations/$id'
+      path: '/destinations/$id'
+      fullPath: '/admin/destinations/$id'
+      preLoaderRoute: typeof AdminDestinationsIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/cruises/create': {
+      id: '/admin/cruises/create'
+      path: '/cruises/create'
+      fullPath: '/admin/cruises/create'
+      preLoaderRoute: typeof AdminCruisesCreateRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/cruises/$cruiseId': {
+      id: '/admin/cruises/$cruiseId'
+      path: '/cruises/$cruiseId'
+      fullPath: '/admin/cruises/$cruiseId'
+      preLoaderRoute: typeof AdminCruisesCruiseIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
   }
 }
 declare module '@tanstack/react-start/server' {
@@ -523,6 +813,7 @@ declare module '@tanstack/react-start/server' {
   }
 }
 
+<<<<<<< HEAD
 interface ShipsRouteRouteChildren {
   ShipsShipIdRoute: typeof ShipsShipIdRoute
   ShipsCreateShipRoute: typeof ShipsCreateShipRoute
@@ -552,6 +843,57 @@ const rootRouteChildren: RootRouteChildren = {
   CruisesIndexRoute: CruisesIndexRoute,
   ItinerariesIndexRoute: ItinerariesIndexRoute,
   ReservationsIndexRoute: ReservationsIndexRoute,
+=======
+interface GuestLayoutRouteRouteChildren {
+  GuestLayoutLoginRoute: typeof GuestLayoutLoginRoute
+  GuestLayoutRegisterRoute: typeof GuestLayoutRegisterRoute
+  GuestLayoutIndexRoute: typeof GuestLayoutIndexRoute
+}
+
+const GuestLayoutRouteRouteChildren: GuestLayoutRouteRouteChildren = {
+  GuestLayoutLoginRoute: GuestLayoutLoginRoute,
+  GuestLayoutRegisterRoute: GuestLayoutRegisterRoute,
+  GuestLayoutIndexRoute: GuestLayoutIndexRoute,
+}
+
+const GuestLayoutRouteRouteWithChildren =
+  GuestLayoutRouteRoute._addFileChildren(GuestLayoutRouteRouteChildren)
+
+interface AdminRouteRouteChildren {
+  AdminCruisesCruiseIdRoute: typeof AdminCruisesCruiseIdRoute
+  AdminCruisesCreateRoute: typeof AdminCruisesCreateRoute
+  AdminDestinationsIdRoute: typeof AdminDestinationsIdRoute
+  AdminDestinationsCreateRoute: typeof AdminDestinationsCreateRoute
+  AdminUsersIdRoute: typeof AdminUsersIdRoute
+  AdminUsersCreateRoute: typeof AdminUsersCreateRoute
+  AdminCruisesIndexRoute: typeof AdminCruisesIndexRoute
+  AdminDestinationsIndexRoute: typeof AdminDestinationsIndexRoute
+  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminCruisesCruiseIdRoute: AdminCruisesCruiseIdRoute,
+  AdminCruisesCreateRoute: AdminCruisesCreateRoute,
+  AdminDestinationsIdRoute: AdminDestinationsIdRoute,
+  AdminDestinationsCreateRoute: AdminDestinationsCreateRoute,
+  AdminUsersIdRoute: AdminUsersIdRoute,
+  AdminUsersCreateRoute: AdminUsersCreateRoute,
+  AdminCruisesIndexRoute: AdminCruisesIndexRoute,
+  AdminDestinationsIndexRoute: AdminDestinationsIndexRoute,
+  AdminUsersIndexRoute: AdminUsersIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  GuestLayoutRouteRoute: GuestLayoutRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  DemoStoreRoute: DemoStoreRoute,
+  DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  ExampleChatRoute: ExampleChatRoute,
+>>>>>>> 7183743618b25cd30668c550835d4afc06933265
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
   DemoStartApiRequestRoute: DemoStartApiRequestRoute,
