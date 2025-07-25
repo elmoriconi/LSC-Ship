@@ -35,10 +35,21 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
         setUser(null)
     }, [])
 
-    const login = React.useCallback(async (username: string) => {
-        await new Promise(resolve => setTimeout(resolve, 250)) 
-        setUserInLocalStorage(username)
-        setUser(username)
+    const login = React.useCallback(async (user: string) => {
+        
+        //chiamata
+        const response = await fetch('http://localhost/api/v0/auth/sign-in', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({email__eq: "admin@example.com" , password: "12345678"})
+            })
+        if (response.ok) {
+            const data = await response.json()
+            console.log("auth token : ", data.user_info)
+
+        setUserInLocalStorage(user)
+        setUser(user)
+        }
     }, [])
 
     React.useEffect(() => {

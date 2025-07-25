@@ -5,10 +5,11 @@ import NavBarCustomer from '@/components/NavBarCustomer'
 export const Route = createFileRoute('/customers')({
   component: RouteComponent,
 
-   beforeLoad: ({ context, location }) => {
-                 console.log("CONTEXT CHECK: ", context)
-
-      }
+ beforeLoad: ({ context, location }) => {
+        if (!context.auth.isAuthenticated) {
+          return redirect({ to: '/login', search: { from: location.pathname } })
+        }
+   }
 })
 
 function RouteComponent() {
