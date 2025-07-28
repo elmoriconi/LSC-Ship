@@ -10,12 +10,12 @@ import { Slider as ShadcnSlider } from '@/components/ui/slider'
 import { Switch as ShadcnSwitch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 
-export function SubscribeButton({ label }: { label: string }) {
+export function SubscribeButton({ label, className }: { label: string, className: string }) {
   const form = useFormContext()
   return (
     <form.Subscribe selector={(state) => state.isSubmitting}>
       {(isSubmitting) => (
-        <Button type="submit" disabled={isSubmitting}>
+        <Button className={className} type="submit" disabled={isSubmitting}>
           {label}
         </Button>
       )}
@@ -28,16 +28,14 @@ function ErrorMessages({
 }: {
   errors: Array<string | { message: string }>
 }) {
+  const firstError = errors[0]
   return (
     <>
-      {errors.map((error) => (
         <div
-          key={typeof error === 'string' ? error : error.message}
-          className="text-red-500 mt-1 font-bold"
+          className="text-red-500 text-sm mt-1 font-bold"
         >
-          {typeof error === 'string' ? error : error.message}
+          {typeof firstError === 'string' ? firstError : firstError.message}
         </div>
-      ))}
     </>
   )
 }
@@ -46,7 +44,7 @@ export function TextField({
   label,
   placeholder,
 }: {
-  label: string
+  label?: string
   placeholder?: string
 }) {
   const field = useFieldContext<string>()

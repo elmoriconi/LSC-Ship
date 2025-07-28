@@ -16,7 +16,6 @@ import { Route as CustomersIndexRouteImport } from './routes/customers/index'
 import { Route as GuestLayoutIndexRouteImport } from './routes/_guestLayout/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo.tanstack-query'
 import { Route as GuestLayoutRegisterRouteImport } from './routes/_guestLayout/register'
-import { Route as GuestLayoutLoginRouteImport } from './routes/_guestLayout/login'
 import { Route as CustomersReservationsRouteRouteImport } from './routes/customers/reservations/route'
 import { Route as CustomersCruisesRouteRouteImport } from './routes/customers/cruises/route'
 import { Route as AdminDestinationsRouteRouteImport } from './routes/admin/destinations/route'
@@ -25,6 +24,7 @@ import { Route as CustomersCruisesIndexRouteImport } from './routes/customers/cr
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminDestinationsIndexRouteImport } from './routes/admin/destinations/index'
 import { Route as AdminCruisesIndexRouteImport } from './routes/admin/cruises/index'
+import { Route as GuestLayoutLoginIndexRouteImport } from './routes/_guestLayout/login/index'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo.form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo.form.address'
 import { Route as CustomersReservationsReservationIdRouteImport } from './routes/customers/reservations/$reservationId'
@@ -77,11 +77,6 @@ const GuestLayoutRegisterRoute = GuestLayoutRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => GuestLayoutRouteRoute,
 } as any)
-const GuestLayoutLoginRoute = GuestLayoutLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => GuestLayoutRouteRoute,
-} as any)
 const CustomersReservationsRouteRoute =
   CustomersReservationsRouteRouteImport.update({
     id: '/reservations',
@@ -123,6 +118,11 @@ const AdminCruisesIndexRoute = AdminCruisesIndexRouteImport.update({
   id: '/cruises/',
   path: '/cruises/',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const GuestLayoutLoginIndexRoute = GuestLayoutLoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => GuestLayoutRouteRoute,
 } as any)
 const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
   id: '/demo/form/simple',
@@ -222,7 +222,6 @@ export interface FileRoutesByFullPath {
   '/admin/destinations': typeof AdminDestinationsRouteRouteWithChildren
   '/customers/cruises': typeof CustomersCruisesRouteRouteWithChildren
   '/customers/reservations': typeof CustomersReservationsRouteRouteWithChildren
-  '/login': typeof GuestLayoutLoginRoute
   '/register': typeof GuestLayoutRegisterRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/': typeof GuestLayoutIndexRoute
@@ -239,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/login': typeof GuestLayoutLoginIndexRoute
   '/admin/cruises': typeof AdminCruisesIndexRoute
   '/admin/destinations/': typeof AdminDestinationsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -252,7 +252,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/admin': typeof AdminRouteRouteWithChildren
-  '/login': typeof GuestLayoutLoginRoute
   '/register': typeof GuestLayoutRegisterRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/': typeof GuestLayoutIndexRoute
@@ -267,6 +266,7 @@ export interface FileRoutesByTo {
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/login': typeof GuestLayoutLoginIndexRoute
   '/admin/cruises': typeof AdminCruisesIndexRoute
   '/admin/destinations': typeof AdminDestinationsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -286,7 +286,6 @@ export interface FileRoutesById {
   '/admin/destinations': typeof AdminDestinationsRouteRouteWithChildren
   '/customers/cruises': typeof CustomersCruisesRouteRouteWithChildren
   '/customers/reservations': typeof CustomersReservationsRouteRouteWithChildren
-  '/_guestLayout/login': typeof GuestLayoutLoginRoute
   '/_guestLayout/register': typeof GuestLayoutRegisterRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/_guestLayout/': typeof GuestLayoutIndexRoute
@@ -303,6 +302,7 @@ export interface FileRoutesById {
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/_guestLayout/login/': typeof GuestLayoutLoginIndexRoute
   '/admin/cruises/': typeof AdminCruisesIndexRoute
   '/admin/destinations/': typeof AdminDestinationsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
@@ -322,7 +322,6 @@ export interface FileRouteTypes {
     | '/admin/destinations'
     | '/customers/cruises'
     | '/customers/reservations'
-    | '/login'
     | '/register'
     | '/demo/tanstack-query'
     | '/'
@@ -339,6 +338,7 @@ export interface FileRouteTypes {
     | '/customers/reservations/$reservationId'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/login'
     | '/admin/cruises'
     | '/admin/destinations/'
     | '/admin/users'
@@ -352,7 +352,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
-    | '/login'
     | '/register'
     | '/demo/tanstack-query'
     | '/'
@@ -367,6 +366,7 @@ export interface FileRouteTypes {
     | '/customers/reservations/$reservationId'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/login'
     | '/admin/cruises'
     | '/admin/destinations'
     | '/admin/users'
@@ -385,7 +385,6 @@ export interface FileRouteTypes {
     | '/admin/destinations'
     | '/customers/cruises'
     | '/customers/reservations'
-    | '/_guestLayout/login'
     | '/_guestLayout/register'
     | '/demo/tanstack-query'
     | '/_guestLayout/'
@@ -402,6 +401,7 @@ export interface FileRouteTypes {
     | '/customers/reservations/$reservationId'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/_guestLayout/login/'
     | '/admin/cruises/'
     | '/admin/destinations/'
     | '/admin/users/'
@@ -474,13 +474,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuestLayoutRegisterRouteImport
       parentRoute: typeof GuestLayoutRouteRoute
     }
-    '/_guestLayout/login': {
-      id: '/_guestLayout/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof GuestLayoutLoginRouteImport
-      parentRoute: typeof GuestLayoutRouteRoute
-    }
     '/customers/reservations': {
       id: '/customers/reservations'
       path: '/reservations'
@@ -536,6 +529,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/cruises'
       preLoaderRoute: typeof AdminCruisesIndexRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/_guestLayout/login/': {
+      id: '/_guestLayout/login/'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof GuestLayoutLoginIndexRouteImport
+      parentRoute: typeof GuestLayoutRouteRoute
     }
     '/demo/form/simple': {
       id: '/demo/form/simple'
@@ -660,15 +660,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface GuestLayoutRouteRouteChildren {
-  GuestLayoutLoginRoute: typeof GuestLayoutLoginRoute
   GuestLayoutRegisterRoute: typeof GuestLayoutRegisterRoute
   GuestLayoutIndexRoute: typeof GuestLayoutIndexRoute
+  GuestLayoutLoginIndexRoute: typeof GuestLayoutLoginIndexRoute
 }
 
 const GuestLayoutRouteRouteChildren: GuestLayoutRouteRouteChildren = {
-  GuestLayoutLoginRoute: GuestLayoutLoginRoute,
   GuestLayoutRegisterRoute: GuestLayoutRegisterRoute,
   GuestLayoutIndexRoute: GuestLayoutIndexRoute,
+  GuestLayoutLoginIndexRoute: GuestLayoutLoginIndexRoute,
 }
 
 const GuestLayoutRouteRouteWithChildren =
