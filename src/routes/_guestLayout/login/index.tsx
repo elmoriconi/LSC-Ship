@@ -2,12 +2,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { LoginCard } from './_components/form-login'
 
-type AuthHeaderType = {
-  background?: string
-}
 
-
-function AuthHeader({background}: AuthHeaderType) {
+function AuthHeader() {
   return <div className="pb-56 pt-12 m-4 min-h-50-screen items-start rounded-xl p-0 relative overflow-hidden flex bg-cover bg-center bg-[url(public/cruise_background.jpg)]">
         <span className="absolute top-0 left-0 w-full h-full bg-center bg-cover opacity-60 bg-gradient-to-tl from-gray-900 to-slate-800"></span>
         <div className="container z-1">
