@@ -7,7 +7,6 @@ import { z } from "zod";
 const schema = z.object({
     email: z.string().min(1, "Email is required").email("This field must be a valid email"), 
     password: z.string().min(8, "Password must be at least 8 characters"),
-    type_user: z.string(), //se è automaticamente customer, lo devo validare?
 })
 
 export function RegistrationForm() {
@@ -15,13 +14,12 @@ export function RegistrationForm() {
         defaultValues: {
             email: "",
             password: "",
-            type_user: "customer"
         },
         validators: {
-            onBlur: schema,
+            onChange: schema,
         },
         onSubmit: ({value}) => {
-            console.log(value)
+            console.log({...value, type_user: "customer"})
         },
     })
     return (

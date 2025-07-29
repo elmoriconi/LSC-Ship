@@ -22,7 +22,7 @@ export function LoginCard() {
       password: "",
     },
     validators: {
-      onBlur: schema,
+      onChange: schema,
     },
     onSubmit: ({value}) => {
       console.log(value)

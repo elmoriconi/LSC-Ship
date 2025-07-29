@@ -28,6 +28,7 @@ function ErrorMessages({
 }: {
   errors: Array<string | { message: string }>
 }) {
+  if (!errors.length) return; 
   const firstError = errors[0]
   return (
     <>
@@ -61,7 +62,7 @@ export function TextField({
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
       />
-      {field.state.meta.isTouched && <ErrorMessages errors={errors} />}
+      {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
   )
 }
@@ -88,7 +89,7 @@ export function TextArea({
         rows={rows}
         onChange={(e) => field.handleChange(e.target.value)}
       />
-      {field.state.meta.isTouched && <ErrorMessages errors={errors} />}
+      {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
   )
 }
@@ -126,7 +127,7 @@ export function Select({
           </ShadcnSelect.SelectGroup>
         </ShadcnSelect.SelectContent>
       </ShadcnSelect.Select>
-      {field.state.meta.isTouched && <ErrorMessages errors={errors} />}
+      {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
   )
 }
@@ -146,7 +147,7 @@ export function Slider({ label }: { label: string }) {
         value={[field.state.value]}
         onValueChange={(value) => field.handleChange(value[0])}
       />
-      {field.state.meta.isTouched && <ErrorMessages errors={errors} />}
+      {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
   )
 }
@@ -166,7 +167,7 @@ export function Switch({ label }: { label: string }) {
         />
         <Label htmlFor={label}>{label}</Label>
       </div>
-      {field.state.meta.isTouched && <ErrorMessages errors={errors} />}
+      {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
   )
 }
