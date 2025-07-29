@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { RegistrationForm } from './_components/form-registration'
+import { RegistrationForm } from './-components/form-registration'
 
 function RegistrationHeader() {
   return <div className='relative flex items-center min-h-screen p-0 overflow-hidden bg-center bg-cover'>

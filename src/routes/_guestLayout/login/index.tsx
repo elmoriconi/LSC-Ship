@@ -1,6 +1,6 @@
 
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { LoginCard } from './_components/form-login'
+import { LoginCard } from './-components/form-login'
 
 
 function AuthHeader() {
