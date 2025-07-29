@@ -1,3 +1,4 @@
+import Header from '@/components/Header'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/customers/')({
@@ -5,5 +6,8 @@ export const Route = createFileRoute('/customers/')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/_customerLayout/customers" homepage customer quando si logga per navbar stupida </div>
+  return <div>
+    <Header />
+    <p>Hello "/_customerLayout/customers" homepage customer quando si logga per navbar stupida</p>
+    </div>
 }

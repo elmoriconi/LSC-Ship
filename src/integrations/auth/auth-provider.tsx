@@ -1,6 +1,5 @@
 
 import React from "react"
-import { toast } from "sonner"
 
 type LoginRequest = {
     email__eq: string,
@@ -10,7 +9,7 @@ type LoginRequest = {
 export interface AuthContext {
     isAuthenticated: Promise<boolean>
     login: (credentials: LoginRequest) => Promise<User | null>
-    logout: () => Promise<void>
+    logout: () => Promise<boolean>
     user: User| null
 }
 
@@ -69,10 +68,9 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
             credentials: 'include',
             })
             if (response.ok) {
-            setUser(null)
-        } else {
-            toast.error("Error in Logout")
-        }
+                setUser(null)
+            }
+            return response.ok
         }, [])
 
 
