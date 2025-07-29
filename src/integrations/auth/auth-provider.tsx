@@ -54,10 +54,18 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
     const isAuthenticated = !!user
 
     const logout = React.useCallback(async () =>  {
-        await new Promise(resolve => setTimeout(resolve, 250)) // Simulate async logout
+        const response = await fetch('http://localhost/api/v0/auth/logout', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'include',
+            })
+            if (response.ok) {
+            setUser(null)
+        } else {
+            toast.error("Error in Logout")
+        }
+        }, [])
 
-        setUser(null)
-    }, [])
 
     const login = React.useCallback(async ({email__eq , password }: LoginRequest) => {
         
@@ -65,7 +73,8 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
         const response = await fetch('http://localhost/api/v0/auth/sign-in', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({email__eq, password})
+                body: JSON.stringify({email__eq, password}),
+                credentials: "include", 
             })
         if (response.ok) {
             const data = await response.json()
