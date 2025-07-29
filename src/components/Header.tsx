@@ -2,7 +2,6 @@
 import { Link } from '@tanstack/react-router'
 import { useAuth } from '@/integrations/auth/auth-provider'
 
-
 export default function Header(){
 
   const {login, isAuthenticated, logout} = useAuth()

@@ -1,6 +1,6 @@
 import { useStore } from '@tanstack/react-form'
 
-import { useFieldContext, useFormContext } from '../hooks/demo.form-context'
+import { useFieldContext, useFormContext } from '@/hooks/form-context'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -44,12 +44,16 @@ function ErrorMessages({
 export function TextField({
   label,
   placeholder,
+  type = 'text',
 }: {
   label?: string
   placeholder?: string
+  type?: string
+
 }) {
-  const field = useFieldContext<string>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
+  const field = useFieldContext<string>()  // consente di avere l accesso a field
+  const errors = useStore(field.store, (state) => state.meta.errors) 
+  // controlla in maniera "specifica" i componenti di tutti i campi per segnalare immediatamente eventuali errori (state.meta.errors)-->   mostra errori specifici 
 
   return (
     <div>
@@ -57,10 +61,11 @@ export function TextField({
         {label}
       </Label>
       <Input
-        value={field.state.value}
-        placeholder={placeholder}
-        onBlur={field.handleBlur}
-        onChange={(e) => field.handleChange(e.target.value)}
+        type={type}
+        value={field.state.value} // valore del campo
+        placeholder={placeholder} 
+        onBlur={field.handleBlur} // ti dice dove si trova l utente
+        onChange={(e) => field.handleChange(e.target.value)} //aggiorna il valore
       />
       {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
@@ -75,7 +80,7 @@ export function TextArea({
   rows?: number
 }) {
   const field = useFieldContext<string>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
+  const errors = useStore(field.store, (state) => state.meta.errors) 
 
   return (
     <div>

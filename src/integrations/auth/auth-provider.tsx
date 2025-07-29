@@ -1,59 +1,95 @@
-import React from "react"
 
+import React from "react"
+import { toast } from "sonner"
+
+type LoginRequest = {
+    email__eq: string,
+    password: string
+}
 
 export interface AuthContext {
     isAuthenticated: boolean
-    login: (username: string) => Promise<void>
+    login: (credentials: LoginRequest) => Promise<void>
     logout: () => Promise<void>
-    user: string | null
+    user: User| null
 }
+
+type UserType = "admin" | "customer" | "marketing"
+
+type User = {
+  id: string
+  created_at: string
+  updated_at: string
+  email: string
+  type_user: UserType
+}
+
 
 const AuthContext = React.createContext<AuthContext | null>(null)
 
-const key = 'tanstack.auth.user'
+async function getMe(): Promise< User | null> {
+  try {
+    const res = await fetch('http://localhost/api/v0/auth/me', {
+        method: 'GET',
+        headers: {'Content-Type': 'application/json'},
+        credentials: 'include',
+    })
 
-function getUserFromLocalStorage() {
-    return localStorage.getItem(key)
+    if (!res.ok) return null
+
+    const data = await res.json()
+    console.log("Cookie", data)
+    return data|| null
+  } catch (err) {
+    console.error('Errore nel recupero dell’utente:', err)
+    return null
+  }
 }
 
-function setUserInLocalStorage(user: string | null) {
-    if (user) {
-        localStorage.setItem(key, user)
-    } else {
-        localStorage.removeItem(key)
-    }
-}
+
+
 
 export function AuthProvider({ children }: { children: React.ReactNode}) {
-    const [user, setUser] = React.useState<string | null>(getUserFromLocalStorage())
+    const [user, setUser] = React.useState<User | null>(null)
     const isAuthenticated = !!user
 
     const logout = React.useCallback(async () =>  {
-        await new Promise(resolve => setTimeout(resolve, 250)) // Simulate async logout
+        const response = await fetch('http://localhost/api/v0/auth/logout', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'include',
+            })
+            if (response.ok) {
+            setUser(null)
+        } else {
+            toast.error("Error in Logout")
+        }
+        }, [])
 
-        setUserInLocalStorage(null)
-        setUser(null)
-    }, [])
 
-    const login = React.useCallback(async (user: string) => {
+    const login = React.useCallback(async ({email__eq , password }: LoginRequest) => {
         
         //chiamata
         const response = await fetch('http://localhost/api/v0/auth/sign-in', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({email__eq: "admin@example.com" , password: "12345678"})
+                body: JSON.stringify({email__eq, password}),
+                credentials: "include", 
             })
         if (response.ok) {
             const data = await response.json()
-            console.log("auth token : ", data.user_info)
-
-        setUserInLocalStorage(user)
-        setUser(user)
+            setUser(data.user_info)
+        } else {
+            toast.error("user or password incorrect") 
         }
     }, [])
 
     React.useEffect(() => {
-        setUser(getUserFromLocalStorage())
+        const checkUser = async () => {
+            const user = await getMe()
+            setUser(user)
+        }
+        checkUser()
     }, [])
 
     return (
