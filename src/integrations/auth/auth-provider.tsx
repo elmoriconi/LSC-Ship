@@ -8,8 +8,8 @@ type LoginRequest = {
 }
 
 export interface AuthContext {
-    isAuthenticated: boolean
-    login: (credentials: LoginRequest) => Promise<void>
+    isAuthenticated: Promise<boolean>
+    login: (credentials: LoginRequest) => Promise<User | null>
     logout: () => Promise<void>
     user: User| null
 }
@@ -51,7 +51,16 @@ async function getMe(): Promise< User | null> {
 
 export function AuthProvider({ children }: { children: React.ReactNode}) {
     const [user, setUser] = React.useState<User | null>(null)
-    const isAuthenticated = !!user
+    const [authIsPending, setAuthIsPending] = React.useState<boolean>(true)
+
+    const checkUser = async () => {
+        const user = await getMe()
+        setUser(user)
+        setAuthIsPending(false)
+        return !!user
+    }
+
+    const isAuthenticated: Promise<boolean> = authIsPending ? checkUser() : new Promise((resolve) => resolve(!!user))
 
     const logout = React.useCallback(async () =>  {
         const response = await fetch('http://localhost/api/v0/auth/logout', {
@@ -79,17 +88,9 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
         if (response.ok) {
             const data = await response.json()
             setUser(data.user_info)
-        } else {
-            toast.error("user or password incorrect") 
+            return data.user_info
         }
-    }, [])
-
-    React.useEffect(() => {
-        const checkUser = async () => {
-            const user = await getMe()
-            setUser(user)
-        }
-        checkUser()
+        return null
     }, [])
 
     return (

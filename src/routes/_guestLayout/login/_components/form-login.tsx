@@ -1,4 +1,4 @@
-import { useAppForm } from "@/hooks/demo.form";
+import { useAppForm } from "@/hooks/form";
 import {
   Card,
   CardContent,
@@ -7,7 +7,9 @@ import {
   CardTitle,
 } from "../../../../components/ui/card"
 import { z } from "zod";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useAuth } from "@/integrations/auth/auth-provider";
+import { toast } from "sonner";
 
 const schema = z.object({
   email__eq: z.string().min(1, "Email is required").email("This field must be a valid email"),
@@ -16,6 +18,8 @@ const schema = z.object({
 
 
 export function LoginCard() {
+  const {login} = useAuth()
+  const navigate = useNavigate();
   const form = useAppForm({
     defaultValues: {
       email__eq: "",
@@ -24,8 +28,15 @@ export function LoginCard() {
     validators: {
       onChange: schema,
     },
-    onSubmit: ({value}) => {
-      console.log(value)
+    onSubmit: async ({value}) => {
+       const response = await login({email__eq: value.email__eq, password: value.password})
+       if (response) {
+          navigate({
+            to: response.type_user === "customer" ? "/customers" : "/admin/users"
+          })
+       } else {
+        toast.error("user or password incorrect") 
+       }
     },
   })
   return (
@@ -46,7 +57,7 @@ export function LoginCard() {
           </div>
           <div className="mb-4">
             <form.AppField name="password">
-                {(field) => <field.TextField placeholder="Password" />}
+                {(field) => <field.TextField placeholder="Password" type='password' />}
               </form.AppField>
           </div>
       </CardContent>

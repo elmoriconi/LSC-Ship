@@ -1,5 +1,5 @@
 
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { LoginCard } from './_components/form-login'
 
 
@@ -19,6 +19,13 @@ function AuthHeader() {
 
 export const Route = createFileRoute('/_guestLayout/login/')({
   component: RouteComponent,
+
+  beforeLoad: async ({ context, location }) => {
+          const isAuthenticated = await context.auth.isAuthenticated
+          if (isAuthenticated) {
+            return redirect({ to: '/customers', search: { from: location.pathname } })
+          }
+     }
 })
 
 function RouteComponent() {

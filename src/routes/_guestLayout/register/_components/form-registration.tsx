@@ -1,8 +1,10 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { useAppForm } from "@/hooks/demo.form";
+import { useAppForm } from "@/hooks/form";
 import { Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 import { z } from "zod";
+import { useNavigate } from '@tanstack/react-router';
 
 const schema = z.object({
     email: z.string().min(1, "Email is required").email("This field must be a valid email"), 
@@ -10,6 +12,7 @@ const schema = z.object({
 })
 
 export function RegistrationForm() {
+    const navigate = useNavigate();
     const form = useAppForm({
         defaultValues: {
             email: "",
@@ -18,8 +21,22 @@ export function RegistrationForm() {
         validators: {
             onChange: schema,
         },
-        onSubmit: ({value}) => {
-            console.log({...value, type_user: "customer"})
+        onSubmit: async ({value}) => {
+            const response = await fetch('http://localhost/api/v0/auth/sign-up', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({email:value.email, password:value.password, type_user: "customer"}),
+                credentials: "include",
+            })
+            if (response.ok) {
+                navigate({
+                    to: '/login',
+                })
+            }
+            else {
+                const errorMessage = await response.json()
+                toast.error(errorMessage.detail)
+            }
         },
     })
     return (
@@ -44,7 +61,7 @@ export function RegistrationForm() {
                         <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Password</label>
                         <div className="mb-4">
                             <form.AppField name="password">
-                                {(field) => <field.TextField placeholder="Password" />}
+                                {(field) => <field.TextField placeholder="Password" type="password"/>}
                             </form.AppField>
                         </div>
                         <div className="min-h-6 pl-7 mb-0.5 block">
