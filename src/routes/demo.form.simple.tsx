@@ -1,22 +1,22 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { useAppForm } from '../hooks/demo.form'
+import { useAppForm } from '../hooks/form'
 
 export const Route = createFileRoute('/demo/form/simple')({
   component: SimpleForm,
 })
 
 const schema = z.object({
-  title: z.string().min(1, 'Title is required'),
-  description: z.string().min(1, 'Description is required'),
+  email: z.string().email().min(1, 'Email is required'),
+  password: z.string().min(8, 'password is required'),
 })
 
 function SimpleForm() {
   const form = useAppForm({
     defaultValues: {
-      title: '',
-      description: '',
+      email: '',
+      password: ' ',
     },
     validators: {
       onBlur: schema,
@@ -43,14 +43,14 @@ function SimpleForm() {
             e.stopPropagation()
             form.handleSubmit()
           }}
-          className="space-y-6"
+          className="space-y-6" 
         >
-          <form.AppField name="title">
-            {(field) => <field.TextField label="Title" />}
+          <form.AppField name="email">
+            {(field) => <field.TextField label="email" />}
           </form.AppField>
 
-          <form.AppField name="description">
-            {(field) => <field.TextArea label="Description" />}
+          <form.AppField name="password">
+            {(field) => <field.TextArea label="password" />}
           </form.AppField>
 
           <div className="flex justify-end">

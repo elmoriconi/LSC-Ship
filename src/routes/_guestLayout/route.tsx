@@ -8,6 +8,8 @@ export const Route = createFileRoute('/_guestLayout')({
 function RouteComponent() {
   return <div>
     <Header />
-    <Outlet />
+    <main className='mt-0 transition-all duration-200 ease-soft-in-out'>
+         <Outlet />
+    </main> 
   </div>
 }

@@ -5,7 +5,7 @@ export default function HeaderUserV1() {
   return (
     <header className="p-2 flex gap-2 bg-white text-black justify-between">
       <nav className="flex flex-row">
-        <div className="px-2 font-bold">
+        {/* <div className="px-2 font-bold">
           <Link to="/demo/tanstack-query">TanStack Query</Link>
         </div>
 
@@ -35,7 +35,7 @@ export default function HeaderUserV1() {
 
         <div className="px-2 font-bold">
           <Link to="/demo/store">Store</Link>
-        </div>
+        </div> */}
 
         <div className="px-2 font-bold">
           <Link to="/admin/cruises/">cruiseList</Link>
@@ -74,7 +74,7 @@ export default function HeaderUserV1() {
       </nav>
 
       <div className="px-2 font-bold">
-          <Link to="/admin">home</Link>
+          <Link to="/">home</Link>
       </div> 
         
     </header>

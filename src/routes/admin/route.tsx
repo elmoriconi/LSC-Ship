@@ -4,8 +4,9 @@ import HeaderUserV1 from '@/components/HeaderUserV1'
 export const Route = createFileRoute('/admin')({
   component: RouteComponent,
 
-   beforeLoad: ({ context, location }) => {
-        if (!context.auth.isAuthenticated) {
+   beforeLoad: async ({ context, location }) => {
+        const isAuthenticated = await context.auth.isAuthenticated
+        if (!isAuthenticated) {
           return redirect({ to: '/login', search: { from: location.pathname } })
         }
    }
