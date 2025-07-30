@@ -176,3 +176,41 @@ code {
   }
 }
 
+.dataTable-sorter {
+  display: inline-flex;
+  height: 100%;
+  position: relative;
+  width: 100%;
+  justify-content: start;
+  padding: 0;
+}
+
+.desc.dataTable-sorter::before {
+  opacity: 0.6;
+}
+
+.asc.dataTable-sorter::after {
+  opacity: 0.6;
+}
+
+.dataTable-sorter::before {
+  border-top: 4px solid #000;
+  bottom: 0px;
+}
+
+.dataTable-sorter::after {
+  border-bottom: 4px solid #000;
+  border-top: 4px solid transparent;
+  top: 0px;
+}
+
+.dataTable-sorter::before, .dataTable-sorter::after {
+  content: "";
+  height: 0;
+  width: 0;
+  position: absolute;
+  right: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  opacity: 0.2;
+}

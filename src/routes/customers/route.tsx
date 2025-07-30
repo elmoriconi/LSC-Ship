@@ -1,7 +1,5 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
-import NavBarCustomer from '@/components/NavBarCustomer'
-
 export const Route = createFileRoute('/customers')({
   component: RouteComponent,
 
@@ -13,13 +11,7 @@ export const Route = createFileRoute('/customers')({
 })
 
 function RouteComponent() {
-  return <div>
-  
-    <NavBarCustomer />
-
-      <a>Hello "/_customerLayout"!  </a>
-    
-    
+  return <div>  
     <Outlet />
     </div>
 

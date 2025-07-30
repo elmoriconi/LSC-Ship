@@ -20,10 +20,11 @@ function AuthHeader() {
 export const Route = createFileRoute('/_guestLayout/login/')({
   component: RouteComponent,
 
-  beforeLoad: async ({ context, location }) => {
+  beforeLoad: async ({ context }) => {
           const isAuthenticated = await context.auth.isAuthenticated
+          console.log("IS USER AUTH: ", isAuthenticated)
           if (isAuthenticated) {
-            return redirect({ to: '/customers', search: { from: location.pathname } })
+            return redirect({ to: '/customers'})
           }
      }
 })
