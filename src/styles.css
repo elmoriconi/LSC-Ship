@@ -214,3 +214,46 @@ code {
   border-right: 4px solid transparent;
   opacity: 0.2;
 }
+
+.dataTable-bottom {
+  display: flex;
+  align-items: center;       
+  justify-content: space-between; 
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  gap: 1rem; 
+}
+
+.dataTable-info {
+  margin: 7px 0;
+  font-weight: 600;
+  color: #8392AB;
+  font-size: 0.75rem;
+}
+
+.pager {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  color: #000000; 
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pager:hover {
+  color: #e9ecef; 
+}
+
+.active {
+  color: #e9ecef;
+  border-radius: 0.375rem; 
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 50% !important;
+}
+
+.dataTable-top {
+padding: 1.5rem;
+}
