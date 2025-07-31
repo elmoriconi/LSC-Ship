@@ -32,10 +32,10 @@ export default function HeaderUserV1() {
         <div className="px-2 font-bold">
           <Link to="/demo/start/api-request">Start - API Request</Link>
         </div>
-
+*/}
         <div className="px-2 font-bold">
-          <Link to="/demo/store">Store</Link>
-        </div> */}
+          <Link to="/admin">DASHBOARD</Link>
+        </div> 
 
         <div className="px-2 font-bold">
           <Link to="/admin/cruises/">cruiseList</Link>
