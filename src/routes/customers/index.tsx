@@ -1,8 +1,17 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, useLoaderData, useNavigate } from '@tanstack/react-router'
 import CustomerDashboard from './-components/customer-dashboard'
 import { GenericBreadcrumb } from '@/components/generic-breadcrumbs'
 import { useAuth } from '@/integrations/auth/auth-provider'
 import { toast } from 'sonner'
+import FilterDropdown from '@/components/filter-dropdown'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { LayoutGrid, LayoutList } from 'lucide-react'
+import { DataTable } from '@/components/data-table'
+import { useState } from 'react'
+import { columns } from './-components/columns'
+import { reservationQueryOptions } from '@/service/reservation-service'
+import { queryClient } from '@/integrations/tanstack-query/root-provider'
+import { useSuspenseQuery } from '@tanstack/react-query'
 
 function CustomerHeader() {
 
@@ -44,7 +53,7 @@ function CustomerHeader() {
         </nav>
         <div className='w-full p-6 mx-auto'>      
             <div className="overflow-x-auto">
-              <CustomerDashboard />
+              <RouteComponent />
             </div>
         </div>
       </main>
@@ -53,12 +62,43 @@ function CustomerHeader() {
 }
 
 export const Route = createFileRoute('/customers/')({
-  component: RouteComponent,
+  loader: () => queryClient.ensureQueryData(reservationQueryOptions()),
+  component: CustomerHeader
 })
 
 function RouteComponent() {
+  const [layout, setLayout] = useState("list")
+  const [filters, setFilters] = useState<{ [key: string]: string }>({})
+  const handleFilter = (field: string, value: string) => {
+    setFilters((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const {data: reservations} = useSuspenseQuery(reservationQueryOptions())
+  console.log(`RESERVATIONS DATA: ${reservations}`)
+
   return (
-    <CustomerHeader />
+    <>
+
+    <div className="sm:flex justify-end items-center mb-4">
+        <div className="w-full max-w-full px-3 flex-0">
+          <FilterDropdown label="Status" field="status" options={["Active", "Passed", "Cancelled"]} onFilter={handleFilter} />
+        </div>
+        <ToggleGroup variant={'outline'} onValueChange={(value) => {
+          if (value)
+            setLayout(value)
+        }} type="single">
+          <ToggleGroupItem value="grid"><LayoutGrid /></ToggleGroupItem>
+          <ToggleGroupItem value="list"><LayoutList /></ToggleGroupItem>
+        </ToggleGroup>
+        
+        
+      </div>
+      <div className="w-full max-w-full px-3 flex-0">
+        <div className="relative flex flex-col min-w-0 break-words bg-white border-0 dark:bg-gray-950 dark:shadow-soft-dark-xl shadow-soft-xl rounded-2xl bg-clip-border">
+          <DataTable columns={columns} data={reservations} filters={filters} />
+        </div>
+      </div>
+      </>
   )
 }
 

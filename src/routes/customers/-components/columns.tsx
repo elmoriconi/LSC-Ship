@@ -1,6 +1,9 @@
+import ActionsDropdown from "@/components/actions-dropdown"
+import { CancellationAlert } from "@/components/cancellation-alert"
+import { SortingButton } from "@/components/sorting-button"
 import { Button } from "@/components/ui/button"
+import { Link } from "@tanstack/react-router"
 import { type ColumnDef, type RowData } from "@tanstack/react-table"
-import { useState } from "react"
 
 declare module '@tanstack/react-table' {
   //allows us to define custom properties for our columns
@@ -9,18 +12,19 @@ declare module '@tanstack/react-table' {
   }
 }
 export type Reservations = {
-    name: string
-    itinerary: string
-    date_start: Date
-    date_end: Date
-    status: "Active" | "Passed" | "Cancelled"
-    price: number
+  id: string
+  cruise_name: string
+  itinerary: string
+  date_start: Date
+  date_end: Date
+  status: "Active" | "Passed" | "Cancelled"
+  price: number
 }
 
 export const columns: ColumnDef<Reservations>[] = [
   {
-    accessorKey: "name",
-    header: "Name",
+    accessorKey: "cruise_name",
+    header: "Cruise name",
   },
   {
     accessorKey: "itinerary",
@@ -29,18 +33,8 @@ export const columns: ColumnDef<Reservations>[] = [
   {
     accessorKey: "date_start",
     header: ({ column }) => {
-      const [sorting, setSorting] = useState<"asc" | "desc" | "">("")
       return (
-        <Button
-        className={`font-bold dataTable-sorter ${sorting}`}
-          variant="ghost"
-          onClick={() => {
-            setSorting(column.getIsSorted() === "asc" ? "desc" : "asc")
-            column.toggleSorting(column.getIsSorted() === "asc")
-          }}
-        >
-          Starts on
-        </Button>
+        <SortingButton label="Starts on" column={column} />
       )
     },
     cell: ({ row }) => {
@@ -48,7 +42,7 @@ export const columns: ColumnDef<Reservations>[] = [
       const formatted = new Intl.DateTimeFormat("it-IT", {
         dateStyle: "medium",
       }).format(date_start)
- 
+
       return <div>{formatted}</div>
     },
   },
@@ -60,31 +54,20 @@ export const columns: ColumnDef<Reservations>[] = [
       const formatted = new Intl.DateTimeFormat("it-IT", {
         dateStyle: "medium",
       }).format(date_end)
- 
+
       return <div>{formatted}</div>
     },
   },
   {
     accessorKey: "status",
     header: ({ column }) => {
-      const [sorting, setSorting] = useState<"asc" | "desc" | "">("")
       return (
-        <Button
-          className={`font-bold dataTable-sorter ${sorting}`}
-          variant="ghost"
-          onClick={() => {
-            setSorting(column.getIsSorted() === "asc" ? "desc" : "asc")
-            column.toggleSorting(column.getIsSorted() === "asc")
-            }
-          }
-        >
-            Status
-        </Button>
+        <SortingButton label="Status" column={column} />
       )
     },
     meta: {
-          filterVariant: 'select',
-        },
+      filterVariant: 'select',
+    },
   },
   {
     accessorKey: "price",
@@ -95,8 +78,20 @@ export const columns: ColumnDef<Reservations>[] = [
         style: "currency",
         currency: "EUR",
       }).format(price)
- 
+
       return <div>{formatted}</div>
     },
   },
+  {
+    accessorKey: "id",
+    header: "",
+    cell: ({ row }) => {
+      return (
+          <ActionsDropdown items={[
+            {id: row.getValue<string>("id"), component: <Button variant={"ghost"}><Link to="/customers/reservations/$reservationId" params={{reservationId: row.getValue<string>("id")}}>See Reservation</Link></Button>},
+            {id: row.getValue<string>("id"), component: <CancellationAlert />},
+          ]} />
+      )
+    }
+  }
 ]
