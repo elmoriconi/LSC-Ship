@@ -16,7 +16,7 @@ export const Route = createFileRoute('/customers')({
 
 function RouteComponent() {
 
-  return <div className='bg-gray-100'>
+  return <div className='bg-gray-100 '>
     <SidebarProvider>
     <AppSidebar items = {items} />    
     {/* <SidebarTrigger /> */}

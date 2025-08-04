@@ -37,12 +37,12 @@ function RouteComponent() {
   return (
     
       <SidebarProvider>
-      <div className="flex h-screen relative">
+      <div className="flex h-screen relative bg-gray-100 ">
 
       <AppSidebar items={items} />
       {/* <WrapTrigger /> */}
 
-      <div className="flex-1 overflow-y-auto relative z-10 p-4">
+      <div className="flex-1 overflow-y-auto relative z-10 p-4  ">
           <Outlet />
         </div>
       </div>
