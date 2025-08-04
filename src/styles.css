@@ -33,6 +33,30 @@ code {
     --chart-4: oklch(0.627 0.265 303.9);
     --chart-5: oklch(0.645 0.246 16.439);
   }
+
+  @layer base {
+  :root {
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+
+  .dark {
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
+}
 }
 :root {
   --background: oklch(1 0 0);
@@ -179,7 +203,6 @@ code {
   }
 }
 
-
 @media (min-width: 1200px) {
   .container {
     max-width: 1200px;
@@ -269,6 +292,41 @@ code {
   border: 1px solid #dee2e6;
   border-radius: 50% !important;
 }
+.link-active {
+
+  padding: 20px;
+
+  
+  background-color: white;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);
+  border-radius: .75rem;
+  color: #3b82f6;
+  
+  
+  }
+
+/* gestione sidebar trigger */
+.sidebar-trigger {
+  background-color: #3b82f6;  
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;   
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.sidebar-trigger:hover {
+  background-color: #2563eb; 
+}
+
+.sidebar-trigger:focus {
+  outline: 2px solid #93c5fd; 
+  outline-offset: 2px;
+}
+
+
 
 .dataTable-top {
 padding: 1.5rem;

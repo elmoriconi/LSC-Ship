@@ -13,7 +13,7 @@ export interface AuthContext {
     user: User| null
 }
 
-type UserType = "admin" | "customer" | "marketing"
+export type UserType = "admin" | "customer" | "marketing"
 
 type User = {
   id: string

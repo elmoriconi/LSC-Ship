@@ -1,0 +1,107 @@
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+
+} from "@/components/ui/sidebar"
+
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import { useAuth } from "@/integrations/auth/auth-provider"
+
+import { Link } from "@tanstack/react-router"
+import type { SidebarItem } from "@/routes/customers/-navigation-links-customer"
+import type { LucideIcon } from "lucide-react"
+
+
+type AppSidebarProps = {
+  items: SidebarItem[]
+}
+
+function WrapItem({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
+  return (
+    <div className="flex items-center gap-5 px-2 py-1 text-sm whitespace-nowrap">
+      <div className="w-8 h-8 flex items-center justify-center rounded-md bg-blue-500 text-white">
+        <Icon className="w-4 h-4" />
+      </div>
+      <span className="font-semibold text-base text-inherit">{title}</span>
+    </div>
+  );
+}
+
+
+function ItemSidebar({ item }: {item: SidebarItem}){
+    const {user} = useAuth()
+    return (
+            (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
+                item.children && item.children.length > 0 ? (
+                <Collapsible key={item.title} className="group/collapsible">
+                    <SidebarMenuItem>
+                    <CollapsibleTrigger asChild>
+                      <div className="py-2"> 
+                        <SidebarMenuButton>
+                           <WrapItem icon={item.icon} title={item.title} />
+                        </SidebarMenuButton>
+                      </div>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                        <SidebarMenuSub>
+                        {item.children.map((subItem: any) =>
+                            (!subItem.visibility || subItem.visibility.includes(user?.type_user) || user?.type_user === 'admin') ? (
+                            <SidebarMenuSubItem key={subItem.title} className="padding-top: .5rem padding-bottom: .5rem;margin: 0 1rem;" >
+            
+                                 <Link activeOptions={{exact: true}} activeProps={{className: "link-active"}}to={subItem.url}>{subItem.title}</Link> 
+                            </SidebarMenuSubItem>
+                            ) : null
+                        )}
+                        </SidebarMenuSub>
+                    </CollapsibleContent>
+                    </SidebarMenuItem>
+                </Collapsible>
+                ) : (
+                <SidebarMenuItem key={item.title}>
+                  <div className="py-2"> 
+                    <SidebarMenuButton asChild>
+                    <Link activeOptions={{exact: true}} activeProps={{className: "link-active"}} to={item.url}>
+                         <WrapItem icon={item.icon} title={item.title} />
+                      </Link>
+                    </SidebarMenuButton>
+                  </div>
+                </SidebarMenuItem>
+                )
+            ) : null     
+        )}
+
+
+export function AppSidebar({items}: AppSidebarProps) {
+    
+  return (
+    <>
+      <Sidebar>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel className="text-xl font-bold text-zinc-700 px-4 py-2 uppercase tracking-wide mb-8">sidebar</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu >
+                  {items.map(item => (<ItemSidebar item={item} />))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent> 
+      </Sidebar>
+    
+      
+
+    </>
+  )
+}

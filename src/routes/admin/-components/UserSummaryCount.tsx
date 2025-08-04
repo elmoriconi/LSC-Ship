@@ -79,7 +79,7 @@ export function CardUserCount() {
         <CardTitle>
           <div className="flex items-center gap-2 text-white">
             <h1 className="text-lg font-semibold">NUMERO TOTALE DI UTENTI</h1>
-            <Users size={50} strokeWidth={2} />
+            <Users size={25} strokeWidth={2} />
           </div>
         </CardTitle>
         </CardHeader>
@@ -88,15 +88,15 @@ export function CardUserCount() {
         <div className="grid grid-cols-3 gap-4 text-center">
           {/* blocchi */}
           <div>
-            <p className="text-3xl uppercase">Totale</p>
+            <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.count ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase  ">attivi</p>
+            <p className="text-2xl uppercase  ">attivi</p>
             <h1 className="text-2xl font-bold">{data?.count_active ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase">inattivi</p>
+            <p className="text-2xl uppercase">inattivi</p>
             <h1 className="text-2xl font-bold">{data?.count_inactive?? 0}</h1>
           </div>
         </div>
@@ -110,7 +110,7 @@ export function CardUserCount() {
          <CardTitle>
           <div className="flex items-center gap-2 text-white">
             <h1 className="text-lg font-semibold">ADMIN</h1>
-            <Lock size={50} strokeWidth={2} />
+            <Lock size={25} strokeWidth={2} />
           </div>
         </CardTitle>
         </CardHeader>
@@ -119,15 +119,15 @@ export function CardUserCount() {
         <div className="grid grid-cols-3 gap-4 text-center">
           {/* blocchi */}
           <div>
-            <p className="text-3xl uppercase">Totale</p>
+            <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.admin_total ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase  ">attivi</p>
+            <p className="text-2xl uppercase  ">attivi</p>
             <h1 className="text-2xl font-bold">{data?.admin_active ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase">inattivi</p>
+            <p className="text-2xl uppercase">inattivi</p>
             <h1 className="text-2xl font-bold">{data?.admin_inactive ?? 0}</h1>
           </div>
         </div>
@@ -141,7 +141,7 @@ export function CardUserCount() {
          <CardTitle>
           <div className="flex items-center gap-2 text-white">
             <h1 className="text-lg font-semibold">MARKETING</h1>
-            <ShoppingCart size={50} strokeWidth={2} />
+            <ShoppingCart size={25} strokeWidth={2} />
           </div>
         </CardTitle>
         </CardHeader>
@@ -149,15 +149,15 @@ export function CardUserCount() {
         <div className="grid grid-cols-3 gap-4 text-center">
           {/* blocchi */}
           <div>
-            <p className="text-3xl uppercase">Totale</p>
+            <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.marketing_total ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase  ">attivi</p>
+            <p className="text-2xl uppercase  ">attivi</p>
             <h1 className="text-2xl font-bold">{data?.marketing_active ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase">inattivi</p>
+            <p className="text-2xl uppercase">inattivi</p>
             <h1 className="text-2xl font-bold">{data?.marketing_inactive ?? 0}</h1>
           </div>
         </div>
@@ -171,7 +171,7 @@ export function CardUserCount() {
          <CardTitle>
           <div className="flex items-center gap-2 text-white">
             <h1 className="text-lg font-semibold">CLIENTI</h1>
-            <User size={50} strokeWidth={2} />
+            <User size={25} strokeWidth={2} />
           </div>
         </CardTitle>
         </CardHeader>
@@ -179,15 +179,15 @@ export function CardUserCount() {
         <div className="grid grid-cols-3 gap-4 text-center">
           {/* blocchi */}
           <div>
-            <p className="text-3xl uppercase">Totale</p>
+            <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.customer_total ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase  ">attivi</p>
+            <p className="text-2xl uppercase  ">attivi</p>
             <h1 className="text-2xl font-bold">{data?.customer_active ?? 0}</h1>
           </div>
           <div>
-            <p className="text-3xl uppercase">inattivi</p>
+            <p className="text-2xl uppercase">inattivi</p>
             <h1 className="text-2xl font-bold">{data?.customer_inactive ?? 0}</h1>
           </div>
         </div>
