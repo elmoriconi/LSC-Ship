@@ -3,7 +3,7 @@ import { queryOptions } from "@tanstack/react-query";
 export const reservationQueryOptions = () => {
     return queryOptions({
         queryKey: ["reservation"],
-        queryFn: () => fetchReservations(),
+        queryFn: fetchReservations,
     });
 }
 
@@ -12,5 +12,5 @@ async function fetchReservations() {
         method: 'GET',
         credentials: "include",
     })
-    return response.json();
+    return await response.json();
 }
