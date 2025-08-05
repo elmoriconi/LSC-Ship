@@ -1,5 +1,4 @@
 import { createFileRoute, useLoaderData, useNavigate } from '@tanstack/react-router'
-import CustomerDashboard from './-components/customer-dashboard'
 import { GenericBreadcrumb } from '@/components/generic-breadcrumbs'
 import { useAuth } from '@/integrations/auth/auth-provider'
 import { toast } from 'sonner'
@@ -8,10 +7,11 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { LayoutGrid, LayoutList } from 'lucide-react'
 import { DataTable } from '@/components/data-table'
 import { useState } from 'react'
-import { columns } from './-components/columns'
+import { columns, type Reservations } from './-components/columns'
 import { reservationQueryOptions } from '@/service/reservation-service'
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import { ReservationCard } from '@/components/reservation-card'
 
 function CustomerHeader() {
 
@@ -79,7 +79,7 @@ function RouteComponent() {
   return (
     <>
 
-    <div className="sm:flex justify-end items-center mb-4">
+    <div className="sm:flex justify-end mr-3 items-center mb-4">
         <div className="w-full max-w-full px-3 flex-0">
           <FilterDropdown label="Status" field="status" options={["Active", "Passed", "Cancelled"]} onFilter={handleFilter} />
         </div>
@@ -90,14 +90,18 @@ function RouteComponent() {
           <ToggleGroupItem value="grid"><LayoutGrid /></ToggleGroupItem>
           <ToggleGroupItem value="list"><LayoutList /></ToggleGroupItem>
         </ToggleGroup>
-        
-        
       </div>
-      <div className="w-full max-w-full px-3 flex-0">
+      {layout == "grid" ? 
+     ( <div className="w-full max-w-full px-3 flex-0">
         <div className="relative flex flex-col min-w-0 break-words bg-white border-0 dark:bg-gray-950 dark:shadow-soft-dark-xl shadow-soft-xl rounded-2xl bg-clip-border">
           <DataTable columns={columns} data={reservations} filters={filters} />
         </div>
-      </div>
+      </div>)
+      :
+      (<div className="grid grid-cols-1 sm:grid-cols-2 bg-slate-200 p-10 rounded-3xl place-items-center">
+        {reservations.map((reservation: Reservations) => <ReservationCard key={reservation.id} reservation={reservation} /> )}
+      </div> )
+      } 
       </>
   )
 }

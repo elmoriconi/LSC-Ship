@@ -8,6 +8,7 @@ import {
 } from '../components/inputs/FormComponents'
 import { fieldContext, formContext } from './form-context'
 import { AlertDialogAction } from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
 
 export const { useAppForm } = createFormHook({
   fieldComponents: {
@@ -18,6 +19,7 @@ export const { useAppForm } = createFormHook({
   formComponents: {
     SubscribeButton,
     AlertDialogAction,
+    Button,
   },
   fieldContext,
   formContext,

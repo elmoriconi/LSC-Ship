@@ -25,7 +25,7 @@ export type Reservations = {
 
 export const columns: ColumnDef<Reservations>[] = [
   {
-    accessorKey: "cruise.cruise_name",
+    accessorKey: "cruise.name_cruise",
     header: "Cruise name",
     cell: ({ getValue: getCruiseNameValue }) => {
       return getCruiseNameValue()
@@ -52,17 +52,6 @@ export const columns: ColumnDef<Reservations>[] = [
     },
   },
   {
-    accessorKey: "status",
-    header: ({ column }) => {
-      return (
-        <SortingButton label="Status" column={column} />
-      )
-    },
-    meta: {
-      filterVariant: 'select',
-    },
-  },
-  {
     accessorKey: "price",
     header: "Price",
     cell: ({ row }) => {
@@ -76,14 +65,42 @@ export const columns: ColumnDef<Reservations>[] = [
     },
   },
   {
+    accessorKey: "status",
+    header: ({ column }) => {
+      return (
+        <SortingButton label="Status" column={column} />
+      )
+    },
+    cell: ({ row }) => {
+      if (row.getValue("status") == "Cancelled") {
+        return <div>Cancelled</div>
+      } else {
+        const date_start = row.original.cruise.date_start
+        const formattedDateStart = new Date(date_start)
+        const now = new Date(); 
+        console.log(`${now}, ${formattedDateStart}`)
+        if (now < formattedDateStart) {
+          return <div>Active</div>
+        }
+        else {
+          return <div>Passed</div>
+        }
+      }
+      
+    },
+    meta: {
+      filterVariant: 'select',
+    },
+  },
+  {
     accessorKey: "id",
     header: "",
     cell: ({ row }) => {
       return (
-          <ActionsDropdown items={[
-            {id: row.getValue<string>("id"), component: <Button variant={"ghost"}><Link to="/customers/reservations/$reservationId" params={{reservationId: row.getValue<string>("id")}}>See Reservation</Link></Button>},
-            {id: row.getValue<string>("id"), component: <CancellationAlert />},
-          ]} />
+        <ActionsDropdown items={[
+          {id: row.getValue<string>("id"), component: <Button variant={"ghost"}><Link to="/customers/reservations/$reservationId" params={{reservationId: row.getValue<string>("id")}}>See Reservation</Link></Button>},
+          {id: row.getValue<string>("id"), component: <CancellationAlert id={row.getValue<string>("id")} /> },
+        ]} />
       )
     }
   }
