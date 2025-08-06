@@ -3,7 +3,7 @@
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
-import { useEffect, useState } from "react"
+
 
 type chartData = {
     itinerary_name: string,
@@ -19,40 +19,18 @@ const chartConfig = {
 
 } satisfies ChartConfig
 
-export function ChartReservations() {
+type Props = {
+  data: chartData[] | undefined
+  isLoading: boolean
+  error: unknown
+}
 
-      const [data, setData] = useState<chartData[]>([])
-      const [error, setError] = useState<string | null>(null)
-    
-      useEffect(() => {
-        async function fetchData() {
-    
-          try {
-            const response = await fetch('http://localhost:8000/api/v0/itinerary/reservations', {
-              method: 'GET',
-              credentials: 'include',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-            })
-    
-            if (!response.ok) {
-              throw new Error(`Errore nella richiesta: ${response.statusText}`)
-            }
-    
-            const json: chartData[] = await response.json()
-            setData(json)
-            console.log("GRAFICO DATA",data)
-          } catch (err: any) {
-            setError(err.message)
-          }  
-        }
-    
-        fetchData()
-      }, [])
-    
-      
-      if (error) return <p>Errore: {error}</p>
+export function ChartReservations({ data, isLoading, error }: Props) {
+  
+  if (isLoading) return <div>Caricamento...</div>
+  if (error) return <div>Errore nel caricamento dei dati</div>
+  if (!data) return <div>Nessun dato disponibile</div>
+
     
 
   return (

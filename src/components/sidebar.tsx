@@ -57,6 +57,7 @@ function ItemSidebar({ item }: {item: SidebarItem}){
                     <CollapsibleContent>
                         <SidebarMenuSub>
                         {item.children.map((subItem: any) =>
+                        
                             (!subItem.visibility || subItem.visibility.includes(user?.type_user) || user?.type_user === 'admin') ? (
                             <SidebarMenuSubItem key={subItem.title} className="padding-top: .5rem padding-bottom: .5rem;margin: 0 1rem;" >
             
@@ -93,7 +94,7 @@ export function AppSidebar({items}: AppSidebarProps) {
             <SidebarGroupLabel className="text-xl font-bold text-zinc-700 px-4 py-2 uppercase tracking-wide mb-8">sidebar</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu >
-                  {items.map(item => (<ItemSidebar item={item} />))}
+                  {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>

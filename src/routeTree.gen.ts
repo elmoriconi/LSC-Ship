@@ -43,6 +43,8 @@ import { Route as AdminDestinationsCreateRouteImport } from './routes/admin/dest
 import { Route as AdminDestinationsIdRouteImport } from './routes/admin/destinations/$id'
 import { Route as AdminCruisesCreateRouteImport } from './routes/admin/cruises/create'
 import { Route as AdminCruisesCruiseIdRouteImport } from './routes/admin/cruises/$cruiseId'
+import { Route as AdminCruisesUpdateUpdateCruiseIdRouteImport } from './routes/admin/cruises/update.$updateCruiseId'
+import { Route as AdminCruisesDeleteCruiseIdRouteImport } from './routes/admin/cruises/delete.$cruiseId'
 
 const CustomersRouteRoute = CustomersRouteRouteImport.update({
   id: '/customers',
@@ -219,6 +221,18 @@ const AdminCruisesCruiseIdRoute = AdminCruisesCruiseIdRouteImport.update({
   path: '/cruises/$cruiseId',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminCruisesUpdateUpdateCruiseIdRoute =
+  AdminCruisesUpdateUpdateCruiseIdRouteImport.update({
+    id: '/cruises/update/$updateCruiseId',
+    path: '/cruises/update/$updateCruiseId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminCruisesDeleteCruiseIdRoute =
+  AdminCruisesDeleteCruiseIdRouteImport.update({
+    id: '/cruises/delete/$cruiseId',
+    path: '/cruises/delete/$cruiseId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
@@ -254,6 +268,8 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersIndexRoute
   '/customers/cruises/': typeof CustomersCruisesIndexRoute
   '/customers/reservations/': typeof CustomersReservationsIndexRoute
+  '/admin/cruises/delete/$cruiseId': typeof AdminCruisesDeleteCruiseIdRoute
+  '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
 }
 export interface FileRoutesByTo {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -282,6 +298,8 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersIndexRoute
   '/customers/cruises': typeof CustomersCruisesIndexRoute
   '/customers/reservations': typeof CustomersReservationsIndexRoute
+  '/admin/cruises/delete/$cruiseId': typeof AdminCruisesDeleteCruiseIdRoute
+  '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -319,6 +337,8 @@ export interface FileRoutesById {
   '/admin/users/': typeof AdminUsersIndexRoute
   '/customers/cruises/': typeof CustomersCruisesIndexRoute
   '/customers/reservations/': typeof CustomersReservationsIndexRoute
+  '/admin/cruises/delete/$cruiseId': typeof AdminCruisesDeleteCruiseIdRoute
+  '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -356,6 +376,8 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/customers/cruises/'
     | '/customers/reservations/'
+    | '/admin/cruises/delete/$cruiseId'
+    | '/admin/cruises/update/$updateCruiseId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/demo/tanstack-query'
@@ -384,6 +406,8 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/customers/cruises'
     | '/customers/reservations'
+    | '/admin/cruises/delete/$cruiseId'
+    | '/admin/cruises/update/$updateCruiseId'
   id:
     | '__root__'
     | '/_guestLayout'
@@ -420,6 +444,8 @@ export interface FileRouteTypes {
     | '/admin/users/'
     | '/customers/cruises/'
     | '/customers/reservations/'
+    | '/admin/cruises/delete/$cruiseId'
+    | '/admin/cruises/update/$updateCruiseId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -671,6 +697,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCruisesCruiseIdRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/cruises/update/$updateCruiseId': {
+      id: '/admin/cruises/update/$updateCruiseId'
+      path: '/cruises/update/$updateCruiseId'
+      fullPath: '/admin/cruises/update/$updateCruiseId'
+      preLoaderRoute: typeof AdminCruisesUpdateUpdateCruiseIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/cruises/delete/$cruiseId': {
+      id: '/admin/cruises/delete/$cruiseId'
+      path: '/cruises/delete/$cruiseId'
+      fullPath: '/admin/cruises/delete/$cruiseId'
+      preLoaderRoute: typeof AdminCruisesDeleteCruiseIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
   }
 }
 
@@ -749,6 +789,8 @@ interface AdminRouteRouteChildren {
   AdminUsersCreateRoute: typeof AdminUsersCreateRoute
   AdminCruisesIndexRoute: typeof AdminCruisesIndexRoute
   AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+  AdminCruisesDeleteCruiseIdRoute: typeof AdminCruisesDeleteCruiseIdRoute
+  AdminCruisesUpdateUpdateCruiseIdRoute: typeof AdminCruisesUpdateUpdateCruiseIdRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
@@ -762,6 +804,8 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminUsersCreateRoute: AdminUsersCreateRoute,
   AdminCruisesIndexRoute: AdminCruisesIndexRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,
+  AdminCruisesDeleteCruiseIdRoute: AdminCruisesDeleteCruiseIdRoute,
+  AdminCruisesUpdateUpdateCruiseIdRoute: AdminCruisesUpdateUpdateCruiseIdRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(

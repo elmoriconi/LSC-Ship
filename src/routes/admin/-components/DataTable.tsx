@@ -29,13 +29,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
- 
+
+
 
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  column_filter,
+  message_filter,
 }: DataTableProps<TData, TValue>) {
+
   const [sorting, setSorting] = React.useState<SortingState>([])
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -58,15 +62,18 @@ export function DataTable<TData, TValue>({
         columnFilters,
         columnVisibility,
     },
-  })
+  }, 
+
+
+)
   return (
     <div>
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter emails..."
-          value={(table.getColumn("customer_email")?.getFilterValue() as string) ?? ""}
+          placeholder= {message_filter}
+          value={(table.getColumn(column_filter)?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("customer_email")?.setFilterValue(event.target.value)
+            table.getColumn(column_filter)?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />

@@ -3,12 +3,11 @@ import {
   Card,
 //   CardAction,
   CardContent,
-  CardDescription,
+  // CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { useEffect, useState } from "react"
 
 import { User } from 'lucide-react';
 import { Lock } from 'lucide-react';
@@ -34,41 +33,18 @@ type CountUsers = {
     customer_inactive: number
 
 }
+type Props = {
+  data: CountUsers | undefined
+  isLoading: boolean
+  error: unknown
+}
 
 
-export function CardUserCount() {
-    const [data, setData] = useState<CountUsers  | null>(null)
-    const [error, setError] = useState<string | null>(null)
+export function CardUserCount( {data, isLoading, error}: Props ) {
 
-    useEffect(() => {
-    async function fetchData() {
-
-        try {
-        const response = await fetch('http://localhost:8000/api/v0/users/count', {
-            method: 'GET',
-            credentials: 'include',
-            headers: {
-            'Content-Type': 'application/json',
-            },
-        })
-
-        if (!response.ok) {
-            throw new Error(`Errore nella richiesta: ${response.statusText}`)
-        }
-
-        const json: CountUsers = await response.json()
-        setData(json)
-        console.log("NUMERO UTENTI",data)
-        } catch (err: any) {
-        setError(err.message)
-        }  
-    }
-
-    fetchData()
-    }, [])
-
-    
-    if (error) return <p>Errore: {error}</p>
+  if (isLoading) return <div>Caricamento...</div>
+  if (error) return <div>Errore nel caricamento dei dati</div>
+  if (!data) return <div>Nessun dato disponibile</div>
 
     
   return (
