@@ -1,4 +1,4 @@
-import { createFileRoute, useLoaderData, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { GenericBreadcrumb } from '@/components/generic-breadcrumbs'
 import { useAuth } from '@/integrations/auth/auth-provider'
 import { toast } from 'sonner'
@@ -66,15 +66,24 @@ export const Route = createFileRoute('/customers/')({
   component: CustomerHeader
 })
 
+function filterData<T>(filters: Partial<Record<keyof T, string>>, data: T[]) {
+  const filterEntries = Object.entries(filters)
+  return data.filter((item) => {
+    return filterEntries.every(([key, value]) => {
+      return value ? item[key as keyof T] === value : true
+    })
+  })
+}
+
 function RouteComponent() {
   const [layout, setLayout] = useState("list")
   const [filters, setFilters] = useState<{ [key: string]: string }>({})
   const handleFilter = (field: string, value: string) => {
     setFilters((prev) => ({ ...prev, [field]: value }))
-  }
+  } 
 
   const {data: reservations} = useSuspenseQuery(reservationQueryOptions())
-  console.log(`RESERVATIONS DATA: ${reservations}`)
+  const filteredReservations = filterData<Reservations>(filters, reservations)
 
   return (
     <>
@@ -98,8 +107,8 @@ function RouteComponent() {
         </div>
       </div>)
       :
-      (<div className="grid grid-cols-1 sm:grid-cols-2 bg-slate-200 p-10 rounded-3xl place-items-center">
-        {reservations.map((reservation: Reservations) => <ReservationCard key={reservation.id} reservation={reservation} /> )}
+      (<div className="grid grid-cols-1 sm:grid-cols-2 bg-slate-200 p-10 rounded-3xl gap-6">
+        {filteredReservations.map((reservation: Reservations) => <ReservationCard key={reservation.id} reservation={reservation} /> )}
       </div> )
       } 
       </>
