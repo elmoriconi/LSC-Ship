@@ -78,7 +78,6 @@ export const columns: ColumnDef<Reservations>[] = [
         const date_start = row.original.cruise.date_start
         const formattedDateStart = new Date(date_start)
         const now = new Date(); 
-        console.log(`${now}, ${formattedDateStart}`)
         if (now < formattedDateStart) {
           return <div>Active</div>
         }

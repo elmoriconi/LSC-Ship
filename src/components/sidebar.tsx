@@ -88,7 +88,7 @@ export function AppSidebar({items}: AppSidebarProps) {
   return (
     <>
       <Sidebar className="border-none">
-        <SidebarContent className="bg-gray-100">
+        <SidebarContent className="bg-slate-50 shadow-lg">
           <SidebarGroup>
             <SidebarGroupLabel className="text-xl font-bold text-zinc-700 px-4 py-2 uppercase tracking-wide mb-8">sidebar</SidebarGroupLabel>
             <SidebarGroupContent>

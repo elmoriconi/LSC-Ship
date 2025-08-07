@@ -29,7 +29,7 @@ function CustomerHeader() {
   return (
     <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
       {/* navbar in alto */}
-      <nav className="flex items-center justify-between px-6 py-4 shadow bg-white dark:bg-slate-900">
+      <nav className="flex items-center justify-between px-6 py-4  bg-slate-50 dark:bg-slate-900">
         <div>
           <GenericBreadcrumb
             items={[
@@ -37,7 +37,7 @@ function CustomerHeader() {
               { label: "Customers", isCurrent: true },
             ]}
           />
-          <h6 className="text-sm font-bold capitalize dark:text-white">Reservations List</h6>
+          <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Reservations List</h6>
         </div>
         <button
           className="rounded-xl bg-gradient-to-tl from-red-700 to-red-500 py-2 px-4 font-bold text-slate-900"
