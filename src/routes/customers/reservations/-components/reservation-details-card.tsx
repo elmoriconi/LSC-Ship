@@ -1,5 +1,5 @@
 import { CancellationAlert } from "@/components/cancellation-alert"
-import { Card, CardContent, CardDescription, CardFooter, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
 import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 
@@ -10,6 +10,7 @@ export type ReservationDetails = {
         date_start: string
         date_end: string
         type_cruise: 'Per famiglia e bambini' | 'Luna di miele tradizionale' | 'Per famiglia' | 'Luna di miele alternativa'
+        img_url: string
     }
     status: "Active" | "Passed" | "Cancelled"
     price: number
@@ -19,13 +20,24 @@ export type ReservationDetails = {
     }
     itinerary_name: string
     cabins: [{
-        id: string
+        num: string
         type_cabin: 'singola' | 'doppia' | 'famigliare'
     }]
 }
 
 type ReservationsDetailsProps = {
     reservation: ReservationDetails
+}
+
+function StatusComponent({ reservation }: ReservationsDetailsProps) {
+    if (reservation.status == "Active"){
+        return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-lime-200 text-center align-baseline font-bold leading-none text-lime-700">Active</span>
+    } else if (reservation.status == "Passed") {
+        return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-grey-200 text-center align-baseline font-bold leading-none text-gray-700">Passed</span>
+    } else {
+        return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-red-200 text-center align-baseline font-bold leading-none text-red-700">Cancelled</span>
+    }
+
 }
 
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
@@ -70,21 +82,22 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
     return (
         <>
             <Card>
-                <CardContent className="px-7">
-                    <div className="flex flex-wrap -mt-0 -mr-[0.75rem]">
+                <CardContent className="px-4">
+                    <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                         <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
-                            <div className="h-full max-w-full bg-gradient-to-tl from-blue-600 to-cyan-400 rounded-xl"></div>
+                            <img loading="lazy" className="w-full rounded-xl" src={`http://localhost/static/${reservation.cruise.img_url}`} />
                         </div>
                         <div className="lg:w-6/12 mx-auto">
                             <CardTitle className="font-bold text-[#344767] text-3xl">{reservation.cruise.name_cruise}</CardTitle>
-                            <div className="mt-6 text-lg font-bold text-[#344767]">
-                                <h5 className="justify-left">{formattedStart} - {formattedEnd}</h5>
-                                <h5 className="justify-right">Status: {reservation.status}</h5>
-                                <h6 className="">Price: {formattedPrice}</h6>
+                             <h5 className="text-sm font-bold text-[#344767] justify-left">{formattedStart} - {formattedEnd}</h5>
+                            <div className="mt-6 font-bold text-[#344767]">
+                                <h6 className="text-sm">Price</h6>
+                                <h5 className="dark:text-white">{formattedPrice}</h5>
+                                <StatusComponent reservation={reservation} />
                             </div>
-                            <CardTitle className="font-bold text-[#344767] text-lg mt-4 mb-2">Description</CardTitle>
-                            <CardDescription className="text-[#344767] font-bold">
-                                <ul className="list-disc list-inside">
+                            <CardTitle className="inline-block mt-6 mb-2 ml-1 font-bold text-xs text-slate-700 dark:text-white/80">Description</CardTitle>
+                            <CardDescription className="text-[#344767]">
+                                <ul className="pl-8 mt-0 mb-4 list-disc text-sm">
                                     <li>Cruise type: {reservation.cruise.type_cruise}</li>
                                     <li>
                                         <div className="inline-flex items-center justify-between">
@@ -94,21 +107,19 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                                     </li>
                                     <li><Link className="hover:text-blue-500" to="/register">Itinerary: {reservation.itinerary_name}</Link></li>
                                     {reservation.cabins.map((item) => (
-                                        <ul className="list-disc list-inside">
-                                            <li key={item.id}>Cabin: {item.id}, {item.type_cabin}</li>
-                                        </ul>
+                                        <li key={item.num}>Cabin: {item.num}, {item.type_cabin}</li>
                                     ))}
                                 </ul>
                             </CardDescription>
+                            <CancellationAlert id={reservation.id}/>
                         </div>
                     </div>
                 </CardContent>
-                <CardFooter className="justify-end">
-                    <CancellationAlert id={reservation.id}/>
-                </CardFooter>
+                
             </Card>
         </>
     )
 }
-
 // itinerary link to="/$itineraryName" to see details (list of destinations)
+
+//<span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-lime-200 text-center align-baseline font-bold leading-none text-lime-700">{reservation.status}</span>

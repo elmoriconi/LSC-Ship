@@ -31,9 +31,8 @@ export function ReservationCard({reservation}: CardListProps) {
                             <CardAction className="mt-3 text-sm font-bold text-[#344767]"><Link to="/customers/reservations/$reservationId" params={{reservationId: reservation.id}}>See Reservation</Link></CardAction>
                         </CardFooter>
                     </div>
-                    <div className="max-w-full px-3 mt-4 text-center lg:mt-0 lg:w-4/12 lg:flex-none">
-                        <div className="h-full max-w-full px-3 bg-gradient-to-tl from-blue-600 to-cyan-400 rounded-xl">
-                        </div>
+                    <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none">
+                        <img loading="lazy" className="w-full max-h-[135px] rounded-xl" src={`http://localhost/static/${reservation.cruise.img_url}`} />
                     </div>
                 </div>
             </Card>

@@ -18,6 +18,7 @@ export type Reservations = {
     name_cruise: string
     date_start: string
     date_end: string
+    img_url: string
   }
   status: "Active" | "Passed" | "Cancelled"
   price: number

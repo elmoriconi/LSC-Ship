@@ -37,6 +37,7 @@ export function CancellationAlert({id}: {id: string}) {
       if (response.ok) {
         navigate({
           to: `/customers/reservations/${id}`,
+          reloadDocument: true
         })
       }
       else {
