@@ -34,6 +34,7 @@ function RouteComponent() {
   return (
   
   <div>
+    <h1>Admin Cruises</h1>
   </div>
 
 

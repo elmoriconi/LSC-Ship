@@ -13,7 +13,7 @@ export interface AuthContext {
     user: User| null
 }
 
-type UserType = "admin" | "customer" | "marketing"
+export type UserType = "admin" | "customer" | "marketing"
 
 type User = {
   id: string
@@ -37,7 +37,6 @@ async function getMe(): Promise< User | null> {
     if (!res.ok) return null
 
     const data = await res.json()
-    console.log("Cookie", data)
     return data|| null
   } catch (err) {
     console.error('Errore nel recupero dell’utente:', err)
@@ -45,21 +44,17 @@ async function getMe(): Promise< User | null> {
   }
 }
 
-
-
-
 export function AuthProvider({ children }: { children: React.ReactNode}) {
     const [user, setUser] = React.useState<User | null>(null)
-    const [authIsPending, setAuthIsPending] = React.useState<boolean>(true)
+    
 
     const checkUser = async () => {
         const user = await getMe()
         setUser(user)
-        setAuthIsPending(false)
         return !!user
     }
 
-    const isAuthenticated: Promise<boolean> = authIsPending ? checkUser() : new Promise((resolve) => resolve(!!user))
+    const isAuthenticated: Promise<boolean> = !!!user ? checkUser() : new Promise((resolve) => resolve(!!user))
 
     const logout = React.useCallback(async () =>  {
         const response = await fetch('http://localhost/api/v0/auth/logout', {

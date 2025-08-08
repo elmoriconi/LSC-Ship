@@ -1,6 +1,7 @@
+import { AppSidebar } from '@/components/sidebar'
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-
-import NavBarCustomer from '@/components/NavBarCustomer'
+import { items} from '@/routes/customers/-navigation-links-customer'
 
 export const Route = createFileRoute('/customers')({
   component: RouteComponent,
@@ -12,16 +13,17 @@ export const Route = createFileRoute('/customers')({
    }
 })
 
-function RouteComponent() {
-  return <div>
-  
-    <NavBarCustomer />
 
-      <a>Hello "/_customerLayout"!  </a>
-    
-    
+function RouteComponent() {
+
+  return <div className='bg-gray-100 '>
+    <SidebarProvider>
+    <AppSidebar items = {items} />    
+    {/* <SidebarTrigger /> */}
+
     <Outlet />
-    </div>
+    </SidebarProvider>
+  </div>
 
 
   
