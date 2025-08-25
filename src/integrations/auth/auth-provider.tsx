@@ -1,4 +1,3 @@
-
 import React from "react"
 
 type LoginRequest = {
@@ -61,17 +60,15 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             credentials: 'include',
-            })
-            if (response.ok) {
-                setUser(null)
-            }
-            return response.ok
-        }, [])
+        })
+        if (response.ok) {
+            setUser(null)
+        }
+        return response.ok
+    }, [])
 
 
     const login = React.useCallback(async ({email__eq , password }: LoginRequest) => {
-        
-        //chiamata
         const response = await fetch('http://localhost/api/v0/auth/sign-in', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},

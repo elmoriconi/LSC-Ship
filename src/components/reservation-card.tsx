@@ -28,14 +28,21 @@ export function ReservationCard({reservation}: CardListProps) {
                             <p>{reservation.status}</p>
                         </CardContent>
                         <CardFooter>
-                            <CardAction className="mt-3 text-sm font-bold text-[#344767]"><Link to="/customers/reservations/$reservationId" params={{reservationId: reservation.id}}>See Reservation</Link></CardAction>
+                            <CardAction className="mt-3 text-sm font-bold text-[#344767]"><Link className="hover:bg-accent hover:text-blue-600 dark:hover:bg-accent/50 hover:underline" to="/customers/reservations/$reservationId" params={{reservationId: reservation.id}}>See Reservation ➜</Link></CardAction>
                         </CardFooter>
                     </div>
-                    <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none">
-                        <img loading="lazy" className="w-full max-h-[135px] rounded-xl" src={`http://localhost/static/${reservation.cruise.img_url}`} />
+                    <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none flex items-center">
+                        <img loading="lazy" className="w-full min-h-[105px] max-h-[135px] rounded-xl" 
+                            src={`http://localhost/static/${reservation.cruise.img_url}`} 
+                            onError={(e) => {                        
+                                e.currentTarget.src = "public/placeholder.png";
+                                e.currentTarget.onerror = null;
+                            }} 
+                        />
                     </div>
                 </div>
             </Card>
         </>
     )
 }
+//

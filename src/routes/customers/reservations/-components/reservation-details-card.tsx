@@ -85,7 +85,12 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                 <CardContent className="px-4">
                     <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                         <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
-                            <img loading="lazy" className="w-full rounded-xl" src={`http://localhost/static/${reservation.cruise.img_url}`} />
+                            <img loading="lazy" className="w-full rounded-xl" 
+                            src={`http://localhost/static/${reservation.cruise.img_url}`} 
+                            onError={(e) => {                        
+                                e.currentTarget.src = "/public/placeholder.png";
+                                e.currentTarget.onerror = null;
+                            }} />
                         </div>
                         <div className="lg:w-6/12 mx-auto">
                             <CardTitle className="font-bold text-[#344767] text-3xl">{reservation.cruise.name_cruise}</CardTitle>
@@ -111,15 +116,13 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                                     ))}
                                 </ul>
                             </CardDescription>
-                            <CancellationAlert id={reservation.id}/>
+                            {reservation.status == 'Active' && <CancellationAlert id={reservation.id} />}
                         </div>
                     </div>
                 </CardContent>
-                
             </Card>
         </>
     )
 }
 // itinerary link to="/$itineraryName" to see details (list of destinations)
 
-//<span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-lime-200 text-center align-baseline font-bold leading-none text-lime-700">{reservation.status}</span>

@@ -11,7 +11,7 @@ function RegistrationHeader() {
                   <div className='relative flex flex-col justify-center h-full px-24 m-4 bg-gradient-to-tl from-blue-600 to-cyan-400 rounded-xl'>
                     <img loading="lazy" className='absolute left-0 opacity-40 bg-' src="https://demos.creative-tim.com/soft-ui-dashboard-pro/assets/img/shapes/pattern-lines.svg" />
                       <div className='relative'>
-                        <img loading="lazy" className='relative w-full max-w-160 z-2 mx-auto justify-center rounded-xl' src="https://assets.cntraveller.in/photos/660555f4c16d3139ac54a3fd/1:1/w_3269,h_3269,c_limit/Seven%20Seas%20Splendor_SPL%20Ship%20Aerial%20Sunset%20V1.jpg" alt="cruise" />
+                        <img loading="lazy" className='relative w-full max-w-160 z-2 mx-auto justify-center rounded-xl bg-[url(public/registration-background.jpg)]'/>
                       </div>
                       <h4 className='mt-3 px-50 text-4xl font-bold text-white'>Your journey starts here</h4>
                     </div>

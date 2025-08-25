@@ -33,7 +33,7 @@ function RouteComponent() {
     <div>
       <GenericBreadcrumb items={[
                 { label: "Home", href: "/" },
-                { label: "Customers", href: "/" },
+                { label: "Customers", href: "/customers" },
               ]}
             />
       <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Reservation Details</h6>

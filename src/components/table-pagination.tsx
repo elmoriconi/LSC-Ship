@@ -63,7 +63,7 @@ export function TablePagination<TData>({
                     {pageItems.map((item, index) => (
                         <PaginationItem key={index} >
                             {typeof item === "number" ? (
-                                <PaginationLink className={currentPage === item ? "active" : ""}
+                                <PaginationLink className={currentPage === item ? "active-pagination" : ""}
                                     href="#"
                                     isActive={currentPage === item}
                                     onClick={(e) => {
