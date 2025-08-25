@@ -18,6 +18,7 @@ export type Reservations = {
     name_cruise: string
     date_start: string
     date_end: string
+    img_url: string
   }
   status: "Active" | "Passed" | "Cancelled"
   price: number
@@ -78,7 +79,6 @@ export const columns: ColumnDef<Reservations>[] = [
         const date_start = row.original.cruise.date_start
         const formattedDateStart = new Date(date_start)
         const now = new Date(); 
-        console.log(`${now}, ${formattedDateStart}`)
         if (now < formattedDateStart) {
           return <div>Active</div>
         }
@@ -98,7 +98,7 @@ export const columns: ColumnDef<Reservations>[] = [
     cell: ({ row }) => {
       return (
         <ActionsDropdown items={[
-          {id: row.getValue<string>("id"), component: <Button variant={"ghost"}><Link to="/customers/reservations/$reservationId" params={{reservationId: row.getValue<string>("id")}}>See Reservation</Link></Button>},
+          {id: row.getValue<string>("id"), component: <Button variant={"ghost"}><Link className="hover:text-blue-600" to="/customers/reservations/$reservationId" params={{reservationId: row.getValue<string>("id")}}>See Reservation ➜</Link></Button>},
           {id: row.getValue<string>("id"), component: <CancellationAlert id={row.getValue<string>("id")} /> },
         ]} />
       )

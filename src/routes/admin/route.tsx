@@ -1,8 +1,7 @@
 import { AppSidebar   } from '@/components/sidebar'
-import { SidebarProvider, SidebarTrigger, useSidebar } from '@/components/ui/sidebar'
+import { SidebarProvider } from '@/components/ui/sidebar'
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 import { items } from './-navigation-links'
-import { Menu, SlidersHorizontal } from 'lucide-react'
 
 
 

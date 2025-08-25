@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 import { columns } from './columns'
 import { type Payment } from './columns'

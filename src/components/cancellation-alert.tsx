@@ -37,6 +37,7 @@ export function CancellationAlert({id}: {id: string}) {
       if (response.ok) {
         navigate({
           to: `/customers/reservations/${id}`,
+          reloadDocument: true
         })
       }
       else {
@@ -49,7 +50,7 @@ export function CancellationAlert({id}: {id: string}) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-          <Button variant="ghost">Cancel Reservation</Button>
+          <Button className="text-red-500 font-bold text-sm" variant="ghost">Cancel Reservation</Button>
       </AlertDialogTrigger>
       <form onClick={(e) => {
         e.preventDefault()

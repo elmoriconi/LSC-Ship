@@ -2,7 +2,7 @@
 
 
 import type { UserType } from "@/integrations/auth/auth-provider"
-import { Home, Inbox, Backpack, Map, Ship, MapPinned} from "lucide-react"
+import { Home, Backpack, Map, Ship, MapPinned} from "lucide-react"
 
 
 import type { LucideIcon } from "lucide-react"
