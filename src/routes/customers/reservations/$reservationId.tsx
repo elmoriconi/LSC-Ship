@@ -32,7 +32,7 @@ function RouteComponent() {
     <nav className="flex items-center justify-between px-6 py-4  bg-slate-50 dark:bg-slate-900">
     <div>
       <GenericBreadcrumb items={[
-                { label: "Home", href: "/" },
+                { label: "Homepage", href: "/" },
                 { label: "Customers", href: "/customers" },
               ]}
             />
