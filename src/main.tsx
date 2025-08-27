@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
+import LoadingSpinner from "../public/loading-spinner.svg";
 
 import * as TanStackQueryProvider from './integrations/tanstack-query/root-provider.tsx'
 
@@ -23,6 +24,9 @@ const router = createRouter({
   scrollRestoration: true,
   defaultStructuralSharing: true,
   defaultPreloadStaleTime: 0,
+  defaultPendingComponent: () => <div className='h-screen w-screen absolute flex justify-center items-center bg-white/60 z-10'>
+    <img src={LoadingSpinner} width="150" height="150" />
+  </div>
 })
 
 // Register the router instance for type safety

@@ -2,7 +2,7 @@
 
 
 import type { LucideIcon } from "lucide-react"
-import { Home, Inbox, Backpack, Map, Ship, MapPinned} from "lucide-react"
+import { Home, Backpack, Map, Ship, MapPinned} from "lucide-react"
 
 export type UserRole = "admin" | "marketing" | "customer"
 

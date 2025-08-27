@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./ui/breadcrumb";
+import { Link } from "@tanstack/react-router"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./ui/breadcrumb"
 
 type BreadcrumbEntry = {
   label: string
@@ -14,7 +14,8 @@ export function GenericBreadcrumb({ items }: { items: BreadcrumbEntry[] }) {
                 {items.map((item, idx) => {
                     const isLast = idx === items.length - 1
                 return (
-                    <BreadcrumbItem key={idx}>
+                    <div className="text-[#344767] flex items-center gap-2" key={`item_${item.label}_${idx}`}>
+                    <BreadcrumbItem>
                         {item.href && !item.isCurrent ? (
                         <BreadcrumbLink asChild>
                             <Link to={item.href}>{item.label}</Link>
@@ -22,8 +23,10 @@ export function GenericBreadcrumb({ items }: { items: BreadcrumbEntry[] }) {
                         ) : (
                             <BreadcrumbPage>{item.label}</BreadcrumbPage>
                         )}
-                        {!isLast && <BreadcrumbSeparator />}
+                        
                     </BreadcrumbItem>
+                    {!isLast && <BreadcrumbSeparator className="ml-1" />}
+                    </div>
                 )
                 })}
             </BreadcrumbList>

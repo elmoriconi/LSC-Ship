@@ -1,4 +1,3 @@
-'use client'
 
 import { columns } from './columns'
 import { type Payment } from './columns'

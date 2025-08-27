@@ -1,13 +1,14 @@
 import { AppSidebar } from '@/components/sidebar'
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import { SidebarProvider } from '@/components/ui/sidebar'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { items} from '@/routes/customers/-navigation-links-customer'
 
 export const Route = createFileRoute('/customers')({
   component: RouteComponent,
 
- beforeLoad: ({ context, location }) => {
-        if (!context.auth.isAuthenticated) {
+ beforeLoad: async ({ context, location }) => {
+        const isAuthenticated = await context.auth.isAuthenticated
+        if (!isAuthenticated) {
           return redirect({ to: '/login', search: { from: location.pathname } })
         }
    }
@@ -16,12 +17,12 @@ export const Route = createFileRoute('/customers')({
 
 function RouteComponent() {
 
-  return <div className='bg-gray-100 '>
+  return <div className='bg-slate-50 '>
     <SidebarProvider>
-    <AppSidebar items = {items} />    
-    {/* <SidebarTrigger /> */}
+      <AppSidebar items = {items} />    
+      {/* <SidebarTrigger /> */}
 
-    <Outlet />
+      <Outlet />
     </SidebarProvider>
   </div>
 
