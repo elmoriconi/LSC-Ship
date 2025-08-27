@@ -19,7 +19,7 @@ function CustomerHeader() {
   const { mutate } = useMutation({
     mutationFn: logout,
     onSuccess: () => {
-      navigate({ to: "/", reloadDocument: true })
+      navigate({ to: "/" })
     },
     onError: () => {
       toast.error("Error while logout")
@@ -32,12 +32,11 @@ function CustomerHeader() {
 
   return (
     <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
-      {/* navbar in alto */}
-      <nav className="flex items-center justify-between px-6 py-4  bg-slate-50 dark:bg-slate-900">
+      <nav className="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-slate-900">
         <div>
           <GenericBreadcrumb
             items={[
-              { label: "Home", href: "/" },
+              { label: "Homepage", href: "/" },
               { label: "Customers", isCurrent: true },
             ]}
           />
@@ -46,12 +45,8 @@ function CustomerHeader() {
         <button
           className="rounded-xl bg-gradient-to-tl from-red-600 to-red-400 py-2 px-4 font-bold text-slate-900"
           onClick={handleLogout}
-        >
-          Logout
-        </button>
+        >Logout</button>
       </nav>
-
-      {/*Contenuto della pagina */}
       <main className="flex-1 p-6 overflow-auto">
         <RouteComponent />
       </main>
@@ -60,7 +55,7 @@ function CustomerHeader() {
 }
 
 export const Route = createFileRoute('/customers/')({
-  loader: ({context}) => context.queryClient.ensureQueryData(reservationQueryOptions()),
+  loader: ({context}) => context.queryClient.ensureQueryData(reservationQueryOptions(context.auth.user)),
   component: CustomerHeader
 })
 
@@ -81,8 +76,8 @@ function RouteComponent() {
   const handleFilter = (field: string, value: string) => {
     setFilters((prev) => ({ ...prev, [field]: value }))
   } 
-
-  const {data: reservations} = useSuspenseQuery(reservationQueryOptions())
+  const { user } = useAuth()
+  const {data: reservations} = useSuspenseQuery(reservationQueryOptions(user))
   const filteredReservations = filterData<Reservations>(filters, reservations)
 
   return (

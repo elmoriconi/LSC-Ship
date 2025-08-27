@@ -9,12 +9,12 @@ export interface AuthContext {
     isAuthenticated: Promise<boolean>
     login: (credentials: LoginRequest) => Promise<User | null>
     logout: () => Promise<boolean>
-    user: User| null
+    user: User | null
 }
 
 export type UserType = "admin" | "customer" | "marketing"
 
-type User = {
+export type User = {
   id: string
   created_at: string
   updated_at: string
