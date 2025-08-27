@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query"
 
 export const cruisesQuery = () => {
     return queryOptions({
-        queryKey: ["activeCruises"],
+        queryKey: ["allCruises"],
         queryFn: fetchCruises
     })
 }

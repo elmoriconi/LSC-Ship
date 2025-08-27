@@ -1,6 +1,9 @@
 import { createFormHook } from '@tanstack/react-form'
 
 import {
+  DatesSelection,
+  PlusMinus,
+  SearchAndSelect,
   Select,
   SubscribeButton,
   TextArea,
@@ -10,11 +13,14 @@ import { fieldContext, formContext } from './form-context'
 import { AlertDialogAction } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 
-export const { useAppForm } = createFormHook({
+export const { useAppForm, withForm } = createFormHook({
   fieldComponents: {
     TextField,
     Select,
     TextArea,
+    PlusMinus,
+    SearchAndSelect,
+    DatesSelection
   },
   formComponents: {
     SubscribeButton,

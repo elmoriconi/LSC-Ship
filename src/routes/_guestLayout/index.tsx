@@ -5,7 +5,7 @@ import { cruisesQuery } from '@/service/cruise-service'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { HomepageSearchbar } from './homepage/-components/homepage-searchbar'
+import { HomepageSearchbar } from './homepage/homepage-searchbar'
 
 export type Cruise = {
   id: string
@@ -75,7 +75,7 @@ function Homepage() {
   const activeCruises = filterActiveCruises(cruises)
   return (
     <>
-    <div className='pb-6'>    
+    <div className=' pb-6 flex justify-center items-center'>    
       <HomepageSearchbar />
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-3 bg-slate-200 p-10 rounded-3xl gap-6">

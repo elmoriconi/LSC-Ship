@@ -9,6 +9,12 @@ import * as ShadcnSelect from '@/components/ui/select'
 import { Slider as ShadcnSlider } from '@/components/ui/slider'
 import { Switch as ShadcnSwitch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
+import { Check, Minus, Plus } from 'lucide-react'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../ui/command'
+import { cn } from '@/lib/utils'
+import { Calendar } from '../ui/calendar'
+import React from 'react'
+import type { DateRange, Mode } from 'react-day-picker'
 
 export function SubscribeButton({ label, className }: { label: string, className: string }) {
   const form = useFormContext()
@@ -174,5 +180,103 @@ export function Switch({ label }: { label: string }) {
       </div>
       {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
+  )
+}
+
+export function PlusMinus({ label }: { label: string}) {
+  const field = useFieldContext<number>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+
+  return (
+    <div className="p-4 flex justify-between items-center gap-6">
+      <div className="flex-1 inline-block">
+          <div className="text-md">
+          {label}
+          </div>
+      </div>
+      <div className="flex justify-items-end justify-right space-x-4 inline-block">
+          <Button
+              variant="outline"
+              size="icon"
+              className="h-8 w-8 shrink-0 rounded-full"
+              onClick={() => field.handleChange((value) => value - 1)}
+              disabled={field.state.value === 0}
+          ><Minus /></Button>
+              <div className="flex inline-block justify-center">
+                  {field.state.value}
+              </div>
+          <Button
+              variant="outline"
+              size="icon"
+              className="h-8 w-8 shrink-0 rounded-full"
+              onClick={() => field.handleChange((value) => value + 1)}
+          ><Plus /></Button>
+      </div>
+    </div>
+  )
+}
+
+export function SearchAndSelect( {label, options, onOptionSelected }: { label: string, options: Array<{ label: string; value: string }>, onOptionSelected?: () => void }) {
+  const field = useFieldContext<string>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  
+  return (
+    <Command>
+      <CommandInput placeholder={label} className="h-9" />
+      <CommandList>
+        <CommandEmpty>No itinerary found.</CommandEmpty>
+        <CommandGroup>
+          {options.map((option) => (
+            <CommandItem
+              key={option.label}
+              value={option.value}
+              onSelect={(currentValue) => {
+                field.handleChange((prev) => currentValue === prev ? "" : currentValue)
+                onOptionSelected && onOptionSelected()
+              }}
+            >
+              {option.label}
+              <Check
+                className={cn(
+                  "ml-auto",
+                  field.state.value === option.value ? "opacity-100" : "opacity-0"
+                )}
+              />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  )
+}
+
+//DUE COMPONENTS: 1) mode: single, 2) mode: range
+export function DatesSelection({ mode="single", required=false }: { mode?: "single" | "multiple" | "range", required?: boolean }) {
+  const field = useFieldContext<any>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+
+  /* const [date_start, setDateStart] = React.useState<Date | undefined>()
+  const [date_end, setDateEnd] = React.useState<Date | undefined>() */
+  const now = new Date()
+  now.setHours(0, 0, 0, 0)
+  return (
+    <Calendar mode={mode}
+        defaultMonth={now} 
+        numberOfMonths={2}
+        disabled={(date) => date < now}
+        required={required}
+        selected={mode === "single" ? now : {from: now, to: now}}
+        min={2}
+        max={2}
+        onSelect={(selected: any) => {
+            console.log("SELECTED: ", selected)
+            /* if (!selected || selected.length === 0) return;
+            const [first, second] = [...selected].sort((a, b) => a.getTime() - b.getTime());
+            setDateStart(first);
+            setDateEnd(second); */
+            // field.handleChange(`${first.toLocaleDateString()}-${second?.toLocaleDateString()}`)
+        }}
+        className="rounded-lg border shadow-sm">    
+    </Calendar>
   )
 }
