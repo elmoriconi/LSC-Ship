@@ -37,7 +37,6 @@ function StatusComponent({ reservation }: ReservationsDetailsProps) {
     } else {
         return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-red-200 text-center align-baseline font-bold leading-none text-red-700">Cancelled</span>
     }
-
 }
 
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {

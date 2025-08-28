@@ -1,10 +1,12 @@
 import { createFormHook } from '@tanstack/react-form'
 
 import {
-  DatesSelection,
+  DateRangeSelection,
+  MultipleOptsSelection,
   PlusMinus,
   SearchAndSelect,
   Select,
+  SingleDateSelection,
   SubscribeButton,
   TextArea,
   TextField,
@@ -20,7 +22,9 @@ export const { useAppForm, withForm } = createFormHook({
     TextArea,
     PlusMinus,
     SearchAndSelect,
-    DatesSelection
+    SingleDateSelection,
+    DateRangeSelection,
+    MultipleOptsSelection
   },
   formComponents: {
     SubscribeButton,

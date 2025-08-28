@@ -12,3 +12,8 @@ export function parseStringToDate(dateString: string, style: "full" | "long" | "
   }).format(date)
   return formattedDate
 }
+
+export function formatDateString(dateString: string, style?: "full" | "long" | "medium" | "short" | undefined) {
+  const date = new Date(dateString)
+  return Intl.DateTimeFormat("it-IT").format(date)
+}

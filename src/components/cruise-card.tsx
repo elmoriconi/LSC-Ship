@@ -56,7 +56,9 @@ export function CruiseCard({cruise}: CardListProps) {
                         <p>{cruise.type_cruise}</p>
                     </CardContent>
                     <CardFooter>
-                        <CardAction className="mt-3 text-sm font-bold text-[#344767]"><Link className="hover:bg-accent hover:text-blue-600 dark:hover:bg-accent/50 hover:underline" to="/customers/cruises/$cruiseId" params={{cruiseId: cruise.id}}>See Cruise ➜</Link></CardAction>
+                        <CardAction className="mt-3 text-sm font-bold text-[#344767]">
+                            <Link className="hover:bg-accent hover:text-blue-600 dark:hover:bg-accent/50 hover:underline" 
+                            to="/customers/cruises/$cruiseId" params={{cruiseId: cruise.id}}>See Cruise ➜</Link></CardAction>
                     </CardFooter>
                 </div>
                 <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none flex items-center">

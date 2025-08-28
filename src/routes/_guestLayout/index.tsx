@@ -17,9 +17,9 @@ export type Cruise = {
   is_enabled: boolean
   name_itinerary: string
   ship: {
-      name_ship: string
-      gradoconf: "1" | "2" | "3" | "4" | "5"
-    }
+    name_ship: string
+    gradoconf: "1" | "2" | "3" | "4" | "5"
+  }
   price: number
 }
 
@@ -78,6 +78,7 @@ function Homepage() {
     <div className=' pb-6 flex justify-center items-center'>    
       <HomepageSearchbar />
     </div>
+    
     <div className="grid grid-cols-1 sm:grid-cols-3 bg-slate-200 p-10 rounded-3xl gap-6">
       {activeCruises.map((cruise: Cruise) => <CruiseCard key={cruise.id} cruise={cruise} />)}
     </div>

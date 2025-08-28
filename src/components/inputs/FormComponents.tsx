@@ -14,7 +14,8 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { cn } from '@/lib/utils'
 import { Calendar } from '../ui/calendar'
 import React from 'react'
-import type { DateRange, Mode } from 'react-day-picker'
+import type { DateRange } from 'react-day-picker'
+import { Checkbox } from '../ui/checkbox'
 
 export function SubscribeButton({ label, className }: { label: string, className: string }) {
   const form = useFormContext()
@@ -186,33 +187,35 @@ export function Switch({ label }: { label: string }) {
 export function PlusMinus({ label }: { label: string}) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-
   return (
-    <div className="p-4 flex justify-between items-center gap-6">
-      <div className="flex-1 inline-block">
-          <div className="text-md">
-          {label}
-          </div>
+    <>
+      <div className="p-4 flex justify-between items-center gap-6">
+        <div className="flex-1 inline-block">
+            <div className="text-md">
+            {label}
+            </div>
+        </div>
+        <div className="flex justify-items-end justify-right space-x-4 inline-block">
+            <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8 shrink-0 rounded-full"
+                onClick={() => field.handleChange((value) => value - 1)}
+                disabled={field.state.value === 0}
+            ><Minus /></Button>
+                <div className="flex inline-block justify-center">
+                    {field.state.value}
+                </div>
+            <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8 shrink-0 rounded-full"
+                onClick={() => field.handleChange((value) => value + 1)}
+            ><Plus /></Button>
+        </div>
       </div>
-      <div className="flex justify-items-end justify-right space-x-4 inline-block">
-          <Button
-              variant="outline"
-              size="icon"
-              className="h-8 w-8 shrink-0 rounded-full"
-              onClick={() => field.handleChange((value) => value - 1)}
-              disabled={field.state.value === 0}
-          ><Minus /></Button>
-              <div className="flex inline-block justify-center">
-                  {field.state.value}
-              </div>
-          <Button
-              variant="outline"
-              size="icon"
-              className="h-8 w-8 shrink-0 rounded-full"
-              onClick={() => field.handleChange((value) => value + 1)}
-          ><Plus /></Button>
-      </div>
-    </div>
+       <div className="px-4">{!!errors.length && <ErrorMessages errors={errors} />}</div>
+    </>
   )
 }
 
@@ -250,33 +253,74 @@ export function SearchAndSelect( {label, options, onOptionSelected }: { label: s
   )
 }
 
-//DUE COMPONENTS: 1) mode: single, 2) mode: range
-export function DatesSelection({ mode="single", required=false }: { mode?: "single" | "multiple" | "range", required?: boolean }) {
-  const field = useFieldContext<any>()
+export function SingleDateSelection() {
+  const field = useFieldContext<Date>()
   const errors = useStore(field.store, (state) => state.meta.errors)
 
-  /* const [date_start, setDateStart] = React.useState<Date | undefined>()
-  const [date_end, setDateEnd] = React.useState<Date | undefined>() */
+  const [date, setDate] = React.useState<Date | undefined>()
+
+  return (
+    <Calendar 
+      mode={"single"}  
+      selected={date}
+      onSelect={setDate}
+      defaultMonth={date}
+      numberOfMonths={2}
+      className="rounded-lg border shadow-sm">    
+    </Calendar>
+  )
+}
+
+export function DateRangeSelection() {
+  const field = useFieldContext<DateRange | undefined>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
   const now = new Date()
   now.setHours(0, 0, 0, 0)
   return (
-    <Calendar mode={mode}
-        defaultMonth={now} 
-        numberOfMonths={2}
-        disabled={(date) => date < now}
-        required={required}
-        selected={mode === "single" ? now : {from: now, to: now}}
-        min={2}
-        max={2}
-        onSelect={(selected: any) => {
-            console.log("SELECTED: ", selected)
-            /* if (!selected || selected.length === 0) return;
-            const [first, second] = [...selected].sort((a, b) => a.getTime() - b.getTime());
-            setDateStart(first);
-            setDateEnd(second); */
-            // field.handleChange(`${first.toLocaleDateString()}-${second?.toLocaleDateString()}`)
-        }}
-        className="rounded-lg border shadow-sm">    
+    <Calendar
+      mode={"range"}
+      required={false}
+      disabled={(date) => field.state.value?.from ? date < field.state.value.from : date < now}
+      selected={field.state.value}
+      onSelect={(selected: DateRange | undefined) => field.handleChange(selected)}
+      defaultMonth={now}
+      numberOfMonths={2}
+      className="rounded-lg border shadow-sm"> 
     </Calendar>
+  )
+}
+
+export function MultipleOptsSelection({options}: {options: (string | number)[]}) {
+  const field = useFieldContext<typeof options>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  const [selectedFilters, setSelectedFilters] = React.useState<(string | number)[]>([])  
+  
+  return (
+    <div className="shadow-md p-4 w-[250px] shadow-soft-3xl rounded-lg bg-white text-[#344767] font-bold">
+      <div className="">
+        {options.map((value, index) => (
+          <div className='inline-flex gap-5'>
+            <Checkbox 
+            key={index} 
+            checked={false}
+            onCheckedChange={(checked: boolean) => {
+              setSelectedFilters(prev => {
+                    if (checked) {
+                      return [...prev, value]
+                    } else {
+                      return prev.filter(v => v !== value)
+                    }
+                  })              
+              }
+            }
+            />
+            <Label>{value}</Label>
+          </div>
+        ))}
+      </div>
+      <Button className="mt-2" onClick={() => field.handleChange(selectedFilters)}>
+        Submit
+      </Button>
+    </div>
   )
 }

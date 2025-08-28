@@ -4,25 +4,21 @@ import { withForm } from "@/hooks/form";
 import { Popover } from "@radix-ui/react-popover";
 import { ChevronsDown } from "lucide-react";
 import React from "react";
-
+import { searchFormParams } from "./search-form";
 
 export const SelectGuests = withForm({
-    defaultValues: {
-        adults: 0,
-        kids: 0,
-        itinerary_name: "",
-        period: {
-            from: "",
-            to: ""
-        }
-    },
+    ...searchFormParams,
     render: ({form}) => {
         const [open, setOpen] = React.useState(false)
         return (
             <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger>
-                    <Button variant="outline" aria-expanded={open} className="w-full justify-between">
-                        Select guests
+                <PopoverTrigger asChild>
+                    <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[170px] text-[#344767] font-bold">
+                        <span>
+                            {!!form.state.values.adults && !!form.state.values.kids ? `${form.state.values.adults} Adults - ${form.state.values.kids} Kids` 
+                            : !!form.state.values.adults && !form.state.values.kids ?  `${form.state.values.adults} Adults`
+                            : "Select guests"}
+                        </span>
                         <ChevronsDown className="opacity-70" />
                     </Button>
                 </PopoverTrigger>

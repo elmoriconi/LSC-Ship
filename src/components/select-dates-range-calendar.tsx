@@ -4,30 +4,26 @@ import { PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
 import { ChevronsDown } from "lucide-react";
 import { withForm } from "@/hooks/form";
+import { formatDateString } from "@/lib/utils";
+import { searchFormParams } from "@/routes/_guestLayout/homepage/-components/search-form";
 
 export const SelectDates = withForm({
-    defaultValues: {
-        adults: 0,
-        kids: 0,
-        itinerary_name: "",
-        period: {
-            from: "",
-            to: ""
-        }
-    },
+    ...searchFormParams,
     render: ({form}) => {
     const [open, setOpen] = React.useState(false)
     return (
         <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger className="">
-                <Button variant="outline" aria-expanded={open} className="w-full justify-between">
-                    {form.state.values.period?.toString() || "Select dates"}
+            <PopoverTrigger asChild>
+                <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[205px] text-[#344767] font-bold">
+                    <span>    
+                        {!!form.state.values.period.from ? `${formatDateString(form.state.values.period.from)}-${formatDateString(form.state.values.period.to)}` : "Select dates"}
+                    </span>
                     <ChevronsDown className="opacity-70" />
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-full p-0">
                 <form.AppField name="period">
-                    {(field) => <field.DatesSelection mode="multiple"/>}
+                    {(field) => <field.DateRangeSelection />}
                 </form.AppField>
             </PopoverContent>
         </Popover>
