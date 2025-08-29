@@ -43,11 +43,8 @@
     "next-themes": "^0.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-<<<<<<< HEAD
     "react-hook-form": "^7.62.0",
-=======
     "react-spinners": "^0.15.0",
->>>>>>> development
     "recharts": "^2.15.4",
     "sonner": "^2.0.6",
     "tailwind-merge": "^3.0.2",

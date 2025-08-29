@@ -1,4 +1,4 @@
-import { queryClient } from "@/integrations/tanstack-query/root-provider";
+
 import { queryOptions } from "@tanstack/react-query";
 import { mutationOptions } from '@tanstack/react-query'
 
@@ -41,13 +41,6 @@ export const updateCruiseMutationOptions = () =>
   mutationOptions({
     mutationKey: ['update-cruise'],
     mutationFn: ({ cruise_id, data }: { cruise_id: string; data: any }) => updateCruise(cruise_id, data),
-    onSuccess: () => {
-      alert('Crociera aggiornata con successo!');
-      },
-    onError: (error: any) => {
-      alert('Errore durante l’aggiornamento della crociera.');
-      console.error(error);
-    },
     
   });
 
@@ -70,13 +63,7 @@ export const createCruiseMutationOptions = () =>
   mutationOptions({
     mutationKey: ['create-cruise'],
     mutationFn: ({ data }: {  data: any }) => createCruise(data),
-    onSuccess: () => {
-      alert('Crociera creata con successo!');
-      },
-    onError: (error: any) => {
-      alert('Errore durante la creazione della crociera.');
-      console.error(error);
-    },
+
     
   });
 
@@ -99,14 +86,7 @@ export const deleteCruiseMutationOptions = () =>
   mutationOptions({
     mutationKey: ['delete-cruise'],
     mutationFn: ({ cruise_id }: {  cruise_id: any }) => deleteCruise(cruise_id),
-    onSuccess: () => {
-      alert('Crociera eliminata con successo!')
-      
-    },
-    onError: (error: any) => {
-      alert('Errore durante l eliminazione della crociera.');
-      console.error(error);
-    },
+
     
   });
 

@@ -2,110 +2,160 @@
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { cruiseDetailQuery, updateCruiseMutationOptions } from '@/service/cruise-admin-service'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute} from '@tanstack/react-router' //useLoaderData 
-import { useState } from 'react'
-
-
+import { createFileRoute } from '@tanstack/react-router'
+import { z } from "zod"
+import { useNavigate } from '@tanstack/react-router'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { useAppForm } from "@/hooks/form"
+import { toast } from "sonner"
+import { shipsQueryOptions } from '@/service/ship-admin'
+import { itinerariesQueryOptions } from '@/service/itinerary-admin'
 
 export const Route = createFileRoute('/admin/cruises/update/$updateCruiseId')({
-
-      loader: async ({ params, context }) => {
-      const {updateCruiseId } = params
-        const query = cruiseDetailQuery(updateCruiseId) 
-      await context.queryClient.ensureQueryData(query)
-  
-      return { updateCruiseId, query }
-      },
+  loader: async ({ params, context }) => {
+    const { updateCruiseId } = params
+    await context.queryClient.ensureQueryData(cruiseDetailQuery(updateCruiseId))
+    return { updateCruiseId }
+  },
   component: RouteComponent,
 })
 
-type formCruise = {
-    name_cruise : string | null
-    date_start: string| null
-    date_end: string | null
-    type_cruise: "Per famiglia e bambini"| "Luna di miele tradizionale"| "Per famiglia" | "Luna di miele alternativa" | null
-    ship_id: string | null
-    itinerary_id: string | null
-}
-  export type UpdateCruise = { //per update
-  name_cruise: string
-  date_start: string
-  date_end: string
-  type_cruise: "Per famiglia e bambini"| "Luna di miele tradizionale"| "Per famiglia" | "Luna di miele alternativa"
-  ship_id: string 
-  itinerary_id: string 
-}
-
 export function RouteComponent() {
-  const { updateCruiseId, query } = Route.useLoaderData() // prende i dati dal loader
-  const { data: cruise } = useSuspenseQuery(query) //  prende i dati dal query
+  const navigate = useNavigate();
+  const { updateCruiseId } = Route.useLoaderData()
+  const { data: cruise } = useSuspenseQuery(cruiseDetailQuery(updateCruiseId))
   const mutation = useMutation(updateCruiseMutationOptions())
+  const {data: ships} = useSuspenseQuery(shipsQueryOptions())
+  const {data: iti} = useSuspenseQuery(itinerariesQueryOptions())
 
-    const [formData, setFormData] = useState<formCruise>({ //  stato per gestire i dati del form
-    name_cruise: cruise.name_cruise ?? '',
-    date_start: cruise.date_start ?? '',
-    date_end: cruise.date_end ?? '',
-    type_cruise: cruise.type_cruise ?? null,
-    ship_id: cruise.ship.id?? '',
-    itinerary_id: cruise.itinerary.id?? ''
-  })
+const arrayShips = ships?.map((ship: any) => ({
+  label: ship.name_ship,   
+  value: ship.id     
+})) ?? []
+
+const arrayIti = iti?.map((itinerary: any) => ({
+  label: itinerary.name_itinerary,   
+  value: itinerary.id     
+})) ?? []
+
+const schema = z.object({ //per validazione
+  name_cruise: z.string().min(1, "Nome obbligatorio"),
+  date_start: z.string().min(1, "Data inizio obbligatoria"),
+  date_end: z.string().min(1, "Data fine obbligatoria"),
+  type_cruise: z.enum([
+    "Per famiglia e bambini",
+    "Luna di miele tradizionale",
+    "Per famiglia",
+    "Luna di miele alternativa"
+  ]),
+  ship_id: z.string().min(1, "ID nave obbligatorio"),
+  itinerary_id: z.string().min(1, "ID itinerario obbligatorio")
+})
 
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) { //  gestisce i cambiamenti dei dati del form
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value === '' ? null : value
-    }))
-  }
 
-  function handleSubmit(e: React.FormEvent) {
-  e.preventDefault()
 
-  //dati per mutation
-  const updatedCruise: UpdateCruise = {
-      name_cruise: formData.name_cruise ?? cruise.name_cruise,
-      date_start: formData.date_start ?? cruise.date_start,
-      date_end: formData.date_end ?? cruise.date_end,
-      type_cruise: formData.type_cruise ?? cruise.type_cruise,
-      ship_id: formData.ship_id && formData.ship_id.trim() !== '' ? formData.ship_id : cruise.ship.id ,
-      itinerary_id: formData.itinerary_id && formData.itinerary_id.trim() !== '' ? formData.itinerary_id : cruise.itinerary.id ,
+const form = useAppForm({ //dati del form 
+    defaultValues: {
+      name_cruise: cruise.name_cruise,
+      date_start: cruise.date_start,
+      date_end: cruise.date_end,
+      type_cruise: cruise.type_cruise,
+      ship_id: cruise.ship?.id ?? "",
+      itinerary_id: cruise.itinerary?.id ?? ""
+    },
+    validators: { onChange: schema },
+    onSubmit: async ({ value }) => {
+      mutation.mutate(
+        { cruise_id: updateCruiseId, data: value },
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['cruise', updateCruiseId] })
+            toast.success("Crociera aggiornata con successo!")
+             setTimeout(() => { navigate({ to: "/admin/cruises" })}, 2000)
+           
+          },
+          onError: (err: any) => {
+            toast.error(err?.message ?? "Errore durante aggiornamento")
+          }
         }
-
-  mutation.mutate({
-    cruise_id: updateCruiseId,
-    data: updatedCruise,
-  }, {
-    onSuccess: () => {
-      queryClient.invalidateQueries({queryKey: ['cruise', updateCruiseId]})
-    }
+      )
+    },
   })
-}
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <input name="name_cruise" value={formData.name_cruise ?? ''} onChange={handleChange} placeholder="Nome crociera" />
-      <input name="date_start" type="date" value={formData.date_start ?? ''} onChange={handleChange} />
-      <input name="date_end" type="date" value={formData.date_end ?? ''} onChange={handleChange} />
 
-      <select name="type_cruise" value={formData.type_cruise ?? ''} onChange={handleChange}>
-        <option value=""> Seleziona tipo di crociera</option>
-        <option value="Per famiglia e bambini">Per famiglia e bambini</option>
-        <option value="Luna di miele tradizionale">Luna di miele tradizionale</option>
-        <option value="Per famiglia">Per famiglia</option>
-        <option value="Luna di miele alternativa">Luna di miele alternativa</option>
-      </select>
 
-      <input name="ship_id" value={formData.ship_id ?? ''} onChange={handleChange} placeholder="ID nave" />
-      <input name="itinerary_id" value={formData.itinerary_id ?? ''} onChange={handleChange} placeholder="ID itinerario" />
+return (
+  <form className="p-6 flex flex-col h-full w-full dark:bg-gray-900"
+  onSubmit={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          form.handleSubmit()
+        }}>
+    <Card className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
+      <CardHeader>
+        <CardTitle className="text-center text-2xl font-bold text-blue-600">
+          Aggiorna Crociera
+        </CardTitle>
+        <CardDescription className="text-center">
+          Modifica i campi della crociera
+        </CardDescription>
+      </CardHeader>
 
-      <button type="submit" disabled={mutation.isPending}>
-        {mutation.isPending ? 'Salvataggio...' : 'Salva'}
-      </button>
-      {mutation.isSuccess && <p>Crociera aggiornata con successo!</p>}
-      {mutation.isError && <p>Errore: {mutation.error.message}</p>}
-    </form>
+      <CardContent className="space-y-7">
+        <div>              
+          <form.AppField name="name_cruise">
+                {(field) => <field.TextField placeholder="Nome crociera" />}
+              </form.AppField>
+        </div>
+        <div>
+          <form.AppField name="date_start">
+            {(field) => <field.TextField label="Data Inizio" type="date" />}
+          </form.AppField>
+        </div>
+
+        <div>
+         <form.AppField name="date_end">
+            {(field) => <field.TextField label="Data Fine" type="date" />}
+          </form.AppField>
+        </div>
+        <div>
+          <form.AppField name="type_cruise" >
+            {(field) => (
+              <field.Select label='type cruise' values={[
+                {label: "Per famiglia e bambini", value: "Per famiglia e bambini"},
+                {label: "Luna di miele tradizionale", value: "Luna di miele tradizionale"},
+                {label: "Per famiglia", value: "Per famiglia"},
+                {label: "Luna di miele alternativa", value: "Luna di miele alternativa"}
+              ]}/>
+            )}
+          </form.AppField>
+        </div>
+        <div>
+        <form.AppField name="ship_id">
+          {(field) => (
+            <field.Select label='list ships' values={arrayShips}/>
+          )}
+        </form.AppField>
+          </div>
+          <div>
+        <form.AppField name="itinerary_id">
+          {(field) => (
+            <field.Select label='list itinerary' values={arrayIti}/>
+          )}
+        </form.AppField>
+        </div>
+        </CardContent>
+        
+      <CardFooter className="flex-col gap-2">
+          <form.AppForm>
+            <form.SubscribeButton
+              disabled={mutation.isPending}
+              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"label="aggiorna"  /> 
+          </form.AppForm>
+        </CardFooter>
+        </Card>
+      </form>
+    
   )
 }
-
-  

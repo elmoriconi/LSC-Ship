@@ -16,14 +16,15 @@ export type DetailCruise = { //per get id
     id: string
   }
 }
-// export type UpdateCruise = { //per update
-//   name_cruise: string
-//   date_start: string
-//   date_end: string
-//   type_cruise: "Per famiglia e bambini"| "Luna di miele tradizionale"| "Per famiglia" | "Luna di miele alternativa"
-//   ship_id: string 
-//   itinerary_id: string 
-// }
+import {
+  Card,
+  
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 
 export const Route = createFileRoute('/admin/cruises/$cruiseId')({
     loader: async ({ params, context }) => {
@@ -42,9 +43,43 @@ function RouteComponent() {
   const { cruiseId } = Route.useLoaderData()
   const { data, isLoading, error } = useQuery(cruiseDetailQuery(cruiseId));
   console.log(data)
-
   if (isLoading) return <div>Caricamento...</div>;
   if (error) return <div>Errore nel caricamento: {(error as Error).message}</div>;
 
-  return <div>Hello "/cruises/${cruiseId}"!</div>
+  return (
+    <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
+      <Card className="max-w-4xl mx-auto">
+        <CardHeader>
+          <CardTitle className="text-center text-2xl font-bold  text-blue-600">{data.name_cruise}</CardTitle>
+          <CardDescription className='text-center'>{data.type_cruise}</CardDescription>
+        </CardHeader>
+
+        <CardContent className="flex flex-col gap-3">
+          <p><strong>Durata:</strong> {new Date(data.date_start).toLocaleDateString()} - {new Date(data.date_end).toLocaleDateString()}</p>
+          <p><strong>Nave:</strong> {data.ship.name_ship} ({data.ship.gradoconf}⭐)</p>
+          <p><strong>Itinerario:</strong> {data.itinerary.name_itinerary}</p>
+
+          <div>
+            <strong>Destinazioni:</strong>
+            <ul className="list-disc list-inside">
+              {data.destination_associations.map((dest: any) => (
+                <li key={dest.id}>
+                  {dest.destination.name_destination} ({dest.destination.continent}) -  {new Date(dest.departure).toLocaleString()} → {new Date(dest.arrive).toLocaleString()}
+   
+               </li>
+              ))}
+            </ul>
+          </div>
+
+          <p><strong>Creato il:</strong> {new Date(data.created_at).toLocaleDateString()}</p>
+          <p><strong>Aggiornato il:</strong> {new Date(data.updated_at).toLocaleDateString()}</p>
+          <p><strong>Stato:</strong> {data.is_enabled ? "Attiva" : "Disattivata"}</p>
+        </CardContent>
+
+        <CardFooter>
+          <p className="text-center w-full text-sm text-gray-500">ID Crociera: {data.id}</p>
+        </CardFooter>
+      </Card>
+    </div>
+  )
 }
