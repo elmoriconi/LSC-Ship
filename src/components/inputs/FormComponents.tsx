@@ -40,7 +40,7 @@ function ErrorMessages({
   return (
     <>
         <div
-          className="text-red-500 text-sm mt-1 font-bold"
+          className="text-red-500 text-sm mt-1 mb-3 font-bold"
         >
           {typeof firstError === 'string' ? firstError : firstError.message}
         </div>
@@ -214,7 +214,7 @@ export function PlusMinus({ label }: { label: string}) {
             ><Plus /></Button>
         </div>
       </div>
-       <div className="px-4">{!!errors.length && <ErrorMessages errors={errors} />}</div>
+       <div className="px-4 align-top">{!!errors.length && <ErrorMessages errors={errors} />}</div>
     </>
   )
 }
