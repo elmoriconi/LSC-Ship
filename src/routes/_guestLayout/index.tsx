@@ -75,7 +75,7 @@ function Homepage() {
   const activeCruises = filterActiveCruises(cruises)
   return (
     <>
-    <div className=' pb-6 flex justify-center items-center'>    
+    <div className='pb-6 flex justify-center items-center'>    
       <HomepageSearchbar />
     </div>
     

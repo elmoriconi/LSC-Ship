@@ -8,7 +8,6 @@ import { CruiseTypeSelection } from "./-components/cruise-type-checkbox";
 import { ComfortLevelSelection } from "./-components/comfort-level-checkbox";
 import { SelectCabins } from "./-components/select-cabins";
 
-
 export function HomepageSearchbar() {
     const form = useAppForm({
         ...searchFormParams,
@@ -40,9 +39,6 @@ export function HomepageSearchbar() {
                     <SearchItinerary form={form} />
                     <SelectDates form={form} />
                     <CruiseTypeSelection form={form} />
-                    <p>
-                        Price range selection
-                    </p>
                     <ComfortLevelSelection form={form} />
                 </div>
             </form>
