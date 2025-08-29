@@ -5,6 +5,8 @@ import { SelectGuests } from "./-components/select-guests";
 import { useAppForm } from "@/hooks/form";
 import { searchFormParams } from "./-components/search-form";
 import { CruiseTypeSelection } from "./-components/cruise-type-checkbox";
+import { ComfortLevelSelection } from "./-components/comfort-level-checkbox";
+import { SelectCabins } from "./-components/select-cabins";
 
 
 export function HomepageSearchbar() {
@@ -15,7 +17,7 @@ export function HomepageSearchbar() {
         }
     })
     return (
-        <Card className="bg-gradient-to-tl from-blue-600/[40.00%] to-cyan-400/[40.00%] rounded-3xl w-[50%]">
+        <Card className="bg-gradient-to-tl from-blue-600/[40.00%] to-cyan-400/[40.00%] rounded-3xl w-fit">
             <CardTitle className="font-bold text-[#344767] text-2xl inline-flex justify-center">
                 Find your next cruise <img src="/cruise-icon.svg" />
             </CardTitle>
@@ -25,9 +27,8 @@ export function HomepageSearchbar() {
                 form.handleSubmit()
             }}>
                 <div className="flex w-fit items-center mx-auto justify-between px-5 gap-4">
-                    <SearchItinerary form={form}/>
-                    <SelectDates form={form}/>
-                    <SelectGuests form={form}/>
+                    <SelectGuests form={form} />
+                    <SelectCabins form={form} />
                     <form.AppForm>
                         <form.SubscribeButton className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black shadow-xl" label="Search"/>
                     </form.AppForm>
@@ -36,13 +37,13 @@ export function HomepageSearchbar() {
                     <p>
                         Other filters:
                     </p>
+                    <SearchItinerary form={form} />
+                    <SelectDates form={form} />
                     <CruiseTypeSelection form={form} />
                     <p>
                         Price range selection
                     </p>
-                    <p>
-                        Grado comf selection
-                    </p>
+                    <ComfortLevelSelection form={form} />
                 </div>
             </form>
         </Card>

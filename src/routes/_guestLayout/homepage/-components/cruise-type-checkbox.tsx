@@ -9,13 +9,14 @@ export const CruiseTypeSelection = withForm({
     ...searchFormParams,
     render: ({form}) => {
     const [open, setOpen] = React.useState(false) 
-    const options = ['Per famiglia e bambini', 'Per famiglia', 'Luna di miele tradizionale', 'Luna di miele alternativa']   
+    const options = [{value: 'Per famiglia e bambini', disabled: false}, {value: 'Per famiglia', disabled: false}, {value: 'Luna di miele tradizionale', disabled: form.state.values.kids > 0}, {value: 'Luna di miele alternativa', disabled: form.state.values.kids > 0}]   
+
     return (
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-                <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[120px] text-[#344767] font-bold">
+                <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[170px] text-[#344767] font-bold">
                     <span>    
-                        {!!form.state.values.cruise_type ? `${form.state.values.cruise_type.length} selected` : "Select cruise type"}
+                        {!!form.state.values.cruise_type[0] ? `${form.state.values.cruise_type.length} selected` : "Select cruise type"}
                     </span>
                     <ChevronsDown className="opacity-70" />
                 </Button>

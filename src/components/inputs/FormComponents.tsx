@@ -290,37 +290,31 @@ export function DateRangeSelection() {
   )
 }
 
-export function MultipleOptsSelection({options}: {options: (string | number)[]}) {
-  const field = useFieldContext<typeof options>()
+export function MultipleOptsSelection({options}: {options: ({value: string | number, disabled: boolean})[]}) {
+  const field = useFieldContext<(string | number)[]>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-  const [selectedFilters, setSelectedFilters] = React.useState<(string | number)[]>([])  
-  
+  const value = field.state.value ?? []
+  console.log("MULTIPLE OPTS SELECTION VALUE: ", value)
   return (
-    <div className="shadow-md p-4 w-[250px] shadow-soft-3xl rounded-lg bg-white text-[#344767] font-bold">
-      <div className="">
-        {options.map((value, index) => (
-          <div className='inline-flex gap-5'>
+    <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#344767] font-bold">
+      <div className='flex flex-col'>
+        {options.map((opt) => (
+          <div className='inline-flex gap-5 p-1'>
             <Checkbox 
-            key={index} 
-            checked={false}
+            key={opt.value}
+            disabled={opt.disabled}
+            checked={value?.includes(opt.value)}
             onCheckedChange={(checked: boolean) => {
-              setSelectedFilters(prev => {
-                    if (checked) {
-                      return [...prev, value]
-                    } else {
-                      return prev.filter(v => v !== value)
-                    }
-                  })              
-              }
-            }
+              console.log("Checkbox: ", opt.value, ":", checked)
+             
+              const updatedCheckboxes = checked ? [...value, opt.value] : value.filter((v) => v !== opt.value) 
+              field.handleChange(updatedCheckboxes)
+            }}
             />
-            <Label>{value}</Label>
+            <Label className='pl-6'>{opt.value}</Label>
           </div>
         ))}
       </div>
-      <Button className="mt-2" onClick={() => field.handleChange(selectedFilters)}>
-        Submit
-      </Button>
     </div>
   )
 }
