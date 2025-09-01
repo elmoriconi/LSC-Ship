@@ -1,11 +1,13 @@
 import { CruiseCard } from '@/components/cruise-card'
 import { GenericBreadcrumb } from '@/components/generic-breadcrumbs'
 import { useAuth } from '@/integrations/auth/auth-provider'
-import { cruisesQuery } from '@/service/cruise-service'
+import { cruisesQuery, fetchFilteredCruises } from '@/service/cruise-service'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { HomepageSearchbar } from './homepage/homepage-searchbar'
+import { useState } from 'react'
+import { searchCruiseSchema, type searchCruiseSchemaType } from './homepage/-components/search-form'
 
 export type Cruise = {
   id: string
@@ -72,11 +74,15 @@ function filterActiveCruises(cruises: Cruise[]) {
 
 function Homepage() {
   const {data: cruises} = useSuspenseQuery(cruisesQuery())
-  const activeCruises = filterActiveCruises(cruises)
+  const [filteredCruises, setFilteredCruises] = useState([])
+  const activeCruises = filterActiveCruises(filteredCruises.length ? filteredCruises : cruises)
+  const handleSearchCruises = async (params: searchCruiseSchemaType) => {
+    setFilteredCruises(await fetchFilteredCruises({ params }))
+  }
   return (
     <>
     <div className='pb-6 flex justify-center items-center'>    
-      <HomepageSearchbar />
+      <HomepageSearchbar onSearchCruises={(params) => handleSearchCruises(params)}/>
     </div>
     
     <div className="grid grid-cols-1 sm:grid-cols-3 bg-slate-200 p-10 rounded-3xl gap-6">

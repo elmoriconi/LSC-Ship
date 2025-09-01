@@ -3,16 +3,16 @@ import { SelectDates } from "@/components/select-dates-range-calendar";
 import { Card, CardTitle } from "@/components/ui/card";
 import { SelectGuests } from "./-components/select-guests";
 import { useAppForm } from "@/hooks/form";
-import { searchFormParams } from "./-components/search-form";
+import { searchFormParams, type searchCruiseSchemaType } from "./-components/search-form";
 import { CruiseTypeSelection } from "./-components/cruise-type-checkbox";
 import { ComfortLevelSelection } from "./-components/comfort-level-checkbox";
 import { SelectCabins } from "./-components/select-cabins";
 
-export function HomepageSearchbar() {
+export function HomepageSearchbar({onSearchCruises}: {onSearchCruises: (value: searchCruiseSchemaType) => void }) {
     const form = useAppForm({
         ...searchFormParams,
         onSubmit: ({value}) => {
-            console.log(value)
+            onSearchCruises(value)
         }
     })
     return (
@@ -29,7 +29,7 @@ export function HomepageSearchbar() {
                     <SelectGuests form={form} />
                     <SelectCabins form={form} />
                     <form.AppForm>
-                        <form.SubscribeButton className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black shadow-xl" label="Search"/>
+                        <form.Button className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black shadow-xl">Search</form.Button>
                     </form.AppForm>
                 </div>
                 <div className="flex w-fit items-center mx-auto justify-between px-5 gap-4 text-[#344767] font-bold mt-4">
