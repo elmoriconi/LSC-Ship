@@ -16,7 +16,7 @@ export const CruiseTypeSelection = withForm({
             <PopoverTrigger asChild>
                 <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[170px] text-[#344767] font-bold">
                     <span>    
-                        {!!form.state.values.cruise_type[0] ? `${form.state.values.cruise_type.length} selected` : "Select cruise type"}
+                        {!!form.state.values.cruise_type?.length ? `${form.state.values.cruise_type.length} selected` : "Select cruise type"}
                     </span>
                     <ChevronsDown className="opacity-70" />
                 </Button>

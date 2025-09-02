@@ -9,7 +9,7 @@ export const ComfortLevelSelection = withForm({
     ...searchFormParams,
     render: ({form}) => {
         const [open, setOpen] = React.useState(false) 
-        const options = [{value: 1, disabled: false}, {value: 2, disabled: false}, {value: 3, disabled: false}, {value: 4, disabled: false}, {value: 5, disabled: false}]   
+        const options = [{value: '1', disabled: false}, {value: '2', disabled: false}, {value: '3', disabled: false}, {value: '4', disabled: false}, {value: '5', disabled: false}]   
         return (
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>

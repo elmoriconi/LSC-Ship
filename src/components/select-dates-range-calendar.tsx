@@ -16,7 +16,9 @@ export const SelectDates = withForm({
             <PopoverTrigger asChild>
                 <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[205px] text-[#344767] font-bold">
                     <span>    
-                        {!!form.state.values.period.from ? `${formatDateString(form.state.values.period.from)}-${formatDateString(form.state.values.period.to)}` : "Select dates"}
+                        {!!form.state.values.period.from && !!form.state.values.period.to
+                         ? `${formatDateString(form.state.values.period.from)}-${formatDateString(form.state.values.period.to)}` 
+                         : "Select dates"}
                     </span>
                     <ChevronsDown className="opacity-70" />
                 </Button>

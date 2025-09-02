@@ -13,7 +13,7 @@ export function CruiseCard({cruise}: CardListProps) {
     const formattedPrice = new Intl.NumberFormat("it-IT", {
         style: "currency",
         currency: "EUR",
-    }).format(cruise.price)
+    }).format(cruise.lowest_price)
     function renderStars(count: number) {
         const maxStars = 5;
         const filledStars = Array.from({ length: count }, (_, i) => (
@@ -46,6 +46,7 @@ export function CruiseCard({cruise}: CardListProps) {
                         <CardTitle className="font-bold text-[#344767] text-xl">{cruise.name_cruise}</CardTitle>
                     </CardHeader>
                     <CardContent className="font-bold text-[#344767]">
+                        <p>{cruise.name_itinerary}</p>
                         <p>Prices starting from {formattedPrice}</p>
                         <p className="text-md underline">{formattedStart} - {formattedEnd}</p>
                         <p>{cruise.ship.name_ship}</p>

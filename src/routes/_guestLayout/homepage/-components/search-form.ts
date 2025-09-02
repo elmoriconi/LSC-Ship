@@ -1,14 +1,14 @@
 import z from "zod"
 
 const all_types = z.enum(['', 'Per famiglia e bambini', 'Per famiglia', 'Luna di miele tradizionale', 'Luna di miele alternativa']);
-const comfort = z.number().min(1).max(5)
+const comfort = z.enum(['1', '2', '3', '4', '5']);
 export const searchCruiseSchema = z.object({
     adults: z.number().min(0),
     kids: z.number().min(0),
     num_cabins: z.number().min(0),
-    itinerary_name: z.string(),
-    period: z.object({from: z.string(), to: z.string()}),
-    cruise_type: z.array(all_types),
+    itinerary_name: z.string().nullable(),
+    period: z.object({from: z.date().nullable(), to: z.date().nullable()}),
+    cruise_type: z.array(all_types).nullable(),
     gradoConf: z.array(comfort).nullable()
 }).refine((data) => {
     return !(data.adults == 0 && data.kids > 0) 
@@ -24,12 +24,12 @@ export const searchFormParams  = {
         adults: 0,
         kids: 0,
         num_cabins: 0,
-        itinerary_name: "",
+        itinerary_name: null,
         period: {
-            from: "",
-            to: ""
+            from: null,
+            to: null,
         },
-        cruise_type: [""],
+        cruise_type: null,
         gradoConf: null,
     } as searchCruiseSchemaType,
     validators: {
