@@ -13,7 +13,12 @@ export function parseStringToDate(dateString: string, style: "full" | "long" | "
   return formattedDate
 }
 
-export function formatDateString(dateString: string, style?: "full" | "long" | "medium" | "short" | undefined) {
+export function formatDateString(dateString: string, timeStyle: "full" | "long" | "medium" | "short" | undefined = "short", dateStyle: "full" | "long" | "medium" | "short" | undefined = "medium") {
   const date = new Date(dateString)
-  return Intl.DateTimeFormat("it-IT").format(date)
+  return Intl.DateTimeFormat("it-IT", {
+    dateStyle: dateStyle,
+    timeStyle: timeStyle,
+  }
+  ).format(date)
 }
+

@@ -44,3 +44,18 @@ export async function fetchFilteredCruises({params}: {params: searchCruiseSchema
     }
     return await response.json();   
 }
+
+export const cruiseDetailsQuery = ( cruiseId: string ) => {
+    return queryOptions({
+        queryKey: ["cruiseID", cruiseId],
+        queryFn: () => fetchCruiseDetails(cruiseId),
+    });
+}
+
+async function fetchCruiseDetails(cruiseId: string) {
+    const response = await fetch(`http://localhost/api/v0/cruise/${cruiseId}`, {
+        method: 'GET',
+        credentials: 'include'
+    })
+    return await response.json()
+}

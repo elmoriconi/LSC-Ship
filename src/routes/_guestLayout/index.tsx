@@ -22,7 +22,8 @@ export type Cruise = {
     name_ship: string
     gradoconf: "1" | "2" | "3" | "4" | "5"
   }
-  lowest_price: number
+  lowest_price: number,
+  highesty_price: number
 }
 
 function PageLayout() {
@@ -36,7 +37,7 @@ function PageLayout() {
         to: "/"
       })
     } else {
-      toast.error("Error while logout")
+      toast.error("Error while logging out")
     }
   }
   return (

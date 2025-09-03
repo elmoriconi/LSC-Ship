@@ -1,0 +1,108 @@
+import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
+import { parseStringToDate } from "@/lib/utils"
+import { Link } from "@tanstack/react-router"
+import { DestinationsCollapsible } from "./destinations-collapsible"
+import { FiltersDialog } from "./filters-dialog"
+
+export type CruiseDetails = {
+    id: string,
+    name_cruise: string,
+    date_start: string,
+    date_end: string,
+    type_cruise: "Per famiglia e bambini" | "Luna di miele tradizionale" | "Per famiglia" | "Luna di miele alternativa"
+    img_url: string,
+    ship: {
+        name_ship: string
+        gradoconf: "1" | "2" | "3" | "4" | "5"
+    },
+    itinerary_name: string,
+    destination_associations: [{
+        id: string,
+        arrive: string,
+        departure: string,
+        destination: {
+            name_destination: string,
+            continent: string,
+            destination_type: "Divertente" | "Romantica"
+        }
+    }]
+}
+
+export type CabinsDetails = [{
+    id: string,
+    type_cabin: 'singola' | 'doppia' | 'famigliare'
+    num_places: number
+    price: number
+}]
+
+type CabinsDetailsProps = {
+    cruise: CruiseDetails,
+    cabins: CabinsDetails
+}
+
+export function CruiseDetailsCard({ cruise, cabins }: CabinsDetailsProps) {
+    const formattedStart = parseStringToDate(cruise.date_start as string, "medium")
+    const formattedEnd = parseStringToDate(cruise.date_end as string, "medium")
+    function renderStars(count: number) {
+        const maxStars = 5;
+        const filledStars = Array.from({ length: count }, (_, i) => (
+            <img
+            key={`filled-${i}`}
+            className="ml-1"
+            src="/star-icon-filled.svg"
+            width="16"
+            height="16"
+            alt="filled star"
+            />
+        ));
+        const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
+            <img
+            key={`empty-${i}`}
+            className="ml-1"
+            src="/star-icon.svg"
+            width="16"
+            height="16"
+            alt="empty star"
+            />
+        ));
+        return [...filledStars, ...emptyStars];
+    }  
+    return (
+        <Card>
+            <CardContent className="px-4">
+                <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
+                    <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
+                        <img loading="lazy" className="w-full rounded-xl" 
+                        src={`http://localhost/static/${cruise.img_url}`} 
+                        onError={(e) => {                        
+                            e.currentTarget.src = "/public/placeholder.png";
+                            e.currentTarget.onerror = null;
+                        }} />
+                    </div>
+                    <div className="lg:w-6/12 mx-auto">
+                        <CardTitle className="font-bold text-[#344767] text-3xl">{cruise.name_cruise}</CardTitle>
+                        <h4 className="text-xl underline font-bold text-[#344767] justify-left">{formattedStart} - {formattedEnd}</h4>
+                        <div className="mt-3 flex gap-3">
+                            <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-200 text-center align-baseline font-bold leading-none text-rose-700">{cruise.type_cruise}</span>    
+                            <span className="inline-flex items-center justify-between py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-blue-200 text-center align-baseline font-bold leading-none text-blue-700">{cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}</span>
+                        </div>                    
+                        <CardTitle className="inline-block mt-6 mb-2 ml-1 font-bold text-md text-slate-700 dark:text-white/80">Description</CardTitle>
+                        <CardDescription className="text-[#344767]">
+                            <ul className="pl-8 mt-0 mb-4 list-disc text-md">
+                                <li>
+                                    <div className="inline-flex items-center justify-between">
+                                        Ship: {cruise.ship.name_ship}
+                                    </div>
+                                </li>
+                                <li><Link className="hover:text-blue-500" to="/">Itinerary: {cruise.itinerary_name}</Link></li>
+                                <li><DestinationsCollapsible cruise={cruise}/></li>
+                            </ul>
+                        </CardDescription>
+                        <FiltersDialog />
+                        <p>List cabins</p>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+    )
+}

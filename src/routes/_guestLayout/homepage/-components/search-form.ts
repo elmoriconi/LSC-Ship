@@ -1,6 +1,6 @@
 import z from "zod"
 
-const all_types = z.enum(['', 'Per famiglia e bambini', 'Per famiglia', 'Luna di miele tradizionale', 'Luna di miele alternativa']);
+const all_types = z.enum(['Per famiglia e bambini', 'Per famiglia', 'Luna di miele tradizionale', 'Luna di miele alternativa']);
 const comfort = z.enum(['1', '2', '3', '4', '5']);
 export const searchCruiseSchema = z.object({
     adults: z.number().min(0),

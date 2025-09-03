@@ -1,11 +1,11 @@
 import { SearchItinerary } from "@/components/search-itinerary-combobox";
 import { SelectDates } from "@/components/select-dates-range-calendar";
 import { Card } from "@/components/ui/card";
-import { SelectGuests } from "./-components/select-guests";
 import { useAppForm } from "@/hooks/form";
 import { searchFormParams, type searchCruiseSchemaType } from "./-components/search-form";
 import { CruiseTypeSelection } from "./-components/cruise-type-checkbox";
 import { ComfortLevelSelection } from "./-components/comfort-level-checkbox";
+import { SelectGuests } from "./-components/select-guests";
 import { SelectCabins } from "./-components/select-cabins";
 
 export function HomepageSearchbar({onSearchCruises}: {onSearchCruises: (value: searchCruiseSchemaType) => void }) {
@@ -16,7 +16,6 @@ export function HomepageSearchbar({onSearchCruises}: {onSearchCruises: (value: s
         }
     })
     return (
-        
         <Card className="bg-gradient-to-tl from-blue-600/[40.00%] to-cyan-400/[40.00%] rounded-3xl w-fit">
             <form onSubmit={(e) => {
                 e.preventDefault()
@@ -31,16 +30,11 @@ export function HomepageSearchbar({onSearchCruises}: {onSearchCruises: (value: s
                     </form.AppForm>
                 </div>
                 <div className="flex w-fit items-center mx-auto justify-between px-5 gap-4 text-[#344767] font-bold mt-4">   
-                    {/* <p>
-                            Optional filters:
-                        </p>
-                    */}
                     <SearchItinerary form={form} />
                     <SelectDates form={form} />      
                     <CruiseTypeSelection form={form} />
                     <ComfortLevelSelection form={form} />
                 </div>
-                
             </form>
         </Card>
     )

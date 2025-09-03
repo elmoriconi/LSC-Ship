@@ -22,7 +22,7 @@ function CustomerHeader() {
       navigate({ to: "/" })
     },
     onError: () => {
-      toast.error("Error while logout")
+      toast.error("Error while logging out")
     }
   })
 
