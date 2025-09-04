@@ -1,6 +1,6 @@
 import { createCruiseMutationOptions } from '@/service/cruise-admin-service'
 import { useMutation } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import {
   Card,
@@ -15,6 +15,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { queryClient } from '@/integrations/tanstack-query/root-provider'
+import { toast } from 'sonner'
 
 export const Route = createFileRoute('/admin/cruises/create')({
   component: RouteComponent,
@@ -29,9 +31,10 @@ type newCruise = {
     type_cruise: "Per famiglia e bambini" | "Luna di miele tradizionale" | "Per famiglia" | "Luna di miele alternativa" | null
 }
 
+
 function RouteComponent() {
     const mutation = useMutation(createCruiseMutationOptions())
-
+    const navigate = useNavigate()
     const [formData, setFormData] = useState<newCruise>({
         name_cruise: '',
         date_start: '',
@@ -48,7 +51,14 @@ function RouteComponent() {
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
-        mutation.mutate({ data: formData })
+        mutation.mutate({ data: formData }, {
+            onSuccess: () => {
+                queryClient.invalidateQueries({ queryKey: ['cruises'] })
+                toast.success("Crociera creata con successo!")
+                setTimeout(() => { navigate({ to: "/admin/cruises" })}, 2000)
+            },
+            onError: () => toast.error("Si è verificato un errore durante la creazione della crociera"),
+        })
     }
 
     return (
@@ -62,46 +72,23 @@ function RouteComponent() {
                 <CardContent className="space-y-7">
                     <div>
                         <Label htmlFor="name_cruise" className='p-2'>Nome Crociera</Label>
-                        <Input
-                            id="name_cruise"
-                            type="text"
-                            name="name_cruise"
-                            value={formData.name_cruise}
-                            onChange={handleChange}
-                            required
-                        />
+                        <Input id="name_cruise"type="text"name="name_cruise"value={formData.name_cruise}onChange={handleChange}required/>
                     </div>
 
                     <div>
                         <Label htmlFor="date_start" className='p-2'>Data Inizio</Label>
-                        <Input
-                            id="date_start"
-                            type="date"
-                            name="date_start"
-                            value={formData.date_start}
-                            onChange={handleChange}
-                            required
-                        />
+                        <Input id="date_start"type="date"name="date_start"value={formData.date_start}onChange={handleChange}required/>
                     </div>
 
                     <div>
                         <Label htmlFor="date_end" className='p-2'>Data Fine</Label>
-                        <Input
-                            id="date_end"
-                            type="date"
-                            name="date_end"
-                            value={formData.date_end}
-                            onChange={handleChange}
-                            required
+                        <Input id="date_end"type="date"name="date_end"value={formData.date_end}onChange={handleChange}required
                         />
                     </div>
 
                     <div>
                         <Label htmlFor="type_cruise" className='p-2'>Tipo Crociera</Label>
-                        <Select
-                            value={formData.type_cruise ?? ''}
-                            onValueChange={value => setFormData(prev => ({ ...prev, type_cruise: value as newCruise["type_cruise"] }))}
-                        >
+                        <Select value={formData.type_cruise ?? ''}onValueChange={value => setFormData(prev => ({ ...prev, type_cruise: value as newCruise["type_cruise"] }))}>
                             <SelectTrigger>
                                 <SelectValue className='p-2'placeholder="Seleziona tipo crociera" />
                             </SelectTrigger>
@@ -116,26 +103,12 @@ function RouteComponent() {
 
                     <div>
                         <Label htmlFor="ship_id" className='p-2'>ID Nave</Label>
-                        <Input
-                            id="ship_id"
-                            type="text"
-                            name="ship_id"
-                            value={formData.ship_id}
-                            onChange={handleChange}
-                            required
-                        />
+                        <Input id="ship_id"type="text"name="ship_id"value={formData.ship_id}onChange={handleChange}required/>
                     </div>
 
                     <div>
                         <Label htmlFor="itinerary_id" className='p-2'>ID Itinerario</Label>
-                        <Input
-                            id="itinerary_id"
-                            type="text"
-                            name="itinerary_id"
-                            value={formData.itinerary_id}
-                            onChange={handleChange}
-                            required
-                        />
+                        <Input id="itinerary_id"type="text"name="itinerary_id"value={formData.itinerary_id}onChange={handleChange}required/>
                     </div>
                 </CardContent>
 

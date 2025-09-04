@@ -7,6 +7,7 @@ import { useState } from "react"
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { DeactivateAlert } from "./DeactivateAlert"
 import { deleteItineraryMutationOptions } from "@/service/itinerary-admin"
+import { SortingButton } from "@/components/sorting-button"
 
 
 declare module '@tanstack/react-table' {
@@ -20,23 +21,58 @@ export type GeneralItinerary = {
   id: string
   name_itinerary: string
   is_enabled: boolean
+  created_at: string
+  updated_at: string
 }
 
 export const columnsItinerary: ColumnDef<GeneralItinerary>[] = [
-  {
-    accessorKey: "id",
-    header: "Id",
-  },
+
   {
     accessorKey: "name_itinerary",
-    header: "name_itinerary",
+    header: "name itinerary",
     filterFn: 'includesString',
   },
+
+    {
+      accessorKey: "created_at",
+      header: ({ column }) => {
+        return (
+          <SortingButton label="created" column={column} />
+        )
+      },
+      cell: ({ row }) => {
+        const created_at = Date.parse(row.getValue("created_at"))
+        const formatted = new Intl.DateTimeFormat("it-IT", {
+          dateStyle: "medium",
+        }).format(created_at)
+   
+        return <div>{formatted}</div>
+      },
+    },
+    {
+      accessorKey: "updated_at",
+            header: ({ column }) => {
+        return (
+          <SortingButton label="updated" column={column} />
+        )
+        },
+      cell: ({ row }) => {
+        const updated_at = Date.parse(row.getValue("updated_at"))
+        const formatted = new Intl.DateTimeFormat("it-IT", {
+          dateStyle: "medium",
+        }).format(updated_at)
+    
+        return <div>{formatted}</div>
+      },
+    },
+
+
+
   {
     accessorKey: "actions",
     header: "Info",
     cell: ({ row }) => {
-      const id = row.getValue<string>("id");
+      const id = row.original.id  
       const name = row.getValue<string>("name_itinerary");
       const [showCancelAlert, setShowCancelAlert] = useState(false);
 
@@ -68,8 +104,7 @@ export const columnsItinerary: ColumnDef<GeneralItinerary>[] = [
                   <Button variant="ghost">
                     <Link
                       to="/admin/itineraries/$itineraryId"
-                      params={{ itineraryId: id }}
-                    >
+                      params={{ itineraryId: id }}>
                       See Itinerary
                     </Link>
                   </Button>
@@ -81,8 +116,7 @@ export const columnsItinerary: ColumnDef<GeneralItinerary>[] = [
                   <Button variant="ghost">
                     <Link
                       to="/admin/itineraries/update/$updateItineraryId"
-                      params={{ updateItineraryId: id }}
-                    >
+                      params={{ updateItineraryId: id }}>
                       Update Itinerary
                     </Link>
                   </Button>
@@ -95,8 +129,7 @@ export const columnsItinerary: ColumnDef<GeneralItinerary>[] = [
                     variant="ghost"
                     onClick={() => {
                       setShowCancelAlert(true);
-                    }}
-                  >
+                    }}>
                     Delete Itinerary
                   </Button>
                 ),

@@ -30,19 +30,6 @@ export function RouteComponent() {
     type_destination: z.enum(["Divertente", "Romantica"])
 
   })
-    // const {data: ships} = useSuspenseQuery(shipsQueryOptions()) qua ci va collegamento a  place
-
-
-
-// const arrayPlaces = destination?.places
-//   ? destination.places.map((place: any) => ({
-//       label: place.name_place,
-//       value: place.id
-//     }))
-//   : []
-
-
-
 
   const form = useAppForm({
     defaultValues: {
@@ -108,19 +95,10 @@ export function RouteComponent() {
             )}
           </form.AppField>
           <FormPlace destinationId= {updateDestinationId} ></FormPlace>
-
-
-</CardContent>
- 
-
-
+        </CardContent>
         <CardFooter className="flex-col gap-2">
           <form.AppForm>
-            <form.SubscribeButton
-              disabled={mutation.isPending}
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-              label="Aggiorna"
-            />
+            <form.SubscribeButton className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"label="Aggiorna"/>
           </form.AppForm>
         </CardFooter>
       </Card>

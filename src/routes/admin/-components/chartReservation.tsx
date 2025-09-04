@@ -42,8 +42,7 @@ export function ChartReservations({ data, isLoading, error }: Props) {
             tickLine={false}
             tickMargin={10}
             axisLine={false}
-            tickFormatter={(value)=>  value.length > 15 ? `${value.slice(0, 12)}...` : value }
-        />
+            tickFormatter={(value)=>  value.length > 15 ? `${value.slice(0, 12)}...` : value }/>
         <ChartTooltip content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
         

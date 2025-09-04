@@ -1,6 +1,6 @@
 
-import { columns } from './columns'
-import { type Payment } from './columns'
+import { columns } from './columnsSummaryIndex'
+import { type Payment } from './columnsSummaryIndex'
 import { DataTable } from './DataTable'
 
 type Props = {

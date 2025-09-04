@@ -34,7 +34,6 @@ const [formData, setFormData] = useState<NewPlace>({
     destination_id: destinationId,
   })
 
-  console.log("arrayPlace", arrayPlaces)
   if (isLoading) return <div>Caricamento...</div>
   if (error) return <div>Errore nel caricamento: {(error as Error).message}</div>
 
@@ -43,7 +42,6 @@ const [formData, setFormData] = useState<NewPlace>({
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
-  // CREATE
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault()
     if (!formData.place_name.trim()) return
@@ -58,7 +56,7 @@ const [formData, setFormData] = useState<NewPlace>({
     }
   }
 
-  // UPDATE
+
   async function handleUpdate(place_id: string, oldName: string) {
     const newName = prompt("Modifica nome del place", oldName)
     if (newName && newName.trim()) {
@@ -72,7 +70,7 @@ const [formData, setFormData] = useState<NewPlace>({
     }
   }
 
-  // DELETE
+
   async function handleDelete(place_id: string) {
     if (confirm("Vuoi davvero eliminare questo place?")) {
       try {
@@ -98,21 +96,8 @@ const [formData, setFormData] = useState<NewPlace>({
         <CardContent className="space-y-6">
           <div className="flex items-center gap-2">
             <Label htmlFor="place_name" className="sr-only">Nome Place</Label>
-            <Input
-              id ="place_name"
-              type="text"
-              name="place_name"
-              value={formData.place_name}
-              onChange={handleChange}
-              placeholder="Inserisci nuovo place"
-              className="w-2/3 text-sm"
-              
-            />
-            <Button
-              type="button"
-              className="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-              onClick={handleCreate}
-            >
+            <Input id ="place_name" type="text" name="place_name" value={formData.place_name} onChange={handleChange} placeholder="Inserisci nuovo place" className="w-2/3 text-sm"/>
+            <Button type="button"className="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 disabled:opacity-50"onClick={handleCreate}>
               ➕
             </Button>
           </div>
@@ -130,20 +115,10 @@ const [formData, setFormData] = useState<NewPlace>({
                         </span>
                       </span>
                     <div className="flex gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => handleUpdate(place.place_id, place.place_name)}
-                        className="text-sm px-2 py-1"
-                      >
+                      <Button type="button" variant="outline" onClick={() => handleUpdate(place.place_id, place.place_name)} className="text-sm px-2 py-1">
                         ⋯ Modifica
                       </Button>
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        onClick={() => handleDelete(place.place_id)}
-                        className="text-sm px-2 py-1"
-                      >
+                      <Button type="button" variant="destructive" onClick={() => handleDelete(place.place_id)} className="text-sm px-2 py-1">
                         ❌ Elimina
                       </Button>
                     </div>

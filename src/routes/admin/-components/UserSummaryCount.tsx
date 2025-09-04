@@ -60,7 +60,7 @@ export function CardUserCount( {data, isLoading, error}: Props ) {
 
       <CardContent>
         <div className="grid grid-cols-3 gap-4 text-center">
-          {/* blocchi */}
+
           <div>
             <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.count ?? 0}</h1>
@@ -91,7 +91,7 @@ export function CardUserCount( {data, isLoading, error}: Props ) {
       
       <CardContent>
         <div className="grid grid-cols-3 gap-4 text-center">
-          {/* blocchi */}
+          
           <div>
             <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.admin_total ?? 0}</h1>
@@ -121,7 +121,7 @@ export function CardUserCount( {data, isLoading, error}: Props ) {
         </CardHeader>
            <CardContent>
         <div className="grid grid-cols-3 gap-4 text-center">
-          {/* blocchi */}
+          
           <div>
             <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.marketing_total ?? 0}</h1>
@@ -151,7 +151,7 @@ export function CardUserCount( {data, isLoading, error}: Props ) {
         </CardHeader>
             <CardContent>
         <div className="grid grid-cols-3 gap-4 text-center">
-          {/* blocchi */}
+          
           <div>
             <p className="text-2xl uppercase">Totale</p>
             <h1 className="text-2xl font-bold">{data?.customer_total ?? 0}</h1>

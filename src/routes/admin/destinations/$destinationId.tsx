@@ -27,8 +27,6 @@ function RouteComponent() {
   const { destinationId } = Route.useLoaderData()
   const { data, isLoading, error } = useQuery(destinationDetailQuery(destinationId))
 
-  console.log(data)
-
   if (isLoading) return <div>Caricamento...</div>
   if (error) return <div>Errore nel caricamento: {(error as Error).message}</div>
 

@@ -20,6 +20,23 @@ async function fetchItineraries() {
 
 }
 
+export const itinerariesReservationsQueryOptions = () => {
+    return queryOptions({
+        queryKey: ["itinerary-reservations"],
+        queryFn: fetchItinerariesReservations,
+    });
+}
+
+async function fetchItinerariesReservations() {
+    
+    const response = await fetch("http://localhost/api/v0/itinerary/reservations", {
+        method: 'GET',
+        credentials: "include",
+    })
+    return await response.json();
+
+}
+
 
 
 export const itineraryDetailQuery = (id: string) => {
@@ -98,5 +115,25 @@ export async function deleteItinerary(itinerary_id : any) {
     body: JSON.stringify(itinerary_id),
   });
 
+  return await response.json();
+}
+
+
+export const updateItineraryDestinationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['update-itinerary-destination'],
+    mutationFn: ({ itinerary_id, destination_id }: { itinerary_id: string; destination_id: string }) =>
+      updateItineraryDestination(itinerary_id, destination_id),
+  });
+
+export async function updateItineraryDestination(itinerary_id: string, destination_id: string) {
+  const response = await fetch(
+    `http://localhost/api/v0/itinerary/add_destination/${itinerary_id}?destination_id=${destination_id}`,
+    {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    }
+  );
   return await response.json();
 }

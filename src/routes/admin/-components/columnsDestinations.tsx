@@ -27,10 +27,7 @@ export type GeneralDestination = {
   
 export const columnsDestination: ColumnDef<GeneralDestination>[] = [
   
-  {
-    accessorKey: "id",
-    header: "Id",
-  },
+
   {
     accessorKey: "name_destination",
     header: "Name",
@@ -54,7 +51,7 @@ export const columnsDestination: ColumnDef<GeneralDestination>[] = [
     accessorKey: "actions",
     header: "Info",
     cell: ({ row }) => {
-      const id = row.getValue<string>("id");
+      const id = row.original.id  
       const name = row.getValue<string>("name_destination");
       const [showCancelAlert, setShowCancelAlert] = useState(false);
 
@@ -66,7 +63,6 @@ export const columnsDestination: ColumnDef<GeneralDestination>[] = [
           {
             onSuccess: () => {
               setShowCancelAlert(false);
-             
               queryClient.invalidateQueries({ queryKey: ["destinations"] });
             },
           }
@@ -88,10 +84,8 @@ export const columnsDestination: ColumnDef<GeneralDestination>[] = [
             <Button
               variant="ghost"
               onClick={() => {
-                
-                setShowCancelAlert(true);
-              }}
-            >
+                setShowCancelAlert(true);}}
+>
               Delete Destination
             </Button>
           ),
@@ -103,8 +97,7 @@ export const columnsDestination: ColumnDef<GeneralDestination>[] = [
       <DeactivateAlert 
         message={`Sei sicuro di eliminare "${name}"?`}
         onCancel={onCancel}
-        onConfirm={onConfirmDelete}
-      />
+        onConfirm={onConfirmDelete}/>
     )}
     </>
   );

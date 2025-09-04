@@ -28,7 +28,7 @@ function RouteComponent() {
 
                   </div>
                     <Link to="/admin/cruises/create">
-                       <button className="px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">Crea nuova Crociera</button>
+                       <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">Crea nuova Crociera</button>
                     </Link>          
                   </main>
      </div>

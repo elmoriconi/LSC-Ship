@@ -27,10 +27,7 @@ export type GeneralCruise = {
   
 export const columnsCruise: ColumnDef<GeneralCruise>[] = [
   
-  {
-    accessorKey: "id",
-    header: "Id",
-  },
+
   {
     accessorKey: "name_cruise",
     header: "Name",
@@ -115,7 +112,7 @@ export const columnsCruise: ColumnDef<GeneralCruise>[] = [
     accessorKey: "actions",
     header: "Info",
     cell: ({ row }) => {
-      const id = row.getValue<string>("id");
+      const id = row.original.id  
       const name = row.getValue<string>("name_cruise");
       const [showCancelAlert, setShowCancelAlert] = useState(false);
 
@@ -127,7 +124,6 @@ export const columnsCruise: ColumnDef<GeneralCruise>[] = [
           {
             onSuccess: () => {
               setShowCancelAlert(false);
-             
               queryClient.invalidateQueries({ queryKey: ["cruises"] });
             },
           }
@@ -149,10 +145,7 @@ return (
             <Button
               variant="ghost"
               onClick={() => {
-                
-                setShowCancelAlert(true);
-              }}
-            >
+                setShowCancelAlert(true);}}>
               Delete Cruise
             </Button>
           ),
@@ -164,8 +157,7 @@ return (
       <DeactivateAlert 
         message={`Sei sicuro di eliminare "${name}"?`}
         onCancel={onCancel}
-        onConfirm={onConfirmDelete}
-      />
+        onConfirm={onConfirmDelete}/>
     )}
   </>
 );
