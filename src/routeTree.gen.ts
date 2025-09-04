@@ -17,9 +17,6 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as GuestLayoutIndexRouteImport } from './routes/_guestLayout/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo.tanstack-query'
 import { Route as CustomersCruisesRouteRouteImport } from './routes/customers/cruises/route'
-import { Route as AdminShipsRouteRouteImport } from './routes/admin/ships/route'
-import { Route as AdminItinerariesRouteRouteImport } from './routes/admin/itineraries/route'
-import { Route as AdminDestinationsRouteRouteImport } from './routes/admin/destinations/route'
 import { Route as CustomersReservationsIndexRouteImport } from './routes/customers/reservations/index'
 import { Route as CustomersCruisesIndexRouteImport } from './routes/customers/cruises/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
@@ -34,14 +31,21 @@ import { Route as DemoFormAddressRouteImport } from './routes/demo.form.address'
 import { Route as CustomersReservationsReservationIdRouteImport } from './routes/customers/reservations/$reservationId'
 import { Route as CustomersCruisesCruiseIdRouteImport } from './routes/customers/cruises/$cruiseId'
 import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
-import { Route as AdminUsersIdRouteImport } from './routes/admin/users/$id'
-import { Route as AdminShipsCreateShipRouteImport } from './routes/admin/ships/createShip'
+import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users/$userId'
+import { Route as AdminShipsCreateRouteImport } from './routes/admin/ships/create'
 import { Route as AdminShipsShipIdRouteImport } from './routes/admin/ships/$shipId'
-import { Route as AdminItinerariesItineraryNameRouteImport } from './routes/admin/itineraries/$itineraryName'
+import { Route as AdminItinerariesCreateRouteImport } from './routes/admin/itineraries/create'
+import { Route as AdminItinerariesItineraryIdRouteImport } from './routes/admin/itineraries/$itineraryId'
 import { Route as AdminDestinationsCreateRouteImport } from './routes/admin/destinations/create'
-import { Route as AdminDestinationsIdRouteImport } from './routes/admin/destinations/$id'
+import { Route as AdminDestinationsDestinationIdRouteImport } from './routes/admin/destinations/$destinationId'
 import { Route as AdminCruisesCreateRouteImport } from './routes/admin/cruises/create'
 import { Route as AdminCruisesCruiseIdRouteImport } from './routes/admin/cruises/$cruiseId'
+import { Route as AdminUsersUpdateUpdateUserIdRouteImport } from './routes/admin/users/update.$updateUserId'
+import { Route as AdminUsersCustomerCustomerIdRouteImport } from './routes/admin/users/customer/$customerId'
+import { Route as AdminShipsUpdateUpdateShipIdRouteImport } from './routes/admin/ships/update.$updateShipId'
+import { Route as AdminItinerariesUpdateUpdateItineraryIdRouteImport } from './routes/admin/itineraries/update.$updateItineraryId'
+import { Route as AdminDestinationsUpdateUpdateDestinationIdRouteImport } from './routes/admin/destinations/update.$updateDestinationId'
+import { Route as AdminCruisesUpdateUpdateCruiseIdRouteImport } from './routes/admin/cruises/update.$updateCruiseId'
 
 const CustomersRouteRoute = CustomersRouteRouteImport.update({
   id: '/customers',
@@ -82,21 +86,6 @@ const CustomersCruisesRouteRoute = CustomersCruisesRouteRouteImport.update({
   path: '/cruises',
   getParentRoute: () => CustomersRouteRoute,
 } as any)
-const AdminShipsRouteRoute = AdminShipsRouteRouteImport.update({
-  id: '/ships',
-  path: '/ships',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminItinerariesRouteRoute = AdminItinerariesRouteRouteImport.update({
-  id: '/itineraries',
-  path: '/itineraries',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminDestinationsRouteRoute = AdminDestinationsRouteRouteImport.update({
-  id: '/destinations',
-  path: '/destinations',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
 const CustomersReservationsIndexRoute =
   CustomersReservationsIndexRouteImport.update({
     id: '/reservations/',
@@ -114,19 +103,19 @@ const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminShipsIndexRoute = AdminShipsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminShipsRouteRoute,
+  id: '/ships/',
+  path: '/ships/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminItinerariesIndexRoute = AdminItinerariesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminItinerariesRouteRoute,
+  id: '/itineraries/',
+  path: '/itineraries/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminDestinationsIndexRoute = AdminDestinationsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminDestinationsRouteRoute,
+  id: '/destinations/',
+  path: '/destinations/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminCruisesIndexRoute = AdminCruisesIndexRouteImport.update({
   id: '/cruises/',
@@ -171,37 +160,43 @@ const AdminUsersCreateRoute = AdminUsersCreateRouteImport.update({
   path: '/users/create',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-const AdminUsersIdRoute = AdminUsersIdRouteImport.update({
-  id: '/users/$id',
-  path: '/users/$id',
+const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-const AdminShipsCreateShipRoute = AdminShipsCreateShipRouteImport.update({
-  id: '/createShip',
-  path: '/createShip',
-  getParentRoute: () => AdminShipsRouteRoute,
+const AdminShipsCreateRoute = AdminShipsCreateRouteImport.update({
+  id: '/ships/create',
+  path: '/ships/create',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminShipsShipIdRoute = AdminShipsShipIdRouteImport.update({
-  id: '/$shipId',
-  path: '/$shipId',
-  getParentRoute: () => AdminShipsRouteRoute,
+  id: '/ships/$shipId',
+  path: '/ships/$shipId',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
-const AdminItinerariesItineraryNameRoute =
-  AdminItinerariesItineraryNameRouteImport.update({
-    id: '/$itineraryName',
-    path: '/$itineraryName',
-    getParentRoute: () => AdminItinerariesRouteRoute,
+const AdminItinerariesCreateRoute = AdminItinerariesCreateRouteImport.update({
+  id: '/itineraries/create',
+  path: '/itineraries/create',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminItinerariesItineraryIdRoute =
+  AdminItinerariesItineraryIdRouteImport.update({
+    id: '/itineraries/$itineraryId',
+    path: '/itineraries/$itineraryId',
+    getParentRoute: () => AdminRouteRoute,
   } as any)
 const AdminDestinationsCreateRoute = AdminDestinationsCreateRouteImport.update({
-  id: '/create',
-  path: '/create',
-  getParentRoute: () => AdminDestinationsRouteRoute,
+  id: '/destinations/create',
+  path: '/destinations/create',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
-const AdminDestinationsIdRoute = AdminDestinationsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminDestinationsRouteRoute,
-} as any)
+const AdminDestinationsDestinationIdRoute =
+  AdminDestinationsDestinationIdRouteImport.update({
+    id: '/destinations/$destinationId',
+    path: '/destinations/$destinationId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
 const AdminCruisesCreateRoute = AdminCruisesCreateRouteImport.update({
   id: '/cruises/create',
   path: '/cruises/create',
@@ -212,13 +207,46 @@ const AdminCruisesCruiseIdRoute = AdminCruisesCruiseIdRouteImport.update({
   path: '/cruises/$cruiseId',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminUsersUpdateUpdateUserIdRoute =
+  AdminUsersUpdateUpdateUserIdRouteImport.update({
+    id: '/users/update/$updateUserId',
+    path: '/users/update/$updateUserId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminUsersCustomerCustomerIdRoute =
+  AdminUsersCustomerCustomerIdRouteImport.update({
+    id: '/users/customer/$customerId',
+    path: '/users/customer/$customerId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminShipsUpdateUpdateShipIdRoute =
+  AdminShipsUpdateUpdateShipIdRouteImport.update({
+    id: '/ships/update/$updateShipId',
+    path: '/ships/update/$updateShipId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminItinerariesUpdateUpdateItineraryIdRoute =
+  AdminItinerariesUpdateUpdateItineraryIdRouteImport.update({
+    id: '/itineraries/update/$updateItineraryId',
+    path: '/itineraries/update/$updateItineraryId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminDestinationsUpdateUpdateDestinationIdRoute =
+  AdminDestinationsUpdateUpdateDestinationIdRouteImport.update({
+    id: '/destinations/update/$updateDestinationId',
+    path: '/destinations/update/$updateDestinationId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminCruisesUpdateUpdateCruiseIdRoute =
+  AdminCruisesUpdateUpdateCruiseIdRouteImport.update({
+    id: '/cruises/update/$updateCruiseId',
+    path: '/cruises/update/$updateCruiseId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
   '/customers': typeof CustomersRouteRouteWithChildren
-  '/admin/destinations': typeof AdminDestinationsRouteRouteWithChildren
-  '/admin/itineraries': typeof AdminItinerariesRouteRouteWithChildren
-  '/admin/ships': typeof AdminShipsRouteRouteWithChildren
   '/customers/cruises': typeof CustomersCruisesRouteRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/': typeof GuestLayoutIndexRoute
@@ -226,12 +254,13 @@ export interface FileRoutesByFullPath {
   '/customers/': typeof CustomersIndexRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
-  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/$destinationId': typeof AdminDestinationsDestinationIdRoute
   '/admin/destinations/create': typeof AdminDestinationsCreateRoute
-  '/admin/itineraries/$itineraryName': typeof AdminItinerariesItineraryNameRoute
+  '/admin/itineraries/$itineraryId': typeof AdminItinerariesItineraryIdRoute
+  '/admin/itineraries/create': typeof AdminItinerariesCreateRoute
   '/admin/ships/$shipId': typeof AdminShipsShipIdRoute
-  '/admin/ships/createShip': typeof AdminShipsCreateShipRoute
-  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/ships/create': typeof AdminShipsCreateRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/customers/cruises/$cruiseId': typeof CustomersCruisesCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
@@ -240,12 +269,18 @@ export interface FileRoutesByFullPath {
   '/login': typeof GuestLayoutLoginIndexRoute
   '/register': typeof GuestLayoutRegisterIndexRoute
   '/admin/cruises': typeof AdminCruisesIndexRoute
-  '/admin/destinations/': typeof AdminDestinationsIndexRoute
-  '/admin/itineraries/': typeof AdminItinerariesIndexRoute
-  '/admin/ships/': typeof AdminShipsIndexRoute
+  '/admin/destinations': typeof AdminDestinationsIndexRoute
+  '/admin/itineraries': typeof AdminItinerariesIndexRoute
+  '/admin/ships': typeof AdminShipsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
   '/customers/cruises/': typeof CustomersCruisesIndexRoute
   '/customers/reservations': typeof CustomersReservationsIndexRoute
+  '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
+  '/admin/destinations/update/$updateDestinationId': typeof AdminDestinationsUpdateUpdateDestinationIdRoute
+  '/admin/itineraries/update/$updateItineraryId': typeof AdminItinerariesUpdateUpdateItineraryIdRoute
+  '/admin/ships/update/$updateShipId': typeof AdminShipsUpdateUpdateShipIdRoute
+  '/admin/users/customer/$customerId': typeof AdminUsersCustomerCustomerIdRoute
+  '/admin/users/update/$updateUserId': typeof AdminUsersUpdateUpdateUserIdRoute
 }
 export interface FileRoutesByTo {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -254,12 +289,13 @@ export interface FileRoutesByTo {
   '/customers': typeof CustomersIndexRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
-  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/$destinationId': typeof AdminDestinationsDestinationIdRoute
   '/admin/destinations/create': typeof AdminDestinationsCreateRoute
-  '/admin/itineraries/$itineraryName': typeof AdminItinerariesItineraryNameRoute
+  '/admin/itineraries/$itineraryId': typeof AdminItinerariesItineraryIdRoute
+  '/admin/itineraries/create': typeof AdminItinerariesCreateRoute
   '/admin/ships/$shipId': typeof AdminShipsShipIdRoute
-  '/admin/ships/createShip': typeof AdminShipsCreateShipRoute
-  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/ships/create': typeof AdminShipsCreateRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/customers/cruises/$cruiseId': typeof CustomersCruisesCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
@@ -274,15 +310,18 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersIndexRoute
   '/customers/cruises': typeof CustomersCruisesIndexRoute
   '/customers/reservations': typeof CustomersReservationsIndexRoute
+  '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
+  '/admin/destinations/update/$updateDestinationId': typeof AdminDestinationsUpdateUpdateDestinationIdRoute
+  '/admin/itineraries/update/$updateItineraryId': typeof AdminItinerariesUpdateUpdateItineraryIdRoute
+  '/admin/ships/update/$updateShipId': typeof AdminShipsUpdateUpdateShipIdRoute
+  '/admin/users/customer/$customerId': typeof AdminUsersCustomerCustomerIdRoute
+  '/admin/users/update/$updateUserId': typeof AdminUsersUpdateUpdateUserIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_guestLayout': typeof GuestLayoutRouteRouteWithChildren
   '/admin': typeof AdminRouteRouteWithChildren
   '/customers': typeof CustomersRouteRouteWithChildren
-  '/admin/destinations': typeof AdminDestinationsRouteRouteWithChildren
-  '/admin/itineraries': typeof AdminItinerariesRouteRouteWithChildren
-  '/admin/ships': typeof AdminShipsRouteRouteWithChildren
   '/customers/cruises': typeof CustomersCruisesRouteRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/_guestLayout/': typeof GuestLayoutIndexRoute
@@ -290,12 +329,13 @@ export interface FileRoutesById {
   '/customers/': typeof CustomersIndexRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
-  '/admin/destinations/$id': typeof AdminDestinationsIdRoute
+  '/admin/destinations/$destinationId': typeof AdminDestinationsDestinationIdRoute
   '/admin/destinations/create': typeof AdminDestinationsCreateRoute
-  '/admin/itineraries/$itineraryName': typeof AdminItinerariesItineraryNameRoute
+  '/admin/itineraries/$itineraryId': typeof AdminItinerariesItineraryIdRoute
+  '/admin/itineraries/create': typeof AdminItinerariesCreateRoute
   '/admin/ships/$shipId': typeof AdminShipsShipIdRoute
-  '/admin/ships/createShip': typeof AdminShipsCreateShipRoute
-  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/ships/create': typeof AdminShipsCreateRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/customers/cruises/$cruiseId': typeof CustomersCruisesCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
@@ -310,15 +350,18 @@ export interface FileRoutesById {
   '/admin/users/': typeof AdminUsersIndexRoute
   '/customers/cruises/': typeof CustomersCruisesIndexRoute
   '/customers/reservations/': typeof CustomersReservationsIndexRoute
+  '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
+  '/admin/destinations/update/$updateDestinationId': typeof AdminDestinationsUpdateUpdateDestinationIdRoute
+  '/admin/itineraries/update/$updateItineraryId': typeof AdminItinerariesUpdateUpdateItineraryIdRoute
+  '/admin/ships/update/$updateShipId': typeof AdminShipsUpdateUpdateShipIdRoute
+  '/admin/users/customer/$customerId': typeof AdminUsersCustomerCustomerIdRoute
+  '/admin/users/update/$updateUserId': typeof AdminUsersUpdateUpdateUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/admin'
     | '/customers'
-    | '/admin/destinations'
-    | '/admin/itineraries'
-    | '/admin/ships'
     | '/customers/cruises'
     | '/demo/tanstack-query'
     | '/'
@@ -326,12 +369,13 @@ export interface FileRouteTypes {
     | '/customers/'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
-    | '/admin/destinations/$id'
+    | '/admin/destinations/$destinationId'
     | '/admin/destinations/create'
-    | '/admin/itineraries/$itineraryName'
+    | '/admin/itineraries/$itineraryId'
+    | '/admin/itineraries/create'
     | '/admin/ships/$shipId'
-    | '/admin/ships/createShip'
-    | '/admin/users/$id'
+    | '/admin/ships/create'
+    | '/admin/users/$userId'
     | '/admin/users/create'
     | '/customers/cruises/$cruiseId'
     | '/customers/reservations/$reservationId'
@@ -340,12 +384,18 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/admin/cruises'
-    | '/admin/destinations/'
-    | '/admin/itineraries/'
-    | '/admin/ships/'
+    | '/admin/destinations'
+    | '/admin/itineraries'
+    | '/admin/ships'
     | '/admin/users'
     | '/customers/cruises/'
     | '/customers/reservations'
+    | '/admin/cruises/update/$updateCruiseId'
+    | '/admin/destinations/update/$updateDestinationId'
+    | '/admin/itineraries/update/$updateItineraryId'
+    | '/admin/ships/update/$updateShipId'
+    | '/admin/users/customer/$customerId'
+    | '/admin/users/update/$updateUserId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/demo/tanstack-query'
@@ -354,12 +404,13 @@ export interface FileRouteTypes {
     | '/customers'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
-    | '/admin/destinations/$id'
+    | '/admin/destinations/$destinationId'
     | '/admin/destinations/create'
-    | '/admin/itineraries/$itineraryName'
+    | '/admin/itineraries/$itineraryId'
+    | '/admin/itineraries/create'
     | '/admin/ships/$shipId'
-    | '/admin/ships/createShip'
-    | '/admin/users/$id'
+    | '/admin/ships/create'
+    | '/admin/users/$userId'
     | '/admin/users/create'
     | '/customers/cruises/$cruiseId'
     | '/customers/reservations/$reservationId'
@@ -374,14 +425,17 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/customers/cruises'
     | '/customers/reservations'
+    | '/admin/cruises/update/$updateCruiseId'
+    | '/admin/destinations/update/$updateDestinationId'
+    | '/admin/itineraries/update/$updateItineraryId'
+    | '/admin/ships/update/$updateShipId'
+    | '/admin/users/customer/$customerId'
+    | '/admin/users/update/$updateUserId'
   id:
     | '__root__'
     | '/_guestLayout'
     | '/admin'
     | '/customers'
-    | '/admin/destinations'
-    | '/admin/itineraries'
-    | '/admin/ships'
     | '/customers/cruises'
     | '/demo/tanstack-query'
     | '/_guestLayout/'
@@ -389,12 +443,13 @@ export interface FileRouteTypes {
     | '/customers/'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
-    | '/admin/destinations/$id'
+    | '/admin/destinations/$destinationId'
     | '/admin/destinations/create'
-    | '/admin/itineraries/$itineraryName'
+    | '/admin/itineraries/$itineraryId'
+    | '/admin/itineraries/create'
     | '/admin/ships/$shipId'
-    | '/admin/ships/createShip'
-    | '/admin/users/$id'
+    | '/admin/ships/create'
+    | '/admin/users/$userId'
     | '/admin/users/create'
     | '/customers/cruises/$cruiseId'
     | '/customers/reservations/$reservationId'
@@ -409,6 +464,12 @@ export interface FileRouteTypes {
     | '/admin/users/'
     | '/customers/cruises/'
     | '/customers/reservations/'
+    | '/admin/cruises/update/$updateCruiseId'
+    | '/admin/destinations/update/$updateDestinationId'
+    | '/admin/itineraries/update/$updateItineraryId'
+    | '/admin/ships/update/$updateShipId'
+    | '/admin/users/customer/$customerId'
+    | '/admin/users/update/$updateUserId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -478,27 +539,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomersCruisesRouteRouteImport
       parentRoute: typeof CustomersRouteRoute
     }
-    '/admin/ships': {
-      id: '/admin/ships'
-      path: '/ships'
-      fullPath: '/admin/ships'
-      preLoaderRoute: typeof AdminShipsRouteRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/itineraries': {
-      id: '/admin/itineraries'
-      path: '/itineraries'
-      fullPath: '/admin/itineraries'
-      preLoaderRoute: typeof AdminItinerariesRouteRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/destinations': {
-      id: '/admin/destinations'
-      path: '/destinations'
-      fullPath: '/admin/destinations'
-      preLoaderRoute: typeof AdminDestinationsRouteRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
     '/customers/reservations/': {
       id: '/customers/reservations/'
       path: '/reservations'
@@ -522,24 +562,24 @@ declare module '@tanstack/react-router' {
     }
     '/admin/ships/': {
       id: '/admin/ships/'
-      path: '/'
-      fullPath: '/admin/ships/'
+      path: '/ships'
+      fullPath: '/admin/ships'
       preLoaderRoute: typeof AdminShipsIndexRouteImport
-      parentRoute: typeof AdminShipsRouteRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/itineraries/': {
       id: '/admin/itineraries/'
-      path: '/'
-      fullPath: '/admin/itineraries/'
+      path: '/itineraries'
+      fullPath: '/admin/itineraries'
       preLoaderRoute: typeof AdminItinerariesIndexRouteImport
-      parentRoute: typeof AdminItinerariesRouteRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/destinations/': {
       id: '/admin/destinations/'
-      path: '/'
-      fullPath: '/admin/destinations/'
+      path: '/destinations'
+      fullPath: '/admin/destinations'
       preLoaderRoute: typeof AdminDestinationsIndexRouteImport
-      parentRoute: typeof AdminDestinationsRouteRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/cruises/': {
       id: '/admin/cruises/'
@@ -597,47 +637,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersCreateRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/admin/users/$id': {
-      id: '/admin/users/$id'
-      path: '/users/$id'
-      fullPath: '/admin/users/$id'
-      preLoaderRoute: typeof AdminUsersIdRouteImport
+    '/admin/users/$userId': {
+      id: '/admin/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AdminUsersUserIdRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/admin/ships/createShip': {
-      id: '/admin/ships/createShip'
-      path: '/createShip'
-      fullPath: '/admin/ships/createShip'
-      preLoaderRoute: typeof AdminShipsCreateShipRouteImport
-      parentRoute: typeof AdminShipsRouteRoute
+    '/admin/ships/create': {
+      id: '/admin/ships/create'
+      path: '/ships/create'
+      fullPath: '/admin/ships/create'
+      preLoaderRoute: typeof AdminShipsCreateRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/ships/$shipId': {
       id: '/admin/ships/$shipId'
-      path: '/$shipId'
+      path: '/ships/$shipId'
       fullPath: '/admin/ships/$shipId'
       preLoaderRoute: typeof AdminShipsShipIdRouteImport
-      parentRoute: typeof AdminShipsRouteRoute
+      parentRoute: typeof AdminRouteRoute
     }
-    '/admin/itineraries/$itineraryName': {
-      id: '/admin/itineraries/$itineraryName'
-      path: '/$itineraryName'
-      fullPath: '/admin/itineraries/$itineraryName'
-      preLoaderRoute: typeof AdminItinerariesItineraryNameRouteImport
-      parentRoute: typeof AdminItinerariesRouteRoute
+    '/admin/itineraries/create': {
+      id: '/admin/itineraries/create'
+      path: '/itineraries/create'
+      fullPath: '/admin/itineraries/create'
+      preLoaderRoute: typeof AdminItinerariesCreateRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/itineraries/$itineraryId': {
+      id: '/admin/itineraries/$itineraryId'
+      path: '/itineraries/$itineraryId'
+      fullPath: '/admin/itineraries/$itineraryId'
+      preLoaderRoute: typeof AdminItinerariesItineraryIdRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/destinations/create': {
       id: '/admin/destinations/create'
-      path: '/create'
+      path: '/destinations/create'
       fullPath: '/admin/destinations/create'
       preLoaderRoute: typeof AdminDestinationsCreateRouteImport
-      parentRoute: typeof AdminDestinationsRouteRoute
+      parentRoute: typeof AdminRouteRoute
     }
-    '/admin/destinations/$id': {
-      id: '/admin/destinations/$id'
-      path: '/$id'
-      fullPath: '/admin/destinations/$id'
-      preLoaderRoute: typeof AdminDestinationsIdRouteImport
-      parentRoute: typeof AdminDestinationsRouteRoute
+    '/admin/destinations/$destinationId': {
+      id: '/admin/destinations/$destinationId'
+      path: '/destinations/$destinationId'
+      fullPath: '/admin/destinations/$destinationId'
+      preLoaderRoute: typeof AdminDestinationsDestinationIdRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/cruises/create': {
       id: '/admin/cruises/create'
@@ -651,6 +698,48 @@ declare module '@tanstack/react-router' {
       path: '/cruises/$cruiseId'
       fullPath: '/admin/cruises/$cruiseId'
       preLoaderRoute: typeof AdminCruisesCruiseIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users/update/$updateUserId': {
+      id: '/admin/users/update/$updateUserId'
+      path: '/users/update/$updateUserId'
+      fullPath: '/admin/users/update/$updateUserId'
+      preLoaderRoute: typeof AdminUsersUpdateUpdateUserIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users/customer/$customerId': {
+      id: '/admin/users/customer/$customerId'
+      path: '/users/customer/$customerId'
+      fullPath: '/admin/users/customer/$customerId'
+      preLoaderRoute: typeof AdminUsersCustomerCustomerIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/ships/update/$updateShipId': {
+      id: '/admin/ships/update/$updateShipId'
+      path: '/ships/update/$updateShipId'
+      fullPath: '/admin/ships/update/$updateShipId'
+      preLoaderRoute: typeof AdminShipsUpdateUpdateShipIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/itineraries/update/$updateItineraryId': {
+      id: '/admin/itineraries/update/$updateItineraryId'
+      path: '/itineraries/update/$updateItineraryId'
+      fullPath: '/admin/itineraries/update/$updateItineraryId'
+      preLoaderRoute: typeof AdminItinerariesUpdateUpdateItineraryIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/destinations/update/$updateDestinationId': {
+      id: '/admin/destinations/update/$updateDestinationId'
+      path: '/destinations/update/$updateDestinationId'
+      fullPath: '/admin/destinations/update/$updateDestinationId'
+      preLoaderRoute: typeof AdminDestinationsUpdateUpdateDestinationIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/cruises/update/$updateCruiseId': {
+      id: '/admin/cruises/update/$updateCruiseId'
+      path: '/cruises/update/$updateCruiseId'
+      fullPath: '/admin/cruises/update/$updateCruiseId'
+      preLoaderRoute: typeof AdminCruisesUpdateUpdateCruiseIdRouteImport
       parentRoute: typeof AdminRouteRoute
     }
   }
@@ -671,79 +760,56 @@ const GuestLayoutRouteRouteChildren: GuestLayoutRouteRouteChildren = {
 const GuestLayoutRouteRouteWithChildren =
   GuestLayoutRouteRoute._addFileChildren(GuestLayoutRouteRouteChildren)
 
-interface AdminDestinationsRouteRouteChildren {
-  AdminDestinationsIdRoute: typeof AdminDestinationsIdRoute
-  AdminDestinationsCreateRoute: typeof AdminDestinationsCreateRoute
-  AdminDestinationsIndexRoute: typeof AdminDestinationsIndexRoute
-}
-
-const AdminDestinationsRouteRouteChildren: AdminDestinationsRouteRouteChildren =
-  {
-    AdminDestinationsIdRoute: AdminDestinationsIdRoute,
-    AdminDestinationsCreateRoute: AdminDestinationsCreateRoute,
-    AdminDestinationsIndexRoute: AdminDestinationsIndexRoute,
-  }
-
-const AdminDestinationsRouteRouteWithChildren =
-  AdminDestinationsRouteRoute._addFileChildren(
-    AdminDestinationsRouteRouteChildren,
-  )
-
-interface AdminItinerariesRouteRouteChildren {
-  AdminItinerariesItineraryNameRoute: typeof AdminItinerariesItineraryNameRoute
-  AdminItinerariesIndexRoute: typeof AdminItinerariesIndexRoute
-}
-
-const AdminItinerariesRouteRouteChildren: AdminItinerariesRouteRouteChildren = {
-  AdminItinerariesItineraryNameRoute: AdminItinerariesItineraryNameRoute,
-  AdminItinerariesIndexRoute: AdminItinerariesIndexRoute,
-}
-
-const AdminItinerariesRouteRouteWithChildren =
-  AdminItinerariesRouteRoute._addFileChildren(
-    AdminItinerariesRouteRouteChildren,
-  )
-
-interface AdminShipsRouteRouteChildren {
-  AdminShipsShipIdRoute: typeof AdminShipsShipIdRoute
-  AdminShipsCreateShipRoute: typeof AdminShipsCreateShipRoute
-  AdminShipsIndexRoute: typeof AdminShipsIndexRoute
-}
-
-const AdminShipsRouteRouteChildren: AdminShipsRouteRouteChildren = {
-  AdminShipsShipIdRoute: AdminShipsShipIdRoute,
-  AdminShipsCreateShipRoute: AdminShipsCreateShipRoute,
-  AdminShipsIndexRoute: AdminShipsIndexRoute,
-}
-
-const AdminShipsRouteRouteWithChildren = AdminShipsRouteRoute._addFileChildren(
-  AdminShipsRouteRouteChildren,
-)
-
 interface AdminRouteRouteChildren {
-  AdminDestinationsRouteRoute: typeof AdminDestinationsRouteRouteWithChildren
-  AdminItinerariesRouteRoute: typeof AdminItinerariesRouteRouteWithChildren
-  AdminShipsRouteRoute: typeof AdminShipsRouteRouteWithChildren
   AdminIndexRoute: typeof AdminIndexRoute
   AdminCruisesCruiseIdRoute: typeof AdminCruisesCruiseIdRoute
   AdminCruisesCreateRoute: typeof AdminCruisesCreateRoute
-  AdminUsersIdRoute: typeof AdminUsersIdRoute
+  AdminDestinationsDestinationIdRoute: typeof AdminDestinationsDestinationIdRoute
+  AdminDestinationsCreateRoute: typeof AdminDestinationsCreateRoute
+  AdminItinerariesItineraryIdRoute: typeof AdminItinerariesItineraryIdRoute
+  AdminItinerariesCreateRoute: typeof AdminItinerariesCreateRoute
+  AdminShipsShipIdRoute: typeof AdminShipsShipIdRoute
+  AdminShipsCreateRoute: typeof AdminShipsCreateRoute
+  AdminUsersUserIdRoute: typeof AdminUsersUserIdRoute
   AdminUsersCreateRoute: typeof AdminUsersCreateRoute
   AdminCruisesIndexRoute: typeof AdminCruisesIndexRoute
+  AdminDestinationsIndexRoute: typeof AdminDestinationsIndexRoute
+  AdminItinerariesIndexRoute: typeof AdminItinerariesIndexRoute
+  AdminShipsIndexRoute: typeof AdminShipsIndexRoute
   AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+  AdminCruisesUpdateUpdateCruiseIdRoute: typeof AdminCruisesUpdateUpdateCruiseIdRoute
+  AdminDestinationsUpdateUpdateDestinationIdRoute: typeof AdminDestinationsUpdateUpdateDestinationIdRoute
+  AdminItinerariesUpdateUpdateItineraryIdRoute: typeof AdminItinerariesUpdateUpdateItineraryIdRoute
+  AdminShipsUpdateUpdateShipIdRoute: typeof AdminShipsUpdateUpdateShipIdRoute
+  AdminUsersCustomerCustomerIdRoute: typeof AdminUsersCustomerCustomerIdRoute
+  AdminUsersUpdateUpdateUserIdRoute: typeof AdminUsersUpdateUpdateUserIdRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
-  AdminDestinationsRouteRoute: AdminDestinationsRouteRouteWithChildren,
-  AdminItinerariesRouteRoute: AdminItinerariesRouteRouteWithChildren,
-  AdminShipsRouteRoute: AdminShipsRouteRouteWithChildren,
   AdminIndexRoute: AdminIndexRoute,
   AdminCruisesCruiseIdRoute: AdminCruisesCruiseIdRoute,
   AdminCruisesCreateRoute: AdminCruisesCreateRoute,
-  AdminUsersIdRoute: AdminUsersIdRoute,
+  AdminDestinationsDestinationIdRoute: AdminDestinationsDestinationIdRoute,
+  AdminDestinationsCreateRoute: AdminDestinationsCreateRoute,
+  AdminItinerariesItineraryIdRoute: AdminItinerariesItineraryIdRoute,
+  AdminItinerariesCreateRoute: AdminItinerariesCreateRoute,
+  AdminShipsShipIdRoute: AdminShipsShipIdRoute,
+  AdminShipsCreateRoute: AdminShipsCreateRoute,
+  AdminUsersUserIdRoute: AdminUsersUserIdRoute,
   AdminUsersCreateRoute: AdminUsersCreateRoute,
   AdminCruisesIndexRoute: AdminCruisesIndexRoute,
+  AdminDestinationsIndexRoute: AdminDestinationsIndexRoute,
+  AdminItinerariesIndexRoute: AdminItinerariesIndexRoute,
+  AdminShipsIndexRoute: AdminShipsIndexRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,
+  AdminCruisesUpdateUpdateCruiseIdRoute: AdminCruisesUpdateUpdateCruiseIdRoute,
+  AdminDestinationsUpdateUpdateDestinationIdRoute:
+    AdminDestinationsUpdateUpdateDestinationIdRoute,
+  AdminItinerariesUpdateUpdateItineraryIdRoute:
+    AdminItinerariesUpdateUpdateItineraryIdRoute,
+  AdminShipsUpdateUpdateShipIdRoute: AdminShipsUpdateUpdateShipIdRoute,
+  AdminUsersCustomerCustomerIdRoute: AdminUsersCustomerCustomerIdRoute,
+  AdminUsersUpdateUpdateUserIdRoute: AdminUsersUpdateUpdateUserIdRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(

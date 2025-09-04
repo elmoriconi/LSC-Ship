@@ -2,7 +2,7 @@
 
 
 import type { LucideIcon } from "lucide-react"
-import { Home, Backpack, Map, Ship, MapPinned} from "lucide-react"
+import { Home, Backpack, Map, Ship, MapPinned, User} from "lucide-react"
 
 export type UserRole = "admin" | "marketing" | "customer"
 
@@ -40,25 +40,34 @@ export const items: SidebarItem[] = [
     title: "itinerary",
     icon: Map,
     url: "/admin/itineraries/", 
-    visibility: ["admin"]
+    visibility: ["marketing"]
   },
   {
     title: "ship",
     icon: Ship,
     url: "/admin/ships/", 
-    visibility: ["admin"]
+    visibility: ["marketing"]
 
   },
 
-//   {
-//     title: "cruise",
-//     icon: Inbox,
-//     children: [
-//        { title: "all", url: "/admin/cruises/", visibility: ["admin"], icon: Inbox },
-//       { title: "create", url: "/admin/cruises/create", visibility: ["admin"], icon: Inbox },
+  {
+    title: "users",
+    icon: User,
+    url: "/admin/users/", 
+    visibility: ["marketing"]
+
+  },
+
+  //   {
+  //   title: "users",
+  //   icon: User,
+  //   children: [
+  //     { title: "all", url: "/admin/users/", visibility: ["admin"], icon: User },
+  //     { title: "create", url: "/marketing/users", visibility: ["admin"], icon: User },
      
-//     ],
-//   },
+  //   ],
+  // },
+ 
  
  
 ]

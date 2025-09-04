@@ -33,19 +33,12 @@ export const Route = createFileRoute('/admin')({
 
 function RouteComponent() {
 
-  return (
-    
+  return <div className='bg-slate-50 '>
       <SidebarProvider>
-      <div className="flex h-screen relative bg-gray-100 ">
-
-      <AppSidebar items={items} />
-      {/* <WrapTrigger /> */}
-
-      <div className="flex-1 overflow-y-auto relative z-10 p-4  ">
-          <Outlet />
-        </div>
-      </div>
-    </SidebarProvider>
-    
-  )
+        <AppSidebar items = {items} />    
+        {/* <SidebarTrigger /> */}
+  
+        <Outlet />
+      </SidebarProvider>
+    </div>
 }

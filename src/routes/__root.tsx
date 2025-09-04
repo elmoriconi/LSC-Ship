@@ -20,4 +20,5 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       <TanStackQueryLayout />
     </>
   ),
+  pendingComponent : () => <div>Loading...</div>,
 })

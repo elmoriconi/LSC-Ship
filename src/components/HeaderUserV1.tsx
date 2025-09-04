@@ -41,9 +41,9 @@ export default function HeaderUserV1() {
           <Link to="/admin/cruises/">cruiseList</Link>
         </div>
 
-        <div className="px-2 font-bold">
+        {/* <div className="px-2 font-bold">
           <Link to="/admin/cruises/1234">CruiseDetail</Link>
-        </div>
+        </div> */}
 
         <div className="px-2 font-bold">
           <Link to="/admin/cruises/create">CruiseCreate</Link>
