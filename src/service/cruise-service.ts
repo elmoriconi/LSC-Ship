@@ -1,3 +1,4 @@
+import type { searchCabinsSchemaType } from "@/routes/_guestLayout/cruises/-components/search-cabins-form";
 import type { searchCruiseSchemaType } from "@/routes/_guestLayout/homepage/-components/search-form";
 import { queryOptions } from "@tanstack/react-query"
 
@@ -28,8 +29,8 @@ export async function fetchFilteredCruises({params}: {params: searchCruiseSchema
     const response = await fetch(`http://localhost/api/v0/cruise/filtered_cruises`, {
         method: "POST",
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(
-            {num_guests:params.adults+params.kids, 
+        body: JSON.stringify({
+            num_guests:params.adults+params.kids, 
             num_cabins:params.num_cabins,
             name_itinerary:isNull(params.itinerary_name),
             date_start:params.period.from?.toISOString(),
@@ -45,9 +46,9 @@ export async function fetchFilteredCruises({params}: {params: searchCruiseSchema
     return await response.json();   
 }
 
-export const cruiseDetailsQuery = ( cruiseId: string ) => {
+export const cruiseDetailsQuery = (cruiseId: string) => {
     return queryOptions({
-        queryKey: ["cruiseID", cruiseId],
+        queryKey: ["cruiseDetails", cruiseId],
         queryFn: () => fetchCruiseDetails(cruiseId),
     });
 }
@@ -56,6 +57,56 @@ async function fetchCruiseDetails(cruiseId: string) {
     const response = await fetch(`http://localhost/api/v0/cruise/${cruiseId}`, {
         method: 'GET',
         credentials: 'include'
+    })
+    return await response.json()
+}
+
+export const availableCabinsQuery = (cruiseId: string) => {
+    return queryOptions({
+        queryKey: ["cabinsList", cruiseId],
+        queryFn: () => fetchAvailableCabins(cruiseId),
+    });
+}
+
+async function fetchAvailableCabins(cruiseId: string) {
+    const response = await fetch(`http://localhost/api/v0/cruise/get_available_cabins/${cruiseId}`, {
+        method: "GET",
+        credentials: "include",
+    })
+    return await response.json()
+}
+
+export async function fetchFilteredCabins(cruiseId: string, params: searchCabinsSchemaType) {
+    const response = await fetch(`http://localhost/api/v0/cruise/filtered_cabins/${cruiseId}`, {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+                num_guests:params.adults+params.kids, 
+                singola:params.singola,
+                doppia:params.doppia,
+                famigliare:params.famigliare,
+                min_price:params.min_price,
+                max_price:params.max_price
+        }),
+        credentials: "include"
+    })    
+    if (!response.ok) {
+        throw new Error("No results match your filters")
+    }
+    return await response.json();   
+}
+
+export const cabinPriceQuery = (cruiseId: string) => {
+    return queryOptions({
+        queryKey: ["priceRange", cruiseId],
+        queryFn: () => getPriceRange(cruiseId),
+    })
+}
+
+async function getPriceRange(cruiseId: string) {
+    const response = await fetch(`http://localhost/api/v0/cruise/get_price_range/${cruiseId}`, {
+        method: "GET",
+        credentials: "include"
     })
     return await response.json()
 }

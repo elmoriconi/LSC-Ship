@@ -1,14 +1,19 @@
 import { GenericBreadcrumb } from '@/components/generic-breadcrumbs'
 import { useAuth } from '@/integrations/auth/auth-provider'
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
-import { cruiseDetailsQuery } from '@/service/cruise-service'
+import { availableCabinsQuery, cruiseDetailsQuery } from '@/service/cruise-service'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { CruiseDetailsCard } from './-components/cruise-details-card'
 
 export const Route = createFileRoute('/_guestLayout/cruises/$cruiseId')({
-  loader: ({params}) => queryClient.ensureQueryData(cruiseDetailsQuery(params.cruiseId)),
+  loader: async ({params}) => {
+    await Promise.all([
+      queryClient.ensureQueryData(cruiseDetailsQuery(params.cruiseId)),
+      queryClient.ensureQueryData(availableCabinsQuery(params.cruiseId))
+    ])
+  },
   component: RouteComponent,
 })
 
@@ -17,12 +22,12 @@ function RouteComponent() {
   const { data: cruise } = useSuspenseQuery(cruiseDetailsQuery(cruiseId))
   const { user, logout } = useAuth()
   const handleLogout = async () => {
-  const response = await logout()
-  if (response) {
-    console.log("Successfully logged out")
-  } else {
-    toast.error("Error while logging out")
-  }
+    const response = await logout()
+    if (response) {
+      console.log("Successfully logged out")
+    } else {
+      toast.error("Error while logging out")
+    }
   }
   return( 
     <>

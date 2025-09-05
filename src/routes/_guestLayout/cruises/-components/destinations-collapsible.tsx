@@ -3,10 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronsDown } from "lucide-react";
 import React from "react";
-import type { CruiseDetailsProps } from "./cruise-details-card";
 import { formatDateString } from "@/lib/utils";
 
-export function DestinationsCollapsible({cruise}: CruiseDetailsProps) {
+type DestinationsCollapsibleType = {
+    destinations: {
+        id: string,
+        name_destination: string,
+        arrive: string,
+        departure: string
+    }[]
+}
+
+export function DestinationsCollapsible({destinations}: DestinationsCollapsibleType) {
     const [isOpen, setIsOpen] = React.useState(false)
     
     return (
@@ -20,8 +28,8 @@ export function DestinationsCollapsible({cruise}: CruiseDetailsProps) {
                 </CollapsibleTrigger>
             </div>
             <CollapsibleContent className="flex flex-col">
-                {cruise.destination_associations.map((item) => (
-                    <div className="px-1 py-1 text-sm" key={item.id}>{item.destination.name_destination}, Arrival {formatDateString(item.arrive)} - Departure {formatDateString(item.departure)}</div>
+                {destinations.map((item) => (
+                    <div className="px-1 py-1 text-sm" key={item.id}>{item.name_destination}, Arrival {formatDateString(item.arrive)} - Departure {formatDateString(item.departure)}</div>
                 ))}
             </CollapsibleContent>
         </Collapsible>

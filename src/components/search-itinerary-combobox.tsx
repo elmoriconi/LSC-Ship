@@ -8,8 +8,8 @@ import { ChevronsDown } from "lucide-react";
 import React from "react";
 
 export type Itinerary = {
-    name_itinerary: string
-    is_enabled: boolean
+  name_itinerary: string
+  is_enabled: boolean
 }
 
 export const SearchItinerary = withForm({

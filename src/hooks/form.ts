@@ -4,6 +4,7 @@ import {
   DateRangeSelection,
   MultipleOptsSelection,
   PlusMinus,
+  PriceRangeSlider,
   SearchAndSelect,
   Select,
   SingleDateSelection,
@@ -24,7 +25,8 @@ export const { useAppForm, withForm } = createFormHook({
     SearchAndSelect,
     SingleDateSelection,
     DateRangeSelection,
-    MultipleOptsSelection
+    MultipleOptsSelection,
+    PriceRangeSlider
   },
   formComponents: {
     SubscribeButton,

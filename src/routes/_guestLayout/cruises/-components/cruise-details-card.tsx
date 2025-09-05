@@ -3,6 +3,13 @@ import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { DestinationsCollapsible } from "./destinations-collapsible"
 import { FiltersDialog } from "./filters-dialog"
+import { type searchCabinsSchemaType } from "./search-cabins-form"
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table"
+import { CabinCard } from "@/components/cabin-card"
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
+import { availableCabinsQuery, fetchFilteredCabins } from "@/service/cruise-service"
+import { useState } from "react"
+import { toast } from "sonner"
 
 export type CruiseDetails = {
     id: string,
@@ -28,19 +35,47 @@ export type CruiseDetails = {
     }]
 }
 
-export type CabinsDetails = [{
+export type Cabin = {
     id: string,
     type_cabin: 'singola' | 'doppia' | 'famigliare'
     num_places: number
     price: number
-}]
-
-type CabinsDetailsProps = {
-    cruise: CruiseDetails,
-    cabins: CabinsDetails
 }
 
-export function CruiseDetailsCard({ cruise, cabins }: CabinsDetailsProps) {
+export type CabinsDetails = {
+    lowest_price: number,
+    highest_price: number,
+    cabins: Cabin[]
+}
+
+export type CruiseDetailsProps = {
+    cruise: CruiseDetails
+}
+
+export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
+    const { data: cabins } = useSuspenseQuery(availableCabinsQuery(cruise.id))
+    const [filteredCabins, setFilteredCabins] = useState<Cabin[]>([cabins])
+    const { mutate: searchCabins } = useMutation({
+        mutationFn: (params: searchCabinsSchemaType) => fetchFilteredCabins(cruise.id, params),
+        onMutate: async () => {
+            const previousCabins = filteredCabins.length ? filteredCabins : cabins;
+            return {previousCabins}
+        },
+        onSuccess: (data) => {
+            setFilteredCabins(data)
+        },
+        onError: (error, _params, context) => {
+            if (context?.previousCabins) {
+            setFilteredCabins(context.previousCabins)
+            }
+            toast.error(error.message, {position:"top-center"})
+        }
+    })
+    const handleSearchCabins = (params: searchCabinsSchemaType) => {
+        console.log("HANDLE SEARCH", params)
+        searchCabins(params)
+    }
+    console.log("CABINE", cabins)
     const formattedStart = parseStringToDate(cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(cruise.date_end as string, "medium")
     function renderStars(count: number) {
@@ -95,11 +130,28 @@ export function CruiseDetailsCard({ cruise, cabins }: CabinsDetailsProps) {
                                     </div>
                                 </li>
                                 <li><Link className="hover:text-blue-500" to="/">Itinerary: {cruise.itinerary_name}</Link></li>
-                                <li><DestinationsCollapsible cruise={cruise}/></li>
+                                <li><DestinationsCollapsible destinations={cruise.destination_associations.map((dest) => ({
+                                    id: dest.id,
+                                    name_destination: dest.destination.name_destination,
+                                    arrive: dest.arrive,
+                                    departure: dest.departure
+                                }))} /></li>
                             </ul>
                         </CardDescription>
-                        <FiltersDialog />
-                        <p>List cabins</p>
+                            <FiltersDialog cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
+                        <Table>
+                            <TableBody>
+                                <TableRow>
+                                    <TableCell>
+                                        <div className="inline-flex gap-3">
+                                            {cabins.cabins.map((item: Cabin) => {
+                                                return <CabinCard key={item.id} cabin={item} />
+                                            })}
+                                        </div>
+                                    </TableCell>
+                                </TableRow>
+                            </TableBody>
+                        </Table>
                     </div>
                 </div>
             </CardContent>

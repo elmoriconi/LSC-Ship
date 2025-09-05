@@ -13,7 +13,7 @@ import { Check, Minus, Plus } from 'lucide-react'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../ui/command'
 import { cn } from '@/lib/utils'
 import { Calendar } from '../ui/calendar'
-import React from 'react'
+import React, { useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 import { Checkbox } from '../ui/checkbox'
 
@@ -317,4 +317,28 @@ export function MultipleOptsSelection({options}: {options: ({value: string | num
       </div>
     </div>
   )
+}
+
+export function PriceRangeSlider({label, min, max}: {label: string, min: number, max: number}) {
+  const field = useFieldContext<number[]>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  return (
+    <div className='p-4 gap-6'>
+      <div className="text-md">
+        {label}
+      </div>
+      <div className='mt-5'>
+        <ShadcnSlider defaultValue={[min, max]}
+          max={max} min={min} 
+          step={1} name='Price Range' 
+          onValueChange={(value) => 
+            field.handleChange(value)}
+        />
+        <div className="flex justify-between mt-3 font-bold text-sm text-muted-foreground">
+          <span>Min: {!!field.state.value ? field.state.value[0] : min}</span>
+          <span>Max: {!!field.state.value ? field.state.value[1] : max}</span>
+        </div>
+      </div>
+    </div>
+  ) 
 }

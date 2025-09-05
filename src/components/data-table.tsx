@@ -92,14 +92,11 @@ export function DataTable<TData, TValue>({
     </div>
     <div className="dataTable-bottom">
       <div className="dataTable-info">Showing {table.getRowModel().rows.length} of {table.getFilteredRowModel().rows.length} entries</div>
-        <TablePagination table={table} 
-          currentPage={table.getState().pagination.pageIndex + 1}
-          totalPages={Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize)}
-          onPageChange={handlePageChange}/>
+      <TablePagination table={table} 
+        currentPage={table.getState().pagination.pageIndex + 1}
+        totalPages={Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize)}
+        onPageChange={handlePageChange}/>
     </div>
-      <div className="flex items-center justify-end">
-        
-      </div>
     </>
   )
 }
