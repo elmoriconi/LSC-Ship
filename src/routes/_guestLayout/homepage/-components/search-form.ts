@@ -19,7 +19,7 @@ export const searchCruiseSchema = z.object({
 
 export type searchCruiseSchemaType = z.infer<typeof searchCruiseSchema>
 
-export const searchFormParams  = {
+export const searchFormParams = {
     defaultValues: {
         adults: 0,
         kids: 0,

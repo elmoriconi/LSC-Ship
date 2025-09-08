@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronsDown } from "lucide-react";
+import { ZoomIn } from "lucide-react";
 import React from "react";
 import { formatDateString } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ export function DestinationsCollapsible({destinations}: DestinationsCollapsibleT
                 <h4 className="text-sm">Destinations</h4>
                 <CollapsibleTrigger asChild>
                     <Button variant="link" className="size-8 -mt-2">
-                        <ChevronsDown className="mt-2"/>
+                        <ZoomIn className="mt-2"/>
                     </Button>
                 </CollapsibleTrigger>
             </div>

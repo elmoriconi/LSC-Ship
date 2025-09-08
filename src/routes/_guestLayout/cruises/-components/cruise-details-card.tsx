@@ -10,6 +10,10 @@ import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
 import { availableCabinsQuery, fetchFilteredCabins } from "@/service/cruise-service"
 import { useState } from "react"
 import { toast } from "sonner"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Button } from "@/components/ui/button"
+import { queryClient } from "@/integrations/tanstack-query/root-provider"
+import { Eraser } from "lucide-react"
 
 export type CruiseDetails = {
     id: string,
@@ -54,19 +58,22 @@ export type CruiseDetailsProps = {
 
 export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
     const { data: cabins } = useSuspenseQuery(availableCabinsQuery(cruise.id))
-    const [filteredCabins, setFilteredCabins] = useState<Cabin[]>([cabins])
+    const [filteredCabins, setFilteredCabins] = useState<Cabin[]>([])
     const { mutate: searchCabins } = useMutation({
+        mutationKey: ["filteredCabins", cruise.id],
         mutationFn: (params: searchCabinsSchemaType) => fetchFilteredCabins(cruise.id, params),
         onMutate: async () => {
             const previousCabins = filteredCabins.length ? filteredCabins : cabins;
             return {previousCabins}
         },
         onSuccess: (data) => {
+            console.log("onSuccess", data.length)
             setFilteredCabins(data)
+            console.log(filteredCabins.length)
         },
         onError: (error, _params, context) => {
             if (context?.previousCabins) {
-            setFilteredCabins(context.previousCabins)
+                setFilteredCabins(context.previousCabins)
             }
             toast.error(error.message, {position:"top-center"})
         }
@@ -75,7 +82,10 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         console.log("HANDLE SEARCH", params)
         searchCabins(params)
     }
-    console.log("CABINE", cabins)
+    const handleReset = () => {
+        setFilteredCabins([]),
+        queryClient.refetchQueries({queryKey: ["cabinsList", cruise.id]})
+    }
     const formattedStart = parseStringToDate(cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(cruise.date_end as string, "medium")
     function renderStars(count: number) {
@@ -138,15 +148,27 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                 }))} /></li>
                             </ul>
                         </CardDescription>
+                        <div className="sm:flex justify-end mr-1 items-center mb-4 gap-6">
                             <FiltersDialog cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button variant={"ghost"} onClick={() => handleReset()}><Eraser /></Button> 
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p>Erase Filters</p>
+                                </TooltipContent>
+                            </Tooltip>
+                        </div>
                         <Table>
                             <TableBody>
                                 <TableRow>
                                     <TableCell>
                                         <div className="inline-flex gap-3">
-                                            {cabins.cabins.map((item: Cabin) => {
-                                                return <CabinCard key={item.id} cabin={item} />
-                                            })}
+                                            {
+                                            !!filteredCabins.length 
+                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cabin={item} />})
+                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cabin={item} />})
+                                            }
                                         </div>
                                     </TableCell>
                                 </TableRow>

@@ -76,6 +76,13 @@ async function fetchAvailableCabins(cruiseId: string) {
     return await response.json()
 }
 
+// export const filteredCabinsQuery = (cruiseId: string, params: searchCabinsSchemaType) => {
+//     return queryOptions({
+//         queryKey: ["filteredCabins", cruiseId],
+//         queryFn: () => fetchFilteredCabins(cruiseId, params),
+//     });
+// }
+
 export async function fetchFilteredCabins(cruiseId: string, params: searchCabinsSchemaType) {
     const response = await fetch(`http://localhost/api/v0/cruise/filtered_cabins/${cruiseId}`, {
         method: "POST",
@@ -85,8 +92,8 @@ export async function fetchFilteredCabins(cruiseId: string, params: searchCabins
                 singola:params.singola,
                 doppia:params.doppia,
                 famigliare:params.famigliare,
-                min_price:params.min_price,
-                max_price:params.max_price
+                min_price:params.price_range ? params.price_range[0] : null,
+                max_price:params.price_range ? params.price_range[1] : null
         }),
         credentials: "include"
     })    
@@ -94,19 +101,4 @@ export async function fetchFilteredCabins(cruiseId: string, params: searchCabins
         throw new Error("No results match your filters")
     }
     return await response.json();   
-}
-
-export const cabinPriceQuery = (cruiseId: string) => {
-    return queryOptions({
-        queryKey: ["priceRange", cruiseId],
-        queryFn: () => getPriceRange(cruiseId),
-    })
-}
-
-async function getPriceRange(cruiseId: string) {
-    const response = await fetch(`http://localhost/api/v0/cruise/get_price_range/${cruiseId}`, {
-        method: "GET",
-        credentials: "include"
-    })
-    return await response.json()
 }
