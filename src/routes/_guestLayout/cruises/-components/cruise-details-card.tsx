@@ -205,6 +205,3 @@ nel frontend form da inviare per la chiamata di reservation:
         cabins: Cabin[]
     }
 */
-
-
-// link RESERVE NOW to="/new_reservation_route" params={{cabinId: cabin.id}} if logged in, else login then new_reservation
