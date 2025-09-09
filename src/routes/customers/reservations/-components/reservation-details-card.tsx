@@ -18,6 +18,7 @@ export type ReservationDetails = {
         name_ship: string
         gradoconf: "1" | "2" | "3" | "4" | "5"
     }
+    itinerary_id: string,
     itinerary_name: string
     cabins: [{
         num: string

@@ -11,7 +11,9 @@ export const searchCabinsSchema = z.object({
     const total_cabins = data.singola + data.doppia + data.famigliare;
     return !(data.adults < total_cabins)
     }, {message: "Too many cabins", path: ["adults"]}
-)
+).refine((data) => {
+    return !(data.adults == 0 && data.kids > 0) 
+}, { message: "Kids can't travel alone", path: ["adults"] })
 
 export type searchCabinsSchemaType = z.infer<typeof searchCabinsSchema>
 

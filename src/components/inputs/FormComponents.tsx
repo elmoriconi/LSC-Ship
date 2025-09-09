@@ -329,7 +329,7 @@ export function PriceRangeSlider({label, min, max}: {label: string, min: number,
       </div>
       <div className='mt-5'>
         <ShadcnSlider defaultValue={[min, max]}
-          value={field.state.value}
+          value={!!field.state.value?.length ? field.state.value : [min, max]}
           max={max} min={min} 
           step={1} name='Price Range' 
           onValueChange={(value) => 

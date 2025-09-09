@@ -22,7 +22,7 @@ export function DestinationsCollapsible({destinations}: DestinationsCollapsibleT
             <div className="flex items-center justify-between max-w-fit">
                 <h4 className="text-sm">Destinations</h4>
                 <CollapsibleTrigger asChild>
-                    <Button variant="link" className="size-8 -mt-2">
+                    <Button variant="link" className="size-7 -mt-2">
                         <ZoomIn className="mt-2"/>
                     </Button>
                 </CollapsibleTrigger>

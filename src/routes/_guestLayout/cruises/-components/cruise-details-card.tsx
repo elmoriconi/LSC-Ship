@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardFooter, CardTitle } from "@/components/ui/card"
 import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { DestinationsCollapsible } from "./destinations-collapsible"
@@ -14,6 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
 import { Eraser } from "lucide-react"
+import { CartDrawer } from "./cart-drawer"
 
 export type CruiseDetails = {
     id: string,
@@ -26,6 +27,7 @@ export type CruiseDetails = {
         name_ship: string
         gradoconf: "1" | "2" | "3" | "4" | "5"
     },
+    itinerary_id: string,
     itinerary_name: string,
     destination_associations: [{
         id: string,
@@ -174,9 +176,35 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                 </TableRow>
                             </TableBody>
                         </Table>
+                        <CardFooter className="flex justify-end mt-3 -mr-5">
+                            <CartDrawer cruise={cruise} cabins={cabins}/>
+                            {/* CONTEXT cabine scelte (scelte in CabinCard component) e i guests (si trovano in searchCabinsForm) */}
+                        </CardFooter> 
                     </div>
                 </div>
             </CardContent>
         </Card>
     )
 }
+
+/* 
+quando apro il carrello:
+
+devo vedere ->
+
+    OSPITI TOTALI: adults + kids selezionati
+    CABINE: [ {id, tipo, ospiti, prezzo}, {}, etc ] 
+    PREZZO TOTALE: somma delle cab in lista
+        
+
+nel frontend form da inviare per la chiamata di reservation:
+
+    cart: {
+        ospiti 
+        cruiseId
+        cabins: Cabin[]
+    }
+*/
+
+
+// link RESERVE NOW to="/new_reservation_route" params={{cabinId: cabin.id}} if logged in, else login then new_reservation

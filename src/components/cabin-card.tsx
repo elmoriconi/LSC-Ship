@@ -1,7 +1,7 @@
 import type { Cabin } from "@/routes/_guestLayout/cruises/-components/cruise-details-card";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
-import { Link } from "@tanstack/react-router";
 import { UserRound, UsersRound } from "lucide-react";
+import { Button } from "./ui/button";
 
 export function CabinCard({cabin}: {cabin: Cabin}) {
     const formattedPrice = new Intl.NumberFormat("it-IT", {
@@ -14,14 +14,14 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
         } else if (type_cabin == 'doppia') {
             return <UsersRound className="font-bold text-[#344767]"/>
         } else {
-            return <div className="inline-flex">
-                    <UsersRound className="font-bold text-[#344767]"/>
-                    <UsersRound className="font-bold text-[#344767]"/>
-                </div>
+            return  <div className="inline-flex">
+                        <UsersRound className="font-bold text-[#344767]"/>
+                        <UsersRound className="font-bold text-[#344767]"/>
+                    </div>
         }
     }
     return (
-        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mb-5 w-3xs">
+        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-3xs">
             <div>
                 <CardHeader >
                     <div className="inline-flex gap-3">
@@ -34,11 +34,13 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
                     <CardTitle className="font-bold text-[#344767] text-xl"> {formattedPrice}</CardTitle>
                 </CardContent>
                 <CardFooter>
-                    <CardAction className="mt-5 text-md font-bold text-[#344767]"><Link className="hover:bg-accent hover:text-blue-600 dark:hover:bg-accent/50 hover:underline" to="/" >Reserve Now ➜</Link></CardAction>
+                    <CardAction className="mt-5 text-md font-bold text-[#344767]">
+                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold">Select</Button>
+                    </CardAction>
                 </CardFooter>
             </div>
         </Card>
     )
 }
 
-// link will be to="/new_reservation_route" params={{cabinId: cabin.id}} if logged in, else login then new_reservation
+// button select: add to cart
