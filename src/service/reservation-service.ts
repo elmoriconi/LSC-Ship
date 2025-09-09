@@ -1,9 +1,11 @@
+import type { User } from "@/integrations/auth/auth-provider";
 import { queryOptions } from "@tanstack/react-query";
 
-export const reservationQueryOptions = () => {
+export const reservationQueryOptions = ( user: User | null ) => {
     return queryOptions({
         queryKey: ["reservation"],
         queryFn: fetchReservations,
+        enabled : !!user
     });
 }
 
@@ -15,7 +17,7 @@ async function fetchReservations() {
     return await response.json();
 }
 
-export const reservationDetailsQuery = (resId: string) => {
+export const reservationDetailsQuery = ( resId: string ) => {
     return queryOptions({
         queryKey: ["reservationID", resId],
         queryFn: () => fetchReservationDetails(resId),

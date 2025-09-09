@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils"
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "./ui/pagination"
 import type { Table } from "@tanstack/react-table"
 
-function getPagination(currentPage: number, totalPages: number) {
+export function getPagination(currentPage: number, totalPages: number) {
   const pages: (number | string)[] = []
 
    if (totalPages <= 1) {

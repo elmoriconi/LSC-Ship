@@ -14,7 +14,7 @@ export default function Header(){
         to: "/"
       })
     } else {
-      toast.error("Error while logout")
+      toast.error("Error while logging out")
     }
   }
 
