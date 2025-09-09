@@ -15,7 +15,8 @@ export const searchCruiseSchema = z.object({
 }, { message: "Kids can't travel alone", path: ["adults"] })
 .refine((data) => {
     return !(data.adults < data.num_cabins) 
-    }, { message: "Too many cabins", path: ["num_cabins"]})
+    }, { message: "Too many cabins", path: ["num_cabins"]}
+) 
 
 export type searchCruiseSchemaType = z.infer<typeof searchCruiseSchema>
 

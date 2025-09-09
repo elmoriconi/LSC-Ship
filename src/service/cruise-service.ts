@@ -26,6 +26,8 @@ function isNull(value: (string | number)[] | string | null) {
 }
 
 export async function fetchFilteredCruises({params}: {params: searchCruiseSchemaType}) {
+    const date_start = !!params.period.from ? params.period.from.toISOString() : null
+    const date_end = !!params.period.to ? params.period.to.toISOString() : null
     const response = await fetch(`http://localhost/api/v0/cruise/filtered_cruises`, {
         method: "POST",
         headers: {'Content-Type': 'application/json'},
@@ -33,8 +35,8 @@ export async function fetchFilteredCruises({params}: {params: searchCruiseSchema
             num_guests:params.adults+params.kids, 
             num_cabins:params.num_cabins,
             name_itinerary:isNull(params.itinerary_name),
-            date_start:params.period.from?.toISOString(),
-            date_end:params.period.to?.toISOString(),
+            date_start:date_start,
+            date_end:date_end,
             cruise_type:isNull(params.cruise_type),
             gradoconf:isNull(params.gradoConf)
         }),

@@ -17,6 +17,7 @@ export type Cruise = {
   type_cruise: string
   img_url: string
   is_enabled: boolean
+  itinerary_id: string
   name_itinerary: string
   ship: {
     name_ship: string

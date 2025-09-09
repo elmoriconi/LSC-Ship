@@ -6,12 +6,14 @@ import { SlidersHorizontalIcon } from "lucide-react";
 import { useAppForm } from "@/hooks/form";
 import { searchCabinsFormParams, type searchCabinsSchemaType } from "./search-cabins-form";
 import type { CabinsDetails } from "./cruise-details-card";
+import { useCart } from "@/integrations/cart/cart-provider";
 
 export function FiltersDialog({cabins, onSearchCabins}: {cabins: CabinsDetails, onSearchCabins: (value: searchCabinsSchemaType) => void}) {
+    const {selectGuests} = useCart()
     const form = useAppForm({
         ...searchCabinsFormParams,
         onSubmit: ({value}) => {
-            console.log(value.price_range)
+            selectGuests(value.adults, value.kids)
             onSearchCabins(value)
         }
     })

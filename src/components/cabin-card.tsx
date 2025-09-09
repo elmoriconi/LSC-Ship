@@ -2,8 +2,10 @@ import type { Cabin } from "@/routes/_guestLayout/cruises/-components/cruise-det
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { UserRound, UsersRound } from "lucide-react";
 import { Button } from "./ui/button";
+import { useCart } from "@/integrations/cart/cart-provider";
 
 export function CabinCard({cabin}: {cabin: Cabin}) {
+    const {selectedCabins, selectCabin} = useCart()
     const formattedPrice = new Intl.NumberFormat("it-IT", {
     style: "currency",
     currency: "EUR",
@@ -35,7 +37,9 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
                 </CardContent>
                 <CardFooter>
                     <CardAction className="mt-5 text-md font-bold text-[#344767]">
-                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold">Select</Button>
+                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold" onClick={() => selectCabin(cabin)}>
+                            {!!selectedCabins && !!selectedCabins.includes(cabin) ? "Deselect" : "Select"}
+                        </Button>
                     </CardAction>
                 </CardFooter>
             </div>
