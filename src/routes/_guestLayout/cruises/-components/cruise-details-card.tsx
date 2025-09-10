@@ -15,7 +15,6 @@ import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
 import { Eraser } from "lucide-react"
 import { CartDrawer } from "./cart-drawer"
-import { useCart } from "@/integrations/cart/cart-provider"
 
 export type CruiseDetails = {
     id: string,
@@ -61,7 +60,6 @@ export type CruiseDetailsProps = {
 
 export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
     const { data: cabins } = useSuspenseQuery(availableCabinsQuery(cruise.id))
-    const {selectedCabins} = useCart()
     const [filteredCabins, setFilteredCabins] = useState<Cabin[]>([])
     const { mutate: searchCabins } = useMutation({
         mutationKey: ["filteredCabins", cruise.id],
@@ -153,7 +151,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                             </ul>
                         </CardDescription>
                         <div className="sm:flex justify-end mr-1 items-center mb-4 gap-6">
-                            <FiltersDialog cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
+                            <FiltersDialog cruise_type={cruise.type_cruise} cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <Button variant={"ghost"} onClick={() => handleReset()}><Eraser /></Button> 
@@ -170,8 +168,8 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                         <div className="inline-flex gap-3">
                                             {
                                             !!filteredCabins.length 
-                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cabin={item} />})
-                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cabin={item} />})
+                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
+                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
                                             }
                                         </div>
                                     </TableCell>
@@ -179,7 +177,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                             </TableBody>
                         </Table>
                         <CardFooter className="flex justify-end mt-3 -mr-5">
-                            <CartDrawer cruise={cruise} cabins={selectedCabins}/>
+                            <CartDrawer />
                         </CardFooter> 
                     </div>
                 </div>

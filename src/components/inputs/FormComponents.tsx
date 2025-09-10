@@ -1,7 +1,5 @@
 import { useStore } from '@tanstack/react-form'
-
 import { useFieldContext, useFormContext } from '@/hooks/form-context'
-
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea as ShadcnTextarea } from '@/components/ui/textarea'
@@ -13,9 +11,9 @@ import { Check, Minus, Plus } from 'lucide-react'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../ui/command'
 import { cn } from '@/lib/utils'
 import { Calendar } from '../ui/calendar'
-import React, { useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 import { Checkbox } from '../ui/checkbox'
+import React from 'react'
 
 export function SubscribeButton({ label, className}: { label: string, className: string }) {
   const form = useFormContext()
@@ -184,7 +182,7 @@ export function Switch({ label }: { label: string }) {
   )
 }
 
-export function PlusMinus({ label }: { label: string}) {
+export function PlusMinus({ label }: { label: string }) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
   return (
@@ -197,20 +195,20 @@ export function PlusMinus({ label }: { label: string}) {
         </div>
         <div className="flex justify-items-end justify-right space-x-4 inline-block">
             <Button
-                variant="outline"
-                size="icon"
-                className="h-8 w-8 shrink-0 rounded-full"
-                onClick={() => field.handleChange((value) => value - 1)}
-                disabled={field.state.value === 0}
+              variant="outline"
+              size="icon"
+              className="h-8 w-8 shrink-0 rounded-full"
+              onClick={() => field.handleChange((value) => value - 1)}
+              disabled={field.state.value === 0}
             ><Minus /></Button>
-                <div className="flex inline-block justify-center">
-                    {field.state.value}
-                </div>
+              <div className="flex inline-block justify-center">
+                  {field.state.value}
+              </div>
             <Button
-                variant="outline"
-                size="icon"
-                className="h-8 w-8 shrink-0 rounded-full"
-                onClick={() => field.handleChange((value) => value + 1)}
+              variant="outline"
+              size="icon"
+              className="h-8 w-8 shrink-0 rounded-full"
+              onClick={() => field.handleChange((value) => value + 1)}
             ><Plus /></Button>
         </div>
       </div>

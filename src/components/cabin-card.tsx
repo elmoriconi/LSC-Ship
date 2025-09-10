@@ -1,11 +1,11 @@
-import type { Cabin } from "@/routes/_guestLayout/cruises/-components/cruise-details-card";
+import type { Cabin, CruiseDetails } from "@/routes/_guestLayout/cruises/-components/cruise-details-card";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { UserRound, UsersRound } from "lucide-react";
 import { Button } from "./ui/button";
 import { useCart } from "@/integrations/cart/cart-provider";
 
-export function CabinCard({cabin}: {cabin: Cabin}) {
-    const {selectedCabins, selectCabin} = useCart()
+export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, cabin: Cabin}) {
+    const {selectedCabins, setCruiseAndCabins} = useCart()
     const formattedPrice = new Intl.NumberFormat("it-IT", {
     style: "currency",
     currency: "EUR",
@@ -37,8 +37,9 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
                 </CardContent>
                 <CardFooter>
                     <CardAction className="mt-5 text-md font-bold text-[#344767]">
-                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold" onClick={() => selectCabin(cabin)}>
-                            {!!selectedCabins && !!selectedCabins.includes(cabin) ? "Deselect" : "Select"}
+                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold" 
+                        onClick={() => setCruiseAndCabins(cruise!,cabin)}>
+                            {!!selectedCabins.includes(cabin) ? "Deselect" : "Select"}
                         </Button>
                     </CardAction>
                 </CardFooter>
@@ -46,5 +47,3 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
         </Card>
     )
 }
-
-// button select: add to cart
