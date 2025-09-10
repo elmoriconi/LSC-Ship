@@ -137,3 +137,26 @@ export async function updateItineraryDestination(itinerary_id: string, destinati
   );
   return await response.json();
 }
+
+export const filterItineraryMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-itinerary'],
+    mutationFn: ({ data }: {  data: any }) => filterItinerary(data),
+
+    
+  });
+
+export async function filterItinerary(data : any) {
+  const response = await fetch('http://localhost/api/v0/itinerary/filter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  return await response.json();
+}
+

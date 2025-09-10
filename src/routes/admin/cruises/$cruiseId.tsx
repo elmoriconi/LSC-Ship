@@ -15,10 +15,8 @@ export type DetailCruise = {
     name_ship: string
     gradoconf: number
   }
-  itinerary : {
-    id: string
-    name_itinerary: string
-  }
+  itinerary_id : string
+  itinerary_name: string
   destination_associations: {
     id: string
     departure: string
@@ -60,6 +58,7 @@ function RouteComponent() {
   if (isLoading) return <div>Caricamento...</div>;
   if (error) return <div>Errore nel caricamento: {(error as Error).message}</div>;
 
+  console.log(data);
   return (
     <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
       <Card className="max-w-4xl mx-auto">
@@ -82,8 +81,8 @@ function RouteComponent() {
 
           <p>
             <strong>Itinerario:</strong>{" "}
-            <Link to={`/admin/itineraries/$itineraryId`} params= {{itineraryId : data.itinerary.id}} className="text-blue-600 hover:underline">
-              {data.itinerary.name_itinerary}
+            <Link to={`/admin/itineraries/$itineraryId`} params= {{itineraryId : data.itinerary_id}} className="text-blue-600 hover:underline">
+              {data.itinerary_name}
             </Link>
           </p>
 

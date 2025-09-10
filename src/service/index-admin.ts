@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
 export const reservationSummaryQueryOptions = () => {
   return queryOptions({
@@ -70,5 +70,29 @@ async function fetchCruiseSummary() {
   });
 
   if (!response.ok) throw new Error(`Errore nella richiesta: ${response.statusText}`);
+  return await response.json();
+}
+
+
+
+export const filterReservationSummaryMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-summary-reservation'],
+    mutationFn: ({ data }: {  data: any }) => filterReservationSummary(data),
+
+    
+  });
+
+export async function filterReservationSummary(data : any) {
+  const response = await fetch('http://localhost/api/v0/reservation/summary/filter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
   return await response.json();
 }
