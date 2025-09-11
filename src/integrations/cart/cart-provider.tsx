@@ -1,61 +1,89 @@
 import type { Cabin, CruiseDetails } from "@/routes/_guestLayout/cruises/-components/cruise-details-card"
 import React, { useEffect } from "react"
 
-export interface CartContext {
-    guests: [number, number]
-    selectGuests: (adults: number, children: number) => void
-    selectedCabins: Cabin[]
-    setCruiseAndCabins: (cruise: CruiseDetails, cabin: Cabin) => void
-    cruise: CruiseDetails | undefined
+export type CartItem = {
+    cruise: CruiseDetails
+    cabins: Cabin[]
 }
 
-const CartContext = React.createContext<CartContext | null>(null)
+export type CartContextType = {
+    cartItems: CartItem[]
+    addToCart: (cruise: CruiseDetails, cabin: Cabin) => void       
+    removeFromCart: (cruise: CruiseDetails, cabin: Cabin) => void
+    guests: [number, number]
+    selectGuests: (adults: number, children: number) => void
+    clearCart: () => void
+}
 
-export function CartProvider({children, cruiseKey, cabinsKey }: {children: React.ReactNode, cruiseKey: string, cabinsKey: string}) {
+const CartContext = React.createContext<CartContextType | null>(null)
 
-    const [selectedCabins, setCabins] = React.useState<Cabin[]>([]);
+export function CartProvider({children, itemKey }: {children: React.ReactNode, itemKey: string}) {
+    const [cartItems, setCartItems] = React.useState<CartItem[]>(() => {
+         const stored = localStorage.getItem(`cart_${itemKey}`)
+    return stored ? JSON.parse(stored) : []
+    })
     const [guests, setGuests] = React.useState<[number, number]>([0, 0]);
-    const [cruise, setCruise] = React.useState<CruiseDetails>()
 
     useEffect(() => {
-        const storedCruise = localStorage.getItem(`cart_${cruiseKey}`);
-        const storedSelectedCabins = localStorage.getItem(`cart_${cabinsKey}`);
-        if (storedCruise !== "undefined" && storedSelectedCabins) {
-            setCruise(JSON.parse(storedCruise!));
-            setCabins(JSON.parse(storedSelectedCabins));
-        }
-    }, [cruiseKey, cabinsKey]);
+        localStorage.setItem(`cart_${itemKey}`, JSON.stringify(cartItems))
+    }, [cartItems, itemKey])
 
-    useEffect(() => {
-        localStorage.setItem(`cart_${cruiseKey}`, JSON.stringify(cruise));
-        localStorage.setItem(`cart_${cabinsKey}`, JSON.stringify(selectedCabins));
-    }, [cruise, cruiseKey, selectedCabins, cabinsKey]);
-
-    const setCruiseAndCabins = (cruise: CruiseDetails, cabin: Cabin) => {
-        if (!selectedCabins.includes(cabin) || selectedCabins.length == 0) {
-            const updatedSelectedCabins = [...selectedCabins, cabin]
-            setCabins(updatedSelectedCabins)
-            setCruise(cruise)
-        } else {
-            const updatedSelectedCabins = selectedCabins.filter(cab => cab.id !== cabin.id)
-            if (updatedSelectedCabins.length > 0) {
-                setCruise(cruise)
+    const addToCart = (cruise: CruiseDetails, cabin: Cabin) => {
+        setCartItems((prevCartItems) => {
+            const existingItem = prevCartItems.find(
+                (item) =>
+                    item.cruise.id === cruise.id
+            )
+            if (existingItem) {
+                const alreadyAdded = existingItem.cabins.some((cab) => cab.id == cabin.id)
+                if (alreadyAdded) {
+                    return prevCartItems
+                }
+                return prevCartItems.map((item) =>
+                    item.cruise.id === cruise.id
+                        ? { ...item, cabins: [...item.cabins, cabin] }
+                        : item,
+                    )
             } else {
-                setCruise(undefined)
+                return [...prevCartItems, { cruise, cabins: [cabin] }]
             }
-            setCabins(updatedSelectedCabins)
-        }
+        })
     }
-    
-    const selectGuests = (adults: number, children:number) => {
-        setGuests([adults, children])
-    };
+
+    const removeFromCart = (cruise: CruiseDetails, cabin: Cabin) => {
+        setCartItems((prevCartItems) => {
+            const existingItem = prevCartItems.find(
+                (item) =>
+                    item.cruise.id === cruise.id
+            )
+            if (!existingItem) {
+                return prevCartItems
+            }
+            const updatedCabins = existingItem.cabins.filter((cab) => cab.id !== cabin.id)
+            if (updatedCabins.length > 0) { 
+                return prevCartItems.map((item) => 
+                item.cruise.id === cruise.id ? {...item, cabins: updatedCabins}
+                : item)
+            } else {
+                return prevCartItems.filter((item) => item.cruise.id !== cruise.id)
+            }
+        })
+    }
+
+    const selectGuests = (adults: number, children: number) => {
+            setGuests([adults, children])
+        };
+
+    const clearCart = () => {
+        setCartItems([])
+    }
 
     return (
-        <CartContext.Provider value={{guests, selectGuests, selectedCabins, setCruiseAndCabins, cruise}} >
+        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, guests, selectGuests, clearCart}} >
             {children}
         </CartContext.Provider>
     )
+
 }
 
 export function useCart() {

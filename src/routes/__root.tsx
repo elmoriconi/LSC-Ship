@@ -5,12 +5,12 @@ import TanStackQueryLayout from '../integrations/tanstack-query/layout.tsx'
 
 import type { QueryClient } from '@tanstack/react-query'
 import type { AuthContext } from '@/integrations/auth/auth-provider.tsx'
-import type { CartContext } from '@/integrations/cart/cart-provider.tsx'
+import type { CartContextType } from '@/integrations/cart/cart-provider.tsx'
 
 interface MyRouterContext {
   queryClient: QueryClient
   auth: AuthContext
-  cart: CartContext
+  cart: CartContextType
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({

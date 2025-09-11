@@ -5,7 +5,12 @@ import { Button } from "./ui/button";
 import { useCart } from "@/integrations/cart/cart-provider";
 
 export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, cabin: Cabin}) {
-    const {selectedCabins, setCruiseAndCabins} = useCart()
+    const {cartItems, addToCart, removeFromCart} = useCart()
+    const isSelected = cartItems.some(
+        (item) =>
+            item.cruise.id === cruise!.id &&
+            item.cabins.some((c) => c.id === cabin.id)
+    )
     const formattedPrice = new Intl.NumberFormat("it-IT", {
     style: "currency",
     currency: "EUR",
@@ -23,7 +28,7 @@ export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, c
         }
     }
     return (
-        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-3xs">
+        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-50">
             <div>
                 <CardHeader >
                     <div className="inline-flex gap-3">
@@ -38,8 +43,14 @@ export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, c
                 <CardFooter>
                     <CardAction className="mt-5 text-md font-bold text-[#344767]">
                         <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold" 
-                        onClick={() => setCruiseAndCabins(cruise!,cabin)}>
-                            {!!selectedCabins.includes(cabin) ? "Deselect" : "Select"}
+                            onClick={() => {
+                                    if (!isSelected) {
+                                        addToCart(cruise!, cabin)
+                                    } else {
+                                        removeFromCart(cruise!, cabin)
+                                    }
+                            }}>
+                                {!isSelected ? "Select" : "Deselect"}
                         </Button>
                     </CardAction>
                 </CardFooter>

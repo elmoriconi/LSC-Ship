@@ -78,13 +78,6 @@ async function fetchAvailableCabins(cruiseId: string) {
     return await response.json()
 }
 
-// export const filteredCabinsQuery = (cruiseId: string, params: searchCabinsSchemaType) => {
-//     return queryOptions({
-//         queryKey: ["filteredCabins", cruiseId],
-//         queryFn: () => fetchFilteredCabins(cruiseId, params),
-//     });
-// }
-
 export async function fetchFilteredCabins(cruiseId: string, params: searchCabinsSchemaType) {
     const response = await fetch(`http://localhost/api/v0/cruise/filtered_cabins/${cruiseId}`, {
         method: "POST",

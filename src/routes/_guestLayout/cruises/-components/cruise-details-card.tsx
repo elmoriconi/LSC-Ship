@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardFooter, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
 import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { DestinationsCollapsible } from "./destinations-collapsible"
@@ -14,7 +14,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
 import { Eraser } from "lucide-react"
-import { CartDrawer } from "./cart-drawer"
 
 export type CruiseDetails = {
     id: string,
@@ -176,9 +175,6 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                 </TableRow>
                             </TableBody>
                         </Table>
-                        <CardFooter className="flex justify-end mt-3 -mr-5">
-                            <CartDrawer />
-                        </CardFooter> 
                     </div>
                 </div>
             </CardContent>

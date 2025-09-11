@@ -55,7 +55,7 @@ if (rootElement && !rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <AuthProvider>
-        <CartProvider cruiseKey='cruiseKey' cabinsKey='cabinsKey'>
+        <CartProvider itemKey={"itemKey"}>
           <ShipApp />
           <Toaster/>
         </CartProvider>
