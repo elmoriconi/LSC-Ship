@@ -182,7 +182,7 @@ export function Switch({ label }: { label: string }) {
   )
 }
 
-export function PlusMinus({ label }: { label: string }) {
+export function PlusMinus({ label, max }: { label: string, max?: number }) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
   return (
@@ -209,10 +209,15 @@ export function PlusMinus({ label }: { label: string }) {
               size="icon"
               className="h-8 w-8 shrink-0 rounded-full"
               onClick={() => field.handleChange((value) => value + 1)}
+              disabled={field.state.value === max}
             ><Plus /></Button>
         </div>
       </div>
-       <div className="px-4 align-top">{!!errors.length && <ErrorMessages errors={errors} />}</div>
+      {!!errors.length &&
+        <div className="px-4 align-top">
+          <ErrorMessages errors={errors} />
+        </div>
+      }
     </>
   )
 }

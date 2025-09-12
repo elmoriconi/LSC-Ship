@@ -29,7 +29,7 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
             <Tooltip>
                 <TooltipTrigger asChild>
                     <DialogTrigger asChild>
-                        <Button variant={"ghost"} onClick={() => console.log(guests)} ><SlidersHorizontalIcon /></Button>
+                        <Button variant={"ghost"} onClick={() => console.log(guests)}><SlidersHorizontalIcon /></Button>
                     </DialogTrigger>
                 </TooltipTrigger>
                 <TooltipContent>
