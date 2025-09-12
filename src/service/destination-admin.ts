@@ -118,3 +118,25 @@ async function fetchListPlace(destination_id: string) {
     
 
 }
+export const filterDestinationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-destination'],
+    mutationFn: ({ data }: {  data: any }) => filterDestination(data),
+
+    
+  });
+
+export async function filterDestination(data : any) {
+  const response = await fetch('http://localhost/api/v0/destination/filter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  return await response.json();
+}
+

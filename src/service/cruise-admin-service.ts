@@ -105,3 +105,25 @@ export async function deleteCruise(cruise_id : any) {
 }
 
 
+
+export const filterCruiseMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-cruise'],
+    mutationFn: ({ data }: {  data: any }) => filterCruise(data),
+
+    
+  });
+
+export async function filterCruise(data : any) {
+  const response = await fetch('http://localhost/api/v0/cruise/filter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  return await response.json();
+}

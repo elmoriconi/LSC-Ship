@@ -103,3 +103,26 @@ export async function createUser(data : any) {
 }
 
 
+
+
+export const filterUserMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-user'],
+    mutationFn: ({ data }: {  data: any }) => filterUser(data),
+
+    
+  });
+
+export async function filterUser(data : any) {
+  const response = await fetch('http://localhost/api/v0/users/filter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  return await response.json();
+}

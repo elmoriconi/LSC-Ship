@@ -105,3 +105,25 @@ export async function deleteShip(ship_id : any) {
 }
 
 
+
+export const filterShipMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-ship'],
+    mutationFn: ({ data }: {  data: any }) => filterShip(data),
+
+    
+  });
+
+export async function filterShip(data : any) {
+  const response = await fetch('http://localhost/api/v0/ship/filter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  return await response.json();
+}
