@@ -21,7 +21,7 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
     return (
         <div className="m-5">
                 <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-            <CardHeader>
+            <CardHeader className="flex flex-col items-center">
                 {!!cartCardItem.cabins.length &&
                     <div className="mt-2">
                         <div className="flex items-center justify-between max-w-fit">
@@ -37,7 +37,7 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
                 }
             </CardHeader>
             <CardContent>
-                <CollapsibleContent className="flex flex-col">
+                <CollapsibleContent className="flex flex-col items-center">
                     <div>
                         {!!cartCardItem.cabins.length
                         && cartCardItem.cabins.map((cab: Cabin) => {return <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} />})

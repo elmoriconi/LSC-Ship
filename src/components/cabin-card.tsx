@@ -29,7 +29,7 @@ export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, c
     }
     return (
         <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-50">
-            <div>
+            <div className="">
                 <CardHeader >
                     <div className="inline-flex gap-3">
                         <CardTitle className="font-bold text-[#344767] text-xl">{cabin.type_cabin} </CardTitle>

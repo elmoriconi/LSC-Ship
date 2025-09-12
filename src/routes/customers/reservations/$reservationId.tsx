@@ -6,6 +6,8 @@ import { ReservationDetailsCard } from './-components/reservation-details-card'
 import { GenericBreadcrumb } from '@/components/generic-breadcrumbs'
 import { useAuth } from '@/integrations/auth/auth-provider'
 import { toast } from 'sonner'
+import { CartDrawer } from '@/routes/_guestLayout/cruises/-components/cart-drawer'
+import { useCart } from '@/integrations/cart/cart-provider'
 
 export const Route = createFileRoute('/customers/reservations/$reservationId')({
   loader: ({params}) => queryClient.ensureQueryData(reservationDetailsQuery(params.reservationId)),
@@ -17,10 +19,12 @@ function RouteComponent() {
   const { data: reservation } = useSuspenseQuery(reservationDetailsQuery(reservationId))
   const { logout } = useAuth()
   const navigate = useNavigate()
-
+  const {clearCart} = useCart()
   const handleLogout = async () => {
     const response = await logout()
     if (response) {
+      localStorage.removeItem('cart_itemKey')
+      clearCart()
       navigate({ to: "/" })
     } else {
       toast.error("Error while logging out")
@@ -34,15 +38,17 @@ function RouteComponent() {
             <GenericBreadcrumb items={[
                       { label: "Homepage", href: "/" },
                       { label: "Customers", href: "/customers" },
-                    ]}
-                  />
+                    ]}/>
             <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Reservation Details</h6>
           </div>
-          <button
-            className="rounded-xl bg-gradient-to-tl from-red-700 to-red-500 py-2 px-4 font-bold text-slate-900"
-            onClick={handleLogout}>
-            Logout
-          </button>
+          <div className="flex items-center gap-2">
+            <CartDrawer />
+            <button
+              className="rounded-xl bg-gradient-to-tl from-red-700 to-red-500 py-2 px-4 font-bold text-slate-900"
+              onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
         </nav>
         <div className='container-fluid py-4 w-full'>
           <div className='flex flex-wrap -mt-0'>

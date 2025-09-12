@@ -7,6 +7,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { CruiseDetailsCard } from './-components/cruise-details-card'
 import { CartDrawer } from './-components/cart-drawer'
+import { useCart } from '@/integrations/cart/cart-provider'
 
 export const Route = createFileRoute('/_guestLayout/cruises/$cruiseId')({
   loader: async ({params}) => {
@@ -22,9 +23,12 @@ function RouteComponent() {
   const { cruiseId } = Route.useParams()
   const { data: cruise } = useSuspenseQuery(cruiseDetailsQuery(cruiseId))
   const { user, logout } = useAuth()
+  const {clearCart} = useCart()
   const handleLogout = async () => {
     const response = await logout()
     if (response) {
+      localStorage.removeItem('cart_itemKey')
+      clearCart()
       console.log("Successfully logged out")
     } else {
       toast.error("Error while logging out")
