@@ -19,16 +19,18 @@ variables:
 
 ship-sonar:
   stage: sonar
-  image: node:18
   script:
-    - npm install -g @sonar/scan
-    - echo $SONAR_TOKEN
-    - |
-      npx @sonar/scan \
-        -Dsonar.projectKey=ship-frontend \
-        -Dsonar.projectName="Ship Frontend" \
-        -Dsonar.host.url=$SONAR_HOST_URL \
-        -Dsonar.token=$SONAR_TOKEN
+    - docker run --rm -v $PWD:/app -w /app node:18 bash -c "npm install -g @sonar/scan && npx @sonar/scan -Dsonar.projectKey=ship-frontend -Dsonar.projectName='Ship Frontend' -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.token=$SONAR_TOKEN"
+  # image: node:18
+  # script:
+  #   - npm install -g @sonar/scan
+  #   - echo $SONAR_TOKEN
+  #   - |
+  #     npx @sonar/scan \
+  #       -Dsonar.projectKey=ship-frontend \
+  #       -Dsonar.projectName="Ship Frontend" \
+  #       -Dsonar.host.url=$SONAR_HOST_URL \
+  #       -Dsonar.token=$SONAR_TOKEN
 
 # ip addr show docker0
 #gitlab-ci-local
