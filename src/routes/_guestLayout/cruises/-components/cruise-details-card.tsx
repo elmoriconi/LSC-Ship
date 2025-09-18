@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardFooter, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
 import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { DestinationsCollapsible } from "./destinations-collapsible"
@@ -14,7 +14,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
 import { Eraser } from "lucide-react"
-import { CartDrawer } from "./cart-drawer"
 
 export type CruiseDetails = {
     id: string,
@@ -151,7 +150,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                             </ul>
                         </CardDescription>
                         <div className="sm:flex justify-end mr-1 items-center mb-4 gap-6">
-                            <FiltersDialog cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
+                            <FiltersDialog cruise_type={cruise.type_cruise} cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <Button variant={"ghost"} onClick={() => handleReset()}><Eraser /></Button> 
@@ -168,40 +167,17 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                         <div className="inline-flex gap-3">
                                             {
                                             !!filteredCabins.length 
-                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cabin={item} />})
-                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cabin={item} />})
+                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
+                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
                                             }
                                         </div>
                                     </TableCell>
                                 </TableRow>
                             </TableBody>
                         </Table>
-                        <CardFooter className="flex justify-end mt-3 -mr-5">
-                            <CartDrawer cruise={cruise} cabins={cabins}/>
-                            {/* CONTEXT cabine scelte (scelte in CabinCard component) e i guests (si trovano in searchCabinsForm) */}
-                        </CardFooter> 
                     </div>
                 </div>
             </CardContent>
         </Card>
     )
 }
-
-/* 
-quando apro il carrello:
-
-devo vedere ->
-
-    OSPITI TOTALI: adults + kids selezionati
-    CABINE: [ {id, tipo, ospiti, prezzo}, {}, etc ] 
-    PREZZO TOTALE: somma delle cab in lista
-        
-
-nel frontend form da inviare per la chiamata di reservation:
-
-    cart: {
-        ospiti 
-        cruiseId
-        cabins: Cabin[]
-    }
-*/

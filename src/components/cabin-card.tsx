@@ -1,9 +1,16 @@
-import type { Cabin } from "@/routes/_guestLayout/cruises/-components/cruise-details-card";
+import type { Cabin, CruiseDetails } from "@/routes/_guestLayout/cruises/-components/cruise-details-card";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { UserRound, UsersRound } from "lucide-react";
 import { Button } from "./ui/button";
+import { useCart } from "@/integrations/cart/cart-provider";
 
-export function CabinCard({cabin}: {cabin: Cabin}) {
+export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, cabin: Cabin}) {
+    const {cartItems, addToCart, removeFromCart} = useCart()
+    const isSelected = cartItems.some(
+        (item) =>
+            item.cruise.id === cruise!.id &&
+            item.cabins.some((c) => c.id === cabin.id)
+    )
     const formattedPrice = new Intl.NumberFormat("it-IT", {
     style: "currency",
     currency: "EUR",
@@ -21,8 +28,8 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
         }
     }
     return (
-        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-3xs">
-            <div>
+        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-50">
+            <div className="">
                 <CardHeader >
                     <div className="inline-flex gap-3">
                         <CardTitle className="font-bold text-[#344767] text-xl">{cabin.type_cabin} </CardTitle>
@@ -35,12 +42,19 @@ export function CabinCard({cabin}: {cabin: Cabin}) {
                 </CardContent>
                 <CardFooter>
                     <CardAction className="mt-5 text-md font-bold text-[#344767]">
-                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold">Select</Button>
+                        <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold" 
+                            onClick={() => {
+                                    if (!isSelected) {
+                                        addToCart(cruise!, cabin)
+                                    } else {
+                                        removeFromCart(cruise!, cabin)
+                                    }
+                            }}>
+                                {!isSelected ? "Select" : "Deselect"}
+                        </Button>
                     </CardAction>
                 </CardFooter>
             </div>
         </Card>
     )
 }
-
-// button select: add to cart

@@ -8,6 +8,8 @@ import { toast } from 'sonner'
 import { HomepageSearchbar } from './homepage/homepage-searchbar'
 import { useState } from 'react'
 import { type searchCruiseSchemaType } from './homepage/-components/search-form'
+import { CartDrawer } from './cruises/-components/cart-drawer'
+import { useCart } from '@/integrations/cart/cart-provider'
 
 export type Cruise = {
   id: string
@@ -17,6 +19,7 @@ export type Cruise = {
   type_cruise: string
   img_url: string
   is_enabled: boolean
+  itinerary_id: string
   name_itinerary: string
   ship: {
     name_ship: string
@@ -29,10 +32,12 @@ export type Cruise = {
 function PageLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
-
+  const {clearCart} = useCart()
   const handleLogout = async () => {
     const response = await logout()
     if (response) {
+      localStorage.removeItem('cart_itemKey')
+      clearCart()
       navigate({
         to: "/"
       })
@@ -46,8 +51,11 @@ function PageLayout() {
         <div>
           <GenericBreadcrumb items={[{ label: "Home", isCurrent: true }]} />
           <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Active Cruises</h6>
-        </div>          
-        { !!user ? <button className='rounded-xl bg-gradient-to-tl from-red-600 to-red-400 py-2 px-4 -mr-1 font-bold' onClick={handleLogout} type='button'>Logout</button> : <Link to="/login" className='rounded-xl bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -mr-1 font-bold text-slate-900'>Login</Link> }           
+        </div>
+        <div className="flex items-center gap-2">
+          <CartDrawer />
+          { !!user ? <button className='rounded-xl bg-gradient-to-tl from-red-600 to-red-400 py-2 px-4 -mr-1 font-bold' onClick={handleLogout} type='button'>Logout</button> : <Link to="/login" className='rounded-xl bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -mr-1 font-bold text-slate-900'>Login</Link> }           
+        </div>
       </nav>
       <main className="flex-1 p-6 overflow-auto">
         <Homepage />

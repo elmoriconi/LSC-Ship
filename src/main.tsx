@@ -12,13 +12,15 @@ import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
 import { AuthProvider, useAuth } from './integrations/auth/auth-provider.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
+import { CartProvider, useCart } from './integrations/cart/cart-provider.tsx';
 
 // Create a new router instance
 const router = createRouter({
   routeTree,
   context: {
     ...TanStackQueryProvider.getContext(),
-    auth: undefined!
+    auth: undefined!,
+    cart: undefined!
   },
   defaultPreload: 'intent',
   scrollRestoration: true,
@@ -46,10 +48,10 @@ declare module '@tanstack/react-router' {
 
 function ShipApp() {
   const auth = useAuth()
-
+  const cart = useCart()
   return (
       <TanStackQueryProvider.Provider>
-        <RouterProvider router={router} context={{auth}} />
+        <RouterProvider router={router} context={{auth, cart}} />
       </TanStackQueryProvider.Provider>
   )
 }
@@ -61,8 +63,10 @@ if (rootElement && !rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <AuthProvider>
-        <ShipApp />
-        <Toaster/>
+        <CartProvider itemKey={"itemKey"}>
+          <ShipApp />
+          <Toaster/>
+        </CartProvider>
       </AuthProvider>
     </StrictMode>,
   )

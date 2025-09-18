@@ -11,14 +11,18 @@ import { columns, type Reservations } from './-components/columns'
 import { reservationQueryOptions } from '@/service/reservation-service'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { ReservationCard } from '@/components/reservation-card'
+import { useCart } from '@/integrations/cart/cart-provider'
+import { CartDrawer } from '../_guestLayout/cruises/-components/cart-drawer'
 
 function CustomerHeader() {
   const { logout } = useAuth()
   const navigate = useNavigate()
-
+  const {clearCart} = useCart()
   const { mutate } = useMutation({
     mutationFn: logout,
     onSuccess: () => {
+      localStorage.removeItem('cart_itemKey')
+      clearCart()
       navigate({ to: "/" })
     },
     onError: () => {
@@ -42,10 +46,14 @@ function CustomerHeader() {
           />
           <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Reservations List</h6>
         </div>
-        <button
-          className="rounded-xl bg-gradient-to-tl from-red-600 to-red-400 py-2 px-4 font-bold text-slate-900"
-          onClick={handleLogout}
-        >Logout</button>
+        <div className="flex items-center gap-2">
+          <CartDrawer />
+          <button
+            className="rounded-xl bg-gradient-to-tl from-red-600 to-red-400 py-2 px-4 font-bold text-slate-900"
+            onClick={handleLogout}>
+              Logout
+          </button>
+        </div>
       </nav>
       <main className="flex-1 p-6 overflow-auto">
         <RouteComponent />

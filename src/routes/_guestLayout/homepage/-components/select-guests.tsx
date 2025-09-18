@@ -26,9 +26,14 @@ export const SelectGuests = withForm({
                     <form.AppField name="adults">
                         {(field) => <field.PlusMinus label="Adult" />}
                     </form.AppField>
-                    <form.AppField name="kids">
-                        {(field) => <field.PlusMinus label="Children" />}
-                    </form.AppField>
+                    {(!!form.state.values.cruise_type 
+                        && (form.state.values.cruise_type.includes("Per famiglia") 
+                        || form.state.values.cruise_type.includes("Per famiglia e bambini")) 
+                    || !form.state.values.cruise_type) &&
+                        <form.AppField name="kids">
+                            {(field) => <field.PlusMinus label="Children" />}
+                        </form.AppField>
+                    }
                 </PopoverContent>
             </Popover>
         )
