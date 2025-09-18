@@ -20,7 +20,8 @@ variables:
 ship-sonar:
   stage: sonar
   script:
-    - docker run --rm \
+    - |
+      docker run --rm \
         -v $PWD:/app \
         -w /app \
         node:18 \
