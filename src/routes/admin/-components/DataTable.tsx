@@ -1,5 +1,6 @@
 import {
   type ColumnDef,
+  type OnChangeFn,
   type SortingState,
   type VisibilityState,
   flexRender,
@@ -66,7 +67,17 @@ export function DataTable<TData, TValue>({
   }
 
   const actualSorting = sorting ?? internalSorting
-  const actualOnSortingChange = onSortingChange ?? setInternalSorting
+  const actualOnSortingChange: OnChangeFn<SortingState> = (updater) => {
+  if (onSortingChange) {
+    if (typeof updater === "function") {
+      onSortingChange(updater(actualSorting))
+    } else {
+      onSortingChange(updater)
+    }
+  } else {
+    setInternalSorting(updater)
+  }
+}
 
   const table = useReactTable({
     data,

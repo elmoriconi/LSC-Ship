@@ -1,21 +1,25 @@
-# spec:
-#   inputs:
-#     SONAR_TOKEN:
-#       description: "Token per SonarQube"
-#       default: "squ_b55f8eebc7c0a003bd86d234cb8aa32b9c9f56d1"
-#     SONAR_HOST_URL:
-#       description: "URL del server SonarQube"
-#       default: "http://172.17.0.1:9000"
-    
 
 stages:
+  - build
   - sonar
-  # - build
   # - test
 
 variables:
   SONAR_TOKEN: "squ_b55f8eebc7c0a003bd86d234cb8aa32b9c9f56d1"
   SONAR_HOST_URL: "http://172.17.0.1:9000"
+
+build-job:
+  stage: build
+  script:
+    - |
+      docker run --rm \
+        -v $PWD:/app \
+        -w /app \
+        node:18 \
+         bash -c "
+          npm install && \
+          npm run build"
+    # npm install && npm run build || true --> serve per ignorare gli errori ts e fa eseguire la pipeline con successo e mada tutto a sonarqube
 
 ship-sonar:
   stage: sonar
@@ -34,16 +38,6 @@ ship-sonar:
     - echo $SONAR_TOKEN
     - echo $SONAR_HOST_URL
 
-    # image: node:18
-  # script:
-  #   - npm install -g @sonar/scan
-
-  #   - |
-  #     npx @sonar/scan \
-  #       -Dsonar.projectKey=ship-frontend \
-  #       -Dsonar.projectName="Ship Frontend" \
-  #       -Dsonar.host.url=$SONAR_HOST_URL \
-  #       -Dsonar.token=$SONAR_TOKEN
 
 # ip addr show docker0
 #gitlab-ci-local

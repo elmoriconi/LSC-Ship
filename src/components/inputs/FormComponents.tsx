@@ -219,7 +219,6 @@ export function PlusMinus({ label }: { label: string }) {
 
 export function SearchAndSelect( {label, options, onOptionSelected }: { label: string, options: Array<{ label: string; value: string }>, onOptionSelected?: () => void }) {
   const field = useFieldContext<string>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
   
   return (
     <Command>
@@ -252,8 +251,6 @@ export function SearchAndSelect( {label, options, onOptionSelected }: { label: s
 }
 
 export function SingleDateSelection() {
-  const field = useFieldContext<Date>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
 
   const [date, setDate] = React.useState<Date | undefined>()
 
@@ -271,7 +268,6 @@ export function SingleDateSelection() {
 
 export function DateRangeSelection() {
   const field = useFieldContext<DateRange | undefined>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
   const now = new Date()
   now.setHours(0, 0, 0, 0)
   return (
@@ -290,7 +286,6 @@ export function DateRangeSelection() {
 
 export function MultipleOptsSelection({options}: {options: ({value: string | number, disabled: boolean})[]}) {
   const field = useFieldContext<(string | number)[]>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
   const value = field.state.value ?? []
   console.log("MULTIPLE OPTS SELECTION VALUE: ", value)
   return (
@@ -319,7 +314,6 @@ export function MultipleOptsSelection({options}: {options: ({value: string | num
 
 export function PriceRangeSlider({label, min, max}: {label: string, min: number, max: number}) {
   const field = useFieldContext<number[]>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
   return (
     <div className='p-4 gap-6'>
       <div className="text-md">
