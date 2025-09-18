@@ -1,22 +1,33 @@
+spec:
+  inputs:
+    SONAR_TOKEN:
+      description: "Token per SonarQube"
+      default: "squ_b55f8eebc7c0a003bd86d234cb8aa32b9c9f56d1"
+    SONAR_HOST_URL:
+      description: "URL del server SonarQube"
+      default: "http://172.17.0.1:9000"
+    
+
 stages:
   - sonar
   # - build
   # - test 
-
 
 ship-sonar:
   stage: sonar
   image: node:18
   script:
     - npm install -g @sonar/scan
+    - echo 
     - |
       npx @sonar/scan \
         -Dsonar.projectKey=ship-frontend \
         -Dsonar.projectName="Ship Frontend" \
-        -Dsonar.host.url=http://172.17.0.1:9000 \
-        -Dsonar.token=$TOKEN
-
+        -Dsonar.host.url=$[[ inputs.SONAR_HOST_URL ]] \
+        -Dsonar.token=$[[ inputs.SONAR_TOKEN ]]
 
 # ip addr show docker0
 #gitlab-ci-local
 #gitlab-ci-local --shell-isolation  --> per usarlo senza docker
+
+# "squ_b55f8eebc7c0a003bd86d234cb8aa32b9c9f56d1"
