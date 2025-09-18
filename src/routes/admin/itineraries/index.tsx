@@ -9,6 +9,10 @@ import { useEffect, useState } from 'react';
 export const Route = createFileRoute('/admin/itineraries/')({
   loader: () => itinerariesQueryOptions(),
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Itineraries dashboard",
+    } },
   pendingComponent: () => <div>Loading...</div>,
 });
 

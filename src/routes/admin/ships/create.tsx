@@ -21,6 +21,10 @@ import { toast } from 'sonner'
 
 export const Route = createFileRoute('/admin/ships/create')({
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Ship create"
+    } }
 })
 
 type newShip = {
@@ -45,44 +49,55 @@ function RouteComponent() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     mutation.mutate({ data: formData }, {
-          onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['ships'] })
-            toast.success("Nave aggiornata con successo!")
-            setTimeout(() => { navigate({ to: "/admin/ships" })}, 2000)
-           
-          },
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['ships'] })
+        toast.success("Nave creata con successo!")
+        setTimeout(() => { navigate({ to: "/admin/ships" })}, 2000)
+      },
+      onError: () => toast.error("Si è verificato un errore durante la creazione della nave"),
     })
   }
 
+  const inputClass = "p-3 rounded-xl border border-gray-300 shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-blue-400"
+  const wrapperClass = "flex flex-col space-y-2 relative"
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-      <Card className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600">Crea Nave</CardTitle>
-          <CardDescription className="text-center">
+    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full">
+      <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
+
+        <CardHeader className="mb-6">
+          <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
+            Crea Nave
+          </CardTitle>
+          <CardDescription className='text-center text-gray-500'>
             Compila tutti i campi per creare una nuova nave
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-7">
-          <div>
-            <Label htmlFor="name_ship" className="p-2">Nome nave</Label>
-            <Input id="name_ship" type="text" name="name_ship" value={formData.name_ship}onChange={handleChange}required/>
-        </div>
+        <CardContent className="space-y-6">
+          <div className={wrapperClass}>
+            <Label htmlFor="name_ship" className="text-gray-700 font-medium mb-2">Nome Nave</Label>
+            <Input
+              id="name_ship"
+              type="text"
+              name="name_ship"
+              value={formData.name_ship}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
 
-          <div>
-            <Label htmlFor="gradoconf" className="p-2">Confort</Label>
+          <div className={wrapperClass}>
+            <Label htmlFor="gradoconf" className="text-gray-700 font-medium mb-2">Confort</Label>
             <Select
               value={formData.gradoconf ?? ''}
-              onValueChange={value => setFormData(prev => ({
-                ...prev,
-                gradoconf: value as newShip["gradoconf"]
-              }))} >
-              <SelectTrigger>
-                <SelectValue placeholder="---" />
+              onValueChange={value => setFormData(prev => ({ ...prev, gradoconf: value as newShip["gradoconf"] }))}
+            >
+              <SelectTrigger className={`${inputClass} w-full`}>
+                <SelectValue placeholder="Seleziona grado comfort" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="rounded-xl shadow-md">
                 <SelectItem value="1">1</SelectItem>
                 <SelectItem value="2">2</SelectItem>
                 <SelectItem value="3">3</SelectItem>
@@ -93,20 +108,22 @@ function RouteComponent() {
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col space-y-2">
+        <CardFooter className="flex flex-col space-y-3 mt-4">
           <Button
             type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
             Crea Nave
           </Button>
+
           {mutation.isError && (
-            <p className="text-red-600">Errore: {mutation.error?.message}</p>
+            <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
           )}
           {mutation.isSuccess && (
-            <p className="text-blue-600">Nave creata con successo!</p>
+            <p className="text-green-600 text-center font-medium">Nave creata con successo!</p>
           )}
         </CardFooter>
+
       </Card>
     </form>
   )

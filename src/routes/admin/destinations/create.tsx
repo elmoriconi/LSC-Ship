@@ -13,13 +13,16 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-
 import { createDestinationMutationOptions } from '@/service/destination-admin'
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { toast } from 'sonner'
 
 export const Route = createFileRoute('/admin/destinations/create')({
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Destination create"
+    } }
 })
 
 type newDestination = {
@@ -45,45 +48,69 @@ function RouteComponent() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     mutation.mutate({ data: formData } , {
-                onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['destinations'] })
-            toast.success("Destinazione aggiornata con successo!")
-            setTimeout(() => { navigate({ to: "/admin/destinations" })}, 2000)
-           
-          },
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['destinations'] })
+        toast.success("Destinazione creata con successo!")
+        setTimeout(() => { navigate({ to: "/admin/destinations" })}, 2000)
+      },
     })
   }
 
+  const inputClass = "p-3 rounded-xl border border-gray-300 transition-all shadow-sm hover:shadow-md focus:outline-none"
+  const wrapperClass = "flex flex-col space-y-3 relative"
+
   return (
-    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-      <Card className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600">Crea Destinazione</CardTitle>
-          <CardDescription className="text-center">
+    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full">
+      <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
+        <CardHeader className="mb-6">
+          <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
+            Crea Destinazione
+          </CardTitle>
+          <CardDescription className='text-center text-gray-500'>
             Compila tutti i campi per creare una nuova destinazione
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-7">
-          <div>
-            <Label htmlFor="name_destination" className="p-2">Nome Destinazione</Label>
-            <Input id="name_destination" type="text" name="name_destination" value={formData.name_destination}onChange={handleChange}required/>
-        </div>
-
-          <div>
-            <Label htmlFor="continent" className="p-2">Continente</Label>
-            <Input id="continent"type="text"name="continent"value={formData.continent}onChange={handleChange}required/>
+        <CardContent className="space-y-6">
+          <div className={wrapperClass}>
+            <Label htmlFor="name_destination" className="text-gray-700 font-medium mb-2">
+              Nome Destinazione
+            </Label>
+            <Input
+              id="name_destination"
+              type="text"
+              name="name_destination"
+              value={formData.name_destination}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
           </div>
 
-          <div>
-            <Label htmlFor="type_destination" className="p-2">Tipo Destinazione</Label>
+          <div className={wrapperClass}>
+            <Label htmlFor="continent" className="text-gray-700 font-medium mb-2">
+              Continente
+            </Label>
+            <Input
+              id="continent"
+              type="text"
+              name="continent"
+              value={formData.continent}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+
+          <div className={wrapperClass}>
+            <Label htmlFor="type_destination" className="text-gray-700 font-medium mb-2">
+              Tipo Destinazione
+            </Label>
             <Select
               value={formData.type_destination ?? ''}
-              onValueChange={value => setFormData(prev => ({
-                ...prev,
-                type_destination: value as newDestination["type_destination"]
-              }))}>
-              <SelectTrigger>
+              onValueChange={value => setFormData(prev => ({ ...prev, type_destination: value as newDestination["type_destination"] }))}
+            >
+              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full">
                 <SelectValue placeholder="Seleziona tipo destinazione" />
               </SelectTrigger>
               <SelectContent>
@@ -94,15 +121,18 @@ function RouteComponent() {
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col space-y-2">
-          <Button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50">
+        <CardFooter className="flex flex-col space-y-3 mt-4">
+          <Button
+            type="submit"
+            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+          >
             Crea Destinazione
           </Button>
           {mutation.isError && (
-            <p className="text-red-600">Errore: {mutation.error?.message}</p>
+            <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
           )}
           {mutation.isSuccess && (
-            <p className="text-blue-600">Destinazione creata con successo!</p>
+            <p className="text-green-600 text-center font-medium">Destinazione creata con successo!</p>
           )}
         </CardFooter>
       </Card>

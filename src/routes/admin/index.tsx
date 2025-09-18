@@ -12,6 +12,11 @@ export const Route = createFileRoute('/admin/')({
   loader: () => reservationSummaryQueryOptions(),
   component: RouteComponent,
   pendingComponent: () => <div>Loading...</div>,
+  staticData: {
+    bread: {
+      title: "Admin Dashboard",
+    }
+  }
 })
 
 function RouteComponent() {

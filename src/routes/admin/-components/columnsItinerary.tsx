@@ -32,6 +32,7 @@ export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
     accessorKey: "created_at",
     header: "Created At",
     cell: ({ row }) => {
+        if (!row.getValue("created_at")) { return "" }
       const date = Date.parse(row.getValue("created_at"))
       return (
         <div>{new Intl.DateTimeFormat("it-IT", { dateStyle: "medium" }).format(date)}</div>
@@ -42,6 +43,7 @@ export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
     accessorKey: "updated_at",
     header: "Updated At",
     cell: ({ row }) => {
+      if (!row.getValue("updated_at")) { return "" }
       const date = Date.parse(row.getValue("updated_at"))
       return (
         <div>{new Intl.DateTimeFormat("it-IT", { dateStyle: "medium" }).format(date)}</div>

@@ -1,13 +1,17 @@
 import { AppSidebar   } from '@/components/sidebar'
 import { SidebarProvider } from '@/components/ui/sidebar'
-import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { items } from './-navigation-links'
+import { AdminNavbar } from '@/components/AdminNavbar'
 
 
 
 export const Route = createFileRoute('/admin')({
   component: RouteComponent,
 
+  staticData: {
+    isLayout: true
+  },
    beforeLoad: async ({ context, location }) => {
         const isAuthenticated = await context.auth.isAuthenticated
         if (!isAuthenticated) {
@@ -36,9 +40,9 @@ function RouteComponent() {
   return <div className='bg-slate-50 '>
       <SidebarProvider>
         <AppSidebar items = {items} />    
-        {/* <SidebarTrigger /> */}
-  
-        <Outlet />
+        <AdminNavbar text= "Admin Area" />  {/*outlet e SidebarTrigger qua dentro */}
+        {/* <Outlet /> */}
+        
       </SidebarProvider>
     </div>
 }

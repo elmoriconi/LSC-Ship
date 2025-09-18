@@ -1,4 +1,3 @@
-
 import {
   Card,
   CardContent,
@@ -7,170 +6,110 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-import { User } from 'lucide-react';
-import { Lock } from 'lucide-react';
-import { ShoppingCart } from 'lucide-react';
-import { Users } from 'lucide-react';
-
-
-
-
+import { User, Lock, ShoppingCart, Users } from "lucide-react"
 
 type CountUsers = {
-    count: number
-    count_active : number
-    count_inactive : number
-    admin_total: number
-    admin_active: number
-    admin_inactive: number
-    marketing_total: number
-    marketing_active: number
-    marketing_inactive: number
-    customer_total: number
-    customer_active: number
-    customer_inactive: number
-
+  count: number
+  count_active: number
+  count_inactive: number
+  admin_total: number
+  admin_active: number
+  admin_inactive: number
+  marketing_total: number
+  marketing_active: number
+  marketing_inactive: number
+  customer_total: number
+  customer_active: number
+  customer_inactive: number
 }
+
 type Props = {
   data: CountUsers | undefined
   isLoading: boolean
   error: unknown
 }
 
-
-export function CardUserCount( {data, isLoading, error}: Props ) {
-
+export function CardUserCount({ data, isLoading, error }: Props) {
   if (isLoading) return <div>Caricamento...</div>
   if (error) return <div>Errore nel caricamento dei dati</div>
   if (!data) return <div>Nessun dato disponibile</div>
 
-    
+  const cards = [
+    {
+      title: "NUMERO TOTALE DI UTENTI",
+      icon: <Users size={28} strokeWidth={2} />,
+      total: data.count,
+      active: data.count_active,
+      inactive: data.count_inactive,
+    },
+    {
+      title: "ADMIN",
+      icon: <Lock size={28} strokeWidth={2} />,
+      total: data.admin_total,
+      active: data.admin_active,
+      inactive: data.admin_inactive,
+    },
+    {
+      title: "MARKETING",
+      icon: <ShoppingCart size={28} strokeWidth={2} />,
+      total: data.marketing_total,
+      active: data.marketing_active,
+      inactive: data.marketing_inactive,
+    },
+    {
+      title: "CLIENTI",
+      icon: <User size={28} strokeWidth={2} />,
+      total: data.customer_total,
+      active: data.customer_active,
+      inactive: data.customer_inactive,
+    },
+  ]
+
   return (
-    
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 p-4 mt-17.5">
-        <Card className="w-full bg-gradient-to-r from-blue-600 to-cyan-400 text-white">
-      <CardHeader>
-        <CardTitle>
-          <div className="flex items-center gap-2 text-white">
-            <h1 className="text-lg font-semibold">NUMERO TOTALE DI UTENTI</h1>
-            <Users size={25} strokeWidth={2} />
-          </div>
-        </CardTitle>
-        </CardHeader>
-
-      <CardContent>
-        <div className="grid grid-cols-3 gap-4 text-center">
-
-          <div>
-            <p className="text-2xl uppercase">Totale</p>
-            <h1 className="text-2xl font-bold">{data?.count ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase  ">attivi</p>
-            <h1 className="text-2xl font-bold">{data?.count_active ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase">inattivi</p>
-            <h1 className="text-2xl font-bold">{data?.count_inactive?? 0}</h1>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter className="flex-col gap-2">
-      </CardFooter>
-    </Card>
-
-    <Card className="w-full bg-gradient-to-r from-blue-600 to-cyan-400 text-white">
-      <CardHeader>
-         <CardTitle>
-          <div className="flex items-center gap-2 text-white">
-            <h1 className="text-lg font-semibold">ADMIN</h1>
-            <Lock size={25} strokeWidth={2} />
-          </div>
-        </CardTitle>
-        </CardHeader>
-      
-      <CardContent>
-        <div className="grid grid-cols-3 gap-4 text-center">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 p-6">
+      {cards.map((c, i) => (
+        <Card
+          key={i}
+          className="w-full relative overflow-hidden rounded-2xl shadow-lg backdrop-blur-lg 
+          bg-gradient-to-br from-blue-800/90 to-cyan-400/90 text-white 
+          transition-transform duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl"
+        >
           
-          <div>
-            <p className="text-2xl uppercase">Totale</p>
-            <h1 className="text-2xl font-bold">{data?.admin_total ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase  ">attivi</p>
-            <h1 className="text-2xl font-bold">{data?.admin_active ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase">inattivi</p>
-            <h1 className="text-2xl font-bold">{data?.admin_inactive ?? 0}</h1>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter className="flex-col gap-2">
-      </CardFooter>
-    </Card>
-    
-    <Card className="w-full bg-gradient-to-r from-blue-600 to-cyan-400 text-white">
-      <CardHeader>
-         <CardTitle>
-          <div className="flex items-center gap-2 text-white">
-            <h1 className="text-lg font-semibold">MARKETING</h1>
-            <ShoppingCart size={25} strokeWidth={2} />
-          </div>
-        </CardTitle>
-        </CardHeader>
-           <CardContent>
-        <div className="grid grid-cols-3 gap-4 text-center">
-          
-          <div>
-            <p className="text-2xl uppercase">Totale</p>
-            <h1 className="text-2xl font-bold">{data?.marketing_total ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase  ">attivi</p>
-            <h1 className="text-2xl font-bold">{data?.marketing_active ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase">inattivi</p>
-            <h1 className="text-2xl font-bold">{data?.marketing_inactive ?? 0}</h1>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter className="flex-col gap-2">
-      </CardFooter>
-    </Card>
+          <div className="absolute inset-0 bg-gradient-to-tr from-white/20 via-transparent to-transparent opacity-30 blur-2xl"></div>
 
-     <Card className="w-full bg-gradient-to-r from-blue-600 to-cyan-400 text-white">
-      <CardHeader>
-         <CardTitle>
-          <div className="flex items-center gap-2 text-white">
-            <h1 className="text-lg font-semibold">CLIENTI</h1>
-            <User size={25} strokeWidth={2} />
-          </div>
-        </CardTitle>
-        </CardHeader>
-            <CardContent>
-        <div className="grid grid-cols-3 gap-4 text-center">
-          
-          <div>
-            <p className="text-2xl uppercase">Totale</p>
-            <h1 className="text-2xl font-bold">{data?.customer_total ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase  ">attivi</p>
-            <h1 className="text-2xl font-bold">{data?.customer_active ?? 0}</h1>
-          </div>
-          <div>
-            <p className="text-2xl uppercase">inattivi</p>
-            <h1 className="text-2xl font-bold">{data?.customer_inactive ?? 0}</h1>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter className="flex-col gap-2">
-      </CardFooter>
-    </Card>
+          <CardHeader>
+            <CardTitle>
+              <div className="flex items-center gap-3 text-white drop-shadow-md">
+                <h1 className="text-lg font-bold tracking-wide">{c.title}</h1>
+                {c.icon}
+              </div>
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent>
+            <div className="grid grid-cols-3 gap-6 text-center">
+              <div className="hover:scale-105 transition-transform">
+                <p className="text-sm uppercase opacity-80">Totale</p>
+                <h1 className="text-3xl font-extrabold">{c.total ?? 0}</h1>
+              </div>
+              <div className="hover:scale-105 transition-transform">
+                <p className="text-sm uppercase opacity-80">Attivi</p>
+                <h1 className="text-3xl font-extrabold text-green-400">
+                  {c.active ?? 0}
+                </h1>
+              </div>
+              <div className="hover:scale-105 transition-transform">
+                <p className="text-sm uppercase opacity-80">Inattivi</p>
+                <h1 className="text-3xl font-extrabold text-red-300">
+                  {c.inactive ?? 0}
+                </h1>
+              </div>
+            </div>
+          </CardContent>
+
+          <CardFooter className="flex-col gap-2"></CardFooter>
+        </Card>
+      ))}
     </div>
-    
   )
 }
-

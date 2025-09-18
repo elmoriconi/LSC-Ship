@@ -10,6 +10,10 @@ export const Route = createFileRoute('/admin/ships/')({
   loader: () => shipsQueryOptions(),
   component: RouteComponent,
   pendingComponent: () => <div>Loading...</div>,
+  staticData: {
+    bread: {
+      title: "Ship Dashboard",
+    } }
 });
 
 function RouteComponent() {

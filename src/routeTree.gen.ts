@@ -16,13 +16,6 @@ import { Route as CustomersIndexRouteImport } from './routes/customers/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as GuestLayoutIndexRouteImport } from './routes/_guestLayout/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo.tanstack-query'
-<<<<<<< HEAD
-import { Route as CustomersCruisesRouteRouteImport } from './routes/customers/cruises/route'
-=======
-import { Route as AdminShipsRouteRouteImport } from './routes/admin/ships/route'
-import { Route as AdminItinerariesRouteRouteImport } from './routes/admin/itineraries/route'
-import { Route as AdminDestinationsRouteRouteImport } from './routes/admin/destinations/route'
->>>>>>> 9-homepage
 import { Route as CustomersReservationsIndexRouteImport } from './routes/customers/reservations/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminShipsIndexRouteImport } from './routes/admin/ships/index'
@@ -45,16 +38,13 @@ import { Route as AdminDestinationsCreateRouteImport } from './routes/admin/dest
 import { Route as AdminDestinationsDestinationIdRouteImport } from './routes/admin/destinations/$destinationId'
 import { Route as AdminCruisesCreateRouteImport } from './routes/admin/cruises/create'
 import { Route as AdminCruisesCruiseIdRouteImport } from './routes/admin/cruises/$cruiseId'
-<<<<<<< HEAD
+import { Route as GuestLayoutCruisesCruiseIdRouteImport } from './routes/_guestLayout/cruises/$cruiseId'
 import { Route as AdminUsersUpdateUpdateUserIdRouteImport } from './routes/admin/users/update.$updateUserId'
 import { Route as AdminUsersCustomerCustomerIdRouteImport } from './routes/admin/users/customer/$customerId'
 import { Route as AdminShipsUpdateUpdateShipIdRouteImport } from './routes/admin/ships/update.$updateShipId'
 import { Route as AdminItinerariesUpdateUpdateItineraryIdRouteImport } from './routes/admin/itineraries/update.$updateItineraryId'
 import { Route as AdminDestinationsUpdateUpdateDestinationIdRouteImport } from './routes/admin/destinations/update.$updateDestinationId'
 import { Route as AdminCruisesUpdateUpdateCruiseIdRouteImport } from './routes/admin/cruises/update.$updateCruiseId'
-=======
-import { Route as GuestLayoutCruisesCruiseIdRouteImport } from './routes/_guestLayout/cruises/$cruiseId'
->>>>>>> 9-homepage
 
 const CustomersRouteRoute = CustomersRouteRouteImport.update({
   id: '/customers',
@@ -89,28 +79,6 @@ const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/demo/tanstack-query',
   path: '/demo/tanstack-query',
   getParentRoute: () => rootRouteImport,
-} as any)
-<<<<<<< HEAD
-const CustomersCruisesRouteRoute = CustomersCruisesRouteRouteImport.update({
-  id: '/cruises',
-  path: '/cruises',
-  getParentRoute: () => CustomersRouteRoute,
-=======
-const AdminShipsRouteRoute = AdminShipsRouteRouteImport.update({
-  id: '/ships',
-  path: '/ships',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminItinerariesRouteRoute = AdminItinerariesRouteRouteImport.update({
-  id: '/itineraries',
-  path: '/itineraries',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminDestinationsRouteRoute = AdminDestinationsRouteRouteImport.update({
-  id: '/destinations',
-  path: '/destinations',
-  getParentRoute: () => AdminRouteRoute,
->>>>>>> 9-homepage
 } as any)
 const CustomersReservationsIndexRoute =
   CustomersReservationsIndexRouteImport.update({
@@ -227,7 +195,12 @@ const AdminCruisesCruiseIdRoute = AdminCruisesCruiseIdRouteImport.update({
   path: '/cruises/$cruiseId',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-<<<<<<< HEAD
+const GuestLayoutCruisesCruiseIdRoute =
+  GuestLayoutCruisesCruiseIdRouteImport.update({
+    id: '/cruises/$cruiseId',
+    path: '/cruises/$cruiseId',
+    getParentRoute: () => GuestLayoutRouteRoute,
+  } as any)
 const AdminUsersUpdateUpdateUserIdRoute =
   AdminUsersUpdateUpdateUserIdRouteImport.update({
     id: '/users/update/$updateUserId',
@@ -263,25 +236,11 @@ const AdminCruisesUpdateUpdateCruiseIdRoute =
     id: '/cruises/update/$updateCruiseId',
     path: '/cruises/update/$updateCruiseId',
     getParentRoute: () => AdminRouteRoute,
-=======
-const GuestLayoutCruisesCruiseIdRoute =
-  GuestLayoutCruisesCruiseIdRouteImport.update({
-    id: '/cruises/$cruiseId',
-    path: '/cruises/$cruiseId',
-    getParentRoute: () => GuestLayoutRouteRoute,
->>>>>>> 9-homepage
   } as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
   '/customers': typeof CustomersRouteRouteWithChildren
-<<<<<<< HEAD
-  '/customers/cruises': typeof CustomersCruisesRouteRouteWithChildren
-=======
-  '/admin/destinations': typeof AdminDestinationsRouteRouteWithChildren
-  '/admin/itineraries': typeof AdminItinerariesRouteRouteWithChildren
-  '/admin/ships': typeof AdminShipsRouteRouteWithChildren
->>>>>>> 9-homepage
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/': typeof GuestLayoutIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -356,13 +315,6 @@ export interface FileRoutesById {
   '/_guestLayout': typeof GuestLayoutRouteRouteWithChildren
   '/admin': typeof AdminRouteRouteWithChildren
   '/customers': typeof CustomersRouteRouteWithChildren
-<<<<<<< HEAD
-  '/customers/cruises': typeof CustomersCruisesRouteRouteWithChildren
-=======
-  '/admin/destinations': typeof AdminDestinationsRouteRouteWithChildren
-  '/admin/itineraries': typeof AdminItinerariesRouteRouteWithChildren
-  '/admin/ships': typeof AdminShipsRouteRouteWithChildren
->>>>>>> 9-homepage
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/_guestLayout/': typeof GuestLayoutIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -402,13 +354,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/admin'
     | '/customers'
-<<<<<<< HEAD
-    | '/customers/cruises'
-=======
-    | '/admin/destinations'
-    | '/admin/itineraries'
-    | '/admin/ships'
->>>>>>> 9-homepage
     | '/demo/tanstack-query'
     | '/'
     | '/admin/'
@@ -482,13 +427,6 @@ export interface FileRouteTypes {
     | '/_guestLayout'
     | '/admin'
     | '/customers'
-<<<<<<< HEAD
-    | '/customers/cruises'
-=======
-    | '/admin/destinations'
-    | '/admin/itineraries'
-    | '/admin/ships'
->>>>>>> 9-homepage
     | '/demo/tanstack-query'
     | '/_guestLayout/'
     | '/admin/'
@@ -583,36 +521,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/tanstack-query'
       preLoaderRoute: typeof DemoTanstackQueryRouteImport
       parentRoute: typeof rootRouteImport
-    }
-<<<<<<< HEAD
-    '/customers/cruises': {
-      id: '/customers/cruises'
-      path: '/cruises'
-      fullPath: '/customers/cruises'
-      preLoaderRoute: typeof CustomersCruisesRouteRouteImport
-      parentRoute: typeof CustomersRouteRoute
-=======
-    '/admin/ships': {
-      id: '/admin/ships'
-      path: '/ships'
-      fullPath: '/admin/ships'
-      preLoaderRoute: typeof AdminShipsRouteRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/itineraries': {
-      id: '/admin/itineraries'
-      path: '/itineraries'
-      fullPath: '/admin/itineraries'
-      preLoaderRoute: typeof AdminItinerariesRouteRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/destinations': {
-      id: '/admin/destinations'
-      path: '/destinations'
-      fullPath: '/admin/destinations'
-      preLoaderRoute: typeof AdminDestinationsRouteRouteImport
-      parentRoute: typeof AdminRouteRoute
->>>>>>> 9-homepage
     }
     '/customers/reservations/': {
       id: '/customers/reservations/'
@@ -768,7 +676,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCruisesCruiseIdRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-<<<<<<< HEAD
+    '/_guestLayout/cruises/$cruiseId': {
+      id: '/_guestLayout/cruises/$cruiseId'
+      path: '/cruises/$cruiseId'
+      fullPath: '/cruises/$cruiseId'
+      preLoaderRoute: typeof GuestLayoutCruisesCruiseIdRouteImport
+      parentRoute: typeof GuestLayoutRouteRoute
+    }
     '/admin/users/update/$updateUserId': {
       id: '/admin/users/update/$updateUserId'
       path: '/users/update/$updateUserId'
@@ -810,14 +724,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/cruises/update/$updateCruiseId'
       preLoaderRoute: typeof AdminCruisesUpdateUpdateCruiseIdRouteImport
       parentRoute: typeof AdminRouteRoute
-=======
-    '/_guestLayout/cruises/$cruiseId': {
-      id: '/_guestLayout/cruises/$cruiseId'
-      path: '/cruises/$cruiseId'
-      fullPath: '/cruises/$cruiseId'
-      preLoaderRoute: typeof GuestLayoutCruisesCruiseIdRouteImport
-      parentRoute: typeof GuestLayoutRouteRoute
->>>>>>> 9-homepage
     }
   }
 }

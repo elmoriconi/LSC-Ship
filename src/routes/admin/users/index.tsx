@@ -16,6 +16,10 @@ export const Route = createFileRoute('/admin/users/')({
   loader: () => usersQueryOptions(),
   component: RouteComponent,
   pendingComponent: () => <div>Loading...</div>,
+    staticData: {
+    bread: {
+      title: "Users dashboard",
+    } }
 });
 
 function RouteComponent() {

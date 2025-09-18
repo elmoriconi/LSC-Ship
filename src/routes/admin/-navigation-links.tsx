@@ -54,7 +54,7 @@ export const items: SidebarItem[] = [
     title: "users",
     icon: User,
     url: "/admin/users/", 
-    visibility: ["marketing"]
+    visibility: ["admin"]
 
   },
 
@@ -68,6 +68,8 @@ export const items: SidebarItem[] = [
   //   ],
   // },
  
+  //controllo navitation link 
+  //mark@prova.com prassword 12345678
  
  
 ]

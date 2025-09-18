@@ -9,6 +9,11 @@ import { useEffect, useState } from 'react';
 export const Route = createFileRoute('/admin/destinations/')({
   loader: () => destinationsQueryOptions(),
   component: RouteComponent,
+  
+      staticData: {
+    bread: {
+      title: "Destinations dashboard",
+    } },
   pendingComponent: () => <div>Loading...</div>,
 });
 
@@ -69,13 +74,13 @@ function RouteComponent() {
     currentData = filterMutation.data
   }
   return (
-    <div className="flex flex-col h-full w-full dark:bg-gray-900">
+    <div className="flex flex-col h-full w-full">
       <header className="p-6">
         <h1 className="text-3xl font-bold text-center text-blue-600">Admin Destinations</h1>
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
-        <div className="flex-1 w-full bg-white dark:bg-gray-950 rounded-2xl shadow-lg p-6">
+        <div className="flex-1 w-full bg-white rounded-2xl shadow-lg p-6 ">
           <DataTable
             columns={updatedColumns}
             data={currentData}

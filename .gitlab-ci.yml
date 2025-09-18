@@ -1,0 +1,22 @@
+stages:
+  - sonar
+  # - build
+  # - test 
+
+
+ship-sonar:
+  stage: sonar
+  image: node:18
+  script:
+    - npm install -g @sonar/scan
+    - |
+      npx @sonar/scan \
+        -Dsonar.projectKey=ship-frontend \
+        -Dsonar.projectName="Ship Frontend" \
+        -Dsonar.host.url=http://172.17.0.1:9000 \
+        -Dsonar.token=$TOKEN
+
+
+# ip addr show docker0
+#gitlab-ci-local
+#gitlab-ci-local --shell-isolation  --> per usarlo senza docker

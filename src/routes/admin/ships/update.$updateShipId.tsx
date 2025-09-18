@@ -23,6 +23,10 @@ export const Route = createFileRoute('/admin/ships/update/$updateShipId')({
     return { updateShipId }
   },
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Ship update"
+    } }
 })
 
 export function RouteComponent() {
@@ -43,77 +47,85 @@ export function RouteComponent() {
     },
     validators: { onChange: schema },
     onSubmit: async ({ value }) => {
-       const dataToSubmit = { ...value}
-
       mutation.mutate(
-        { ship_id: updateShipId, data: dataToSubmit },
+        { ship_id: updateShipId, data: value },
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["ships", updateShipId] })
             toast.success("Nave aggiornata con successo!")
-            setTimeout(() => {
-              navigate({ to: "/admin/ships" })
-            }, 2000)
+            setTimeout(() => navigate({ to: "/admin/ships" }), 2000)
           },
-          onError: (err: any) => {
-            toast.error(err?.message ?? "Errore durante aggiornamento")
-          },
+          onError: (err: any) => toast.error(err?.message ?? "Errore durante aggiornamento"),
         }
       )
     },
   })
 
   return (
-    <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-      <Card className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600">
-            Aggiorna Nave
-          </CardTitle>
-          <CardDescription className="text-center">
-            Modifica i campi della nave
-          </CardDescription>
-        </CardHeader>
-
+    <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
+      
+      <Card className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 transition-transform hover:scale-[1.01] hover:shadow-2xl overflow-hidden">
+      <CardHeader className="pb- relative">
+        <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400 relative inline-block after:block after:w-100 after:h-[2px] after:bg-gray-200 after:dark:bg-gray-700 after:mt-6 after:mx-auto">
+          Aggiorna Nave
+        </CardTitle>
+        <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-6">
+          Modifica i campi della nave
+        </CardDescription>
+      </CardHeader>
         <form
           onSubmit={(e) => {
             e.preventDefault()
             e.stopPropagation()
             form.handleSubmit()
           }}
-          className="space-y-6">
-          <CardContent className="space-y-2">
+          className="space-y-6 p-6"
+        >
+          <CardContent className="space-y-4">
             <form.AppField name="name_ship">
-              {(field) => <field.TextField label="Nome nave" />}
+              {(field) => (
+                <div className="flex flex-col">
+                  <field.TextField label="Nome nave"/>
+                </div>
+              )}
             </form.AppField>
           </CardContent>
 
-          <CardContent className="space-y-2">
+          <CardContent className="space-y-4">
             <form.AppField name="gradoconf">
               {(field) => (
-              <field.Select label='confort' values={[
-                {label: "1", value: "1"},
-                {label: "2", value: "2"},
-                {label: "3", value: "3"},
-                {label: "4", value: "4"},
-                {label: "5", value: "5"}
-              ]}/>
-                 
+                <div className="flex flex-col">
+                  <field.Select 
+                    label="Confort" 
+                    values={[
+                      { label: "1", value: "1" },
+                      { label: "2", value: "2" },
+                      { label: "3", value: "3" },
+                      { label: "4", value: "4" },
+                      { label: "5", value: "5" }
+                    ]}
+                  />
+                </div>
               )}
             </form.AppField>
           </CardContent>
 
           <CardFooter className="flex flex-col gap-4 mt-4">
             <form.AppForm>
-              <form.SubscribeButton className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50" label="Aggiorna"/>
+              <form.SubscribeButton 
+                label="Aggiorna" 
+                className="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition disabled:opacity-50"
+              />
             </form.AppForm>
           </CardFooter>
         </form>
 
-        <div className="mt-6">
+        
           <FormCabin updateShipId={updateShipId} />
-        </div>
+       
+
       </Card>
+
     </div>
   )
 }

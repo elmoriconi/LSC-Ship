@@ -17,6 +17,10 @@ export const Route = createFileRoute('/admin/itineraries/update/$updateItinerary
     return { updateItineraryId }
   },
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Itinerary update"
+    } }
 })
 
 export function RouteComponent() {
@@ -33,7 +37,7 @@ export function RouteComponent() {
     defaultValues: {
       name_itinerary: itinerary.name_itinerary ?? "",
     },
-    validators: {onChange: schema},
+    validators: { onChange: schema },
     onSubmit: async ({ value }) => {
       mutation.mutate(
         { itinerary_id: updateItineraryId, data: value },
@@ -60,88 +64,88 @@ export function RouteComponent() {
         form.handleSubmit()
       }}
     >
-      <Card className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600">
+      <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
+        
+        <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
+          <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400">
             Aggiorna Itinerario
           </CardTitle>
-          <CardDescription className="text-center">
+          <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
             Modifica i campi dell'itinerario
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-7">
+        <CardContent className="space-y-6 mt-4">
+          <form.AppField name="name_itinerary">
+            {(field) => (
+              <div className="flex flex-col">
+                <field.TextField placeholder="Nome itinerario" label="Nome Itinerario" />
+              </div>
+            )}
+          </form.AppField>
 
           <div>
-            <form.AppField name="name_itinerary">
-              {(field) => <field.TextField placeholder="Nome itinerario" />}
-            </form.AppField>
+            <h3 className="font-semibold mb-2">Crociera</h3>
+            {itinerary.cruises && itinerary.cruises.length > 0 && (
+              <ul className="space-y-2 mb-2">
+                {itinerary.cruises.map((c: any) => (
+                  <li key={c.id} className="flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md px-3 py-2 transition-colors">
+                    <span>{c.name_cruise}</span>
+                    <Link
+                      to={`/admin/cruises/update/$updateCruiseId`}
+                      params={{ updateCruiseId: c.id }}
+                      className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700 transition"
+                    >
+                      Aggiorna
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Link
+              to="/admin/cruises/create"
+              className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700 transition"
+            >
+              Aggiungi Crociera
+            </Link>
           </div>
-<div>
-  <h3 className="font-semibold mb-2">Crociera</h3>
 
-  {/* Lista crociere */}
-  {itinerary.cruises && itinerary.cruises.length > 0 && (
-    <ul className="space-y-1 mb-2">
-      {itinerary.cruises.map((c: any) => (
-        <li key={c.id} className="flex justify-between items-center">
-          <span>{c.name_cruise}</span>
-          <Link
-            to={`/admin/cruises/update/$updateCruiseId`}
-            params={{ updateCruiseId: c.id }}
-            className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700"
-          >
-            Aggiorna
-          </Link>
-        </li>
-      ))}
-    </ul>
-  )}
-
-  <Link
-    to="/admin/cruises/create"
-    className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700"
-  >
-    Aggiungi Crociera
-  </Link>
-</div>
-
-        <div className="mt-4">
-          <h3 className="font-semibold mb-2">Destinazioni</h3>
-
-          {/* Lista destinazioni */}
-          {itinerary.destinations && itinerary.destinations.length > 0 && (
-            <ul className="space-y-1 mb-2">
-              {itinerary.destinations.map((d: any) => (
-                <li key={d.id} className="flex justify-between items-center">
-                  <span>{d.name_destination}</span>
-                  <Link
-                    to={`/admin/destinations/update/$updateDestinationId`}
-                    params={{ updateDestinationId: d.id }}
-                    className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700"
-                  >
-                    Aggiorna
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Link
-            to="/admin/destinations/create"
-            className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700"
-          >
-            Aggiungi Destinazione
-          </Link>
-        </div>
+          <div>
+            <h3 className="font-semibold mb-2">Destinazioni</h3>
+            {itinerary.destinations && itinerary.destinations.length > 0 && (
+              <ul className="space-y-2 mb-2">
+                {itinerary.destinations.map((d: any) => (
+                  <li key={d.id} className="flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md px-3 py-2 transition-colors">
+                    <span>{d.name_destination}</span>
+                    <Link
+                      to={`/admin/destinations/update/$updateDestinationId`}
+                      params={{ updateDestinationId: d.id }}
+                      className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700 transition"
+                    >
+                      Aggiorna
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Link
+              to="/admin/destinations/create"
+              className="text-white bg-blue-600 px-3 py-1 rounded hover:bg-blue-700 transition"
+            >
+              Aggiungi Destinazione
+            </Link>
+          </div>
         </CardContent>
-        <CardFooter className="flex-col gap-2">
+
+        <CardFooter className="flex flex-col gap-3 mt-4">
           <form.AppForm>
             <form.SubscribeButton
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
               label="Aggiorna Itinerario"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
             />
           </form.AppForm>
         </CardFooter>
+
       </Card>
     </form>
   )

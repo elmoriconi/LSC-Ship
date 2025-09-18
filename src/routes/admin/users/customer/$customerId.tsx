@@ -7,11 +7,15 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CardDescription,
+  CardFooter,
 } from "@/components/ui/card";
+
 import {
   customerDetailQuery,
   customerReservationsDetailQuery,
 } from "@/service/customer-admin";
+
 import { useState } from "react";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { deleteReservationMutationOptions } from "@/service/reservation-admin";
@@ -33,14 +37,12 @@ export type Customer = {
   address_customer?: string;
 };
 
-
 export type CabinInfo = {
   num: string;
   type_cabin: string;
   num_places: number;
   price: number;
   ship_id: string;
-  // ship_name: string;
 };
 
 export type ReservationUser = {
@@ -98,16 +100,17 @@ function DialogCabin({ cabinId, onClose }: DialogCabinProps) {
   );
 }
 
-
-
 export const Route = createFileRoute("/admin/users/customer/$customerId")({
   loader: async ({ params, context }) => {
     const { customerId } = params;
-    const query = customerDetailQuery(customerId);
-    await context.queryClient.ensureQueryData(query);
+    await context.queryClient.ensureQueryData(customerDetailQuery(customerId));
     return { customerId };
   },
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Customer details"
+    } }
 });
 
 function RouteComponent() {
@@ -120,7 +123,7 @@ function RouteComponent() {
   const deleteMutation = useMutation(deleteReservationMutationOptions());
 
   const [showDeleteAlertId, setShowDeleteAlertId] = useState<string | null>(null);
-  const [selectedCabinId, setSelectedCabinId] = useState<string | null>(null); // 👈 stato per dialog
+  const [selectedCabinId, setSelectedCabinId] = useState<string | null>(null);
 
   const onConfirmDelete = (reservationId: string) => {
     deleteMutation.mutate(
@@ -136,101 +139,107 @@ function RouteComponent() {
 
   const onCancel = () => setShowDeleteAlertId(null);
 
-  if (isLoading || resLoading) return <div>Caricamento...</div>;
-  if (error) return <div>Errore utente: {(error as Error).message}</div>;
-  if (resError) return <div>Errore prenotazioni utente: {(resError as Error).message}</div>;
+  if (isLoading || resLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
+  if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore utente: {(error as Error).message}</div>;
+  if (resError) return <div className="text-center py-10 text-red-600 font-semibold">Errore prenotazioni utente: {(resError as Error).message}</div>;
 
   return (
-    <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900 space-y-6">
-      <Card className="max-w-3xl mx-auto">
-        <CardHeader className="flex flex-col items-center gap-5">
-          <CardTitle className="text-center text-2xl font-bold text-blue-600">
+    <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
+      <Card className="max-w-4xl mx-auto shadow-xl border border-gray-200 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
+
+        <CardHeader className="bg-gradient-to-r from-blue-100 to-indigo-400 text-white p-6">
+          <CardTitle className="text-center text-3xl font-extrabold tracking-wide drop-shadow-lg">
             {customer.email}
           </CardTitle>
+          <CardDescription className="text-center text-lg opacity-90">
+            Dettagli utente
+          </CardDescription>
 
-          <div className="flex items-center gap-4">
+          <div className="flex justify-center items-center gap-4 mt-4">
             <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                customer.type_user === "admin"
-                  ? "bg-green-100 text-green-800" : customer.type_user === "marketing"
-                  ? "bg-yellow-100 text-yellow-800": "bg-blue-100 text-blue-800"}`}>
+              customer.type_user === "admin" ? "bg-blue-100 text-blue-800" :
+              customer.type_user === "marketing" ? "bg-yellow-100 text-yellow-800" :
+              "bg-gray-100 text-gray-800"
+            }`}>
               {customer.type_user.toUpperCase()}
             </div>
-            <div className={`px-3 py-1 rounded-full text-sm font-semibold ${ customer.is_enabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
+            <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
+              customer.is_enabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+            }`}>
               {customer.is_enabled ? "Attivo" : "Disattivato"}
             </div>
           </div>
         </CardHeader>
 
-        <CardContent className="flex flex-col gap-6 mt-6">
-          <div className="space-y-2">
-            <strong className="text-blue-600">Dettagli utente:</strong>
-            <ul className="list-disc list-inside mt-2 space-y-1">
-              <li>ID: {customer.id}</li>
-              <li>
-                Nome: {customer.name_customer} {customer.surname}
+        <CardContent className="flex flex-col gap-4 p-6 text-gray-700 dark:text-gray-200">
+          <div>
+            <ul className="list-disc list-inside mt-2 space-y-2">
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"><strong>ID:</strong> {customer.id}</li>
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Nome:</strong> {customer.name_customer} {customer.surname}
               </li>
-              <li>Data di nascita: {customer.date_birth}</li>
-              <li>Indirizzo: {customer.address_customer}</li>
-              <li>Creato il: {new Date(customer.created_at).toLocaleString()}</li>
-              <li>Aggiornato il: {new Date(customer.updated_at).toLocaleString()}</li>
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Data di nascita:</strong> {customer.date_birth}
+              </li>
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Indirizzo:</strong> {customer.address_customer}
+              </li>
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Creato il: </strong> {new Date(customer.created_at).toLocaleString()}
+              </li>
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Aggiornato il:</strong> {new Date(customer.updated_at).toLocaleString()}
+              </li>
             </ul>
           </div>
-
-          <div>
-            <strong className="text-blue-600">Prenotazioni Cliente:</strong>
-            {Array.isArray(reservations) && reservations.length > 0 ? (
-              <ul className="space-y-4 mt-2">
-                {reservations.map((res: ReservationUser) => (
-                  <li
-                    key={res.reservation_id}
-                    className="p-4 border rounded-lg flex justify-between items-start gap-4"
-                  >
-                    <div className="flex flex-col gap-2">
-                      <p>
-                        <strong>Crociera:</strong> {res.name_cruise}
-                      </p>
-                      <p className="cursor-pointer hover:underline" onClick={() => setSelectedCabinId(res.cabin_id)}>
-                        <strong className= 'text-blue-600'> Cabina:</strong> {res.cabin_name}
-                      </p>
-                      <p>
-                        <strong>ID Prenotazione:</strong> {res.reservation_id}
-                      </p>
-                      <p>
-                        <strong>Stato prenotazione:</strong>{" "}
-                        <span className={`px-2 py-1 rounded-full text-xs font-semibold ${ res.cancelled ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}`}>
-                          {res.cancelled ? "Disattivata" : "Attiva"}
-                        </span>
-                      </p>
-                      {res.cancelled_at && (
-                        <p className="text-sm text-gray-500">
-                          <strong>Data cancellazione:</strong>{" "}
-                          {new Date(res.cancelled_at).toLocaleString()}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                      <Button variant="destructive"size="sm"onClick={() => setShowDeleteAlertId(res.reservation_id)}>
-                        Delete
-                      </Button>
-                      {showDeleteAlertId === res.reservation_id && (
-                        <DeactivateAlert
-                          message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
-                          onCancel={onCancel}
-                          onConfirm={() => onConfirmDelete(res.reservation_id)}/>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-center text-gray-500 mt-2">Nessuna prenotazione trovata</p>
-            )}
-          </div>
         </CardContent>
+        <CardContent className="flex flex-col gap-4 p-6">
+          <strong className="text-lg font-semibold text-blue-600 dark:text-blue-400">Prenotazioni Cliente:</strong>
+          {Array.isArray(reservations) && reservations.length > 0 ? (
+            <div className="space-y-4">
+              {reservations.map((res: ReservationUser) => (
+                <Card key={res.reservation_id} className="p-4 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex justify-between items-start gap-4">
+                  <div className="flex flex-col gap-2 text-gray-700 dark:text-gray-200">
+                    <p><strong>Crociera:</strong> {res.name_cruise}</p>
+                    <p className="cursor-pointer hover:underline text-blue-600" onClick={() => setSelectedCabinId(res.cabin_id)}>
+                      <strong>Cabina:</strong> {res.cabin_name}
+                    </p>
+                    <p><strong>ID Prenotazione:</strong> {res.reservation_id}</p>
+                    <p>
+                      <strong>Stato prenotazione:</strong>{" "}
+                      <span className={`px-2 py-1 rounded-full text-xs font-semibold ${res.cancelled ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}`}>
+                        {res.cancelled ? "Disattivata" : "Attiva"}
+                      </span>
+                    </p>
+                    {res.cancelled_at && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                        <strong>Data cancellazione:</strong> {new Date(res.cancelled_at).toLocaleString()}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <Button variant="destructive" size="sm" onClick={() => setShowDeleteAlertId(res.reservation_id)}>
+                      Delete
+                    </Button>
+                    {showDeleteAlertId === res.reservation_id && (
+                      <DeactivateAlert
+                        message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
+                        onCancel={onCancel}
+                        onConfirm={() => onConfirmDelete(res.reservation_id)}
+                      />
+                    )}
+                  </div>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-gray-500 dark:text-gray-400">Nessuna prenotazione trovata</p>
+          )}
+        </CardContent>
+
       </Card>
+
       <DialogCabin cabinId={selectedCabinId} onClose={() => setSelectedCabinId(null)} />
     </div>
   );
 }
-

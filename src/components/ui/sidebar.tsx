@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
-import { PanelLeftIcon } from "lucide-react"
+
+import { Menu} from "lucide-react" 
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
@@ -264,18 +265,24 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={cn("size-7", className)}
+      className={cn(
+        "relative size-10 p-3 border border-blue-400 transition-all duration-300 hover:scale-110 hover:bg-gradient-to-br hover:from-white hover:to-blue-500 shadow-lg",
+        className
+      )}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <Menu className="w-6 h-6 text-blue-600 dark:text-white transition-colors duration-300" />
       <span className="sr-only">Toggle Sidebar</span>
+      {/* Glow effect */}
+      <span className="absolute inset-0 bg-gradient-to-br from-white to-blue-500 opacity-0 transition-opacity duration-500 pointer-events-none group-hover:opacity-20"></span>
     </Button>
   )
 }
+
 
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar()

@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./ui/breadcrumb"
+import type { JSX } from "react"
 
 type BreadcrumbEntry = {
-  label: string
+  label: string | JSX.Element
   href?: string
   isCurrent?: boolean
 }

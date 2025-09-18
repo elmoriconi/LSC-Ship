@@ -34,6 +34,14 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
   }
+
+  interface StaticDataRouteOption {
+    path?: string;
+    bread?: {
+      title: string;
+    }
+    isLayout?: boolean;
+  }
 }
 
 function ShipApp() {

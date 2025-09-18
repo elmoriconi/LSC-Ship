@@ -16,6 +16,10 @@ export const Route = createFileRoute('/admin/destinations/update/$updateDestinat
     return { updateDestinationId }
   },
   component: RouteComponent,
+      staticData: {
+    bread: {
+      title: "Destination update"
+    } }
 })
 
 export function RouteComponent() {
@@ -28,7 +32,6 @@ export function RouteComponent() {
     name_destination: z.string().min(1, "Nome obbligatorio"),
     continent: z.string().min(1, "Continente obbligatorio"),
     type_destination: z.enum(["Divertente", "Romantica"])
-
   })
 
   const form = useAppForm({
@@ -36,7 +39,6 @@ export function RouteComponent() {
       name_destination: destination.name_destination,
       continent: destination.continent,
       type_destination: destination.type_destination,
-      
     },
     validators: { onChange: schema },
     onSubmit: async ({ value }) => {
@@ -47,7 +49,6 @@ export function RouteComponent() {
             queryClient.invalidateQueries({ queryKey: ['destination', updateDestinationId] })
             toast.success("Destinazione aggiornata con successo!")
             setTimeout(() => { navigate({ to: "/admin/destinations" })}, 2000)
-           
           },
           onError: (err: any) => {
             toast.error(err?.message ?? "Errore durante aggiornamento")
@@ -58,53 +59,67 @@ export function RouteComponent() {
   })
 
   return (
-    <form className="p-6 flex flex-col h-full w-full dark:bg-gray-900"
+    <form
+      className="p-6 flex flex-col h-full w-full dark:bg-gray-900"
       onSubmit={(e) => {
         e.preventDefault()
         e.stopPropagation()
         form.handleSubmit()
-      }}>
-      <Card className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600">
+      }}
+    >
+      <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
+        <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
+          <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400">
             Aggiorna Destinazione
           </CardTitle>
-          <CardDescription className="text-center">
+          <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
             Modifica i campi della destinazione
           </CardDescription>
         </CardHeader>
-
-        <CardContent className="space-y-7">
+        <CardContent className="space-y-8 mt-4">
           <form.AppField name="name_destination">
-            {(field) => <field.TextField label="Nome destinazione" />}
+            {(field) => (
+              <div className="flex flex-col">
+                <field.TextField label="Nome destinazione" />
+              </div>
+            )}
           </form.AppField>
 
           <form.AppField name="continent">
-            {(field) => <field.TextField label="Continente" />}
+            {(field) => (
+              <div className="flex flex-col">
+                <field.TextField label="Continente" />
+              </div>
+            )}
           </form.AppField>
 
           <form.AppField name="type_destination">
             {(field) => (
-              <field.Select
-                label="Tipo destinazione"
-                values={[
-                  { label: "Divertente", value: "Divertente" },
-                  { label: "Romantica", value: "Romantica" }
-                ]}
-              />
+              <div className="flex flex-col">
+                <field.Select
+                  label="Tipo destinazione"
+                  values={[
+                    { label: "Divertente", value: "Divertente" },
+                    { label: "Romantica", value: "Romantica" },
+                  ]}
+                />
+              </div>
             )}
           </form.AppField>
-          <FormPlace destinationId= {updateDestinationId} ></FormPlace>
+          <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
+            <FormPlace destinationId={updateDestinationId} />
+          </div>
         </CardContent>
-        <CardFooter className="flex-col gap-2">
+
+        <CardFooter className="flex flex-col gap-3 mt-4">
           <form.AppForm>
-            <form.SubscribeButton className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"label="Aggiorna"/>
+            <form.SubscribeButton
+              label="Aggiorna"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
+            />
           </form.AppForm>
         </CardFooter>
       </Card>
     </form>
   )
 }
-
-
-
