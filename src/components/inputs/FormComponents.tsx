@@ -1,7 +1,5 @@
 import { useStore } from '@tanstack/react-form'
-
 import { useFieldContext, useFormContext } from '@/hooks/form-context'
-
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea as ShadcnTextarea } from '@/components/ui/textarea'
@@ -9,14 +7,21 @@ import * as ShadcnSelect from '@/components/ui/select'
 import { Slider as ShadcnSlider } from '@/components/ui/slider'
 import { Switch as ShadcnSwitch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
+import { Check, Minus, Plus } from 'lucide-react'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../ui/command'
+import { cn } from '@/lib/utils'
+import { Calendar } from '../ui/calendar'
+import type { DateRange } from 'react-day-picker'
+import { Checkbox } from '../ui/checkbox'
+import React from 'react'
 
-export function SubscribeButton({ label, className }: { label: string, className: string }) {
+export function SubscribeButton({ label, className}: { label: string, className: string }) {
   const form = useFormContext()
   return (
     <form.Subscribe selector={(state) => state.isSubmitting}>
       {(isSubmitting) => (
         <Button className={className} type="submit" disabled={isSubmitting}>
-          {label}
+          {label} 
         </Button>
       )}
     </form.Subscribe>
@@ -33,7 +38,7 @@ function ErrorMessages({
   return (
     <>
         <div
-          className="text-red-500 text-sm mt-1 font-bold"
+          className="text-red-500 text-sm mt-1 mb-3 font-bold"
         >
           {typeof firstError === 'string' ? firstError : firstError.message}
         </div>
@@ -44,7 +49,7 @@ function ErrorMessages({
 export function TextField({
   label,
   placeholder,
-  type = 'text',
+  type = 'text' ,
 }: {
   label?: string
   placeholder?: string
@@ -175,4 +180,164 @@ export function Switch({ label }: { label: string }) {
       {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
     </div>
   )
+}
+
+export function PlusMinus({ label }: { label: string }) {
+  const field = useFieldContext<number>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  return (
+    <>
+      <div className="p-4 flex justify-between items-center gap-6">
+        <div className="flex-1 inline-block">
+            <div className="text-md">
+            {label}
+            </div>
+        </div>
+        <div className="flex justify-items-end justify-right space-x-4 inline-block">
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-8 w-8 shrink-0 rounded-full"
+              onClick={() => field.handleChange((value) => value - 1)}
+              disabled={field.state.value === 0}
+            ><Minus /></Button>
+              <div className="flex inline-block justify-center">
+                  {field.state.value}
+              </div>
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-8 w-8 shrink-0 rounded-full"
+              onClick={() => field.handleChange((value) => value + 1)}
+            ><Plus /></Button>
+        </div>
+      </div>
+       <div className="px-4 align-top">{!!errors.length && <ErrorMessages errors={errors} />}</div>
+    </>
+  )
+}
+
+export function SearchAndSelect( {label, options, onOptionSelected }: { label: string, options: Array<{ label: string; value: string }>, onOptionSelected?: () => void }) {
+  const field = useFieldContext<string>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  
+  return (
+    <Command>
+      <CommandInput placeholder={label} className="h-9" />
+      <CommandList>
+        <CommandEmpty>No itinerary found.</CommandEmpty>
+        <CommandGroup>
+          {options.map((option) => (
+            <CommandItem
+              key={option.label}
+              value={option.value}
+              onSelect={(currentValue) => {
+                field.handleChange((prev) => currentValue === prev ? "" : currentValue)
+                onOptionSelected && onOptionSelected()
+              }}
+            >
+              {option.label}
+              <Check
+                className={cn(
+                  "ml-auto",
+                  field.state.value === option.value ? "opacity-100" : "opacity-0"
+                )}
+              />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  )
+}
+
+export function SingleDateSelection() {
+  const field = useFieldContext<Date>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+
+  const [date, setDate] = React.useState<Date | undefined>()
+
+  return (
+    <Calendar 
+      mode={"single"}  
+      selected={date}
+      onSelect={setDate}
+      defaultMonth={date}
+      numberOfMonths={2}
+      className="rounded-lg border shadow-sm">    
+    </Calendar>
+  )
+}
+
+export function DateRangeSelection() {
+  const field = useFieldContext<DateRange | undefined>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  const now = new Date()
+  now.setHours(0, 0, 0, 0)
+  return (
+    <Calendar
+      mode={"range"}
+      required={false}
+      disabled={(date) => field.state.value?.from ? date < field.state.value.from : date < now}
+      selected={field.state.value}
+      onSelect={(selected: DateRange | undefined) => field.handleChange(selected)}
+      defaultMonth={now}
+      numberOfMonths={2}
+      className="rounded-lg border shadow-sm"> 
+    </Calendar>
+  )
+}
+
+export function MultipleOptsSelection({options}: {options: ({value: string | number, disabled: boolean})[]}) {
+  const field = useFieldContext<(string | number)[]>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  const value = field.state.value ?? []
+  console.log("MULTIPLE OPTS SELECTION VALUE: ", value)
+  return (
+    <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#344767] font-bold">
+      <div className='flex flex-col'>
+        {options.map((opt) => (
+          <div className='inline-flex gap-5 p-1'>
+            <Checkbox 
+            key={opt.value}
+            disabled={opt.disabled}
+            checked={value?.includes(opt.value)}
+            onCheckedChange={(checked: boolean) => {
+              console.log("Checkbox: ", opt.value, ":", checked)
+             
+              const updatedCheckboxes = checked ? [...value, opt.value] : value.filter((v) => v !== opt.value) 
+              field.handleChange(updatedCheckboxes)
+            }}
+            />
+            <Label className='pl-6'>{opt.value}</Label>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function PriceRangeSlider({label, min, max}: {label: string, min: number, max: number}) {
+  const field = useFieldContext<number[]>()
+  const errors = useStore(field.store, (state) => state.meta.errors)
+  return (
+    <div className='p-4 gap-6'>
+      <div className="text-md">
+        {label}
+      </div>
+      <div className='mt-5'>
+        <ShadcnSlider defaultValue={[min, max]}
+          value={!!field.state.value?.length ? field.state.value : [min, max]}
+          max={max} min={min} 
+          step={1} name='Price Range' 
+          onValueChange={(value) => 
+            field.handleChange(value)}
+        />
+        <div className="flex justify-between mt-3 font-bold text-sm text-muted-foreground">
+          <span>Min: {!!field.state.value ? field.state.value[0] : min}</span>
+          <span>Max: {!!field.state.value ? field.state.value[1] : max}</span>
+        </div>
+      </div>
+    </div>
+  ) 
 }

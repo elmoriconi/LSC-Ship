@@ -40,47 +40,69 @@ function WrapItem({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
 }
 
 
-function ItemSidebar({ item }: {item: SidebarItem}){
-    const {user} = useAuth()
-    return (
-            (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
-                item.children && item.children.length > 0 ? (
-                <Collapsible key={item.title} className="group/collapsible">
-                    <SidebarMenuItem>
-                    <CollapsibleTrigger asChild>
-                      <div className="py-2"> 
-                        <SidebarMenuButton>
-                           <WrapItem icon={item.icon} title={item.title} />
-                        </SidebarMenuButton>
-                      </div>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                        <SidebarMenuSub>
-                        {item.children.map((subItem: any) =>
-                            (!subItem.visibility || subItem.visibility.includes(user?.type_user) || user?.type_user === 'admin') ? (
-                            <SidebarMenuSubItem key={subItem.title} className="padding-top: .5rem padding-bottom: .5rem;margin: 0 1rem;" >
-            
-                                 <Link activeOptions={{exact: true}} activeProps={{className: "link-active"}}to={subItem.url}>{subItem.title}</Link> 
-                            </SidebarMenuSubItem>
-                            ) : null
-                        )}
-                        </SidebarMenuSub>
-                    </CollapsibleContent>
-                    </SidebarMenuItem>
-                </Collapsible>
-                ) : (
-                <SidebarMenuItem key={item.title}>
-                  <div className="py-2"> 
-                    <SidebarMenuButton asChild>
-                    <Link activeOptions={{exact: true}} activeProps={{className: "link-active"}} to={item.url}>
-                         <WrapItem icon={item.icon} title={item.title} />
+function ItemSidebar({ item }: { item: SidebarItem }) {
+  const { user } = useAuth();
+
+  const itemClasses = `
+    flex items-center rounded-lg transition-all duration-300 
+    hover:bg-gradient-to-r hover:from-white-500 hover:via-white-300 hover:to-blue-500 
+    hover:text-white transform hover:scale-105
+    px-2 py-5
+  `
+
+  return (
+    (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
+      item.children && item.children.length > 0 ? (
+        <Collapsible key={item.title} className="group/collapsible">
+          <SidebarMenuItem>
+            <CollapsibleTrigger asChild>
+              <div className="py-2">
+                <SidebarMenuButton className={itemClasses}>
+                  <WrapItem icon={item.icon} title={item.title} />
+                </SidebarMenuButton>
+              </div>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {item.children.map((subItem: any) =>
+                  (!subItem.visibility || subItem.visibility.includes(user?.type_user) || user?.type_user === 'admin') ? (
+                    <SidebarMenuSubItem
+                      key={subItem.title}
+                      className="rounded-md px-2 py-1 hover:bg-blue-100 transition-colors duration-300"
+                    >
+                      <Link
+                        activeOptions={{ exact: true }}
+                        activeProps={{ className: "link-active" }}
+                        to={subItem.url}
+                      >
+                        {subItem.title}
                       </Link>
-                    </SidebarMenuButton>
-                  </div>
-                </SidebarMenuItem>
-                )
-            ) : null     
-        )}
+                    </SidebarMenuSubItem>
+                  ) : null
+                )}
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </SidebarMenuItem>
+        </Collapsible>
+      ) : (
+        <SidebarMenuItem key={item.title}>
+          <div className="py-2">
+            <SidebarMenuButton asChild className={itemClasses}>
+              <Link
+                activeOptions={{ exact: true }}
+                activeProps={{ className: "link-active" }}
+                to={item.url}
+              >
+                <WrapItem icon={item.icon} title={item.title} />
+              </Link>
+            </SidebarMenuButton>
+          </div>
+        </SidebarMenuItem>
+      )
+    ) : null
+  );
+}
+
 
 
 export function AppSidebar({items}: AppSidebarProps) {
@@ -88,14 +110,17 @@ export function AppSidebar({items}: AppSidebarProps) {
   return (
     <>
       <Sidebar className="border-none">
-        <SidebarContent className="bg-gray-100">
+        <SidebarContent className="bg-slate-50 shadow-lg">
           <SidebarGroup>
-            <SidebarGroupLabel className="text-xl font-bold text-zinc-700 px-4 py-2 uppercase tracking-wide mb-8">sidebar</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu >
-                  {items.map(item => (<ItemSidebar item={item} />))}
-              </SidebarMenu>
-            </SidebarGroupContent>
+              <SidebarGroupLabel className="flex items-center justify-center px-4 py-10 mb-8">
+                <img src="/logoProvvisorio1.png" alt="Logo" className="h-30 w-auto" />
+              </SidebarGroupLabel>
+              <SidebarGroupContent className="mt-2">
+                <SidebarMenu>
+                  {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+
           </SidebarGroup>
         </SidebarContent> 
         

@@ -1,39 +1,115 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { DataTable } from '../-components/DataTable';
+import { columnsUser } from '../-components/columnsUser';
+import { usersQueryOptions, filterUserMutationOptions } from '@/service/user-admin';
+import { useEffect, useState } from 'react';
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from '@/components/ui/select';
 
 export const Route = createFileRoute('/admin/users/')({
+  loader: () => usersQueryOptions(),
   component: RouteComponent,
-})
+  pendingComponent: () => <div>Loading...</div>,
+    staticData: {
+    bread: {
+      title: "Users dashboard",
+    } }
+});
 
 function RouteComponent() {
-  return (
+  const { data: initialData = [] } = useQuery(usersQueryOptions());
+  const filterMutation = useMutation(filterUserMutationOptions());
+
+  const getStoredFilters = () => {
+    try {
+      const stored = localStorage.getItem('userFilters');
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  };
+
+  const [activeFilters, setActiveFilters] = useState<{
+    column_search?: string;
+    text?: string;
+    type_user?: string;
+  }>(getStoredFilters());
+
+  // setta i filtri in localStorage e fa mutation
+  const filterTable = (params: {
+    column_search?: string;
+    text?: string;
+    type_user?: string;
+  }) => {
+    const newFilters = { ...activeFilters, ...params };
+
+    if (newFilters.type_user === 'all') {
+      delete newFilters.type_user;
+    }
+    setActiveFilters(newFilters);
+    localStorage.setItem('userFilters', JSON.stringify(newFilters));
+    filterMutation.mutate({ data: newFilters });
+  };
+
+  useEffect(() => {
+    if (Object.keys(activeFilters).length > 0) {
+      filterTable(activeFilters);
+    }
+  }, []);
+
   
-  <div>
-    Hello "/users/list"!
-    <br></br>
-    <br></br>
+  let currentData: any[] = initialData
+  if (activeFilters.text && activeFilters.text.length > 0) {
+    if (filterMutation.data && filterMutation.data.length > 0) {
+      currentData = filterMutation.data
+    } else {
+      currentData = [] 
+    }
+  } else if (filterMutation.data && filterMutation.data.length > 0) {
+    currentData = filterMutation.data
+  }
+  return (
+    <div className="flex flex-col h-full w-full dark:bg-gray-900">
+      <header className="p-6 flex flex-col gap-4 items-center">
+        <h1 className="text-3xl font-bold text-center text-blue-600">Admin Users</h1>
+      </header>
 
-    {/* chiamata fetch  */}
+      <main className="flex-1 p-6 overflow-auto">
+        <div className="flex-1 w-full bg-white dark:bg-gray-950 rounded-2xl shadow-lg p-6">
+          <Select value={activeFilters.type_user || 'all'} onValueChange={(val) => filterTable({ type_user: val })}>
+            <SelectTrigger className="w-[200px]">
+              <SelectValue placeholder="Filter by type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="admin">Admin</SelectItem>
+              <SelectItem value="marketing">Marketing</SelectItem>
+              <SelectItem value="customer">Customer</SelectItem>
+            </SelectContent>
+          </Select>
 
+          <DataTable
+            columns={columnsUser}
+            data={currentData}
+            column_filter="email"
+            message_filter="Search by email"
+            onSearch={(col, txt) => filterTable({ column_search: col, text: txt })}
+            searchValue={activeFilters.text || ""}  
+          />
+        </div>
 
-
-    {/* {data.map(volo => (
-      <tr key={volo.codice}>
-        <td>{volo.codice}</td>
-        <td>{volo.partenza}</td>
-        <td>{volo.arrivo}</td>
-        <td>{volo.ora_partenza}</td>
-        <td>{volo.ora_arrivo}</td>
-      </tr>
-    ))} */}
-
-
-
-
-  </div>
-
-
-
-
-
-  )
+        <Link to="/admin/users/create">
+          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
+            Crea nuovo admin | marketing
+          </button>
+        </Link>
+      </main>
+    </div>
+  );
 }

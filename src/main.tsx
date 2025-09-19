@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
+import LoadingSpinner from "../public/loading-spinner.svg";
 
 import * as TanStackQueryProvider from './integrations/tanstack-query/root-provider.tsx'
 
@@ -11,18 +12,23 @@ import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
 import { AuthProvider, useAuth } from './integrations/auth/auth-provider.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
+import { CartProvider, useCart } from './integrations/cart/cart-provider.tsx';
 
 // Create a new router instance
 const router = createRouter({
   routeTree,
   context: {
     ...TanStackQueryProvider.getContext(),
-    auth: undefined!
+    auth: undefined!,
+    cart: undefined!
   },
   defaultPreload: 'intent',
   scrollRestoration: true,
   defaultStructuralSharing: true,
   defaultPreloadStaleTime: 0,
+  defaultPendingComponent: () => <div className='h-screen w-screen absolute flex justify-center items-center bg-white/60 z-10'>
+    <img src={LoadingSpinner} width="150" height="150" />
+  </div>
 })
 
 // Register the router instance for type safety
@@ -30,14 +36,22 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
   }
+
+  interface StaticDataRouteOption {
+    path?: string;
+    bread?: {
+      title: string;
+    }
+    isLayout?: boolean;
+  }
 }
 
 function ShipApp() {
   const auth = useAuth()
-
+  const cart = useCart()
   return (
       <TanStackQueryProvider.Provider>
-        <RouterProvider router={router} context={{auth}} />
+        <RouterProvider router={router} context={{auth, cart}} />
       </TanStackQueryProvider.Provider>
   )
 }
@@ -49,8 +63,10 @@ if (rootElement && !rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <AuthProvider>
-        <ShipApp />
-        <Toaster/>
+        <CartProvider itemKey={"itemKey"}>
+          <ShipApp />
+          <Toaster/>
+        </CartProvider>
       </AuthProvider>
     </StrictMode>,
   )

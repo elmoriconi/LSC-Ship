@@ -22,7 +22,6 @@ export const Route = createFileRoute('/_guestLayout/login/')({
 
   beforeLoad: async ({ context }) => {
           const isAuthenticated = await context.auth.isAuthenticated
-          console.log("IS USER AUTH: ", isAuthenticated)
           if (isAuthenticated) {
             return redirect({ to: '/customers'})
           }

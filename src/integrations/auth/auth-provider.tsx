@@ -1,4 +1,3 @@
-
 import React from "react"
 
 type LoginRequest = {
@@ -10,12 +9,12 @@ export interface AuthContext {
     isAuthenticated: Promise<boolean>
     login: (credentials: LoginRequest) => Promise<User | null>
     logout: () => Promise<boolean>
-    user: User| null
+    user: User | null
 }
 
 export type UserType = "admin" | "customer" | "marketing"
 
-type User = {
+export type User = {
   id: string
   created_at: string
   updated_at: string
@@ -61,17 +60,15 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             credentials: 'include',
-            })
-            if (response.ok) {
-                setUser(null)
-            }
-            return response.ok
-        }, [])
+        })
+        if (response.ok) {
+            setUser(null)
+        }
+        return response.ok
+    }, [])
 
 
     const login = React.useCallback(async ({email__eq , password }: LoginRequest) => {
-        
-        //chiamata
         const response = await fetch('http://localhost/api/v0/auth/sign-in', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
