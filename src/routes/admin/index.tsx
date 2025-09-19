@@ -6,8 +6,9 @@ import { CardUserCount } from './-components/UserSummaryCount'
 import { CruiseList } from './-components/CruiseSummary'
 import { ChartReservations } from './-components/chartReservation'
 
-import {reservationSummaryQueryOptions,chartReservationsQueryOptions,userSummaryQueryOptions,cruiseSummaryQueryOptions} from '@/service/index-admin'
 import { columnsSummaryReservations } from './-components/columnsSummaryIndex'
+import {chartReservationsQueryOptions,cruiseSummaryQueryOptions,reservationSummaryQueryOptions,userSummaryQueryOptions} from '@/service/index-admin'
+
 export const Route = createFileRoute('/admin/')({
   loader: () => reservationSummaryQueryOptions(),
   component: RouteComponent,
