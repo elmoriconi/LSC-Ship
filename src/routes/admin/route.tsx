@@ -3,8 +3,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { items } from './-navigation-links'
 import { AdminNavbar } from '@/components/AdminNavbar'
-
-
+import { getUser } from '@/integrations/auth/auth-provider'
 
 export const Route = createFileRoute('/admin')({
   component: RouteComponent,
@@ -12,12 +11,34 @@ export const Route = createFileRoute('/admin')({
   staticData: {
     isLayout: true
   },
-   beforeLoad: async ({ context, location }) => {
-        const isAuthenticated = await context.auth.isAuthenticated
-        if (!isAuthenticated) {
-          return redirect({ to: '/login', search: { from: location.pathname } })
-        }
-   }
+  //  beforeLoad: async ({ context, location }) => {
+  //       const isAuthenticated = await context.auth.isAuthenticated
+  //       // const userType =  context.auth.user?.type_user
+  //       // console.log(userType)
+  //       if (!isAuthenticated) {
+  //         return redirect({ to: '/login', search: { from: location.pathname } })
+  //       } else {
+  //         const userType =  context.auth.user?.type_user
+  //         console.log(userType)
+  //         if (!(userType === "admin" || userType === "marketing")) {
+  //           return redirect({ to: '/login', search: { from: location.pathname } })
+  //         }
+  //       }
+  //  }
+  beforeLoad: async ({ context, location }) => { 
+    const isAuthenticated = await context.auth.isAuthenticated
+    if (!isAuthenticated) {
+      return redirect({ to: '/login', search: { from: location.pathname } })
+    }
+    let user = context.auth.user
+    console.log(user?.type_user)
+    if (!user) {
+      user = await getUser() 
+    }
+    if (!(user?.type_user === "admin" || user?.type_user === "marketing")) {
+      return redirect({ to: '/login', search: { from: location.pathname } })
+    }
+  }
 })
 
 

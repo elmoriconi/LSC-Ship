@@ -28,7 +28,7 @@ export type CruiseDetails = {
     },
     itinerary_id: string,
     itinerary_name: string,
-    destination_associations: [{
+    destination_associations: {
         id: string,
         arrive: string,
         departure: string,
@@ -37,7 +37,7 @@ export type CruiseDetails = {
             continent: string,
             destination_type: "Divertente" | "Romantica"
         }
-    }]
+    } []
 }
 
 export type Cabin = {
@@ -68,9 +68,9 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
             return {previousCabins}
         },
         onSuccess: (data) => {
-            console.log("onSuccess", data.length)
+            
             setFilteredCabins(data)
-            console.log(filteredCabins.length)
+           
         },
         onError: (error, _params, context) => {
             if (context?.previousCabins) {
@@ -80,7 +80,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         }
     })
     const handleSearchCabins = (params: searchCabinsSchemaType) => {
-        console.log("HANDLE SEARCH", params)
+        
         searchCabins(params)
     }
     const handleReset = () => {
@@ -120,6 +120,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                     <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
                         <img loading="lazy" className="w-full rounded-xl" 
                         src={`http://localhost/static/${cruise.img_url}`} 
+                        alt={cruise.name_cruise}
                         onError={(e) => {                        
                             e.currentTarget.src = "/public/placeholder.png";
                             e.currentTarget.onerror = null;
@@ -134,21 +135,15 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                         </div>                    
                         <CardTitle className="inline-block mt-6 mb-2 ml-1 font-bold text-md text-slate-700 dark:text-white/80">Description</CardTitle>
                         <CardDescription className="text-[#344767]">
-                            <ul className="pl-8 mt-0 mb-4 list-disc text-md">
-                                <li>
-                                    <div className="inline-flex items-center justify-between">
-                                        Ship: {cruise.ship.name_ship}
-                                    </div>
-                                </li>
-                                <li><Link className="hover:text-blue-500" to="/">Itinerary: {cruise.itinerary_name}</Link></li>
-                                <li><DestinationsCollapsible destinations={cruise.destination_associations.map((dest) => ({
+                            <span>- Ship: {cruise.ship.name_ship}</span><br />
+                            <span><Link className="hover:text-blue-500" to="/">- Itinerary: {cruise.itinerary_name}</Link></span>
+                            </CardDescription>
+                                <DestinationsCollapsible destinations={cruise.destination_associations.map((dest) => ({
                                     id: dest.id,
                                     name_destination: dest.destination.name_destination,
                                     arrive: dest.arrive,
                                     departure: dest.departure
-                                }))} /></li>
-                            </ul>
-                        </CardDescription>
+                                }))} />
                         <div className="sm:flex justify-end mr-1 items-center mb-4 gap-6">
                             <FiltersDialog cruise_type={cruise.type_cruise} cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
                             <Tooltip>

@@ -115,6 +115,7 @@ function RouteComponent() {
           <div className={wrapperClass}>
             <Label htmlFor="type_user" className="text-gray-700 font-medium mb-2">Tipo utente</Label>
             <Select
+              aria-label="Tipo utente"
               value={formData.type_user ?? ""}
               onValueChange={(value) =>
                 setFormData((prev) => ({ ...prev, type_user: value as NewUser["type_user"] }))

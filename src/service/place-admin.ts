@@ -47,7 +47,6 @@ export async function updatePlace(place_id: string, updatedData: any) {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
-      
     },
     credentials: "include",
     body: JSON.stringify(updatedData),

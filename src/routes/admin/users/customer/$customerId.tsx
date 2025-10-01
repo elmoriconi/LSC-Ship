@@ -19,8 +19,9 @@ import { useState } from "react";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { deleteReservationMutationOptions } from "@/service/reservation-admin";
 import { DeactivateAlert } from "../../-components/DeactivateAlert";
-import { cabinDetailQuery } from "@/service/cabin-admin";
+
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { toast } from "sonner";
 
 export type Customer = {
   id: string;
@@ -36,58 +37,61 @@ export type Customer = {
   address_customer?: string;
 };
 
-export type CabinInfo = {
+export type CabinAllInfo = {
+  id: string;
   num: string;
-  type_cabin: string;
+  ship_id: string; 
+  type_cabin: 'singola' | 'doppia' | 'famigliare';
   num_places: number;
-  price: number;
-  ship_id: string;
+  price?: number; 
+  is_enabled: boolean;
 };
 
 export type ReservationUser = {
-  customer_id: string;
+  customer_id: string; 
   name_customer: string;
-  reservation_id: string;
+  reservation_id: string; 
   name_cruise: string;
-  cruise_id: string;
-  cabin_name: string;
-  cabin_id: string;
-  num_place: number;
+  cruise_id: string; 
+  cabins: CabinAllInfo[];
   cancelled: boolean;
-  cancelled_at?: string;
+  cancelled_at?: string; 
+  price: number; 
 };
 
-type DialogCabinProps = {
-  cabinId: string | null;
+
+interface DialogCabinProps {
+  cabin: CabinAllInfo | null;  
   onClose: () => void;
-};
+}
 
-function DialogCabin({ cabinId, onClose }: DialogCabinProps) {
-  const { data: cabin, isLoading, error } = useQuery(cabinDetailQuery(cabinId));
 
+
+
+function DialogCabin({ cabin, onClose }: DialogCabinProps) {
   return (
-    <Dialog open={!!cabinId} onOpenChange={onClose}>
+    <Dialog open={!!cabin} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Dettagli Cabina</DialogTitle>
         </DialogHeader>
 
-        {isLoading && <p>Caricamento...</p>}
-        {error && <p className="text-red-500">Errore nel caricamento</p>}
+        {!cabin && <p>Seleziona una cabina per vedere i dettagli</p>}
 
         {cabin && (
           <div className="space-y-2">
             <p><strong>Numero:</strong> {cabin.num}</p>
             <p>
-              <Link to="/admin/ships/$shipId" params={{ shipId: cabin.ship_id }}
+              <Link to= '/admin/ships/$shipId' params={{ shipId: cabin.ship_id }}
                 className="text-blue-600 hover:underline"
                 onClick={onClose}>
-                <strong>visualizza nave</strong>
+                <strong>Visualizza nave</strong>
               </Link>
             </p>
             <p><strong>Tipo:</strong> {cabin.type_cabin}</p>
             <p><strong>Posti:</strong> {cabin.num_places}</p>
-            <p><strong>Prezzo:</strong> €{cabin.price}</p>
+            <p><strong>Prezzo:</strong> €{cabin.price ? cabin.price : "N/A"}</p>
+            <p><strong>Abilitata:</strong> {cabin.is_enabled ? "Sì" : "No"}</p>
           </div>
         )}
 
@@ -123,24 +127,37 @@ function RouteComponent() {
 
   const [showDeleteAlertId, setShowDeleteAlertId] = useState<string | null>(null);
   const [selectedCabinId, setSelectedCabinId] = useState<string | null>(null);
+    // Trova la cabina selezionata dai dati delle prenotazioni
+  const selectedCabin: CabinAllInfo | null = selectedCabinId
+  ? reservations!
+      .flatMap(res => res.cabins)
+      .find(cabin => cabin.id === selectedCabinId) ?? null
+  : null;
+const onConfirmDelete = (reservationId: string) => {
+  deleteMutation.mutate(
+    { reservation_id: reservationId },
+    {
+      onSuccess: () => {
+        setShowDeleteAlertId(null);
+        queryClient.invalidateQueries({
+          queryKey: ["customer-list-reservation", customerId],
+        });
+        toast.success("Prenotazione eliminata con successo!");
+      },
+      onError: (error: any) => {
+        toast.error(error.message || "Errore durante l'eliminazione");
+      },
+    }
+  );
+};
 
-  const onConfirmDelete = (reservationId: string) => {
-    deleteMutation.mutate(
-      { reservation_id: reservationId },
-      {
-        onSuccess: () => {
-          setShowDeleteAlertId(null);
-          queryClient.invalidateQueries({ queryKey: ["customer-list-reservation", customerId] });
-        },
-      }
-    );
-  };
 
   const onCancel = () => setShowDeleteAlertId(null);
 
   if (isLoading || resLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore utente: {(error as Error).message}</div>;
   if (resError) return <div className="text-center py-10 text-red-600 font-semibold">Errore prenotazioni utente: {(resError as Error).message}</div>;
+
 
   return (
     <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
@@ -200,9 +217,22 @@ function RouteComponent() {
                 <Card key={res.reservation_id} className="p-4 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex justify-between items-start gap-4">
                   <div className="flex flex-col gap-2 text-gray-700 dark:text-gray-200">
                     <p><strong>Crociera:</strong> {res.name_cruise}</p>
-                    <p className="cursor-pointer hover:underline text-blue-600" onClick={() => setSelectedCabinId(res.cabin_id)}>
-                      <strong>Cabina:</strong> {res.cabin_name}
-                    </p>
+                    <p><strong>Prezzo:</strong> €{res.price}</p>
+                    {/* aggiongere map per le cabine */}
+                <div className="flex flex-col gap-1">
+                  <strong>Cabina:</strong>
+                  {res.cabins && res.cabins.length > 0 ? (
+                    res.cabins.map((cabin) => (
+                      <p className="cursor-pointer hover:underline text-blue-600"
+                        onClick={() => setSelectedCabinId(cabin.id)}>
+                       {cabin.num} 
+                      </p>
+                    ))
+                  ) : (
+                    <p className="text-gray-500">Nessuna cabina disponibile</p>
+                  )}
+                </div>
+
                     <p><strong>ID Prenotazione:</strong> {res.reservation_id}</p>
                     <p>
                       <strong>Stato prenotazione:</strong>{" "}
@@ -238,7 +268,8 @@ function RouteComponent() {
 
       </Card>
 
-      <DialogCabin cabinId={selectedCabinId} onClose={() => setSelectedCabinId(null)} />
+      
+    <DialogCabin cabin={selectedCabin} onClose={() => setSelectedCabinId(null)} />
     </div>
   );
 }

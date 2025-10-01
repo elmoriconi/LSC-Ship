@@ -18,7 +18,6 @@ export type GeneralCruise = {
   id: string;
   name_cruise: string;
   status: "Active" | "Passed" | "Cancelled";
-  price: number;
   is_enabled: boolean;
   date_start: string;
   date_end: string;

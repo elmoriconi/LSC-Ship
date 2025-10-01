@@ -2,8 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 
 // Import the route configuration to test
-import { Route } from './index'
-
+import { Route } from '../../routes/admin/index'
 // Mock the service module
 vi.mock('@/service/index-admin', () => ({
   chartReservationsQueryOptions: vi.fn(() => ({

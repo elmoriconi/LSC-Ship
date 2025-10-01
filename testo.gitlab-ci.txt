@@ -39,6 +39,7 @@ ship-sonar:
     - echo $SONAR_HOST_URL
 
 
+
 # ip addr show docker0
 #gitlab-ci-local
 #gitlab-ci-local --shell-isolation  --> per usarlo senza docker

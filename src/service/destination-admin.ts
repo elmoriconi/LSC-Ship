@@ -111,13 +111,14 @@ export const destinationsListPlaces = (destination_id : string) => {
 async function fetchListPlace(destination_id: string) {
     
     const response = await fetch(`http://localhost/api/v0/destination/${destination_id}/places`, {
-         method: 'GET',
+        method: 'GET',
         credentials: "include",
     })
     return await response.json();
     
 
 }
+
 export const filterDestinationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['filter-destination'],

@@ -65,6 +65,7 @@ export function CruiseCard({cruise}: CardListProps) {
                 <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none flex items-center">
                     <img loading="lazy" className="w-full min-h-[105px] max-h-[135px] rounded-xl" 
                         src={`http://localhost/static/${cruise.img_url}`} 
+                        alt={cruise.name_cruise}
                         onError={(e) => {                        
                             e.currentTarget.src = "public/placeholder.png";
                             e.currentTarget.onerror = null;

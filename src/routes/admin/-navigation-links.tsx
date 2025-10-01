@@ -18,6 +18,7 @@ export const items: SidebarItem[] = [
     title: "Home",
     url: "/admin",
     icon: Home,
+    visibility: ["marketing"],
   },
 
    {

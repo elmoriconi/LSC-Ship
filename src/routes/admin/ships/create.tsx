@@ -91,6 +91,7 @@ function RouteComponent() {
           <div className={wrapperClass}>
             <Label htmlFor="gradoconf" className="text-gray-700 font-medium mb-2">Confort</Label>
             <Select
+              aria-label="Confort" //per collegarlo alla label sopra
               value={formData.gradoconf ?? ''}
               onValueChange={value => setFormData(prev => ({ ...prev, gradoconf: value as newShip["gradoconf"] }))}
             >

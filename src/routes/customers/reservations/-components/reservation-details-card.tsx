@@ -20,10 +20,11 @@ export type ReservationDetails = {
     }
     itinerary_id: string,
     itinerary_name: string
-    cabins: [{
+    cabins: Array< {
         num: string
         type_cabin: 'singola' | 'doppia' | 'famigliare'
-    }]
+    }> //prende 1 lista
+
 }
 
 type ReservationsDetailsProps = {
@@ -85,7 +86,8 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                     <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
                         <img loading="lazy" className="w-full rounded-xl" 
-                        src={`http://localhost/static/${reservation.cruise.img_url}`} 
+                        src={`http://localhost/static/${reservation.cruise.img_url}`}
+                        alt={`Image of ${reservation.cruise.name_cruise}`} 
                         onError={(e) => {                        
                             e.currentTarget.src = "/public/placeholder.png";
                             e.currentTarget.onerror = null;

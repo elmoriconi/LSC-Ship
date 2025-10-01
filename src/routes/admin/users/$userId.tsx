@@ -75,8 +75,7 @@ function RouteComponent() {
           <div>
             <strong>Dettagli utente:</strong>
             <ul className="list-disc list-inside mt-2 space-y-2">
-              <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>ID: </strong> {data.id}</li>
-              <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Creato il:</strong> {new Date(data.created_at).toLocaleString()}</li>
+             <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Creato il:</strong> {new Date(data.created_at).toLocaleString()}</li>
               <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Aggiornato il:</strong> {new Date(data.updated_at).toLocaleString()}</li>
             </ul>
           </div>

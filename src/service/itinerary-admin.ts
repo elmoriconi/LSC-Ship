@@ -20,22 +20,7 @@ async function fetchItineraries() {
 
 }
 
-export const itinerariesReservationsQueryOptions = () => {
-    return queryOptions({
-        queryKey: ["itinerary-reservations"],
-        queryFn: fetchItinerariesReservations,
-    });
-}
 
-async function fetchItinerariesReservations() {
-    
-    const response = await fetch("http://localhost/api/v0/itinerary/reservations", {
-        method: 'GET',
-        credentials: "include",
-    })
-    return await response.json();
-
-}
 
 
 

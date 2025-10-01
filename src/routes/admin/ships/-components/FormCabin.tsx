@@ -74,23 +74,23 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
     e.preventDefault()
     if (!formData.num.trim()) return
 
-    try {
       createMutation.mutate({ data: formData }, {
         onSuccess: () => {
           queryClient.refetchQueries({ queryKey: ['ship-list-cabin', updateShipId] })
           toast.success("Cabina creata con successo!")
           setFormData({ num: '', ship_id: updateShipId, type_cabin: 'singola', num_places: 1, price: 0 })
-        } }
+        },
+        onError: (err: any) => {
+    toast.error(err?.message ?? "Errore durante la creazione")
+  } }
       )
-} catch (err: any) {
-      toast.error(err?.message ?? "Errore durante la creazione")
-    }
+
   }
 
   async function handleUpdate(e: React.FormEvent) {
     e.preventDefault()
     if (!editCabin) return
-    try {
+    
       updateMutation.mutate({
         cabin_id: editCabin.id,
         data: editCabin,
@@ -100,26 +100,25 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
             toast.success("Cabina aggiornata con successo!")
             setEditCabin(null)
         },
+          onError: (err: any) => {
+    toast.error(err?.message ?? "Errore durante l'aggiornamento")
+  }
       })
-    } catch (err: any) {
-      toast.error(err?.message ?? "Errore durante l'aggiornamento")
-    }
   }
 
   async function handleDelete(cabin_id: string) {
     if (confirm("Vuoi davvero eliminare questa cabina?")) {
-      try {
+
         deleteMutation.mutate({ cabin_id }, {
             onSuccess: () => {
               queryClient.refetchQueries({ queryKey: ['ship-list-cabin', updateShipId] })
               toast.success("Cabina eliminata con successo!")
             },
-  
+            onError: (err: any) => {
+    toast.error(err?.message ?? "Errore durante l'eliminazione")
+  }
         })
-        
-      } catch (err: any) {
-        toast.error(err?.message ?? "Errore durante l'eliminazione")
-      }
+      
     }
   }
 
@@ -154,8 +153,8 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
 
             <div className="grid gap-4 mt-2">
               <div className="flex flex-col space-y-1">
-                <Label>Numero Cabina <span className="text-sm text-gray-500">max 5 caratteri</span></Label>
-                <Input name="num" value={formData.num} onChange={handleChange} className="rounded-lg border-gray-300 dark:border-gray-600 p-2" />
+                <Label htmlFor='num'>Numero Cabina <span className="text-sm text-gray-500">max 5 caratteri</span></Label>
+                <Input id="num" name="num" value={formData.num} onChange={handleChange} className="rounded-lg border-gray-300 dark:border-gray-600 p-2" />
               </div>
 
               <div className="flex flex-col space-y-1">

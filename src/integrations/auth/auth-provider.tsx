@@ -25,6 +25,11 @@ export type User = {
 
 const AuthContext = React.createContext<AuthContext | null>(null)
 
+export async function getUser(): Promise<User | null> {
+  const data = await getMe()
+  return data || null
+}
+
 async function getMe(): Promise< User | null> {
   try {
     const res = await fetch('http://localhost/api/v0/auth/me', {
@@ -36,7 +41,7 @@ async function getMe(): Promise< User | null> {
     if (!res.ok) return null
 
     const data = await res.json()
-    return data|| null
+    return data || null
   } catch (err) {
     console.error('Errore nel recupero dell’utente:', err)
     return null
@@ -47,11 +52,11 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
     const [user, setUser] = React.useState<User | null>(null)
     
 
-    const checkUser = async () => {
+    const checkUser = React.useCallback(async () => {
         const user = await getMe()
         setUser(user)
         return !!user
-    }
+    }, [])
 
     const isAuthenticated: Promise<boolean> = !!!user ? checkUser() : new Promise((resolve) => resolve(!!user))
 
@@ -77,8 +82,16 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
             })
         if (response.ok) {
             const data = await response.json()
-            setUser(data.user_info)
-            return data.user_info
+            const user_log : User = {
+                id: data.user_info.id,
+                created_at: data.user_info.created_at,
+                updated_at: data.user_info.updated_at,
+                email: data.user_info.email,
+                type_user: data.user_info.type_user
+            }
+            setUser(user_log)
+            console.log("CONSOLE LOG USER login AFTER SETUSER", user)
+            return user_log
         }
         return null
     }, [])

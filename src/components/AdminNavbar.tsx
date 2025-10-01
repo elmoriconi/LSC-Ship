@@ -69,6 +69,8 @@ let listItems: ItemType[] = matchedRoutes.map((item, idx, arr) => {
     //filtri 
     if (item.label.startsWith("/_")) return null
     if (/\/update$/.test(item.href)) return null
+        if (/\/customer$/.test(item.href)) return null
+
 
     return { label: item.label, href: item.href, isCurrent: idx === arr.length - 1 }
   }).filter(Boolean) as ItemType[]
