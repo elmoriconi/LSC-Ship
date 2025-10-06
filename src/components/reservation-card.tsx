@@ -8,40 +8,61 @@ type CardListProps = {
 }
 
 export function ReservationCard({reservation}: CardListProps) {
-    const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
-    const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium")
+    const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium");
+    const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium");
     const formattedPrice = new Intl.NumberFormat("it-IT", {
         style: "currency",
         currency: "EUR",
-      }).format(reservation.price)
+    }).format(reservation.price);
+
     return (
-        <>
-            <Card className="bg-[#f8fafc] p-6 border border-blue-grey-50 rounded-lg">
-                <div className="flex flex-wrap -mx-3 justify-between">
-                    <div className="px-3 flex-1">
-                        <CardHeader>
-                            <CardTitle className="font-bold text-[#344767] text-xl">{reservation.cruise.name_cruise}</CardTitle>
-                        </CardHeader>
-                        <CardContent className="font-bold text-[#344767]">
-                            <p>{formattedStart} - {formattedEnd}</p>
-                            <p>{formattedPrice}</p>
-                            <p>{reservation.status}</p>
-                        </CardContent>
-                        <CardFooter>
-                            <CardAction className="mt-3 text-sm font-bold text-[#344767]"><Link className="hover:bg-accent hover:text-blue-600 dark:hover:bg-accent/50 hover:underline" to="/customers/reservations/$reservationId" params={{reservationId: reservation.id}}>See Reservation ➜</Link></CardAction>
-                        </CardFooter>
-                    </div>
-                    <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none flex items-center">
-                        <img loading="lazy" className="w-full min-h-[105px] max-h-[135px] rounded-xl" 
-                            src={`http://localhost/static/${reservation.cruise.img_url}`} 
-                            onError={(e) => {                        
-                                e.currentTarget.src = "public/placeholder.png";
-                                e.currentTarget.onerror = null;
-                            }} 
-                        />
-                    </div>
+        <Card className="bg-gradient-to-br from-white via-slate-100 to-white p-6 rounded-2xl shadow-md hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 border border-gray-200">
+            <div className="flex flex-wrap -mx-3 justify-between items-center">
+                
+                {/* Info prenotazione */}
+                <div className="px-3 flex-1">
+                    <CardHeader>
+                        <CardTitle className="font-extrabold text-[#1b2a41] text-2xl mb-2">{reservation.cruise.name_cruise}</CardTitle>
+                    </CardHeader>
+                    
+                    <CardContent className="space-y-1 text-[#344767] font-semibold">
+                        <p className="text-sm text-gray-500">{formattedStart} - {formattedEnd}</p>
+                        <p className="text-lg text-blue-600 font-bold">{formattedPrice}</p>
+                        <p className={`inline-block px-3 py-1 mt-1 rounded-full text-xs font-semibold
+                            ${reservation.status === 'Active' ? 'bg-green-100 text-green-700' :
+                              reservation.status === 'Passed' ? 'bg-yellow-100 text-yellow-700' :
+                              'bg-red-100 text-red-700'}`}>
+                            {reservation.status.toUpperCase()}
+                        </p>
+                    </CardContent>
+                    
+                    <CardFooter>
+                        <CardAction className="mt-3 text-sm font-bold text-[#1b2a41]">
+                            <Link
+                                className="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-semibold rounded-xl shadow-md hover:from-blue-400 hover:to-cyan-300 hover:scale-105 transition-all duration-300"
+                                to="/customers/reservations/$reservationId"
+                                params={{reservationId: reservation.id}}
+                            >
+                                See Reservation ➜
+                            </Link>
+                        </CardAction>
+                    </CardFooter>
                 </div>
-            </Card>
-        </>
-    )
+
+                {/* Immagine crociera */}
+                <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 flex items-center justify-center">
+                    <img
+                        loading="lazy"
+                        className="w-full min-h-[120px] max-h-[150px] rounded-xl object-cover shadow-lg hover:scale-105 transition-transform duration-300"
+                        src={`http://localhost/static/${reservation.cruise.img_url}`}
+                        onError={(e) => {
+                            e.currentTarget.src = "public/placeholder.png";
+                            e.currentTarget.onerror = null;
+                        }}
+                    />
+                </div>
+            </div>
+        </Card>
+    );
 }
+

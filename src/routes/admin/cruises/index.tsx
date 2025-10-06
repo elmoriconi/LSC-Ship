@@ -21,7 +21,6 @@ export const Route = createFileRoute('/admin/cruises/')({
 
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(cruisesQueryOptions());
-
 const filterMutation = useMutation(filterCruiseMutationOptions());
 
 
@@ -63,7 +62,7 @@ const filterMutation = useMutation(filterCruiseMutationOptions());
         { onSuccess: (data) => console.log("Filtri applicati con successo", data) }
       );
     }
-  }, []); 
+  }, [initialData]); 
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsCruise,

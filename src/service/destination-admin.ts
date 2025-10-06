@@ -81,9 +81,7 @@ export async function createDestination(data : any) {
 export const deleteDestinationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['delete-destination'],
-    mutationFn: ({ destination_id }: {  destination_id: any }) => deleteDestination(destination_id),
-
-    
+    mutationFn: ({ destination_id }: { destination_id: any }) => deleteDestination(destination_id),
   });
 
 export async function deleteDestination(destination_id : any) {

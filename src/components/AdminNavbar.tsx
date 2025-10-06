@@ -5,6 +5,7 @@ import { GenericBreadcrumb } from "./generic-breadcrumbs"
 import { toast } from "sonner"
 import type { JSX } from "react"
 import { SidebarTrigger } from "./ui/sidebar"
+import { CartDrawer } from "@/routes/_guestLayout/cruises/-components/cart-drawer"
 
 export type ItemType = {
   label: string | JSX.Element
@@ -12,7 +13,7 @@ export type ItemType = {
   isCurrent?: boolean
 }
 
-export function AdminNavbar({ text }: { text: string }) {
+export function AdminNavbar({ text, type }: { text: string, type: string } ) {
   const { logout } = useAuth()
   const navigate = useNavigate()
   const router = useRouter()
@@ -66,10 +67,25 @@ let listItems: ItemType[] = matchedRoutes.map((item, idx, arr) => {
     if (item.href === "/admin") {
       return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
     }
-    //filtri 
+    //filtri type  admin
+    if (type !== "customer") {
+    if (item.href === "/admin") {
+      return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
+    }
     if (item.label.startsWith("/_")) return null
     if (/\/update$/.test(item.href)) return null
-        if (/\/customer$/.test(item.href)) return null
+    if (/\/customer$/.test(item.href)) return null
+    }
+
+    // type customer
+
+      if (item.label.startsWith("/_")){
+      return { label: "Homepage", href: "/", isCurrent: idx === arr.length - 1 }
+     }
+     if (item.label.startsWith("/_")) return null
+     if (/\/reservations$/.test(item.href)) return null
+     if (/\/cruises$/.test(item.href)) return null
+
 
 
     return { label: item.label, href: item.href, isCurrent: idx === arr.length - 1 }
@@ -80,8 +96,13 @@ let listItems: ItemType[] = matchedRoutes.map((item, idx, arr) => {
 return (
   <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
     <nav className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-white to-blue-300 shadow-lg transition-colors duration-500">
-      <div className="flex items-center gap-4">
-        <SidebarTrigger />
+      
+ <div className="flex items-center gap-4">
+        {type === "customer" ? (
+          <CartDrawer />
+        ) : (
+          <SidebarTrigger />
+        )}
         <div className="flex flex-col gap-1">
           <GenericBreadcrumb items={listItems} />
           <h6 className="text-sm font-bold text-gray-800 dark:text-white capitalize tracking-wide drop-shadow-sm">
@@ -89,7 +110,7 @@ return (
           </h6>
         </div>
       </div>
-      <button onClick={handleLogout} className="relative overflow-hidden px-5 py-2 font-semibold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 transition-all duration-300 shadow-md" >
+      <button onClick={handleLogout} className="rounded-lg px-6 py-3 font-semibold text-white  bg-gradient-to-r from-red-600 to-red-500  hover:from-red-500 homer: o-red-400 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 shadow-md hover:shadow-lg transition-all duration-300">
           Logout
       </button>
 

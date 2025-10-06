@@ -39,44 +39,59 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
   }
-
-  async function handleCreate(e: React.FormEvent) {
-    e.preventDefault()
-    if (!formData.place_name.trim()) return
-    try {
-      await createMutation.mutateAsync({ data: { name_place: formData.place_name } })
-      queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-      toast.success("Place creato con successo!")
-      setFormData({ place_name: '', destination_id: destinationId })
-    } catch (err: any) {
-      toast.error(err?.message ?? "Errore durante la creazione")
-    }
-  }
-
-  async function handleUpdate(place_id: string, oldName: string) {
-    const newName = prompt("Modifica nome del place", oldName)
-    if (newName && newName.trim()) {
-      try {
-        updateMutation.mutate({ place_id, data: { name_place: newName } })
+async function handleCreate(e: React.FormEvent) {
+  e.preventDefault()
+  if (!formData.place_name.trim()) return
+  createMutation.mutate(
+    { data: { name_place: formData.place_name } },
+    {
+      onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-        toast.success("Place aggiornato con successo!")
-      } catch (err: any) {
-        toast.error(err?.message ?? "Errore durante l'aggiornamento")
+        toast.success("Place creato con successo!")
+        setFormData({ place_name: '', destination_id: destinationId })
+      },
+      onError: (err: any) => {
+        toast.error(err?.message ?? "Errore durante la creazione")
       }
     }
-  }
+  )
+}
 
-  async function handleDelete(place_id: string) {
-    if (confirm("Vuoi davvero eliminare questo place?")) {
-      try {
-        deleteMutation.mutate({ place_id })
-        queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-        toast.success("Place eliminato con successo!")
-      } catch (err: any) {
-        toast.error(err?.message ?? "Errore durante l'eliminazione")
+async function handleUpdate(place_id: string, oldName: string) {
+  const newName = prompt("Modifica nome del place", oldName)
+  if (newName && newName.trim()) {
+    updateMutation.mutate(
+      { place_id, data: { name_place: newName } },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
+          toast.success("Place aggiornato con successo!")
+        },
+        onError: (err: any) => {
+          toast.error(err?.message ?? "Errore durante l'aggiornamento")
+        }
       }
-    }
+    )
   }
+}
+
+async function handleDelete(place_id: string) {
+  if (confirm("Vuoi davvero eliminare questo place?")) {
+    deleteMutation.mutate(
+      { place_id },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
+          toast.success("Place eliminato con successo!")
+        },
+        onError: (err: any) => {
+          toast.error(err?.message ?? "Errore durante l'eliminazione")
+        }
+      }
+    )
+  }
+}
+
 
   return (
     <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
@@ -143,3 +158,4 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
     </div>
   )
 }
+

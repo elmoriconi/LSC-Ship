@@ -52,7 +52,7 @@ function RouteComponent() {
     if (Object.keys(activeFilters).length > 0) {
       filterMutation.mutate({ data: activeFilters });
     }
-  }, []);
+  }, [initialData]);
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsItinerary,

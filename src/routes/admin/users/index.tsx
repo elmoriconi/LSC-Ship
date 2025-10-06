@@ -28,7 +28,7 @@ function RouteComponent() {
 
   const getStoredFilters = () => {
     try {
-      const stored = localStorage.getItem('userFilters');
+      const stored = localStorage.getItem("userFilters");
       return stored ? JSON.parse(stored) : {};
     } catch {
       return {};
@@ -41,7 +41,7 @@ function RouteComponent() {
     type_user?: string;
   }>(getStoredFilters());
 
-  // setta i filtri in localStorage e fa mutation
+  //Gestione filtri
   const filterTable = (params: {
     column_search?: string;
     text?: string;
@@ -49,40 +49,55 @@ function RouteComponent() {
   }) => {
     const newFilters = { ...activeFilters, ...params };
 
-    if (newFilters.type_user === 'all') {
+    if (newFilters.type_user === "all") {
       delete newFilters.type_user;
     }
+
     setActiveFilters(newFilters);
-    localStorage.setItem('userFilters', JSON.stringify(newFilters));
-    filterMutation.mutate({ data: newFilters });
+    localStorage.setItem("userFilters", JSON.stringify(newFilters));
   };
 
+  // UseEffect che reagisce a initialData o activeFilters
+useEffect(() => {
+  if (Object.keys(activeFilters).length > 0) {
+    filterMutation.mutate({ data: activeFilters });
+  }
+}, [initialData, activeFilters]);
+
+  //  applica eventuali filtri salvati
   useEffect(() => {
     if (Object.keys(activeFilters).length > 0) {
       filterTable(activeFilters);
     }
   }, []);
 
-  
-  let currentData: any[] = initialData
-  if (activeFilters.text && activeFilters.text.length > 0) {
-    if (filterMutation.data && filterMutation.data.length > 0) {
-      currentData = filterMutation.data
-    } else {
-      currentData = [] 
-    }
-  } else if (filterMutation.data && filterMutation.data.length > 0) {
-    currentData = filterMutation.data
-  }
+
+let currentData = initialData;
+
+if (activeFilters.text && activeFilters.text.length > 0) {
+  currentData = filterMutation.data && filterMutation.data.length > 0
+    ? filterMutation.data
+    : [];
+} else if (activeFilters.type_user && activeFilters.type_user !== 'all') {
+  currentData = filterMutation.data && filterMutation.data.length > 0
+    ? filterMutation.data
+    : initialData;
+}
+
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6 flex flex-col gap-4 items-center">
-        <h1 className="text-3xl font-bold text-center text-blue-600">Admin Users</h1>
+        <h1 className="text-3xl font-bold text-center text-blue-600">
+          Admin Users
+        </h1>
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
         <div className="flex-1 w-full bg-white dark:bg-gray-950 rounded-2xl shadow-lg p-6">
-          <Select value={activeFilters.type_user || 'all'} onValueChange={(val) => filterTable({ type_user: val })}>
+          <Select
+            value={activeFilters.type_user || "all"}
+            onValueChange={(val) => filterTable({ type_user: val })}
+          >
             <SelectTrigger className="w-[200px]">
               <SelectValue placeholder="Filter by type" />
             </SelectTrigger>
@@ -95,12 +110,12 @@ function RouteComponent() {
           </Select>
 
           <DataTable
-            columns={columnsUser}
+          columns={columnsUser}
             data={currentData}
             column_filter="email"
             message_filter="Search by email"
             onSearch={(col, txt) => filterTable({ column_search: col, text: txt })}
-            searchValue={activeFilters.text || ""}  
+            searchValue={activeFilters.text || ""}
           />
         </div>
 
@@ -113,3 +128,4 @@ function RouteComponent() {
     </div>
   );
 }
+

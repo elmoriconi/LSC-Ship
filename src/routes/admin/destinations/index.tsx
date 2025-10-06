@@ -4,7 +4,7 @@ import { DataTable } from '../-components/DataTable';
 import { columnsDestination } from '../-components/columnsDestinations';
 import { sortedTable } from '@/components/sortedTable';
 import { destinationsQueryOptions, filterDestinationMutationOptions } from '@/service/destination-admin';
-import { useEffect, useState } from 'react';
+import {  useEffect, useState } from 'react';
 
 export const Route = createFileRoute('/admin/destinations/')({
   loader: () => destinationsQueryOptions(),
@@ -20,7 +20,6 @@ export const Route = createFileRoute('/admin/destinations/')({
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(destinationsQueryOptions());
   const filterMutation = useMutation(filterDestinationMutationOptions());
-
 
   const getStoredFilters = () => {
     try {
@@ -54,7 +53,7 @@ function RouteComponent() {
     if (Object.keys(activeFilters).length > 0) {
       filterMutation.mutate({ data: activeFilters });
     }
-  }, []);
+  }, [initialData]);
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsDestination,

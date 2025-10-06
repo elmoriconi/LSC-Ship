@@ -42,61 +42,81 @@ export function DataTable<TData, TValue>({
         })
     }, [filters])
 
-    return (
-    <> 
-    <div className="overflow-x-auto">
-      <div className="dataTable-top">
-      <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                return (
-                  <TableHead className="py-3 px-6 opacity-80 font-bold text-uppercase text-sm" key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                )
-              })}
-            </TableRow>
+return (
+  <>
+<div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-950 transition-all duration-300">
+  <div className="dataTable-top p-4 border-b border-gray-200 dark:border-gray-700">
+    {/* Optional toolbar */}
+  </div>
+
+  <Table className="min-w-full table-auto">
+    <TableHeader className="bg-blue-300 dark:from-gray-900 dark:to-gray-800">
+      {table.getHeaderGroups().map((headerGroup) => (
+        <TableRow key={headerGroup.id}>
+          {headerGroup.headers.map((header) => (
+            <TableHead
+              key={header.id}
+              className="py-3 px-6 text-left text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200 bg-opacity-90 hover:bg-blue-100 dark:hover:bg-gray-800 transition-colors duration-200"
+            >
+              {header.isPlaceholder
+                ? null
+                : flexRender(header.column.columnDef.header, header.getContext())}
+            </TableHead>
           ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                data-state={row.getIsSelected() && "selected"}
+        </TableRow>
+      ))}
+    </TableHeader>
+
+    <TableBody>
+      {table.getRowModel().rows.length ? (
+        table.getRowModel().rows.map((row) => (
+          <TableRow
+            key={row.id}
+            className="even:bg-gray-50  odd:bg-white dark:even:bg-gray-900 dark:odd:bg-gray-950 hover:bg-blue-100 dark:hover:bg-gray-800 transition-colors duration-200"
+          >
+            {row.getVisibleCells().map((cell) => (
+              <TableCell
+                key={cell.id}
+                className="py-3 px-6 text-sm text-gray-700 dark:text-gray-200 whitespace-nowrap"
               >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell className="py-3 px-6 leading-tight text-xs" key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center text-semibold">
-                No results.
+                {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-      </div>
+            ))}
+          </TableRow>
+        ))
+      ) : (
+        <TableRow>
+          <TableCell
+            colSpan={columns.length}
+            className="h-24 text-center text-gray-500 dark:text-gray-400 font-semibold"
+          >
+            No results.
+          </TableCell>
+        </TableRow>
+      )}
+    </TableBody>
+  </Table>
+
+  {/* Pagination wrapper integrata */}
+  <div className="dataTable-bottom mt-0 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 rounded-b-2xl shadow-inner">
+    {/* Info entries */}
+    <div className="dataTable-info text-sm font-medium text-gray-600 dark:text-gray-400">
+      Showing <span className="font-bold text-blue-600 dark:text-blue-400">{table.getRowModel().rows.length}</span> 
+      of <span className="font-bold text-blue-600 dark:text-blue-400">{table.getFilteredRowModel().rows.length}</span> entries
     </div>
-    <div className="dataTable-bottom">
-      <div className="dataTable-info">Showing {table.getRowModel().rows.length} of {table.getFilteredRowModel().rows.length} entries</div>
-      <TablePagination table={table} 
-        currentPage={table.getState().pagination.pageIndex + 1}
-        totalPages={Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize)}
-        onPageChange={handlePageChange}/>
-    </div>
-    </>
-  )
+
+    {/* Pagination */}
+    <TablePagination
+      table={table}
+      currentPage={table.getState().pagination.pageIndex + 1}
+      totalPages={Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize)}
+      onPageChange={handlePageChange}
+    />
+  </div>
+</div>
+
+
+  </>
+);
+
 }

@@ -117,7 +117,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         <Card>
             <CardContent className="px-4">
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
-                    <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
+                    <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">
                         <img loading="lazy" className="w-full rounded-xl" 
                         src={`http://localhost/static/${cruise.img_url}`} 
                         alt={cruise.name_cruise}
@@ -130,7 +130,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                         <CardTitle className="font-bold text-[#344767] text-3xl">{cruise.name_cruise}</CardTitle>
                         <h4 className="text-xl underline font-bold text-[#344767] justify-left">{formattedStart} - {formattedEnd}</h4>
                         <div className="mt-3 flex gap-3">
-                            <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-200 text-center align-baseline font-bold leading-none text-rose-700">{cruise.type_cruise}</span>    
+                            <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-100 text-center align-baseline font-bold leading-none text-rose-700">{cruise.type_cruise}</span>    
                             <span className="inline-flex items-center justify-between py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-blue-200 text-center align-baseline font-bold leading-none text-blue-700">{cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}</span>
                         </div>                    
                         <CardTitle className="inline-block mt-6 mb-2 ml-1 font-bold text-md text-slate-700 dark:text-white/80">Description</CardTitle>
@@ -158,8 +158,8 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                         <Table>
                             <TableBody>
                                 <TableRow>
-                                    <TableCell>
-                                        <div className="inline-flex gap-3">
+                                    <TableCell className="bg-white">
+                                        <div className="inline-flex gap-5 p-2">
                                             {
                                             !!filteredCabins.length 
                                             ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
