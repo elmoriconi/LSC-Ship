@@ -5,18 +5,32 @@ import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useNavigate } from '@tanstack/react-router';
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { ChevronsDown } from "lucide-react";
+import { useState } from "react";
+import { parseStringToDate } from "@/lib/utils";
 
 const schema = z.object({
     email: z.string().min(1, "Email is required").email("This field must be a valid email"), 
     password: z.string().min(8, "Password must be at least 8 characters"),
+    name_customer: z.string().min(1),
+    surname: z.string().min(1),
+    date_birth: z.date(),
+    address_customer: z.string().min(1)
 })
 
 export function RegistrationForm() {
     const navigate = useNavigate();
+    const [open, setOpen] = useState(false)
     const form = useAppForm({
         defaultValues: {
             email: "",
             password: "",
+            name_customer: "",
+            surname: "",
+            date_birth: new Date(),
+            address_customer: ""
         },
         validators: {
             onChange: schema,
@@ -25,7 +39,15 @@ export function RegistrationForm() {
             const response = await fetch('http://localhost/api/v0/auth/sign-up', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({email:value.email, password:value.password, type_user: "customer"}),
+                body: JSON.stringify({
+                    email:value.email, 
+                    password:value.password, 
+                    type_user:"customer", 
+                    name_customer:value.name_customer, 
+                    surname:value.surname, 
+                    date_birth:value.date_birth.toISOString(), 
+                    address_customer:value.address_customer
+                }),
                 credentials: "include",
             })
             if (response.ok) {
@@ -44,7 +66,6 @@ export function RegistrationForm() {
             <div className="relative flex flex-col min-w-0 break-words bg-transparent border-0 shadow-none lg:py4 dark:bg-gray-950 rounded-2xl bg-clip-border">
                 <div className="p-6 pb-0 mb-0">
                     <h4 className="font-bold text-3xl">Sign up</h4>
-                    <p className="mb-0">Enter your email and password to register</p>
                 </div>
                 <div className="flex-auto p-6">
                     <form onSubmit={(e) => {
@@ -52,6 +73,45 @@ export function RegistrationForm() {
                         e.stopPropagation()
                         form.handleSubmit()
                         }}>
+                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Name</label>
+                        <div className="mb-4">
+                            <form.AppField name="name_customer">
+                                {(field) => <field.TextField placeholder="Name" />}
+                            </form.AppField>
+                        </div>
+                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Surname</label>
+                        <div className="mb-4">
+                            <form.AppField name="surname">
+                                {(field) => <field.TextField placeholder="Surname" />}
+                            </form.AppField>
+                        </div>
+                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Address</label>
+                        <div className="mb-4">
+                            <form.AppField name="address_customer">
+                                {(field) => <field.TextField placeholder="Address" />}
+                            </form.AppField>
+                        </div>
+                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Date of Birth</label>
+                        <div className="mb-4">    
+                            <Popover open={open} onOpenChange={setOpen}>
+                                <PopoverTrigger asChild>
+                                    <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[205px] text-[#344767] font-bold">
+                                        <span>    
+                                            {!!form.state.values.date_birth ?
+                                            parseStringToDate(form.state.values.date_birth.toDateString())
+                                            : "Select date" 
+                                            }
+                                        </span>
+                                        <ChevronsDown className="opacity-70" />
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-full p-0">
+                                    <form.AppField name="date_birth">
+                                        {(field) => <field.SingleDateSelection />}
+                                    </form.AppField>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
                         <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Email</label>
                         <div className="mb-4">
                             <form.AppField name="email">
@@ -76,10 +136,10 @@ export function RegistrationForm() {
                     </form>
                 </div>
                 <div className="border-black/12.5 rounded-b-2xl border-t-0 border-solid p-6 text-center pt-0 px-1 sm:px-6">
-                        <p className="mx-auto mb-4 w-full">
-                            Already have an account?
-                            <Link className="px-1 font-bold text-transparent bg-clip-text bg-gradient-to-tl from-blue-600 to-cyan-400" to="/login">Sign in</Link>
-                        </p>
+                    <p className="mx-auto mb-4 w-full">
+                        Already have an account?
+                        <Link className="px-1 font-bold text-transparent bg-clip-text bg-gradient-to-tl from-blue-600 to-cyan-400" to="/login">Sign in</Link>
+                    </p>
                 </div>
             </div>
         </div>

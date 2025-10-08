@@ -257,19 +257,20 @@ export function SearchAndSelect( {label, options, onOptionSelected }: { label: s
 }
 
 export function SingleDateSelection() {
-  const field = useFieldContext<Date>()
+  const field = useFieldContext<Date | undefined>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-
-  const [date, setDate] = React.useState<Date | undefined>()
-
+  const now = new Date()
+  now.setHours(0, 0, 0, 0)
   return (
     <Calendar 
-      mode={"single"}  
-      selected={date}
-      onSelect={setDate}
-      defaultMonth={date}
-      numberOfMonths={2}
-      className="rounded-lg border shadow-sm">    
+      mode={"single"}
+      disabled={(date) => date > now}  
+      selected={field.state.value}
+      onSelect={(selected: Date | undefined) => field.handleChange(selected)}
+      defaultMonth={now}
+      numberOfMonths={1}
+      className="rounded-lg border shadow-sm"    
+      captionLayout="dropdown">
     </Calendar>
   )
 }
