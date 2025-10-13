@@ -13,9 +13,8 @@ import { cn } from '@/lib/utils'
 import { Calendar } from '../ui/calendar'
 import type { DateRange } from 'react-day-picker'
 import { Checkbox } from '../ui/checkbox'
-import React from 'react'
 
-export function SubscribeButton({ label, className}: { label: string, className: string }) {
+export function SubscribeButton({ label, className }: { label: string, className: string }) {
   const form = useFormContext()
   return (
     <form.Subscribe selector={(state) => state.isSubmitting}>
@@ -28,65 +27,45 @@ export function SubscribeButton({ label, className}: { label: string, className:
   )
 }
 
-function ErrorMessages({
-  errors,
-}: {
-  errors: Array<string | { message: string }>
-}) {
+function ErrorMessages({ errors }: { errors: Array<string | { message: string }> }) {
   if (!errors.length) return; 
   const firstError = errors[0]
   return (
-    <>
-        <div
-          className="text-red-500 text-sm mt-1 mb-3 font-bold"
-        >
-          {typeof firstError === 'string' ? firstError : firstError.message}
-        </div>
-    </>
-  )
-}
-
-export function TextField({
-  label,
-  placeholder,
-  type = 'text' ,
-}: {
-  label?: string
-  placeholder?: string
-  type?: string
-
-}) {
-  const field = useFieldContext<string>()  // consente di avere l accesso a field
-  const errors = useStore(field.store, (state) => state.meta.errors) 
-  // controlla in maniera "specifica" i componenti di tutti i campi per segnalare immediatamente eventuali errori (state.meta.errors)-->   mostra errori specifici 
-
-  return (
-    <div>
-      <Label htmlFor={label} className="mb-2 text-xl font-bold">
-        {label}
-      </Label>
-      <Input
-        type={type}
-        value={field.state.value} // valore del campo
-        placeholder={placeholder} 
-        onBlur={field.handleBlur} // ti dice dove si trova l utente
-        onChange={(e) => field.handleChange(e.target.value)} //aggiorna il valore
-      />
-      {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />}
+    <div className="text-red-500 text-sm mt-1 mb-3 font-bold">
+      {typeof firstError === 'string' ? firstError : firstError.message}
     </div>
   )
 }
 
-export function TextArea({
-  label,
-  rows = 3,
-}: {
-  label: string
-  rows?: number
+export function TextField({ label, placeholder, type = 'text' }: 
+  { label?: string, placeholder?: string, type?: string
+}) {
+  const field = useFieldContext<string>()  
+  const errors = useStore(field.store, (state) => state.meta.errors) 
+  return (
+    <div>
+      {!!label ? 
+        <Label htmlFor={label} className="mb-2 text-xl font-bold">
+          {label}
+        </Label> : null
+      }
+      <Input
+        type={type}
+        value={field.state.value} 
+        placeholder={field.state.meta.isTouched && !!errors.length ? errors[0].message : placeholder} 
+        onBlur={field.handleBlur} 
+        onChange={(e) => field.handleChange(e.target.value)} 
+      />
+      {/* {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />} */}
+    </div>
+  )
+}
+
+export function TextArea({ label, rows = 3} : 
+  { label: string, rows?: number
 }) {
   const field = useFieldContext<string>()
   const errors = useStore(field.store, (state) => state.meta.errors) 
-
   return (
     <div>
       <Label htmlFor={label} className="mb-2 text-xl font-bold">
@@ -104,18 +83,11 @@ export function TextArea({
   )
 }
 
-export function Select({
-  label,
-  values,
-  placeholder,
-}: {
-  label: string
-  values: Array<{ label: string; value: string }>
-  placeholder?: string
+export function Select({ label, values, placeholder }: 
+  { label: string, values: Array<{ label: string; value: string }>, placeholder?: string
 }) {
   const field = useFieldContext<string>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-
   return (
     <div>
       <ShadcnSelect.Select
@@ -145,7 +117,6 @@ export function Select({
 export function Slider({ label }: { label: string }) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-
   return (
     <div>
       <Label htmlFor={label} className="mb-2 text-xl font-bold">
@@ -165,7 +136,6 @@ export function Slider({ label }: { label: string }) {
 export function Switch({ label }: { label: string }) {
   const field = useFieldContext<boolean>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-
   return (
     <div>
       <div className="flex items-center gap-2">
@@ -182,7 +152,7 @@ export function Switch({ label }: { label: string }) {
   )
 }
 
-export function PlusMinus({ label, max }: { label: string, max?: number }) {
+export function PlusMinus({ label, max, currentValue, min }: { label: string, max?: number, currentValue?: number, min?: number }) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
   return (
@@ -197,35 +167,39 @@ export function PlusMinus({ label, max }: { label: string, max?: number }) {
             <Button
               variant="outline"
               size="icon"
+              type='button'
               className="h-8 w-8 shrink-0 rounded-full"
-              onClick={() => field.handleChange((value) => value - 1)}
-              disabled={field.state.value === 0}
+              onClick={() => field.handleChange((value) => !!currentValue ? currentValue - 1 : value - 1)}
+              disabled={!!min ? currentValue === min : currentValue === 0}
             ><Minus /></Button>
               <div className="flex inline-block justify-center">
-                  {field.state.value}
+                  {!!field.state.value ? field.state.value : currentValue}
+                  {/* {field.state.value} */}
               </div>
             <Button
               variant="outline"
               size="icon"
+              type='button'
               className="h-8 w-8 shrink-0 rounded-full"
-              onClick={() => field.handleChange((value) => value + 1)}
+              onClick={() => field.handleChange((value) => !!currentValue ? currentValue + 1 : value + 1)}
               disabled={field.state.value === max}
             ><Plus /></Button>
         </div>
       </div>
-      {!!errors.length &&
+      {!!errors.length ?
         <div className="px-4 align-top">
           <ErrorMessages errors={errors} />
-        </div>
+        </div> : null
       }
     </>
   )
 }
 
-export function SearchAndSelect( {label, options, onOptionSelected }: { label: string, options: Array<{ label: string; value: string }>, onOptionSelected?: () => void }) {
+export function SearchAndSelect({ label, options, onOptionSelected }: 
+  { label: string, options: Array<{ label: string; value: string }>, onOptionSelected?: () => void 
+}) {
   const field = useFieldContext<string>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-  
   return (
     <Command>
       <CommandInput placeholder={label} className="h-9" />
@@ -294,11 +268,10 @@ export function DateRangeSelection() {
   )
 }
 
-export function MultipleOptsSelection({options}: {options: ({value: string | number, disabled: boolean})[]}) {
+export function MultipleOptsSelection({ options }: { options: ({ value: string | number, disabled: boolean })[] }) {
   const field = useFieldContext<(string | number)[]>()
   const errors = useStore(field.store, (state) => state.meta.errors)
   const value = field.state.value ?? []
-  console.log("MULTIPLE OPTS SELECTION VALUE: ", value)
   return (
     <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#344767] font-bold">
       <div className='flex flex-col'>
@@ -310,7 +283,6 @@ export function MultipleOptsSelection({options}: {options: ({value: string | num
             checked={value?.includes(opt.value)}
             onCheckedChange={(checked: boolean) => {
               console.log("Checkbox: ", opt.value, ":", checked)
-             
               const updatedCheckboxes = checked ? [...value, opt.value] : value.filter((v) => v !== opt.value) 
               field.handleChange(updatedCheckboxes)
             }}
@@ -323,7 +295,7 @@ export function MultipleOptsSelection({options}: {options: ({value: string | num
   )
 }
 
-export function PriceRangeSlider({label, min, max}: {label: string, min: number, max: number}) {
+export function PriceRangeSlider({ label, min, max }: { label: string, min: number, max: number }) {
   const field = useFieldContext<number[]>()
   const errors = useStore(field.store, (state) => state.meta.errors)
   return (

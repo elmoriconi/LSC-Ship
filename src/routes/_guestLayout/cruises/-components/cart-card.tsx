@@ -46,7 +46,7 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
                         <CardContent className="-ml-5 mb-5 font-bold text-xl text-[#344767]">Tot: {formattedTotal}</CardContent>
                         <CardFooter>
                             {!!cartCardItem.cabins.length &&
-                                <Link to={"/customers/new_reservation"} className='w-fit rounded-lg bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -ml-5 font-bold text-black'>Reserve now ➜</Link>
+                                <Link to={"/customers/new_reservation/$cruiseId"} params={{cruiseId: cartCardItem.cruise.id}} className='w-fit rounded-lg bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -ml-5 font-bold text-black'>Reserve now ➜</Link>
                             }
                         </CardFooter>
                     </CollapsibleContent>
@@ -56,5 +56,3 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
         </div>
     )
 }
-
-// link RESERVE NOW to="/new_reservation_route" params={{cabinId: cabin.id}} if logged in, else login then new_reservation

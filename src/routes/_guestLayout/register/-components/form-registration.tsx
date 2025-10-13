@@ -72,7 +72,7 @@ export function RegistrationForm() {
                         e.preventDefault()
                         e.stopPropagation()
                         form.handleSubmit()
-                        }}>
+                    }}>
                         <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Name</label>
                         <div className="mb-4">
                             <form.AppField name="name_customer">

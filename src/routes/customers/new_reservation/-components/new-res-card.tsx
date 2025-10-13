@@ -1,14 +1,18 @@
 import { CabinCard } from "@/components/cabin-card";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { Card, CardContent } from "@/components/ui/card";
 import { useAppForm } from "@/hooks/form";
 import { useCart } from "@/integrations/cart/cart-provider";
 import { parseStringToDate } from "@/lib/utils";
 import type { Cabin } from "@/routes/_guestLayout/cruises/-components/cruise-details-card";
 import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
 import z from "zod"
+import { GuestsDetailsCard } from "./guests-data-form";
+import React, { useEffect } from "react";
+import { PaymentCard } from "./payment-card";
+import { makeReservationQuery } from "@/service/reservation-service";
+import { useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
 
 export const makeReservationSchema = z.object({
     adults: z.number().min(0),
@@ -16,120 +20,150 @@ export const makeReservationSchema = z.object({
     cruise_id: z.string(),
     cabins: z.array(z.string())
 }).refine((data) => {
-    return !(data.cabins.length > data.adults) 
+    return !(data.cabins!.length > data.adults) 
 }, { message: "At least one adult per cabin", path: ["adults"] })
 
-export function NewResCard() {
-    const {cartItems, guests, selectGuests} = useCart()
-    const cartItem = cartItems[1]
-    const total = Number(cartItem.cabins.reduce((accumulator, cab) => 
-        accumulator + cab.price, 0).toFixed(2))
+export type makeReservationSchemaType = z.infer<typeof makeReservationSchema>
+const MAX_FILTERED_CABINS = 3
+
+export function NewResCard({cruiseId}: {cruiseId: string}) {
+    const {getCartItem, selectGuests, removeItemFromCart} = useCart()
+    const navigate = useNavigate();
+    const cartItem = getCartItem(cruiseId)
+    const total = Number(cartItem!.cabins.reduce((accumulator, cab) => accumulator + cab.price, 0).toFixed(2))
     const formattedTotal = new Intl.NumberFormat("it-IT", {
         style: "currency",
         currency: "EUR",
-        }).format(total)
+    }).format(total)
+    console.log("CART ELENA: ", cartItem)
     const form = useAppForm({
         defaultValues: {
-            adults: guests[0],
-            kids: guests[1],
-            cruise_id: cartItem.cruise.id,
-            cabins: ["1", "2"]
-        },
+            adults: cartItem!.guests[0],
+            kids: cartItem!.guests[1],
+            cruise_id: cartItem!.cruise.id,
+            cabins: cartItem?.cabins.map((cab) => cab.id)
+        } as makeReservationSchemaType,
         validators: {
             onChange: makeReservationSchema
-        }
+        },
+        onSubmit: async ({value}) => {
+            const response = await makeReservationQuery({adults: value.adults, kids: value.kids, cruise_id: value.cruise_id, cabins: value.cabins})
+            if (response) {
+                removeItemFromCart(cartItem!.cruise.id)
+                navigate({
+                    to: `/customers/reservations/${response}`
+                })
+            } else {
+                toast.error("Could not make reservation") 
+            }
+        },
     })
-    const max_guests = cartItem.cabins.reduce((accumulator, cab) =>
-        accumulator + cab.num_places, 0)
-    const formattedStart = parseStringToDate(cartItems[1].cruise.date_start as string, "medium")
-    const formattedEnd = parseStringToDate(cartItems[1].cruise.date_end as string, "medium")
-    function renderStars(count: number) {
-        const maxStars = 5;
-        const filledStars = Array.from({ length: count }, (_, i) => (
-            <img
-            key={`filled-${i}`}
-            className="ml-1"
-            src="/star-icon-filled.svg"
-            width="16"
-            height="16"
-            alt="filled star"
-            />
-        ));
-        const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
-            <img
-            key={`empty-${i}`}
-            className="ml-1"
-            src="/star-icon.svg"
-            width="16"
-            height="16"
-            alt="empty star"
-            />
-        ));
-        return [...filledStars, ...emptyStars];
-    }  
+    useEffect(() => {
+        form.setFieldValue("adults", () => cartItem!.guests[0])
+        form.setFieldValue("kids", () => cartItem!.guests[1])
+        form.setFieldValue("cabins", () => cartItem?.cabins.map((cab) => cab.id) || [])
+    }, [cartItem])
+    const formattedStart = parseStringToDate(cartItem!.cruise.date_start as string, "medium")
+    const formattedEnd = parseStringToDate(cartItem!.cruise.date_end as string, "medium")
+    const [renderGuestsForm, setRenderGuestsForm] = React.useState<boolean>(false);
+    const [renderPaymentForm, setRenderPaymentForm] = React.useState<boolean>(false);
+    const [loadAllCabins, setLoadAllCabins] = React.useState<boolean>(false);
+    const filteredCabins = cartItem?.cabins.slice(0, loadAllCabins ? cartItem.cabins.length : MAX_FILTERED_CABINS) || []
     return (
-        <Card>
-            <CardContent>
-                <form onSubmit={(e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
-                    form.handleSubmit()
-                }}>
-                    <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
-                        <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
-                            <img loading="lazy" className="w-full rounded-xl" 
-                            src={`http://localhost/static/${cartItems[1].cruise.img_url}`} 
-                            onError={(e) => {                        
-                                e.currentTarget.src = "/public/placeholder.png";
-                                e.currentTarget.onerror = null;
-                            }} />
-                        </div>
-                        <div className="lg:w-6/12 mx-auto">
-                            <CardTitle className="font-bold text-[#344767] text-3xl -mt-1 inline-flex items-center justify-between w-full">
-                                <p>{cartItems[1].cruise.name_cruise}</p>
-                                <p className="ml-4 mr-4 text-5xl">{formattedTotal}</p>
-                            </CardTitle>
-                            <div>
-                            <h4 className="inline-flex items-center gap-3 text-xl underline font-bold text-[#344767] mt-1 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
-                            <h4 className="text-xl font-bold text-[#344767] mt-1 justify-left">{cartItems[1].cruise.itinerary_name}</h4>
-                            <div className="mt-2 flex gap-3">
-                                <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-200 text-center align-baseline font-bold leading-none text-rose-700">{cartItems[1].cruise.type_cruise}</span>    
-                                <span className="inline-flex items-center justify-between py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-blue-200 text-center align-baseline font-bold leading-none text-blue-700">{cartItems[1].cruise.ship.gradoconf}{renderStars(Number(cartItems[1].cruise.ship.gradoconf))}</span>
-                            </div> 
-                            </div>
-                            <Table className="-ml-2 w-fit">
-                                <TableBody>
-                                    <TableRow>
-                                        <TableCell>
-                                            <div className="inline-flex gap-3">
-                                                {cartItems[1].cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cartItems[1].cruise} cabin={item} />})}
-                                            </div>
-                                        </TableCell>                    
-                                    </TableRow>
-                                </TableBody>
-                            </Table>
-                            <div className="inline-flex items-center">
-                                <div className="inline-flex shadow rounded-xl text-xl mr-5">
-                                    <form.AppField name="adults" listeners={{
-                                        onChange: ({value}) => selectGuests(value, guests[1]) 
-                                    }}>
-                                        {(field) => <field.PlusMinus label="Adults" max={(guests[0] + guests[1]) >= max_guests ? field.state.value : max_guests} />}
+        <>
+            <Card>
+                <CardContent>
+                    <div className="grid grid-cols-5 gap-20 -mt-0 -mr-[0.75rem]">
+                        <form onSubmit={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            form.handleSubmit()
+                        }} className="col-span-3">
+                            <div className="w-2xl font-bold text-[#344767] p-3 text-5xl">
+                                    <p>{cartItem!.cruise.name_cruise}</p>
+                                <div>
+                                    <h4 className="inline-flex items-center gap-3 text-2xl underline font-bold text-[#344767] mt-1 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
+                                </div>
+                                <div className="grid grid-cols-3 text-lg">
+                                    {filteredCabins?.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cartItem!.cruise} cabin={item} />})}
+                                </div>
+                                { (filteredCabins.length === MAX_FILTERED_CABINS) && !loadAllCabins 
+                                    ? (<div className="flex justify-content-end pb-3">
+                                        <Button type="button" className="text-lg bg-slate-200 text-[#344767] py-5 px-4" variant={"outline"} onClick={() => setLoadAllCabins(true)}>Load all cabins</Button>
+                                        </div>) 
+                                    : null
+                                }
+                                <div className="shadow rounded-xl text-xl mt-2 w-xs">
+                                    <form.AppField name="adults" 
+                                        listeners={{onChange: ({value}) => selectGuests(cruiseId, value, cartItem!.guests[1])}}>
+                                            {(field) => {console.log(form.state.values.adults, form.state.values.kids, form.state.values.cabins!.length); return <field.PlusMinus label="Adults" 
+                                                max={(cartItem!.guests[0] + cartItem!.guests[1]) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
+                                                currentValue={cartItem!.guests[0]}
+                                                min={cartItem!.cabins.length} />}}
                                     </form.AppField>
-                                    {!!(cartItem.cruise.type_cruise == "Per famiglia e bambini" || cartItem.cruise.type_cruise == "Per famiglia") &&
-                                        <form.AppField name="kids" listeners={{
-                                        onChange: ({value}) => selectGuests(guests[0],value) 
-                                    }}>
-                                            {(field) => <field.PlusMinus label="Children" max={(guests[0] + guests[1]) >= max_guests ? field.state.value : max_guests}/>}
+                                </div>
+                                <div className="shadow rounded-xl text-xl mt-2 w-xs">
+                                    {!!(cartItem!.cruise.type_cruise == "Per famiglia e bambini" || cartItem!.cruise.type_cruise == "Per famiglia") ?
+                                        <form.AppField name="kids" 
+                                        listeners={{onChange: ({value}) => selectGuests(cruiseId, cartItem!.guests[0], value)}}>
+                                            {(field) => <field.PlusMinus label="Children" 
+                                                max={(cartItem!.guests[0] + cartItem!.guests[1]) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
+                                                currentValue={cartItem!.guests[1]}
+                                                min={0} />}
                                         </form.AppField>
+                                        : null
                                     }
                                 </div>
-                                {/* onclick => renderizzo componente con i form per inserimento dati degli ospiti. tanti quanti ospiti selezionati */}
-                                <Button className='inline-flex items-center w-fit rounded-lg bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 font-bold text-lg text-black'>Next</Button>     
+                                <p className="mt-4">{formattedTotal}</p>
+                                {(form.state.values.cabins!.length > 0 && form.state.values.adults >= form.state.values.cabins!.length && form.state.values.adults + form.state.values.kids <= cartItem!.max_guests) 
+                                    ? <Button variant={"outline"} type="button" className='inline-flex items-center mt-2 w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'
+                                    onClick={() => {setRenderGuestsForm(true),
+                                        document.getElementById("guests-form")?.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'})
+                                    }}>Next</Button>     
+                                    : null
+                                }
                             </div>
+                        </form>   
+                        <div id="payment-elem" className="col-span-2 w-fit mt-20">
+                            {!!renderPaymentForm  
+                                ? <>
+                                    <h3 className="font-bold text-[#344767] text-4xl mb-5">Enter payment information</h3>
+                                    <PaymentCard />
+                                    <div className="mt-5">
+                                        <form.AppForm>
+                                            <form.Button type="submit" className='inline-flex items-center w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'>Pay</form.Button>
+                                        </form.AppForm>
+                                    </div>
+                                </>
+                                : null
+                            } 
                         </div>
                     </div>
-                </form>   
-            </CardContent>
-        </Card>
+                </CardContent>
+            </Card>
+            <div id="guests-form" className="mt-5 mb-5 w-full">
+                {!!renderGuestsForm 
+                    ? <>                        
+                        <h3 className="font-bold text-[#344767] text-2xl m-2 ml-4 inline-flex items-center justify-between w-fit">Enter guests' information</h3>
+                        <div className="w-full grid-cols-3 justify-between">
+                            {Array.from({ length: form.state.values.adults + form.state.values.kids }, () =>
+                                <div className="inline-flex items-center m-4"> 
+                                    <GuestsDetailsCard />
+                                </div>
+                            )}
+                        </div>
+                        <Button variant={"outline"} type="button" className='inline-flex items-center ml-4 w-max bg-gradient-to-tl from-blue-500 to-cyan-300 rounded-lg py-7 px-4 font-bold text-2xl text-[#344767]'
+                            onClick={() => {setRenderPaymentForm(true),
+                                document.getElementById("payment-elem")?.scrollIntoView({behavior: 'smooth', block: 'end', inline: 'nearest'})
+                            }}>
+                                Go to payment
+                        </Button>
+                    </>
+                    : null
+                }
+            </div>
+        </>
     )
 }
+
+// https://dribbble.com/shots/22609874-WEB-Payment-Page

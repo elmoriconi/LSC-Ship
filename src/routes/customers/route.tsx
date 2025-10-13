@@ -1,7 +1,4 @@
-import { AppSidebar } from '@/components/sidebar'
-import { SidebarProvider } from '@/components/ui/sidebar'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import { items} from '@/routes/customers/-navigation-links-customer'
 
 export const Route = createFileRoute('/customers')({
   component: RouteComponent,
@@ -16,9 +13,6 @@ export const Route = createFileRoute('/customers')({
 
 function RouteComponent() {
   return <div className='bg-slate-50 '>
-    <SidebarProvider>
-      <AppSidebar items = {items} />    
-      <Outlet />
-    </SidebarProvider>
+    <Outlet />
   </div>  
 }

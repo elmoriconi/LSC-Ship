@@ -83,12 +83,12 @@ export async function fetchFilteredCabins(cruiseId: string, params: searchCabins
         method: "POST",
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-                num_guests:params.adults+params.kids, 
-                singola:params.singola,
-                doppia:params.doppia,
-                famigliare:params.famigliare,
-                min_price:params.price_range ? params.price_range[0] : null,
-                max_price:params.price_range ? params.price_range[1] : null
+            num_guests:params.adults+params.kids, 
+            singola:params.singola,
+            doppia:params.doppia,
+            famigliare:params.famigliare,
+            min_price:params.price_range ? params.price_range[0] : null,
+            max_price:params.price_range ? params.price_range[1] : null
         }),
         credentials: "include"
     })    

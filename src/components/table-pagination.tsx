@@ -5,7 +5,7 @@ import type { Table } from "@tanstack/react-table"
 export function getPagination(currentPage: number, totalPages: number) {
   const pages: (number | string)[] = []
 
-   if (totalPages <= 1) {
+  if (totalPages <= 1) {
     pages.push(1)
     return pages
   }
@@ -74,7 +74,7 @@ export function TablePagination<TData>({
                                     {item}
                                 </PaginationLink>
                             ) : (
-                            <span className="px-2 text-muted-foreground select-none">...</span>
+                                <span className="px-2 text-muted-foreground select-none">...</span>
                             )}
                         </PaginationItem>
                     ))}
