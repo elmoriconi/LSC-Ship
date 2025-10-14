@@ -1,13 +1,4 @@
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Button } from "./ui/button"
 import { useAppForm } from "@/hooks/form"
 import {z} from "zod"
@@ -39,11 +30,9 @@ export function CancellationAlert({id}: {id: string}) {
           to: `/customers/reservations/${id}`,
           reloadDocument: true
         })
-      }
-      else {
+      } else {
         const errorMessage = await response.json()
         toast.error(errorMessage.detail);
-        
       }
     }
   })

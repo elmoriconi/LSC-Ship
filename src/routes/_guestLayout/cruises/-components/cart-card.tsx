@@ -3,21 +3,36 @@ import type { CartItem } from "@/integrations/cart/cart-provider"
 import { parseStringToDate } from "@/lib/utils"
 import type { Cabin } from "./cruise-details-card"
 import { CabinCard } from "@/components/cabin-card"
-import { Link } from "@tanstack/react-router"
+import { useNavigate } from "@tanstack/react-router"
 import { Separator } from "@/components/ui/separator"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ChevronsDown } from "lucide-react"
+import { useAuth } from "@/integrations/auth/auth-provider"
 
 export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
+    const { isAuthenticated } = useAuth()
+    const navigate = useNavigate()
     const [isOpen, setIsOpen] = useState(false)
     const total = Number(cartCardItem.cabins.reduce((accumulator, cab) => 
         accumulator + cab.price, 0).toFixed(2))
     const formattedTotal = new Intl.NumberFormat("it-IT", {
         style: "currency",
         currency: "EUR",
-        }).format(total)
+    }).format(total)
+    const cruiseId = cartCardItem.cruise.id
+    console.log("WHATTAFFACC: ", location)
+    const handleClick = () => {
+        if (!!isAuthenticated) {
+            navigate({
+                to: '/customers/new_reservation/$cruiseId', 
+                params: {cruiseId: cruiseId}
+            })
+        } else {
+            navigate({to: '/login'})
+        }
+    }
     return (
         <div className="m-5">
             <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -46,7 +61,8 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
                         <CardContent className="-ml-5 mb-5 font-bold text-xl text-[#344767]">Tot: {formattedTotal}</CardContent>
                         <CardFooter>
                             {!!cartCardItem.cabins.length &&
-                                <Link to={"/customers/new_reservation/$cruiseId"} params={{cruiseId: cartCardItem.cruise.id}} className='w-fit rounded-lg bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -ml-5 font-bold text-black'>Reserve now ➜</Link>
+                                <Button type="button" className='w-fit rounded-lg bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -ml-5 font-bold text-black'
+                                    onClick={handleClick}>Reserve now ➜</Button>
                             }
                         </CardFooter>
                     </CollapsibleContent>

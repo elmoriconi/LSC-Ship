@@ -35,7 +35,6 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
         style: "currency",
         currency: "EUR",
     }).format(total)
-    console.log("CART ELENA: ", cartItem)
     const form = useAppForm({
         defaultValues: {
             adults: cartItem!.guests[0],
@@ -87,16 +86,16 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                                 <div className="grid grid-cols-3 text-lg">
                                     {filteredCabins?.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cartItem!.cruise} cabin={item} />})}
                                 </div>
-                                { (filteredCabins.length === MAX_FILTERED_CABINS) && !loadAllCabins 
+                                { ((filteredCabins.length === MAX_FILTERED_CABINS) && !loadAllCabins) && cartItem!.cabins.length > MAX_FILTERED_CABINS
                                     ? (<div className="flex justify-content-end pb-3">
                                         <Button type="button" className="text-lg bg-slate-200 text-[#344767] py-5 px-4" variant={"outline"} onClick={() => setLoadAllCabins(true)}>Load all cabins</Button>
-                                        </div>) 
+                                    </div>) 
                                     : null
                                 }
                                 <div className="shadow rounded-xl text-xl mt-2 w-xs">
                                     <form.AppField name="adults" 
                                         listeners={{onChange: ({value}) => selectGuests(cruiseId, value, cartItem!.guests[1])}}>
-                                            {(field) => {console.log(form.state.values.adults, form.state.values.kids, form.state.values.cabins!.length); return <field.PlusMinus label="Adults" 
+                                            {(field) => {console.log(loadAllCabins, form.state.values.cabins!.length); return <field.PlusMinus label="Adults" 
                                                 max={(cartItem!.guests[0] + cartItem!.guests[1]) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
                                                 currentValue={cartItem!.guests[0]}
                                                 min={cartItem!.cabins.length} />}}
@@ -117,27 +116,27 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                                 <p className="mt-4">{formattedTotal}</p>
                                 {(form.state.values.cabins!.length > 0 && form.state.values.adults >= form.state.values.cabins!.length && form.state.values.adults + form.state.values.kids <= cartItem!.max_guests) 
                                     ? <Button variant={"outline"} type="button" className='inline-flex items-center mt-2 w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'
-                                    onClick={() => {setRenderGuestsForm(true),
+                                    onClick={() => {setRenderGuestsForm(true)
                                         document.getElementById("guests-form")?.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'})
                                     }}>Next</Button>     
                                     : null
                                 }
                             </div>
+                            <div id="payment-elem" className="col-span-2 w-fit mt-10">
+                                {!!renderPaymentForm  
+                                    ? <>
+                                        <h3 className="font-bold text-[#344767] text-4xl mb-5">Enter payment information</h3>
+                                        <PaymentCard />
+                                        <div className="mt-5">
+                                            <form.AppForm>
+                                                <form.Button type="submit" className='inline-flex items-center w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'>Pay</form.Button>
+                                            </form.AppForm>
+                                        </div>
+                                    </>
+                                    : null
+                                } 
+                            </div>
                         </form>   
-                        <div id="payment-elem" className="col-span-2 w-fit mt-20">
-                            {!!renderPaymentForm  
-                                ? <>
-                                    <h3 className="font-bold text-[#344767] text-4xl mb-5">Enter payment information</h3>
-                                    <PaymentCard />
-                                    <div className="mt-5">
-                                        <form.AppForm>
-                                            <form.Button type="submit" className='inline-flex items-center w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'>Pay</form.Button>
-                                        </form.AppForm>
-                                    </div>
-                                </>
-                                : null
-                            } 
-                        </div>
                     </div>
                 </CardContent>
             </Card>
@@ -153,7 +152,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                             )}
                         </div>
                         <Button variant={"outline"} type="button" className='inline-flex items-center ml-4 w-max bg-gradient-to-tl from-blue-500 to-cyan-300 rounded-lg py-7 px-4 font-bold text-2xl text-[#344767]'
-                            onClick={() => {setRenderPaymentForm(true),
+                            onClick={() => {setRenderPaymentForm(true)
                                 document.getElementById("payment-elem")?.scrollIntoView({behavior: 'smooth', block: 'end', inline: 'nearest'})
                             }}>
                                 Go to payment

@@ -1,6 +1,4 @@
 
-// whitelist of urls
-
 const protectedRoutes = [
     "/customers",
     "/customers/new_reservations",

@@ -107,17 +107,17 @@ function Homepage() {
   }    
   return (
     <>
-    <div className="pb-6 flex justify-center items-center">
-    <div className="font-bold text-[#344767] text-5xl inline-flex justify-center">
-      Find your next cruise <img src="/cruise-icon.svg" />
-    </div>
-    </div>
-    <div className='pb-6 flex justify-center items-center'>    
-      <HomepageSearchbar onSearchCruises={(params) => handleSearchCruises(params)}/>
-    </div>
-    <div className="grid grid-cols-1 sm:grid-cols-3 bg-slate-200 p-10 rounded-3xl gap-6">
-      {activeCruises.map((cruise: Cruise) => <CruiseCard key={cruise.id} cruise={cruise} />)}
-    </div>
+      <div className="pb-6 flex justify-center items-center">
+        <div className="font-bold text-[#344767] text-5xl inline-flex justify-center">
+          Find your next cruise <img src="/cruise-icon.svg" />
+        </div>
+      </div>
+      <div className='pb-6 flex justify-center items-center'>    
+        <HomepageSearchbar onSearchCruises={(params) => handleSearchCruises(params)}/>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 bg-slate-200 p-10 rounded-3xl gap-6">
+        {activeCruises.map((cruise: Cruise) => <CruiseCard key={cruise.id} cruise={cruise} />)}
+      </div>
     </>
   )
 }
