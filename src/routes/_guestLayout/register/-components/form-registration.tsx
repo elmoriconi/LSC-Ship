@@ -107,7 +107,7 @@ export function RegistrationForm() {
                                 </PopoverTrigger>
                                 <PopoverContent className="w-full p-0">
                                     <form.AppField name="date_birth">
-                                        {(field) => <field.SingleDateSelection />}
+                                        {(field) => <field.SingleDateSelection disablePreviousDates={false} />}
                                     </form.AppField>
                                 </PopoverContent>
                             </Popover>

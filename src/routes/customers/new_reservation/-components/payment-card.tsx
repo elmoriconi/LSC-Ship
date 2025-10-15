@@ -60,7 +60,7 @@ export function PaymentCard() {
                         </PopoverTrigger> 
                         <PopoverContent className="w-full p-0">
                             <form.AppField name="date_of_birth">
-                                {(field) => <field.SingleDateSelection />}
+                                {(field) => <field.SingleDateSelection disablePreviousDates={false} />}
                             </form.AppField>
                         </PopoverContent>
                     </Popover>     
@@ -97,7 +97,7 @@ export function PaymentCard() {
                         </PopoverTrigger> 
                         <PopoverContent className="w-full p-0">
                             <form.AppField name="expiration_date">
-                                {(field) => <field.SingleDateSelection />}
+                                {(field) => <field.SingleDateSelection disablePreviousDates={true} />}
                             </form.AppField>
                         </PopoverContent>
                     </Popover>    

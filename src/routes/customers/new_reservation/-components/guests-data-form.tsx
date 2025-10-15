@@ -59,7 +59,7 @@ export function GuestsDetailsCard() {
                                 </PopoverTrigger> 
                                 <PopoverContent className="w-full p-0">
                                     <form.AppField name="date_of_birth">
-                                        {(field) => <field.SingleDateSelection />}
+                                        {(field) => <field.SingleDateSelection disablePreviousDates={false} />}
                                     </form.AppField>
                                 </PopoverContent>
                             </Popover>                 

@@ -228,7 +228,7 @@ export function SearchAndSelect({ label, options, onOptionSelected }:
   )
 }
 
-export function SingleDateSelection() {
+export function SingleDateSelection({disablePreviousDates}: {disablePreviousDates: boolean}) {
   const field = useFieldContext<Date | undefined>()
   const errors = useStore(field.store, (state) => state.meta.errors)
   const now = new Date()
@@ -236,7 +236,7 @@ export function SingleDateSelection() {
   return (
     <Calendar 
       mode={"single"}
-      disabled={(date) => date > now}  
+      disabled={(date) => disablePreviousDates ? date < now : date > now}  
       selected={field.state.value}
       onSelect={(selected: Date | undefined) => field.handleChange(selected)}
       defaultMonth={now}
