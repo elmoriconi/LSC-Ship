@@ -3,15 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { NewResCard } from "./-components/new-res-card";
 
 export const Route = createFileRoute('/customers/new_reservation/$cruiseId')({
-    //beforeLoad controlla utente loggato
     component: RouteComponent
 })
 
 function RouteComponent() {
     const { cruiseId } = Route.useParams()
     return (
-        <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
-            <nav className="flex items-center justify-between px-6 py-4  bg-slate-50 dark:bg-slate-900">
+        <div className="flex flex-col w-full min-h-screen">
+            <nav className="flex items-center justify-between px-6 py-4 bg-slate-50">
                 <div>
                     <GenericBreadcrumb items={[
                     { label: "Homepage", href: "/" },
@@ -21,7 +20,7 @@ function RouteComponent() {
                 </div>
             </nav>
             <div className='container-fluid py-4 w-full'>
-                <div className='flex flex-wrap -mt-0'>
+                <div className='flex flex-wrap'>
                     <div className='flex-none w-full items-center px-30 flex-1'>
                         <NewResCard cruiseId={cruiseId}/>
                     </div>

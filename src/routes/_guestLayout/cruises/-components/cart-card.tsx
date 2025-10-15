@@ -54,7 +54,7 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
                     <CollapsibleContent className="flex flex-col items-center">
                         <div>
                             {!!cartCardItem.cabins.length
-                            && cartCardItem.cabins.map((cab: Cabin) => {return <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} />})
+                                && cartCardItem.cabins.map((cab: Cabin) => {return <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} className="w-60" />})
                             }
                         </div>
                         <CardContent className="-ml-5 mb-5 font-bold text-xl text-[#344767]">Tot: {formattedTotal}</CardContent>

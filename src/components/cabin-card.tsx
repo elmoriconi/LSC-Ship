@@ -3,8 +3,9 @@ import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from
 import { UserRound, UsersRound } from "lucide-react";
 import { Button } from "./ui/button";
 import { useCart } from "@/integrations/cart/cart-provider";
+import { cn } from "@/lib/utils";
 
-export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, cabin: Cabin}) {
+export function CabinCard({cruise, cabin, className}: {cruise: CruiseDetails | undefined, cabin: Cabin, className?: string}) {
     const {cartItems, addToCart, removeFromCart} = useCart()
     const isSelected = cartItems.some(
         (item) =>
@@ -30,7 +31,7 @@ export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, c
         }
     }
     return (
-        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-xl mt-3 mb-5 w-50">
+        <Card className={cn("bg-[#f8fafc] border border-blue-grey-50 rounded-xl mt-3 mb-5", className)}>
             <div>
                 <CardHeader >
                     <div className="inline-flex gap-3">

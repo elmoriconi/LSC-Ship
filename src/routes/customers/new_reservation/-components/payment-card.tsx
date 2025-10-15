@@ -34,79 +34,75 @@ export function PaymentCard() {
     const [openBirthDate, setOpenBirthDate] = React.useState(false)
     const [openExpirationDate, setOpenExpirationDate] = React.useState(false)
     return (
-        <div>
-            <div className="grid-cols-2">
-                 <form onSubmit={(e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
-                    form.handleSubmit()
-                }}>
-                    <div className="mt-1 mb-1">
-                        <h2 className="font-bold text-[#344767] text-2xl mb-3">Cardholder data</h2>
-                        <div className="w-full text-[#344767] font-bold">
-                            <form.AppField name="name">
-                                {(field) => <field.TextField placeholder="Full Name" />} 
+        <div className="grid-cols-2">
+                <form onSubmit={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                form.handleSubmit()
+            }}>
+                <h2 className="font-bold text-[#344767] underline text-2xl mb-3 ml-2">Cardholder data</h2>
+                <div className="w-full text-[#344767] font-bold">
+                    <form.AppField name="name">
+                        {(field) => <field.TextField placeholder="Full Name" />} 
+                    </form.AppField>
+                </div>
+                <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
+                    <Popover open={openBirthDate} onOpenChange={setOpenBirthDate}>
+                        <PopoverTrigger asChild>
+                            <Button variant="outline" className="w-[150px] justify-between text-[#344767] font-bold">
+                                <span>    
+                                    {!!form.state.values.date_of_birth
+                                    ? `${parseStringToDate(form.state.values.date_of_birth.toDateString())}` 
+                                    : "Date of birth"}
+                                </span>
+                                <ChevronsDown className="opacity-70" />
+                            </Button>
+                        </PopoverTrigger> 
+                        <PopoverContent className="w-full p-0">
+                            <form.AppField name="date_of_birth">
+                                {(field) => <field.SingleDateSelection />}
                             </form.AppField>
-                        </div>
-                    </div>
-                    <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
-                        <Popover open={openBirthDate} onOpenChange={setOpenBirthDate}>
-                            <PopoverTrigger asChild>
-                                <Button variant="outline" className="w-[150px] justify-between text-[#344767] font-bold">
-                                    <span>    
-                                        {!!form.state.values.date_of_birth
-                                        ? `${parseStringToDate(form.state.values.date_of_birth.toDateString())}` 
-                                        : "Date of birth"}
-                                    </span>
-                                    <ChevronsDown className="opacity-70" />
-                                </Button>
-                            </PopoverTrigger> 
-                            <PopoverContent className="w-full p-0">
-                                <form.AppField name="date_of_birth">
-                                    {(field) => <field.SingleDateSelection />}
-                                </form.AppField>
-                            </PopoverContent>
-                        </Popover>     
-                        <form.AppField name="email">
-                            {(field) => <field.TextField placeholder="Email" />}
-                        </form.AppField>
-                    </div>
-                    <div className="w-full text-[#344767] font-bold mt-5">
-                        <form.AppField name="address">
-                            {(field) => <field.TextField placeholder="Address" />} 
-                        </form.AppField>
-                    </div>
-                    <h2 className="font-bold text-[#344767] text-[#344767] font-bold text-2xl mb-3 mt-6">Card data</h2>
-                    <div className="w-full flex items-center gap-3 text-[#344767] font-bold">
-                        <form.AppField name="card_number">
-                            {(field) => <field.TextField placeholder="Card Number" className="flex-1" />} 
-                        </form.AppField>
-                        <CreditCard className="size-9" />
-                    </div>
-                    <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
-                        <form.AppField name="pin">
-                            {(field) => <field.TextField placeholder="CVC" />} 
-                        </form.AppField>
-                        <Popover open={openExpirationDate} onOpenChange={setOpenExpirationDate}>
-                            <PopoverTrigger asChild>
-                                <Button variant="outline" className="w-[150px] text-[#344767] font-bold justify-between">
-                                    <span>    
-                                        {!!form.state.values.expiration_date
-                                        ? `${parseStringToDate(form.state.values.expiration_date.toDateString())}` 
-                                        : "Expiry"}
-                                    </span>
-                                    <ChevronsDown className="opacity-70" />
-                                </Button>
-                            </PopoverTrigger> 
-                            <PopoverContent className="w-full p-0">
-                                <form.AppField name="expiration_date">
-                                    {(field) => <field.SingleDateSelection />}
-                                </form.AppField>
-                            </PopoverContent>
-                        </Popover>    
-                    </div> 
-                </form>
-            </div>
+                        </PopoverContent>
+                    </Popover>     
+                    <form.AppField name="email">
+                        {(field) => <field.TextField placeholder="Email" />}
+                    </form.AppField>
+                </div>
+                <div className="w-full text-[#344767] font-bold mt-5 mb-7">
+                    <form.AppField name="address">
+                        {(field) => <field.TextField placeholder="Address" />} 
+                    </form.AppField>
+                </div>
+                <h2 className="font-bold text-[#344767] underline text-[#344767] font-bold text-2xl ml-2 mb-3 mt-6">Card data</h2>
+                <div className="w-full flex items-center gap-3 text-[#344767] font-bold">
+                    <form.AppField name="card_number">
+                        {(field) => <field.TextField placeholder="Card Number" className="flex-1" />} 
+                    </form.AppField>
+                    <CreditCard className="size-9" />
+                </div>
+                <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
+                    <form.AppField name="pin">
+                        {(field) => <field.TextField placeholder="CVC" />} 
+                    </form.AppField>
+                    <Popover open={openExpirationDate} onOpenChange={setOpenExpirationDate}>
+                        <PopoverTrigger asChild>
+                            <Button variant="outline" className="w-[150px] text-[#344767] font-bold justify-between">
+                                <span>    
+                                    {!!form.state.values.expiration_date
+                                    ? `${parseStringToDate(form.state.values.expiration_date.toDateString())}` 
+                                    : "Expiry"}
+                                </span>
+                                <ChevronsDown className="opacity-70" />
+                            </Button>
+                        </PopoverTrigger> 
+                        <PopoverContent className="w-full p-0">
+                            <form.AppField name="expiration_date">
+                                {(field) => <field.SingleDateSelection />}
+                            </form.AppField>
+                        </PopoverContent>
+                    </Popover>    
+                </div> 
+            </form>
         </div>
     )
 }

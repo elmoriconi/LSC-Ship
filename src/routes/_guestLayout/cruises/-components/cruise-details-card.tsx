@@ -164,8 +164,8 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                         <div className="inline-flex gap-3">
                                             {
                                             !!filteredCabins.length 
-                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
-                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
+                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />})
+                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />})
                                             }
                                         </div>
                                     </TableCell>
