@@ -37,13 +37,13 @@ function ErrorMessages({ errors }: { errors: Array<string | { message: string }>
   )
 }
 
-export function TextField({ label, placeholder, type = 'text' }: 
-  { label?: string, placeholder?: string, type?: string
+export function TextField({ label, placeholder, type = 'text', className }: 
+  { label?: string, placeholder?: string, type?: string, className?: string
 }) {
   const field = useFieldContext<string>()  
   const errors = useStore(field.store, (state) => state.meta.errors) 
   return (
-    <div>
+    <div className={cn(className)}>
       {!!label ? 
         <Label htmlFor={label} className="mb-2 text-xl font-bold">
           {label}
@@ -56,7 +56,6 @@ export function TextField({ label, placeholder, type = 'text' }:
         onBlur={field.handleBlur} 
         onChange={(e) => field.handleChange(e.target.value)} 
       />
-      {/* {field.state.meta.isTouched && !!errors.length && <ErrorMessages errors={errors} />} */}
     </div>
   )
 }
@@ -155,7 +154,6 @@ export function Switch({ label }: { label: string }) {
 export function PlusMinus({ label, max, min = 0 }: { label: string, max?: number, min: number }) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
-  console.log("Plus minus values changed: ", field.state.value, max)
   return (
     <>
       <div className="p-4 flex justify-between items-center gap-6">
@@ -282,7 +280,6 @@ export function MultipleOptsSelection({ options }: { options: ({ value: string |
             disabled={opt.disabled}
             checked={value?.includes(opt.value)}
             onCheckedChange={(checked: boolean) => {
-              console.log("Checkbox: ", opt.value, ":", checked)
               const updatedCheckboxes = checked ? [...value, opt.value] : value.filter((v) => v !== opt.value) 
               field.handleChange(updatedCheckboxes)
             }}

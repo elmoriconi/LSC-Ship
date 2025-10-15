@@ -30,7 +30,6 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
     const {getCartItem, selectGuests, removeItemFromCart} = useCart()
     const navigate = useNavigate();
     const cartItem = getCartItem(cruiseId)
-    console.log("CART ITEM CHANGED: ", cartItem)
     const total = Number(cartItem!.cabins.reduce((accumulator, cab) => accumulator + cab.price, 0).toFixed(2))
     const formattedTotal = new Intl.NumberFormat("it-IT", {
         style: "currency",
@@ -58,12 +57,6 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
             }
         },
     })
-    // useEffect(() => {
-    //     console.log("USE EFFECT CART ITEM: ", cartItem)
-    //     form.setFieldValue("adults", () => cartItem!.guests[0])
-    //     form.setFieldValue("kids", () => cartItem!.guests[1])
-    //     form.setFieldValue("cabins", () => cartItem?.cabins.map((cab) => cab.id) || [])
-    // }, [cartItem])
     const formattedStart = parseStringToDate(cartItem!.cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(cartItem!.cruise.date_end as string, "medium")
     const [renderGuestsForm, setRenderGuestsForm] = React.useState<boolean>(false);
@@ -97,7 +90,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                                 <div className="shadow rounded-xl text-xl mt-2 w-xs">
                                     <form.AppField name="adults" 
                                         listeners={{onChange: ({value}) => selectGuests(cruiseId, value, cartItem!.guests[1])}}>
-                                            {(field) => {console.log(form.state.values.adults + form.state.values.kids, form.state.values.cabins!.length, cartItem!.max_guests); return <field.PlusMinus label="Adults" 
+                                            {(field) => {return <field.PlusMinus label="Adults" 
                                                 max={(form.state.values.adults + form.state.values.kids) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
                                                 min={form.state.values.cabins!.length} />}}
                                     </form.AppField>
@@ -122,14 +115,14 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                                     : null
                                 }
                             </div>
-                            <div id="payment-elem" className="col-span-2 w-fit mt-10">
+                            <div id="payment-elem" className="col-span-2 w-fit py-3">
                                 {!!renderPaymentForm  
                                     ? <>
-                                        <h3 className="font-bold text-[#344767] text-4xl mb-5">Enter payment information</h3>
+                                        <h3 className="font-bold text-[#344767] text-4xl mb-10">Payment details</h3>
                                         <PaymentCard />
                                         <div className="mt-5">
                                             <form.AppForm>
-                                                <form.Button type="submit" className='inline-flex items-center w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'>Pay</form.Button>
+                                                <form.Button type="submit" className='inline-flex items-center w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767] mt-2'>Pay</form.Button>
                                             </form.AppForm>
                                         </div>
                                     </>

@@ -22,7 +22,7 @@ function RouteComponent() {
             </nav>
             <div className='container-fluid py-4 w-full'>
                 <div className='flex flex-wrap -mt-0'>
-                    <div className='flex-none w-full  p-6 flex-1'>
+                    <div className='flex-none w-full items-center px-30 flex-1'>
                         <NewResCard cruiseId={cruiseId}/>
                     </div>
                 </div>
@@ -30,9 +30,3 @@ function RouteComponent() {
         </div>
     )
 }
-
-/*
-
-prima controlla il login, poi reindirizza qui
-
-*/

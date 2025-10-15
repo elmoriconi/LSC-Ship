@@ -14,7 +14,6 @@ export function LoginCard() {
   const {login} = useAuth()
   const navigate = useNavigate();
   const searchParams = useSearch({ strict: false }) as {from: string}
-  console.log("SEARCH PARAMS: ", searchParams)
   const form = useAppForm({
     defaultValues: {
       email__eq: "",
@@ -27,13 +26,20 @@ export function LoginCard() {
       const response = await login({email__eq: value.email__eq, password: value.password})
       if (response) {
         navigate({
-          to: response.type_user === "customer" ? searchParams.from : "/admin"
+          to: redirectToSpecificPage(response.type_user)
         })
       } else {
         toast.error("user or password incorrect") 
       }
     },
   })
+
+  const redirectToSpecificPage = (userType: "customer" | "admin" | "marketing") => {
+    if (searchParams.from && userType === "customer") {
+      return searchParams.from
+    }
+    return userType === "customer" ? "/customers" : "/admin"
+  }
   return (
     <Card className="w-full max-w-xl z-2">
       <CardHeader>

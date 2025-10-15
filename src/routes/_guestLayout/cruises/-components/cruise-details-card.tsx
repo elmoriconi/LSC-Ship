@@ -68,9 +68,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
             return {previousCabins}
         },
         onSuccess: (data) => {
-            console.log("onSuccess", data.length)
             setFilteredCabins(data)
-            console.log(filteredCabins.length)
         },
         onError: (error, _params, context) => {
             if (context?.previousCabins) {
@@ -80,7 +78,6 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         }
     })
     const handleSearchCabins = (params: searchCabinsSchemaType) => {
-        console.log("HANDLE SEARCH", params)
         searchCabins(params)
     }
     const handleReset = () => {

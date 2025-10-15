@@ -95,11 +95,11 @@ export function RegistrationForm() {
                         <div className="mb-4">    
                             <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
-                                    <Button variant="outline" aria-expanded={open} className="w-full justify-between w-[205px] text-[#344767] font-bold">
+                                    <Button variant="outline" aria-expanded={open} className="justify-between w-[205px] text-[#344767] font-bold">
                                         <span>    
                                             {!!form.state.values.date_birth ?
-                                            parseStringToDate(form.state.values.date_birth.toDateString())
-                                            : "Select date" 
+                                                parseStringToDate(form.state.values.date_birth.toDateString())
+                                                : "Select date" 
                                             }
                                         </span>
                                         <ChevronsDown className="opacity-70" />

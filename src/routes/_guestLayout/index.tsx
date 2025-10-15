@@ -102,7 +102,6 @@ function Homepage() {
       }
   })
   const handleSearchCruises = (params: searchCruiseSchemaType) => {
-    console.log(params)
     searchCruises(params)
   }    
   return (

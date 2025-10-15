@@ -1,9 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAppForm } from "@/hooks/form";
 import { parseStringToDate } from "@/lib/utils";
-import { ChevronsDown } from "lucide-react";
+import { ChevronsDown, CreditCard } from "lucide-react";
 import React from "react";
 import z from "zod";
 
@@ -35,25 +34,25 @@ export function PaymentCard() {
     const [openBirthDate, setOpenBirthDate] = React.useState(false)
     const [openExpirationDate, setOpenExpirationDate] = React.useState(false)
     return (
-        <Card>
-            <CardContent className="grid-cols-2">
+        <div>
+            <div className="grid-cols-2">
                  <form onSubmit={(e) => {
                     e.preventDefault()
                     e.stopPropagation()
                     form.handleSubmit()
                 }}>
                     <div className="mt-1 mb-1">
-                        <h2 className="font-bold text-[#344767] text-2xl mb-2">Cardholder's personal data</h2>
-                        <div className="w-full">
+                        <h2 className="font-bold text-[#344767] text-2xl mb-3">Cardholder data</h2>
+                        <div className="w-full text-[#344767] font-bold">
                             <form.AppField name="name">
                                 {(field) => <field.TextField placeholder="Full Name" />} 
                             </form.AppField>
                         </div>
                     </div>
-                    <div className="mt-5">
+                    <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
                         <Popover open={openBirthDate} onOpenChange={setOpenBirthDate}>
                             <PopoverTrigger asChild>
-                                <Button variant="outline" className="w-max font-light">
+                                <Button variant="outline" className="w-[150px] justify-between text-[#344767] font-bold">
                                     <span>    
                                         {!!form.state.values.date_of_birth
                                         ? `${parseStringToDate(form.state.values.date_of_birth.toDateString())}` 
@@ -68,32 +67,33 @@ export function PaymentCard() {
                                 </form.AppField>
                             </PopoverContent>
                         </Popover>     
-                    </div>
-                    <div className="flex items-center mt-5 gap-3 size-auto">
-                        <form.AppField name="address">
-                            {(field) => <field.TextField placeholder="Address" />} 
-                        </form.AppField>
                         <form.AppField name="email">
                             {(field) => <field.TextField placeholder="Email" />}
                         </form.AppField>
                     </div>
-                    <h2 className="font-bold text-[#344767] text-2xl mb-2 mt-3">Card's data</h2>
-                    <div className="w-full">
-                        <form.AppField name="card_number">
-                            {(field) => <field.TextField placeholder="Card Number" />} 
+                    <div className="w-full text-[#344767] font-bold mt-5">
+                        <form.AppField name="address">
+                            {(field) => <field.TextField placeholder="Address" />} 
                         </form.AppField>
                     </div>
-                    <div className="flex items-center mt-5 gap-3 size-auto">
+                    <h2 className="font-bold text-[#344767] text-[#344767] font-bold text-2xl mb-3 mt-6">Card data</h2>
+                    <div className="w-full flex items-center gap-3 text-[#344767] font-bold">
+                        <form.AppField name="card_number">
+                            {(field) => <field.TextField placeholder="Card Number" className="flex-1" />} 
+                        </form.AppField>
+                        <CreditCard className="size-9" />
+                    </div>
+                    <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
                         <form.AppField name="pin">
-                            {(field) => <field.TextField placeholder="Pin" />} 
+                            {(field) => <field.TextField placeholder="CVC" />} 
                         </form.AppField>
                         <Popover open={openExpirationDate} onOpenChange={setOpenExpirationDate}>
                             <PopoverTrigger asChild>
-                                <Button variant="outline" className="w-max font-light">
+                                <Button variant="outline" className="w-[150px] text-[#344767] font-bold justify-between">
                                     <span>    
                                         {!!form.state.values.expiration_date
                                         ? `${parseStringToDate(form.state.values.expiration_date.toDateString())}` 
-                                        : "Expiration date"}
+                                        : "Expiry"}
                                     </span>
                                     <ChevronsDown className="opacity-70" />
                                 </Button>
@@ -106,8 +106,7 @@ export function PaymentCard() {
                         </Popover>    
                     </div> 
                 </form>
-                {/* recap e bottone per pagamento a destra della card */}
-            </CardContent>
-        </Card>
+            </div>
+        </div>
     )
 }
