@@ -22,7 +22,6 @@ export function CartCard({cartCardItem}: {cartCardItem: CartItem}) {
         currency: "EUR",
     }).format(total)
     const cruiseId = cartCardItem.cruise.id
-    console.log("WHATTAFFACC: ", location)
     const handleClick = () => {
         if (!!isAuthenticated) {
             navigate({

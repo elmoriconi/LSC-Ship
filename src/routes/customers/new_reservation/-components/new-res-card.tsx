@@ -8,7 +8,7 @@ import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import z from "zod"
 import { GuestsDetailsCard } from "./guests-data-form";
-import React, { useEffect } from "react";
+import React from "react";
 import { PaymentCard } from "./payment-card";
 import { makeReservationQuery } from "@/service/reservation-service";
 import { useNavigate } from "@tanstack/react-router";
@@ -30,6 +30,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
     const {getCartItem, selectGuests, removeItemFromCart} = useCart()
     const navigate = useNavigate();
     const cartItem = getCartItem(cruiseId)
+    console.log("CART ITEM CHANGED: ", cartItem)
     const total = Number(cartItem!.cabins.reduce((accumulator, cab) => accumulator + cab.price, 0).toFixed(2))
     const formattedTotal = new Intl.NumberFormat("it-IT", {
         style: "currency",
@@ -37,7 +38,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
     }).format(total)
     const form = useAppForm({
         defaultValues: {
-            adults: cartItem!.guests[0],
+            adults: cartItem!.cabins.length,
             kids: cartItem!.guests[1],
             cruise_id: cartItem!.cruise.id,
             cabins: cartItem?.cabins.map((cab) => cab.id)
@@ -57,11 +58,12 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
             }
         },
     })
-    useEffect(() => {
-        form.setFieldValue("adults", () => cartItem!.guests[0])
-        form.setFieldValue("kids", () => cartItem!.guests[1])
-        form.setFieldValue("cabins", () => cartItem?.cabins.map((cab) => cab.id) || [])
-    }, [cartItem])
+    // useEffect(() => {
+    //     console.log("USE EFFECT CART ITEM: ", cartItem)
+    //     form.setFieldValue("adults", () => cartItem!.guests[0])
+    //     form.setFieldValue("kids", () => cartItem!.guests[1])
+    //     form.setFieldValue("cabins", () => cartItem?.cabins.map((cab) => cab.id) || [])
+    // }, [cartItem])
     const formattedStart = parseStringToDate(cartItem!.cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(cartItem!.cruise.date_end as string, "medium")
     const [renderGuestsForm, setRenderGuestsForm] = React.useState<boolean>(false);
@@ -72,13 +74,13 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
         <>
             <Card>
                 <CardContent>
-                    <div className="grid grid-cols-5 gap-20 -mt-0 -mr-[0.75rem]">
+                    <div >
                         <form onSubmit={(e) => {
                             e.preventDefault()
                             e.stopPropagation()
                             form.handleSubmit()
-                        }} className="col-span-3">
-                            <div className="w-2xl font-bold text-[#344767] p-3 text-5xl">
+                        }} className="grid grid-cols-5 gap-20 -mt-0 -mr-[0.75rem]">
+                            <div className="w-2xl col-span-3 font-bold text-[#344767] p-3 text-5xl">
                                     <p>{cartItem!.cruise.name_cruise}</p>
                                 <div>
                                     <h4 className="inline-flex items-center gap-3 text-2xl underline font-bold text-[#344767] mt-1 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
@@ -95,20 +97,18 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                                 <div className="shadow rounded-xl text-xl mt-2 w-xs">
                                     <form.AppField name="adults" 
                                         listeners={{onChange: ({value}) => selectGuests(cruiseId, value, cartItem!.guests[1])}}>
-                                            {(field) => {console.log(loadAllCabins, form.state.values.cabins!.length); return <field.PlusMinus label="Adults" 
-                                                max={(cartItem!.guests[0] + cartItem!.guests[1]) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
-                                                currentValue={cartItem!.guests[0]}
-                                                min={cartItem!.cabins.length} />}}
+                                            {(field) => {console.log(form.state.values.adults + form.state.values.kids, form.state.values.cabins!.length, cartItem!.max_guests); return <field.PlusMinus label="Adults" 
+                                                max={(form.state.values.adults + form.state.values.kids) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
+                                                min={form.state.values.cabins!.length} />}}
                                     </form.AppField>
                                 </div>
                                 <div className="shadow rounded-xl text-xl mt-2 w-xs">
                                     {!!(cartItem!.cruise.type_cruise == "Per famiglia e bambini" || cartItem!.cruise.type_cruise == "Per famiglia") ?
                                         <form.AppField name="kids" 
-                                        listeners={{onChange: ({value}) => selectGuests(cruiseId, cartItem!.guests[0], value)}}>
-                                            {(field) => <field.PlusMinus label="Children" 
-                                                max={(cartItem!.guests[0] + cartItem!.guests[1]) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
-                                                currentValue={cartItem!.guests[1]}
-                                                min={0} />}
+                                            listeners={{onChange: ({value}) => selectGuests(cruiseId, cartItem!.guests[0], value)}}>
+                                                {(field) => <field.PlusMinus label="Children" 
+                                                    max={(form.state.values.adults + form.state.values.kids) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
+                                                    min={0} />}
                                         </form.AppField>
                                         : null
                                     }

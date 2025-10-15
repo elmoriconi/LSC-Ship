@@ -9,11 +9,9 @@ import { SelectGuests } from "./-components/select-guests";
 import { SelectCabins } from "./-components/select-cabins";
 
 export function HomepageSearchbar({onSearchCruises}: {onSearchCruises: (value: searchCruiseSchemaType) => void }) {
-    //const {selectGuests} = useCart()
     const form = useAppForm({
         ...searchFormParams,
         onSubmit: ({value}) => {
-            //selectGuests(value.adults, value.kids)
             onSearchCruises(value)
         }
     })

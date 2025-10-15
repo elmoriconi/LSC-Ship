@@ -152,42 +152,42 @@ export function Switch({ label }: { label: string }) {
   )
 }
 
-export function PlusMinus({ label, max, currentValue, min }: { label: string, max?: number, currentValue?: number, min?: number }) {
+export function PlusMinus({ label, max, min = 0 }: { label: string, max?: number, min: number }) {
   const field = useFieldContext<number>()
   const errors = useStore(field.store, (state) => state.meta.errors)
+  console.log("Plus minus values changed: ", field.state.value, max)
   return (
     <>
       <div className="p-4 flex justify-between items-center gap-6">
         <div className="flex-1 inline-block">
-            <div className="text-md">
+          <div className="text-md">
             {label}
-            </div>
+          </div>
         </div>
         <div className="flex justify-items-end justify-right space-x-4 inline-block">
-            <Button
-              variant="outline"
-              size="icon"
-              type='button'
-              className="h-8 w-8 shrink-0 rounded-full"
-              onClick={() => field.handleChange((value) => !!currentValue ? currentValue - 1 : value - 1)}
-              disabled={!!min ? currentValue === min : currentValue === 0}
-            ><Minus /></Button>
-              <div className="flex inline-block justify-center">
-                  {!!field.state.value ? field.state.value : currentValue}
-                  {/* {field.state.value} */}
-              </div>
-            <Button
-              variant="outline"
-              size="icon"
-              type='button'
-              className="h-8 w-8 shrink-0 rounded-full"
-              onClick={() => field.handleChange((value) => !!currentValue ? currentValue + 1 : value + 1)}
-              disabled={field.state.value === max}
-            ><Plus /></Button>
+          <Button
+            variant="outline"
+            size="icon"
+            type='button'
+            className="h-8 w-8 shrink-0 rounded-full"
+            onClick={() => field.handleChange((value) => value - 1)}
+            disabled={field.state.value <= min}
+          ><Minus /></Button>
+            <div className="flex inline-block justify-center">
+              {field.state.value}
+            </div>
+          <Button
+            variant="outline"
+            size="icon"
+            type='button'
+            className="h-8 w-8 shrink-0 rounded-full"
+            onClick={() => field.handleChange((value) => value + 1)}
+            disabled={max !== undefined && field.state.value >= max}
+          ><Plus /></Button>
         </div>
       </div>
       {!!errors.length ?
-        <div className="px-4 align-top">
+        <div className="p-1 pl-4 align-top">
           <ErrorMessages errors={errors} />
         </div> : null
       }
