@@ -13,7 +13,7 @@ import { toast } from "sonner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
-import { Eraser } from "lucide-react"
+import { CalendarDays, Eraser } from "lucide-react"
 
 export type CruiseDetails = {
     id: string,
@@ -68,9 +68,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
             return {previousCabins}
         },
         onSuccess: (data) => {
-            
             setFilteredCabins(data)
-           
         },
         onError: (error, _params, context) => {
             if (context?.previousCabins) {
@@ -80,7 +78,6 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         }
     })
     const handleSearchCabins = (params: searchCabinsSchemaType) => {
-        
         searchCabins(params)
     }
     const handleReset = () => {
@@ -128,7 +125,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                     </div>
                     <div className="lg:w-6/12 mx-auto">
                         <CardTitle className="font-bold text-[#344767] text-3xl">{cruise.name_cruise}</CardTitle>
-                        <h4 className="text-xl underline font-bold text-[#344767] justify-left">{formattedStart} - {formattedEnd}</h4>
+                        <h4 className="inline-flex items-center gap-3 text-xl underline font-bold text-[#344767] mt-2 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
                         <div className="mt-3 flex gap-3">
                             <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-200 text-center align-baseline font-bold leading-none text-rose-700">{cruise.type_cruise}</span>    
                             <span className="inline-flex items-center justify-between py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-blue-200 text-center align-baseline font-bold leading-none text-blue-700">{cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}</span>
@@ -162,8 +159,8 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                         <div className="inline-flex gap-3">
                                             {
                                             !!filteredCabins.length 
-                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
-                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} />})
+                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />})
+                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />})
                                             }
                                         </div>
                                     </TableCell>

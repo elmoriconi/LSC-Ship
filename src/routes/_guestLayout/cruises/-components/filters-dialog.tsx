@@ -6,12 +6,12 @@ import { SlidersHorizontalIcon } from "lucide-react";
 import { useAppForm } from "@/hooks/form";
 import { searchCabinsFormParams, type searchCabinsSchemaType } from "./search-cabins-form";
 import type { CabinsDetails } from "./cruise-details-card";
-import { useCart } from "@/integrations/cart/cart-provider";
+import { useState } from "react";
 
 type CruiseType = "Per famiglia e bambini" | "Luna di miele tradizionale" | "Per famiglia" | "Luna di miele alternativa"
 
 export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_type: CruiseType, cabins: CabinsDetails, onSearchCabins: (value: searchCabinsSchemaType) => void}) {
-    const {guests, selectGuests} = useCart()
+    const [guests, setGuests] = useState<number[]>([0,0])
     const form = useAppForm({
         ...searchCabinsFormParams,
         defaultValues: {
@@ -20,7 +20,6 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
             kids: guests[1] 
         },
         onSubmit: ({value}) => {
-            selectGuests(value.adults, value.kids)
             onSearchCabins(value)
         }
     })
@@ -29,7 +28,7 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
             <Tooltip>
                 <TooltipTrigger asChild>
                     <DialogTrigger asChild>
-                        <Button variant={"ghost"} onClick={() => console.log(guests)} ><SlidersHorizontalIcon /></Button>
+                        <Button variant={"ghost"}  onClick={() => console.log(guests)}><SlidersHorizontalIcon /></Button>
                     </DialogTrigger>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -47,24 +46,24 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
                     </DialogHeader>
                     <div className="grid gap-4">
                         <div className="grid gap-3">
-                            <form.AppField name="adults">
-                                {(field) => <field.PlusMinus label="Adults" />}
+                            <form.AppField name="adults" listeners={{onChange: ({value}) => setGuests([value, guests[1]])}}>
+                                {(field) => <field.PlusMinus label="Adults" min={0} />}
                             </form.AppField>
                             {!!(cruise_type == "Per famiglia e bambini" || cruise_type == "Per famiglia") &&
-                                <form.AppField name="kids">
-                                    {(field) => <field.PlusMinus label="Children" />}
+                                <form.AppField name="kids" listeners={{onChange: ({value}) => setGuests([guests[0], value])}}>
+                                    {(field) => <field.PlusMinus label="Children" min={0} />}
                                 </form.AppField>
                             }
                         </div>
                         <div className="grid gap-3">
                             <form.AppField name="singola">
-                                {(field) => <field.PlusMinus label="Singola" />}
+                                {(field) => <field.PlusMinus label="Singola" min={0} />}
                             </form.AppField>
                             <form.AppField name="doppia">
-                                {(field) => <field.PlusMinus label="Doppia" />}
+                                {(field) => <field.PlusMinus label="Doppia" min={0} />}
                             </form.AppField>
                             <form.AppField name="famigliare">
-                                {(field) => <field.PlusMinus label="Famigliare" />}
+                                {(field) => <field.PlusMinus label="Famigliare" min={0} />}
                             </form.AppField>                 
                         </div>
                         <div className="grid gap-3">

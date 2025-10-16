@@ -29,7 +29,6 @@ function RouteComponent() {
     if (response) {
       localStorage.removeItem('cart_itemKey')
       clearCart()
-      console.log("Successfully logged out")
     } else {
       toast.error("Error while logging out")
     }

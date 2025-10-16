@@ -25,6 +25,7 @@ import { Route as GuestLayoutRegisterIndexRouteImport } from './routes/_guestLay
 import { Route as GuestLayoutLoginIndexRouteImport } from './routes/_guestLayout/login/index'
 import { Route as GuestLayoutCruisesIndexRouteImport } from './routes/_guestLayout/cruises/index'
 import { Route as CustomersReservationsReservationIdRouteImport } from './routes/customers/reservations/$reservationId'
+import { Route as CustomersNew_reservationCruiseIdRouteImport } from './routes/customers/new_reservation/$cruiseId'
 import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users/$userId'
 import { Route as AdminShipsCreateRouteImport } from './routes/admin/ships/create'
@@ -123,6 +124,12 @@ const CustomersReservationsReservationIdRoute =
   CustomersReservationsReservationIdRouteImport.update({
     id: '/reservations/$reservationId',
     path: '/reservations/$reservationId',
+    getParentRoute: () => CustomersRouteRoute,
+  } as any)
+const CustomersNew_reservationCruiseIdRoute =
+  CustomersNew_reservationCruiseIdRouteImport.update({
+    id: '/new_reservation/$cruiseId',
+    path: '/new_reservation/$cruiseId',
     getParentRoute: () => CustomersRouteRoute,
   } as any)
 const AdminUsersCreateRoute = AdminUsersCreateRouteImport.update({
@@ -237,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/admin/ships/create': typeof AdminShipsCreateRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
+  '/customers/new_reservation/$cruiseId': typeof CustomersNew_reservationCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/cruises': typeof GuestLayoutCruisesIndexRoute
   '/login': typeof GuestLayoutLoginIndexRoute
@@ -269,6 +277,7 @@ export interface FileRoutesByTo {
   '/admin/ships/create': typeof AdminShipsCreateRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
+  '/customers/new_reservation/$cruiseId': typeof CustomersNew_reservationCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/cruises': typeof GuestLayoutCruisesIndexRoute
   '/login': typeof GuestLayoutLoginIndexRoute
@@ -305,6 +314,7 @@ export interface FileRoutesById {
   '/admin/ships/create': typeof AdminShipsCreateRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
+  '/customers/new_reservation/$cruiseId': typeof CustomersNew_reservationCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/_guestLayout/cruises/': typeof GuestLayoutCruisesIndexRoute
   '/_guestLayout/login/': typeof GuestLayoutLoginIndexRoute
@@ -341,6 +351,7 @@ export interface FileRouteTypes {
     | '/admin/ships/create'
     | '/admin/users/$userId'
     | '/admin/users/create'
+    | '/customers/new_reservation/$cruiseId'
     | '/customers/reservations/$reservationId'
     | '/cruises'
     | '/login'
@@ -373,6 +384,7 @@ export interface FileRouteTypes {
     | '/admin/ships/create'
     | '/admin/users/$userId'
     | '/admin/users/create'
+    | '/customers/new_reservation/$cruiseId'
     | '/customers/reservations/$reservationId'
     | '/cruises'
     | '/login'
@@ -408,6 +420,7 @@ export interface FileRouteTypes {
     | '/admin/ships/create'
     | '/admin/users/$userId'
     | '/admin/users/create'
+    | '/customers/new_reservation/$cruiseId'
     | '/customers/reservations/$reservationId'
     | '/_guestLayout/cruises/'
     | '/_guestLayout/login/'
@@ -544,6 +557,13 @@ declare module '@tanstack/react-router' {
       path: '/reservations/$reservationId'
       fullPath: '/customers/reservations/$reservationId'
       preLoaderRoute: typeof CustomersReservationsReservationIdRouteImport
+      parentRoute: typeof CustomersRouteRoute
+    }
+    '/customers/new_reservation/$cruiseId': {
+      id: '/customers/new_reservation/$cruiseId'
+      path: '/new_reservation/$cruiseId'
+      fullPath: '/customers/new_reservation/$cruiseId'
+      preLoaderRoute: typeof CustomersNew_reservationCruiseIdRouteImport
       parentRoute: typeof CustomersRouteRoute
     }
     '/admin/users/create': {
@@ -745,12 +765,14 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 
 interface CustomersRouteRouteChildren {
   CustomersIndexRoute: typeof CustomersIndexRoute
+  CustomersNew_reservationCruiseIdRoute: typeof CustomersNew_reservationCruiseIdRoute
   CustomersReservationsReservationIdRoute: typeof CustomersReservationsReservationIdRoute
   CustomersReservationsIndexRoute: typeof CustomersReservationsIndexRoute
 }
 
 const CustomersRouteRouteChildren: CustomersRouteRouteChildren = {
   CustomersIndexRoute: CustomersIndexRoute,
+  CustomersNew_reservationCruiseIdRoute: CustomersNew_reservationCruiseIdRoute,
   CustomersReservationsReservationIdRoute:
     CustomersReservationsReservationIdRoute,
   CustomersReservationsIndexRoute: CustomersReservationsIndexRoute,

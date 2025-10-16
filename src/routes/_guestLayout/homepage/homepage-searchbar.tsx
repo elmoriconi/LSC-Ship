@@ -7,14 +7,11 @@ import { CruiseTypeSelection } from "./-components/cruise-type-checkbox";
 import { ComfortLevelSelection } from "./-components/comfort-level-checkbox";
 import { SelectGuests } from "./-components/select-guests";
 import { SelectCabins } from "./-components/select-cabins";
-import { useCart } from "@/integrations/cart/cart-provider";
 
 export function HomepageSearchbar({onSearchCruises}: {onSearchCruises: (value: searchCruiseSchemaType) => void }) {
-    const {selectGuests} = useCart()
     const form = useAppForm({
         ...searchFormParams,
         onSubmit: ({value}) => {
-            selectGuests(value.adults, value.kids)
             onSearchCruises(value)
         }
     })

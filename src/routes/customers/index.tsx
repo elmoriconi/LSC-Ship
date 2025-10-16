@@ -90,8 +90,7 @@ function RouteComponent() {
 
   return (
     <>
-
-    <div className="sm:flex justify-end mr-3 items-center mb-4">
+      <div className="sm:flex justify-end mr-3 items-center mb-4">
         <div className="w-full max-w-full px-3 flex-0">
           <FilterDropdown label="Status" field="status" options={["Active", "Passed", "Cancelled"]} onFilter={handleFilter} />
         </div>
@@ -104,7 +103,7 @@ function RouteComponent() {
         </ToggleGroup>
       </div>
       {layout == "grid" ? 
-     ( <div className="w-full max-w-full px-3 flex-0">
+      ( <div className="w-full max-w-full px-3 flex-0">
         <div className="relative flex flex-col min-w-0 break-words bg-white border-0 dark:bg-gray-950 dark:shadow-soft-dark-xl shadow-soft-xl rounded-2xl bg-clip-border">
           <DataTable columns={columns} data={reservations} filters={filters} />
         </div>
@@ -114,7 +113,7 @@ function RouteComponent() {
         {filteredReservations.map((reservation: Reservations) => <ReservationCard key={reservation.id} reservation={reservation} /> )}
       </div> )
       } 
-      </>
+    </>
   )
 }
 

@@ -1,4 +1,5 @@
 import type { User } from "@/integrations/auth/auth-provider";
+import type { makeReservationSchemaType } from "@/routes/customers/new_reservation/-components/new-res-card";
 import { queryOptions } from "@tanstack/react-query";
 
 export const reservationQueryOptions = ( user: User | null ) => {
@@ -30,4 +31,21 @@ async function fetchReservationDetails( resId: string ) {
         credentials: "include",
     });
     return await response.json();
+}
+
+export async function makeReservationQuery(params: makeReservationSchemaType) {
+    const response = await fetch(`http://localhost/api/v0/reservation/`, {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ 
+            num_places:params.adults+params.kids,
+            cruise_id:params.cruise_id,
+            cabins:params.cabins
+        }),
+        credentials: "include"
+    })
+    if (!response.ok) {
+        throw new Error("Could not make reservation")
+    }
+    return await response.json(); 
 }

@@ -3,8 +3,9 @@ import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from
 import { UserRound, UsersRound } from "lucide-react";
 import { Button } from "./ui/button";
 import { useCart } from "@/integrations/cart/cart-provider";
+import { cn } from "@/lib/utils";
 
-export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, cabin: Cabin}) {
+export function CabinCard({cruise, cabin, className}: {cruise: CruiseDetails | undefined, cabin: Cabin, className?: string}) {
     const {cartItems, addToCart, removeFromCart} = useCart()
     const isSelected = cartItems.some(
         (item) =>
@@ -21,15 +22,17 @@ export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, c
         } else if (type_cabin == 'doppia') {
             return <UsersRound className="font-bold text-[#344767]"/>
         } else {
-            return  <div className="inline-flex">
-                        <UsersRound className="font-bold text-[#344767]"/>
-                        <UsersRound className="font-bold text-[#344767]"/>
-                    </div>
+            return  (
+                <div className="inline-flex">
+                    <UsersRound className="font-bold text-[#344767]"/>
+                    <UsersRound className="font-bold text-[#344767]"/>
+                </div>
+            )
         }
     }
     return (
-        <Card className="bg-[#f8fafc] border border-blue-grey-50 rounded-lg mt-3 mb-5 w-50">
-            <div className="">
+        <Card className={cn("bg-[#f8fafc] border border-blue-grey-50 rounded-xl mt-3 mb-5", className)}>
+            <div>
                 <CardHeader >
                     <div className="inline-flex gap-3">
                         <CardTitle className="font-bold text-[#344767] text-xl">{cabin.type_cabin} </CardTitle>
@@ -44,11 +47,11 @@ export function CabinCard({cruise, cabin}: {cruise: CruiseDetails | undefined, c
                     <CardAction className="mt-5 text-md font-bold text-[#344767]">
                         <Button variant={"default"} className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black font-bold" 
                             onClick={() => {
-                                    if (!isSelected) {
-                                        addToCart(cruise!, cabin)
-                                    } else {
-                                        removeFromCart(cruise!, cabin)
-                                    }
+                                if (!isSelected) {
+                                    addToCart(cruise!, cabin)
+                                } else {
+                                    removeFromCart(cruise!, cabin)
+                                }
                             }}>
                                 {!isSelected ? "Select" : "Deselect"}
                         </Button>
