@@ -37,14 +37,12 @@ export function RouteComponent() {
 
   const schema = z.object({
     email: z.string().email("Email non valida"),
-    password: z.string().min(6, "Password almeno 6 caratteri"),
     type_user: z.enum(["admin", "marketing"]),
   });
 
   const form = useAppForm({
     defaultValues: {
       email: user.email ?? "",
-      password: "",
       type_user: user.type_user ?? "admin",
     },
     validators: { onChange: schema },
@@ -93,13 +91,6 @@ export function RouteComponent() {
             )}
           </form.AppField>
 
-          <form.AppField name="password">
-            {(field) => (
-              <div className="flex flex-col">
-                <field.TextField label="Password" type="password" />
-              </div>
-            )}
-          </form.AppField>
 
           <form.AppField name="type_user">
             {(field) => (

@@ -108,10 +108,17 @@ export async function createUser(data : any) {
 export const filterUserMutationOptions = () =>
   mutationOptions({
     mutationKey: ['filter-user'],
-    mutationFn: ({ data }: {  data: any }) => filterUser(data),
-
-    
+    mutationFn: ({ data }: { data: any }) => filterUser(data),
+    // onSuccess: (data, variables) => {
+    //   // salva i dati filtrati in cache, così da poter fare refetch/invalidate
+    //   console.log("REFETCH FILTRI SERVICEEE")
+    //   queryClient.setQueryData(
+    //     ['userFilters', JSON.stringify(variables.data)],
+    //     data
+    //   );
+    // },
   });
+
 
 export async function filterUser(data : any) {
   const response = await fetch('http://localhost/api/v0/users/filter', {

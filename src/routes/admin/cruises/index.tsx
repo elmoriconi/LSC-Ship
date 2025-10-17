@@ -5,7 +5,7 @@ import { DataTable } from "../-components/DataTable";
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { columnsCruise } from '../-components/columnsCruise';
 import { sortedTable } from '@/components/sortedTable';
-import { useEffect, useState } from 'react';
+import {  useRef, useState } from 'react';
 
 export const Route = createFileRoute('/admin/cruises/')({
   loader: () => cruisesQueryOptions(),
@@ -21,7 +21,6 @@ export const Route = createFileRoute('/admin/cruises/')({
 
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(cruisesQueryOptions());
-
 const filterMutation = useMutation(filterCruiseMutationOptions());
 
 
@@ -35,42 +34,68 @@ const filterMutation = useMutation(filterCruiseMutationOptions());
     }
   };
 
-  const [activeFilters, setActiveFilters] = useState<{
-    column_search?: string;
-    text?: string;
-    column_sort?: string;
-    order?: "asc" | "desc";
-  }>(getStoredFilters());
+const [activeFilters, setActiveFilters] = useState<{
+  column_search?: string;
+  text?: string;
+  column_sort?: string;
+  order?: "asc" | "desc";
+}>(getStoredFilters());
 
-  const filterTable = (params: {
-    column_search?: string;
-    text?: string;
-    column_sort?: string;
-    order?: "asc" | "desc";
-  }) => {
+const didApplyInitialFilters = useRef(false); // blocca chiamate multiple
+const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null); //evita troppe chiamate per ricerca
 
-    // unisce vecchi e nuovi filtri attivi e li salva su localstorage
-    const newFilters = { ...activeFilters, ...params }; 
+const filterTableWrapper = (params: {
+  column_search?: string;
+  text?: string;
+  column_sort?: string;
+  order?: "asc" | "desc";
+}) => {
+  // Blocca la chiamata iniziale se non è ancora stata eseguita
+  if (!didApplyInitialFilters.current) {
+    didApplyInitialFilters.current = true;
+
+    const newFilters = { ...activeFilters, ...params };
     setActiveFilters(newFilters);
-    localStorage.setItem("cruiseFilters", JSON.stringify(newFilters)); 
+    localStorage.setItem("cruiseFilters", JSON.stringify(newFilters));
+    console.log("daje roma (iniziale)", newFilters);
     filterMutation.mutate({ data: newFilters });
-  };
+    return;
+  }
 
-  // Applica i filtri iniziali quando la pagina carica
-  useEffect(() => {
-    if (Object.keys(activeFilters).length > 0) {
-      filterMutation.mutate({ data: activeFilters },
-        { onSuccess: (data) => console.log("Filtri applicati con successo", data) }
-      );
-    }
-  }, []); 
+  // Dopo la chiamata iniziale, chiama normalmente filterTable
+  const newFilters = { ...activeFilters, ...params };
 
-  const { sorting, setSorting, updatedColumns } = sortedTable(
-    columnsCruise,
-    ["date_start", "is_enabled"],
-    filterTable,
-    initialData
-  );
+  // Evita chiamata se filtri identici
+  const filtersChanged = newFilters.column_search !== activeFilters.column_search ||
+    newFilters.text !== activeFilters.text ||
+    newFilters.column_sort !== activeFilters.column_sort ||
+    newFilters.order !== activeFilters.order;
+
+  if (!filtersChanged) return;
+
+  setActiveFilters(newFilters);
+  localStorage.setItem("cruiseFilters", JSON.stringify(newFilters));
+
+
+  if (params.text !== undefined) {
+    if (searchDebounceTimeout.current) clearTimeout(searchDebounceTimeout.current);
+
+    searchDebounceTimeout.current = setTimeout(() => {
+      filterMutation.mutate({ data: newFilters });
+    }, 500); // debounce 300ms
+  } else {
+
+  filterMutation.mutate({ data: newFilters });
+  }
+};
+
+
+const { sorting, setSorting, updatedColumns } = sortedTable(
+  columnsCruise,
+  ["date_start", "is_enabled"],
+  filterTableWrapper, // per evitare tante chiamate
+  initialData
+);
 
   //gestione dati della tabella
   let currentData: any[] = initialData
@@ -99,7 +124,7 @@ const filterMutation = useMutation(filterCruiseMutationOptions());
             message_filter="Search by name"
             sorting={sorting}
             onSortingChange={setSorting}
-            onSearch={(col, txt) => filterTable({ column_search: col, text: txt })}
+            onSearch={(col, txt) => filterTableWrapper({ column_search: col, text: txt })}
             searchValue={activeFilters.text || ""}   //serve per mantenere la ricerca visibile se ti sposti su altre pagine
           />
         </div>

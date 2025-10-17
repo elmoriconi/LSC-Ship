@@ -74,14 +74,13 @@ async function fetchCruiseSummary() {
 }
 
 
-
 export const filterReservationSummaryMutationOptions = () =>
   mutationOptions({
     mutationKey: ['filter-summary-reservation'],
     mutationFn: ({ data }: {  data: any }) => filterReservationSummary(data),
-
-    
   });
+
+
 
 export async function filterReservationSummary(data : any) {
   const response = await fetch('http://localhost/api/v0/reservation/summary/filter', {

@@ -2,7 +2,7 @@
 
 
 import type { UserType } from "@/integrations/auth/auth-provider"
-import { Home, Backpack, Map, Ship, MapPinned} from "lucide-react"
+import { Home} from "lucide-react"
 
 
 import type { LucideIcon } from "lucide-react"
@@ -22,35 +22,14 @@ export const items: SidebarItem[] = [
     icon: Home,
   },
 
-   {
-    title: "cruise",
-    icon: Backpack,
-    url: "/customers/cruises/", 
-    visibility: ["customer"],
-    },
-
-  {
-    title: "destinations",
-    icon: MapPinned,
-    url: "/customers/destinations/", 
-    visibility: ["customer"]
 
 
-  },
 
-   {
-    title: "itinerary",
-    icon: Map,
-    url: "/customers/itineraries/", 
-    visibility: ["customer"]
-  },
-  {
-    title: "ship",
-    icon: Ship,
-    url: "/customers/ships/", 
-    visibility: ["customer"]
 
-  },
+  
+
+
+
 
 //   {
 //     title: "cruise",

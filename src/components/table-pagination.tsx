@@ -41,61 +41,67 @@ export function TablePagination<TData>({
 }) {
     const pageItems = getPagination(currentPage, totalPages)
     return (
-        <div className="dataTable-pagination">
-            <Pagination>
-                <PaginationContent className="dataTable-pagination-list">
-                    <PaginationItem>
-                        <PaginationPrevious 
-                            href="#"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                if (table.getCanPreviousPage()) {
-                                    table.previousPage()
-                                }
-                                }}
-                            className={cn(
-                                table.getCanPreviousPage()
-                                    ? "pointer-events-auto opacity-100"
-                                    : "pointer-events-none opacity-50"
-                            )}
-                        />
-                    </PaginationItem>
-                    {pageItems.map((item, index) => (
-                        <PaginationItem key={index} >
-                            {typeof item === "number" ? (
-                                <PaginationLink className={currentPage === item ? "active-pagination" : ""}
-                                    href="#"
-                                    isActive={currentPage === item}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        onPageChange(item);
-                                    }}
-                                >
-                                    {item}
-                                </PaginationLink>
-                            ) : (
-                                <span className="px-2 text-muted-foreground select-none">...</span>
-                            )}
-                        </PaginationItem>
-                    ))}
-                    <PaginationItem>
-                         <PaginationNext
-                            href="#"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                if (table.getCanNextPage()) {
-                                    table.nextPage();
-                                }
-                            }}
-                            className={cn(
-                                table.getCanNextPage()
-                                    ? "pointer-events-auto opacity-100"
-                                    : "pointer-events-none opacity-50"
-                            )}
-                        />
-                    </PaginationItem>
-                </PaginationContent>
-            </Pagination>
-        </div>
+<div className="dataTable-pagination flex justify-center mt-4">
+  <Pagination>
+    <PaginationContent className="inline-flex items-center space-x-1">
+      <PaginationItem>
+        <PaginationPrevious
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            if (table.getCanPreviousPage()) table.previousPage();
+          }}
+          className={cn(
+            "px-3 py-1 rounded-lg border transition-all duration-200 hover:bg-blue-100 dark:hover:bg-gray-800 hover:shadow-md",
+            table.getCanPreviousPage()
+              ? "pointer-events-auto opacity-100 text-blue-600 dark:text-blue-400"
+              : "pointer-events-none opacity-50 text-gray-400"
+          )}
+        />
+      </PaginationItem>
+
+      {pageItems.map((item, index) => (
+        <PaginationItem key={index}>
+          {typeof item === "number" ? (
+<PaginationLink
+  href="#"
+  isActive={currentPage === item}
+  onClick={(e) => {
+    e.preventDefault();
+    onPageChange(item);
+  }}
+  className={cn(
+    "rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300",
+    currentPage === item ? "opacity-100" : "opacity-70"
+  )}
+>
+  {item}
+</PaginationLink>
+
+          ) : (
+            <span className="px-2 text-gray-400 select-none dark:text-gray-500">...</span>
+          )}
+        </PaginationItem>
+      ))}
+
+      <PaginationItem>
+        <PaginationNext
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            if (table.getCanNextPage()) table.nextPage();
+          }}
+          className={cn(
+            "px-3 py-1 rounded-lg border transition-all duration-200 hover:bg-blue-100 dark:hover:bg-gray-800 hover:shadow-md",
+            table.getCanNextPage()
+              ? "pointer-events-auto opacity-100 text-blue-600 dark:text-blue-400"
+              : "pointer-events-none opacity-50 text-gray-400"
+          )}
+        />
+      </PaginationItem>
+    </PaginationContent>
+  </Pagination>
+</div>
+
     );
 }

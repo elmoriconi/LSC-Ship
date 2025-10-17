@@ -1,78 +1,92 @@
 import { parseStringToDate } from "@/lib/utils";
 import type { Cruise } from "@/routes/_guestLayout";
-import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent, CardFooter, CardHeader} from "./ui/card";
 import { Link } from "@tanstack/react-router";
 
 type CardListProps = {
-    cruise: Cruise
-}
+    cruise: Cruise;
+};
 
-export function CruiseCard({cruise}: CardListProps) {
-    const formattedStart = parseStringToDate(cruise.date_start as string, "medium")
-    const formattedEnd = parseStringToDate(cruise.date_end as string, "medium")
+export function CruiseCard({ cruise }: CardListProps) {
+    const formattedStart = parseStringToDate(cruise.date_start as string, "medium");
+    const formattedEnd = parseStringToDate(cruise.date_end as string, "medium");
     const formattedPrice = new Intl.NumberFormat("it-IT", {
         style: "currency",
         currency: "EUR",
-    }).format(cruise.lowest_price)
+    }).format(cruise.lowest_price);
+
     function renderStars(count: number) {
         const maxStars = 5;
         const filledStars = Array.from({ length: count }, (_, i) => (
             <img
-            key={`filled-${i}`}
-            className="ml-1"
-            src="/star-icon-filled.svg"
-            width="16"
-            height="16"
-            alt="filled star"
+                key={`filled-${i}`}
+                className="ml-1"
+                src="/star-icon-filled.svg"
+                width="16"
+                height="16"
+                alt="filled star"
             />
         ));
         const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
             <img
-            key={`empty-${i}`}
-            className="ml-1"
-            src="/star-icon.svg"
-            width="16"
-            height="16"
-            alt="empty star"
+                key={`empty-${i}`}
+                className="ml-1"
+                src="/star-icon.svg"
+                width="16"
+                height="16"
+                alt="empty star"
             />
         ));
         return [...filledStars, ...emptyStars];
     }
+    
+
     return (
-        <Card className="bg-[#f8fafc] p-6 border border-blue-grey-50 rounded-lg">
-            <div className="flex flex-wrap -mx-3 justify-between">
-                <div className="px-3 flex-1">
-                    <CardHeader>
-                        <CardTitle className="font-bold text-[#344767] text-xl">{cruise.name_cruise}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="font-bold text-[#344767]">
-                        <p>{cruise.name_itinerary}</p>
-                        <p>Prices starting from {formattedPrice}</p>
-                        <p className="text-md underline">{formattedStart} - {formattedEnd}</p>
-                        <p>{cruise.ship.name_ship}</p>
-                        <div className="inline-flex items-center justify-between">
-                            {cruise.ship.gradoconf}
-                            {renderStars(Number(cruise.ship.gradoconf))}
-                        </div>
-                        <p>{cruise.type_cruise}</p>
-                    </CardContent>
-                    <CardFooter>
-                        <CardAction className="mt-3 text-sm font-bold text-[#344767]">
-                            <Link className="hover:bg-accent hover:text-blue-600 dark:hover:bg-accent/50 hover:underline" 
-                            to="/cruises/$cruiseId" params={{cruiseId: cruise.id}}>See Cruise ➜</Link></CardAction>
-                    </CardFooter>
-                </div>
-                <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 lg:flex-none flex items-center">
-                    <img loading="lazy" className="w-full min-h-[105px] max-h-[135px] rounded-xl" 
-                        src={`http://localhost/static/${cruise.img_url}`} 
-                        alt={cruise.name_cruise}
-                        onError={(e) => {                        
-                            e.currentTarget.src = "public/placeholder.png";
-                            e.currentTarget.onerror = null;
-                        }} 
-                    />
-                </div>
-            </div>
-        </Card>
-    )
+<Card className="w-full max-w-4xl mx-auto rounded-2xl py-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden h-[460px]">
+
+<CardHeader className="p-0 h-72 overflow-hidden relative">
+  <img
+    loading="lazy"
+    className="w-full h-full object-cover object-center"
+    alt={cruise.name_cruise}
+    src={cruise.img_url ? `http://localhost/static/${cruise.img_url}` : "/cruise_background.png"} //immagini 800×800
+    onError={(e) => {
+      e.currentTarget.src = "/placeholder.png"; // fallback
+      e.currentTarget.onerror = null;
+    }}
+  />
+</CardHeader>
+
+
+  <CardContent className="px-4 py-0  flex justify-between">
+    <h2 className="text-lg font-bold text-[#1b2a41] truncate">{cruise.name_cruise}</h2>
+    <a 
+      href={`/cruises/${cruise.id}`} 
+      className="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300">
+        See Cruise ➜
+    </a>
+  </CardContent>
+
+  <CardFooter className="border-t border-gray-200 flex justify-between px-4 py-3 text-sm text-gray-700 relative mt-0 mb-2">
+    <div className="space-y-1 text-left">
+      <p className="font-semibold ">Itinerary: <span className="font-normal">{cruise.itinerary_name}</span></p>
+      <p className="font-semibold">Price: <span className="font-normal">{formattedPrice}</span></p>
+      <p className="font-semibold">Dates: <span className="font-normal">{formattedStart} - {formattedEnd}</span></p>
+    </div>
+
+    <div className="space-y-1 text-right">
+      <p className="font-semibold">Ship: <span className="font-normal">{cruise.ship.name_ship}</span></p>
+      <p className="font-semibold flex items-center justify-end gap-1">
+        Grade: 
+        <span className="font-normal flex items-center">
+          {cruise.ship.gradoconf} {renderStars(Number(cruise.ship.gradoconf))}
+        </span>
+      </p>
+      <p className="font-semibold">Cruise type: <span className="font-normal">{cruise.type_cruise}</span></p>
+    </div>
+  </CardFooter>
+
+</Card>
+
+    );
 }

@@ -74,7 +74,7 @@ export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
           {
             onSuccess: () => {
               setShowCancelAlert(false)
-              queryClient.invalidateQueries({ queryKey: ["itineraries"] })
+              queryClient.refetchQueries({ queryKey: ["itinerary"] })
             },
           }
         )

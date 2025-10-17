@@ -6,7 +6,7 @@ import { columnsSummaryReservations as defaultColumns } from "./columnsSummaryIn
 import { DataTable } from "./DataTable";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { sortedTable } from "@/components/sortedTable";
 
 type Props = {
@@ -35,40 +35,58 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
     order?: "asc" | "desc";
   }>(getStoredFilters());
 
-  const filterTable = (params: {
+  const didApplyInitialFilters = useRef(false);
+  const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const filterTableWrapper = (params: {
     column_search?: string;
     text?: string;
     column_sort?: string;
     order?: "asc" | "desc";
   }) => {
+    if (!didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      const newFilters = { ...activeFilters, ...params };
+      setActiveFilters(newFilters);
+      localStorage.setItem("reservationSummaryFilters", JSON.stringify(newFilters));
+      filterMutation.mutate({ data: newFilters });
+      return;
+    }
+
     const newFilters = { ...activeFilters, ...params };
+    const filtersChanged =
+      newFilters.column_search !== activeFilters.column_search ||
+      newFilters.text !== activeFilters.text ||
+      newFilters.column_sort !== activeFilters.column_sort ||
+      newFilters.order !== activeFilters.order;
+
+    if (!filtersChanged) return;
+
     setActiveFilters(newFilters);
     localStorage.setItem("reservationSummaryFilters", JSON.stringify(newFilters));
-    filterMutation.mutate({ data: newFilters });
+
+    if (params.text !== undefined) {
+      if (searchDebounceTimeout.current) clearTimeout(searchDebounceTimeout.current);
+      searchDebounceTimeout.current = setTimeout(() => {
+        filterMutation.mutate({ data: newFilters });
+      }, 500);
+    } else {
+      filterMutation.mutate({ data: newFilters });
+    }
   };
 
-  
-  useEffect(() => {
-    if (Object.keys(activeFilters).length > 0) {
-      filterMutation.mutate({ data: activeFilters });
-    }
-  }, []);
-
-  
-  const {tableData, sorting, setSorting, updatedColumns } = sortedTable(
+  const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
     columns,
-    ["customer_email"], 
-    filterTable,
+    ["customer_email"],
+    filterTableWrapper,
     initialData
   );
 
-   let currentData: any[] = tableData;
+  let currentData: any[] = tableData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    if (filterMutation.data && filterMutation.data.length > 0) {
-      currentData = filterMutation.data;
-    } else {
-      currentData = [];
-    }
+    currentData = filterMutation.data && filterMutation.data.length > 0
+      ? filterMutation.data
+      : [];
   } else if (filterMutation.data && filterMutation.data.length > 0) {
     currentData = filterMutation.data;
   }
@@ -85,9 +103,9 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
         message_filter="Filter by email..."
         sorting={sorting}
         onSortingChange={setSorting}
-        onSearch={(col, txt) => filterTable({ column_search: col, text: txt })}
+        onSearch={(col, txt) => filterTableWrapper({ column_search: col, text: txt })}
         searchValue={activeFilters.text || ""}
-        
+        pageSize={5}
       />
     </div>
   );

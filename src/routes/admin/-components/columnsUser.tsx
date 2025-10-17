@@ -13,6 +13,11 @@ declare module '@tanstack/react-table' {
   //allows us to define custom properties for our columns
   interface ColumnMeta<TData extends RowData, TValue> {
     filterVariant?: 'text' | 'range' | 'select'
+    // activeFilters?: {
+    //   column_search?: string;
+    //   text?: string;
+    //   type_user?: string;
+    // };
   }
 }export type GeneralUser = {
   id: string;
@@ -55,17 +60,16 @@ export const columnsUser: ColumnDef<GeneralUser>[] = [
 
     const deleteMutation = useMutation(deleteUserMutationOptions());
 
-    const onConfirmDelete = () => {
-      deleteMutation.mutate(
-        { user_id: id },
-        {
-          onSuccess: () => {
-            setShowCancelAlert(false);
-            queryClient.invalidateQueries({ queryKey: ["users"] });
-          },
-        }
-      );
-    };
+const onConfirmDelete = () => {
+  deleteMutation.mutate({ user_id: id }, {
+    onSuccess: async () => {
+      setShowCancelAlert(false);
+      await queryClient.refetchQueries({ queryKey: ["users"] });
+    }
+  });
+};
+
+
 
     const onCancel = () => setShowCancelAlert(false);
 

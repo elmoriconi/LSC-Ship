@@ -19,39 +19,53 @@ import { toast } from 'sonner'
 
 export const Route = createFileRoute('/admin/destinations/create')({
   component: RouteComponent,
-      staticData: {
+  staticData: {
     bread: {
-      title: "Destination create"
-    } }
+      title: "Destination create",
+    },
+  },
 })
 
 type newDestination = {
   name_destination: string
   continent: string
+  latitude: number
+  longitude: number
   type_destination: "Divertente" | "Romantica" | null
 }
 
 function RouteComponent() {
   const mutation = useMutation(createDestinationMutationOptions())
   const navigate = useNavigate()
+
   const [formData, setFormData] = useState<newDestination>({
     name_destination: '',
     continent: '',
+    latitude: 0,
+    longitude: 0,
     type_destination: null,
   })
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
+    setFormData(prev => ({
+      ...prev,
+      [name]: name === "latitude" || name === "longitude" ? parseFloat(value) : value,
+    }))
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    mutation.mutate({ data: formData } , {
+    if (!formData.latitude || !formData.longitude) {
+      toast.error("Inserisci coordinate valide (latitudine e longitudine)")
+      return
+    }
+
+    mutation.mutate({ data: formData }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['destinations'] })
         toast.success("Destinazione creata con successo!")
-        setTimeout(() => { navigate({ to: "/admin/destinations" })}, 2000)
+        setTimeout(() => { navigate({ to: "/admin/destinations" }) }, 2000)
       },
     })
   }
@@ -72,6 +86,8 @@ function RouteComponent() {
         </CardHeader>
 
         <CardContent className="space-y-6">
+
+          {/* Nome destinazione */}
           <div className={wrapperClass}>
             <Label htmlFor="name_destination" className="text-gray-700 font-medium mb-2">
               Nome Destinazione
@@ -87,6 +103,7 @@ function RouteComponent() {
             />
           </div>
 
+          {/* Continente */}
           <div className={wrapperClass}>
             <Label htmlFor="continent" className="text-gray-700 font-medium mb-2">
               Continente
@@ -102,6 +119,41 @@ function RouteComponent() {
             />
           </div>
 
+          {/* Latitudine */}
+          <div className={wrapperClass}>
+            <Label htmlFor="latitude" className="text-gray-700 font-medium mb-2">
+              Latitudine
+            </Label>
+            <Input
+              id="latitude"
+              type="number"
+              step="any"
+              name="latitude"
+              value={formData.latitude}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+
+          {/* Longitudine */}
+          <div className={wrapperClass}>
+            <Label htmlFor="longitude" className="text-gray-700 font-medium mb-2">
+              Longitudine
+            </Label>
+            <Input
+              id="longitude"
+              type="number"
+              step="any"
+              name="longitude"
+              value={formData.longitude}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+
+          {/* Tipo destinazione */}
           <div className={wrapperClass}>
             <Label htmlFor="type_destination" className="text-gray-700 font-medium mb-2">
               Tipo Destinazione
@@ -119,6 +171,7 @@ function RouteComponent() {
               </SelectContent>
             </Select>
           </div>
+
         </CardContent>
 
         <CardFooter className="flex flex-col space-y-3 mt-4">
@@ -128,6 +181,7 @@ function RouteComponent() {
           >
             Crea Destinazione
           </Button>
+
           {mutation.isError && (
             <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
           )}
