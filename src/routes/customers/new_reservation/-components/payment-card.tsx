@@ -12,7 +12,7 @@ export const paymentSchema = z.object({
     address: z.string().min(1, "Field required"),
     email: z.string().min(1, "Email is required").email("This field must be a valid email"),
     card_number: z.string().min(15).max(16),
-    pin: z.string().min(3),
+    cvc: z.string().min(3),
     expiration_date: z.date().nullable()
 })
 
@@ -24,7 +24,7 @@ export function PaymentCard() {
             address: "",
             email: "",
             card_number: "",
-            pin: "",
+            cvc: "",
             expiration_date: null as Date | null
         },
         validators: {
@@ -35,7 +35,7 @@ export function PaymentCard() {
     const [openExpirationDate, setOpenExpirationDate] = React.useState(false)
     return (
         <div className="grid-cols-2">
-                <form onSubmit={(e) => {
+            <form onSubmit={(e) => {
                 e.preventDefault()
                 e.stopPropagation()
                 form.handleSubmit()
@@ -81,7 +81,7 @@ export function PaymentCard() {
                     <CreditCard className="size-9" />
                 </div>
                 <div className="flex items-center mt-5 gap-3 size-auto text-[#344767] font-bold justify-between">
-                    <form.AppField name="pin">
+                    <form.AppField name="cvc">
                         {(field) => <field.TextField placeholder="CVC" />} 
                     </form.AppField>
                     <Popover open={openExpirationDate} onOpenChange={setOpenExpirationDate}>

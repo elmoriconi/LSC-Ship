@@ -36,6 +36,7 @@ import { Route as AdminDestinationsCreateRouteImport } from './routes/admin/dest
 import { Route as AdminDestinationsDestinationIdRouteImport } from './routes/admin/destinations/$destinationId'
 import { Route as AdminCruisesCreateRouteImport } from './routes/admin/cruises/create'
 import { Route as AdminCruisesCruiseIdRouteImport } from './routes/admin/cruises/$cruiseId'
+import { Route as GuestLayoutDestinationsPlaceIdRouteImport } from './routes/_guestLayout/destinations/$placeId'
 import { Route as GuestLayoutCruisesCruiseIdRouteImport } from './routes/_guestLayout/cruises/$cruiseId'
 import { Route as AdminUsersUpdateUpdateUserIdRouteImport } from './routes/admin/users/update.$updateUserId'
 import { Route as AdminUsersCustomerCustomerIdRouteImport } from './routes/admin/users/customer/$customerId'
@@ -184,6 +185,12 @@ const AdminCruisesCruiseIdRoute = AdminCruisesCruiseIdRouteImport.update({
   path: '/cruises/$cruiseId',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const GuestLayoutDestinationsPlaceIdRoute =
+  GuestLayoutDestinationsPlaceIdRouteImport.update({
+    id: '/destinations/$placeId',
+    path: '/destinations/$placeId',
+    getParentRoute: () => GuestLayoutRouteRoute,
+  } as any)
 const GuestLayoutCruisesCruiseIdRoute =
   GuestLayoutCruisesCruiseIdRouteImport.update({
     id: '/cruises/$cruiseId',
@@ -234,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/customers/': typeof CustomersIndexRoute
   '/cruises/$cruiseId': typeof GuestLayoutCruisesCruiseIdRoute
+  '/destinations/$placeId': typeof GuestLayoutDestinationsPlaceIdRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
   '/admin/destinations/$destinationId': typeof AdminDestinationsDestinationIdRoute
@@ -267,6 +275,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/customers': typeof CustomersIndexRoute
   '/cruises/$cruiseId': typeof GuestLayoutCruisesCruiseIdRoute
+  '/destinations/$placeId': typeof GuestLayoutDestinationsPlaceIdRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
   '/admin/destinations/$destinationId': typeof AdminDestinationsDestinationIdRoute
@@ -304,6 +313,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/customers/': typeof CustomersIndexRoute
   '/_guestLayout/cruises/$cruiseId': typeof GuestLayoutCruisesCruiseIdRoute
+  '/_guestLayout/destinations/$placeId': typeof GuestLayoutDestinationsPlaceIdRoute
   '/admin/cruises/$cruiseId': typeof AdminCruisesCruiseIdRoute
   '/admin/cruises/create': typeof AdminCruisesCreateRoute
   '/admin/destinations/$destinationId': typeof AdminDestinationsDestinationIdRoute
@@ -341,6 +351,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/customers/'
     | '/cruises/$cruiseId'
+    | '/destinations/$placeId'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
     | '/admin/destinations/$destinationId'
@@ -374,6 +385,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/customers'
     | '/cruises/$cruiseId'
+    | '/destinations/$placeId'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
     | '/admin/destinations/$destinationId'
@@ -410,6 +422,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/customers/'
     | '/_guestLayout/cruises/$cruiseId'
+    | '/_guestLayout/destinations/$placeId'
     | '/admin/cruises/$cruiseId'
     | '/admin/cruises/create'
     | '/admin/destinations/$destinationId'
@@ -636,6 +649,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCruisesCruiseIdRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/_guestLayout/destinations/$placeId': {
+      id: '/_guestLayout/destinations/$placeId'
+      path: '/destinations/$placeId'
+      fullPath: '/destinations/$placeId'
+      preLoaderRoute: typeof GuestLayoutDestinationsPlaceIdRouteImport
+      parentRoute: typeof GuestLayoutRouteRoute
+    }
     '/_guestLayout/cruises/$cruiseId': {
       id: '/_guestLayout/cruises/$cruiseId'
       path: '/cruises/$cruiseId'
@@ -691,6 +711,7 @@ declare module '@tanstack/react-router' {
 interface GuestLayoutRouteRouteChildren {
   GuestLayoutIndexRoute: typeof GuestLayoutIndexRoute
   GuestLayoutCruisesCruiseIdRoute: typeof GuestLayoutCruisesCruiseIdRoute
+  GuestLayoutDestinationsPlaceIdRoute: typeof GuestLayoutDestinationsPlaceIdRoute
   GuestLayoutCruisesIndexRoute: typeof GuestLayoutCruisesIndexRoute
   GuestLayoutLoginIndexRoute: typeof GuestLayoutLoginIndexRoute
   GuestLayoutRegisterIndexRoute: typeof GuestLayoutRegisterIndexRoute
@@ -699,6 +720,7 @@ interface GuestLayoutRouteRouteChildren {
 const GuestLayoutRouteRouteChildren: GuestLayoutRouteRouteChildren = {
   GuestLayoutIndexRoute: GuestLayoutIndexRoute,
   GuestLayoutCruisesCruiseIdRoute: GuestLayoutCruisesCruiseIdRoute,
+  GuestLayoutDestinationsPlaceIdRoute: GuestLayoutDestinationsPlaceIdRoute,
   GuestLayoutCruisesIndexRoute: GuestLayoutCruisesIndexRoute,
   GuestLayoutLoginIndexRoute: GuestLayoutLoginIndexRoute,
   GuestLayoutRegisterIndexRoute: GuestLayoutRegisterIndexRoute,
