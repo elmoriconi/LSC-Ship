@@ -1,6 +1,6 @@
 import type { searchCabinsSchemaType } from "@/routes/_guestLayout/cruises/-components/search-cabins-form";
-import type { searchCruiseSchemaType } from "@/routes/_guestLayout/homepage/-components/search-form";
-import { queryOptions } from "@tanstack/react-query"
+import type { searchCruiseSchemaType } from "@/routes/_guestLayout/-homepage/-components/search-form";
+import { mutationOptions, queryOptions } from "@tanstack/react-query"
 
 export const cruisesQuery = () => {
     return queryOptions({
@@ -96,4 +96,45 @@ export async function fetchFilteredCabins(cruiseId: string, params: searchCabins
         throw new Error("No results match your filters")
     }
     return await response.json();   
+}
+
+export const statQuery = () => {
+    return queryOptions({
+        queryKey: ["cruiseStat"],
+        queryFn: fetchStat,
+    });
+}
+
+async function fetchStat(){ 
+    const response = await fetch("http://localhost/api/v0/cruise/stat", {
+        method: "GET",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+    });
+    return await response.json();
+ }
+
+export const uploadCruiseMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['upload-cruise'],
+    mutationFn: ({ file, cruise_id }: { file: File; cruise_id: string }) =>
+      uploadCruise(file, cruise_id),
+  });
+
+async function uploadCruise(file: File, cruise_id: string) {
+  const formData = new FormData();
+  formData.append('file', file); 
+
+  
+  const response = await fetch(`http://localhost/api/v0/files/upload-cruise?cruise_id=${cruise_id}`, {
+    method: 'POST',
+    credentials: "include",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw new Error('Upload failed');
+  }
+
+  return await response.json();
 }

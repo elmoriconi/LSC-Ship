@@ -13,6 +13,7 @@ import reportWebVitals from './reportWebVitals.ts'
 import { AuthProvider, useAuth } from './integrations/auth/auth-provider.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
 import { CartProvider, useCart } from './integrations/cart/cart-provider.tsx';
+import "leaflet/dist/leaflet.css";
 
 // Create a new router instance
 const router = createRouter({

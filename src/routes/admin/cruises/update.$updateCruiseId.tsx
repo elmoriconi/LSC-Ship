@@ -8,6 +8,11 @@ import { useAppForm } from "@/hooks/form"
 import { toast } from "sonner"
 import { shipsQueryOptions } from '@/service/ship-admin'
 import { itinerariesQueryOptions } from '@/service/itinerary-admin'
+import { useState } from 'react'
+import { uploadCruiseMutationOptions } from '@/service/cruise-service'
+import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 
 export const Route = createFileRoute('/admin/cruises/update/$updateCruiseId')({
   loader: async ({ params, context }) => {
@@ -161,6 +166,8 @@ export function RouteComponent() {
             )}
           </form.AppField>
 
+          <UploadCruise cruiseId={updateCruiseId} />
+
         </CardContent>
 
         <CardFooter className="flex justify-center pt-6">
@@ -174,5 +181,100 @@ export function RouteComponent() {
 
       </Card>
     </form>
+  )
+}
+
+
+function UploadCruise({
+  cruiseId,
+  onImageUploaded,
+}: {
+  cruiseId: string
+  onImageUploaded?: (url: string) => void
+}) {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+
+  const mutation = useMutation(uploadCruiseMutationOptions())
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setSelectedFile(file)
+      setPreviewUrl(URL.createObjectURL(file))
+    }
+  }
+
+  const handleUpload = () => {
+    if (!selectedFile) return
+    mutation.mutate(
+      { file: selectedFile, cruise_id: cruiseId },
+      {
+        onSuccess: (data) => {
+          // Aggiorna campo img_url del form di cruise
+          if (data?.url && onImageUploaded) {
+            onImageUploaded(data.url)
+          }
+          toast.success("Immagine caricata con successo!")
+          
+        },
+        onError: (err: any) => {
+          toast.error(err?.message ?? "Errore durante upload")
+        },
+      }
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-3 mt-4">
+      <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">
+        Carica immagine destinazione
+      </Label>
+
+      <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600"/>
+
+    {previewUrl && (
+      <div className="flex flex-col gap-2 mt-2">
+        <div className="flex gap-4 items-start">
+          {/* Anteprima */}
+          <div className="flex flex-col gap-1">
+            <p className="text-sm text-gray-500">Anteprima immagine:</p>
+            <img
+              src={previewUrl}
+              alt="Anteprima"
+              className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+            />
+          </div>
+
+          {/* Upload completato*/}
+          {mutation.isSuccess && mutation.data?.url && (
+            <div className="flex flex-col items-center gap-1">
+              <p className="text-green-600 font-medium">Upload completato!</p>
+              <img
+                src={mutation.data.url}
+                alt="Uploaded cruise"
+                className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+              />
+            </div>
+          )}
+        </div>
+
+        <Button
+          type="button"
+          onClick={handleUpload}
+          className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+          disabled={mutation.isPending}
+        >
+          Conferma
+        </Button>
+      </div>
+    )}
+
+      {mutation.isError && (
+        <p className="text-red-500 text-sm mt-1">
+          {mutation.error instanceof Error ? mutation.error.message : "Errore durante upload"}
+        </p>
+      )}
+    </div>
   )
 }

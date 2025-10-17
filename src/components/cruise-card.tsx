@@ -1,6 +1,6 @@
 import { parseStringToDate } from "@/lib/utils";
 import type { Cruise } from "@/routes/_guestLayout";
-import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent, CardFooter, CardHeader} from "./ui/card";
 import { Link } from "@tanstack/react-router";
 
 type CardListProps = {
@@ -39,64 +39,53 @@ export function CruiseCard({ cruise }: CardListProps) {
         ));
         return [...filledStars, ...emptyStars];
     }
-    console.log(cruise)
+    
 
     return (
-<Card className="w-full h-300px bg-gradient-to-br from-white via-slate-100 to-white p-6 border border-blue-50 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col lg:flex-row gap-6">
-  {/* Testo crociera */}
-  <div className="flex-1 flex flex-col justify-between min-h-[280px]">
-    <CardHeader>
-      <CardTitle className="font-extrabold text-[#1b2a41] text-2xl mb-2">
-        {cruise.name_cruise}
-      </CardTitle>
-    </CardHeader>
+<Card className="w-full max-w-4xl mx-auto rounded-2xl py-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden h-[460px]">
 
-    <CardContent className="text-[#344767] space-y-2 font-semibold">
-      {cruise.itinerary_name ? (
-        <p className="text-lg">{cruise.itinerary_name}</p>
-      ) : (
-        <p className="text-lg text-gray-400 italic">Itinerary not available</p>
-      )}
-      <p className="text-md text-blue-600">
-        Prices starting from {formattedPrice}
+<CardHeader className="p-0 h-72 overflow-hidden relative">
+  <img
+    loading="lazy"
+    className="w-full h-full object-cover object-center"
+    alt={cruise.name_cruise}
+    src={cruise.img_url ? `http://localhost/static/${cruise.img_url}` : "/cruise_background.png"} //immagini 800×800
+    onError={(e) => {
+      e.currentTarget.src = "/placeholder.png"; // fallback
+      e.currentTarget.onerror = null;
+    }}
+  />
+</CardHeader>
+
+
+  <CardContent className="px-4 py-0  flex justify-between">
+    <h2 className="text-lg font-bold text-[#1b2a41] truncate">{cruise.name_cruise}</h2>
+    <a 
+      href={`/cruises/${cruise.id}`} 
+      className="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300">
+        See Cruise ➜
+    </a>
+  </CardContent>
+
+  <CardFooter className="border-t border-gray-200 flex justify-between px-4 py-3 text-sm text-gray-700 relative mt-0 mb-2">
+    <div className="space-y-1 text-left">
+      <p className="font-semibold ">Itinerary: <span className="font-normal">{cruise.itinerary_name}</span></p>
+      <p className="font-semibold">Price: <span className="font-normal">{formattedPrice}</span></p>
+      <p className="font-semibold">Dates: <span className="font-normal">{formattedStart} - {formattedEnd}</span></p>
+    </div>
+
+    <div className="space-y-1 text-right">
+      <p className="font-semibold">Ship: <span className="font-normal">{cruise.ship.name_ship}</span></p>
+      <p className="font-semibold flex items-center justify-end gap-1">
+        Grade: 
+        <span className="font-normal flex items-center">
+          {cruise.ship.gradoconf} {renderStars(Number(cruise.ship.gradoconf))}
+        </span>
       </p>
-      <p className="text-sm text-gray-500 underline">
-        {formattedStart} - {formattedEnd}
-      </p>
-      <p className="text-md font-medium">{cruise.ship.name_ship}</p>
-      <div className="inline-flex items-center gap-2 mt-1">
-        <span>{cruise.ship.gradoconf}</span>
-        {renderStars(Number(cruise.ship.gradoconf))}
-      </div>
-      <p className="text-sm italic text-gray-600">{cruise.type_cruise}</p>
-    </CardContent>
+      <p className="font-semibold">Cruise type: <span className="font-normal">{cruise.type_cruise}</span></p>
+    </div>
+  </CardFooter>
 
-    <CardFooter>
-      <CardAction className="mt-4 text-sm font-bold text-[#1b2a41]">
-        <Link
-          className="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 font-semibold hover:bg-blue-100 hover:shadow-md hover:scale-105 transition-all duration-300"
-          to="/cruises/$cruiseId"
-          params={{ cruiseId: cruise.id }}
-        >
-          See Cruise ➜
-        </Link>
-      </CardAction>
-    </CardFooter>
-  </div>
-
-  {/* Immagine crociera */}
-  <div className="lg:w-4/12 w-full flex-shrink-0 flex items-center justify-center">
-    <img
-      loading="lazy"
-      className="w-full h-[160px] rounded-xl object-cover shadow-md hover:scale-105 transition-transform duration-300"
-      src={`http://localhost/static/${cruise.img_url}`}
-      alt={cruise.name_cruise}
-      onError={(e) => {
-        e.currentTarget.src = "/placeholder.png";
-        e.currentTarget.onerror = null;
-      }}
-    />
-  </div>
 </Card>
 
     );

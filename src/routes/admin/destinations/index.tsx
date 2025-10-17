@@ -4,16 +4,16 @@ import { DataTable } from '../-components/DataTable';
 import { columnsDestination } from '../-components/columnsDestinations';
 import { sortedTable } from '@/components/sortedTable';
 import { destinationsQueryOptions, filterDestinationMutationOptions } from '@/service/destination-admin';
-import {  useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 
 export const Route = createFileRoute('/admin/destinations/')({
   loader: () => destinationsQueryOptions(),
   component: RouteComponent,
-  
-      staticData: {
+  staticData: {
     bread: {
       title: "Destinations dashboard",
-    } },
+    }
+  },
   pendingComponent: () => <div>Loading...</div>,
 });
 
@@ -21,6 +21,7 @@ function RouteComponent() {
   const { data: initialData = [] } = useQuery(destinationsQueryOptions());
   const filterMutation = useMutation(filterDestinationMutationOptions());
 
+  // Legge filtri da localStorage
   const getStoredFilters = () => {
     try {
       const stored = localStorage.getItem('destinationFilters');
@@ -37,41 +38,68 @@ function RouteComponent() {
     order?: 'asc' | 'desc';
   }>(getStoredFilters());
 
-  const filterTable = (params: {
+  const didApplyInitialFilters = useRef(false); // blocca chiamate multiple
+  const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null); // debounce ricerca
+
+  const filterTableWrapper = (params: {
     column_search?: string;
     text?: string;
     column_sort?: string;
     order?: 'asc' | 'desc';
   }) => {
+    // Chiamata iniziale una sola volta
+    if (!didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      const newFilters = { ...activeFilters, ...params };
+      setActiveFilters(newFilters);
+      localStorage.setItem('destinationFilters', JSON.stringify(newFilters));
+      filterMutation.mutate({ data: newFilters });
+      return;
+    }
+
     const newFilters = { ...activeFilters, ...params };
+
+    // Evita chiamata se filtri identici
+    const filtersChanged =
+      newFilters.column_search !== activeFilters.column_search ||
+      newFilters.text !== activeFilters.text ||
+      newFilters.column_sort !== activeFilters.column_sort ||
+      newFilters.order !== activeFilters.order;
+
+    if (!filtersChanged) return;
+
     setActiveFilters(newFilters);
     localStorage.setItem('destinationFilters', JSON.stringify(newFilters));
-    filterMutation.mutate({ data: newFilters });
-  };
 
-  useEffect(() => {
-    if (Object.keys(activeFilters).length > 0) {
-      filterMutation.mutate({ data: activeFilters });
+    // Debounce per la ricerca
+    if (params.text !== undefined) {
+      if (searchDebounceTimeout.current) clearTimeout(searchDebounceTimeout.current);
+
+      searchDebounceTimeout.current = setTimeout(() => {
+        filterMutation.mutate({ data: newFilters });
+      }, 500); // debounce 500ms
+    } else {
+      filterMutation.mutate({ data: newFilters });
     }
-  }, [initialData]);
+  };
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsDestination,
     ['continent', 'is_enabled'],
-    filterTable,
+    filterTableWrapper, // wrapper con debounce
     initialData
   );
 
-  let currentData: any[] = initialData
+  // Gestione dati tabella
+  let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    if (filterMutation.data && filterMutation.data.length > 0) {
-      currentData = filterMutation.data
-    } else {
-      currentData = [] 
-    }
+    currentData = filterMutation.data && filterMutation.data.length > 0
+      ? filterMutation.data
+      : [];
   } else if (filterMutation.data && filterMutation.data.length > 0) {
-    currentData = filterMutation.data
+    currentData = filterMutation.data;
   }
+
   return (
     <div className="flex flex-col h-full w-full">
       <header className="p-6">
@@ -79,7 +107,7 @@ function RouteComponent() {
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
-        <div className="flex-1 w-full bg-white rounded-2xl shadow-lg p-6 ">
+        <div className="flex-1 w-full bg-white rounded-2xl shadow-lg p-6">
           <DataTable
             columns={updatedColumns}
             data={currentData}
@@ -87,8 +115,8 @@ function RouteComponent() {
             message_filter="Search by name"
             sorting={sorting}
             onSortingChange={setSorting}
-            onSearch={(col, txt) => filterTable({ column_search: col, text: txt })}
-            searchValue={activeFilters.text || ""}  
+            onSearch={(col, txt) => filterTableWrapper({ column_search: col, text: txt })}
+            searchValue={activeFilters.text || ""}
           />
         </div>
 

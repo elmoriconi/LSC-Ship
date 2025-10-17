@@ -62,7 +62,7 @@ export function RouteComponent() {
   })
 
   return (
-    <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
+    <div className="p-6  h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
       
       <Card className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 transition-transform hover:scale-[1.01] hover:shadow-2xl overflow-hidden">
       <CardHeader className="pb- relative">

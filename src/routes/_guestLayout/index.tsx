@@ -1,14 +1,20 @@
 import { CruiseCard } from '@/components/cruise-card'
 import { useAuth } from '@/integrations/auth/auth-provider'
-import { cruisesQuery, fetchFilteredCruises } from '@/service/cruise-service'
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
+import { cruisesQuery } from '@/service/cruise-service'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { HomepageSearchbar } from './homepage/homepage-searchbar'
 import { useState } from 'react'
-import { type searchCruiseSchemaType } from './homepage/-components/search-form'
 import { CartDrawer } from './cruises/-components/cart-drawer'
 import { useCart } from '@/integrations/cart/cart-provider'
+import { CruiseSearchbar } from './-homepage/searchbar-cruise'
+import StatsCards from './-homepage/StatCards'
+import {  MapPinnedIcon } from 'lucide-react'
+import CruiseReviews from './-homepage/-components/fakeCruiseReviews'
+import MapDestinations from './-homepage/MapDestinations'
+import { PlaceSearchbar, type Place } from './-homepage/search-place'
+import { PlaceCard } from '@/components/place-card'
+import { HeroSection } from './-homepage/herosection'
+
 
 export type Cruise = {
   id: string
@@ -48,7 +54,6 @@ export type Cruise = {
 //   }
 // return (
 //   <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
-
 //     <nav className="flex flex-col items-center px-6 py-6 bg-gradient-to-r from-blue-300 via-blue-100 via-blue-100 to-blue-300  dark:from-slate-900 dark:via-gray-950 dark:via-gray-950 dark:via-gray-950 dark:to-slate-900shadow-lg transition-colors duration-500">
 //       <div className="flex items-center gap-4 justify-center w-full">
 //         <CartDrawer />
@@ -114,35 +119,7 @@ function PageLayout() {
   const navigate = useNavigate()
   const { clearCart } = useCart()
 
-  // === LOGICA DATI ===
-  const { data: cruises } = useSuspenseQuery(cruisesQuery())
-  const [filteredCruises, setFilteredCruises] = useState<Cruise[]>([])
-
-  const activeCruises = filterActiveCruises(
-    filteredCruises.length ? filteredCruises : cruises
-  )
-
-  const { mutate: searchCruises } = useMutation({
-    mutationFn: (params: searchCruiseSchemaType) => fetchFilteredCruises({ params }),
-    onMutate: async () => {
-      const previousCruises = activeCruises
-      return { previousCruises }
-    },
-    onSuccess: (data) => {
-      setFilteredCruises(data)
-    },
-    onError: (error, _params, context) => {
-      if (context?.previousCruises) {
-        setFilteredCruises(context.previousCruises)
-      }
-      toast.error(error.message, { position: "top-center" })
-    },
-  })
-
-  const handleSearchCruises = (params: searchCruiseSchemaType) => {
-    searchCruises(params)
-  }
-
+  
   const handleLogout = async () => {
     const response = await logout()
     if (response) {
@@ -185,14 +162,10 @@ function PageLayout() {
           )}
           <CartDrawer />
         </div>
-
-        {/* CENTER */}
         <div className="absolute left-1/2 transform -translate-x-1/2 font-extrabold text-7xl text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-600 flex items-center gap-3">
           WaveTrip
           <img src="/cruise-icon.svg" className="w-10 h-10 drop-shadow-md" />
         </div>
-
-        {/* RIGHT SIDE */}
         <div className="ml-auto flex items-center gap-4">
           {user ? (
             <button
@@ -212,15 +185,9 @@ function PageLayout() {
           )}
         </div>
       </nav>
-
-      {/* SEARCHBAR subito sotto la navbar */}
-      <div className="w-full">
-        <HomepageSearchbar onSearchCruises={(params) => handleSearchCruises(params)}  />
-      </div>
-
-      {/* CONTENUTO */}
+    
       <main className="flex-1 p-6 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
-        <Homepage activeCruises={activeCruises} />
+        <Homepage  />
       </main>
     </div>
   )
@@ -230,76 +197,127 @@ function PageLayout() {
 
 
 export const Route = createFileRoute('/_guestLayout/')({
-  loader: ({context}) => context.queryClient.ensureQueryData(cruisesQuery()),
+  loader: ({context}) => {
+    context.queryClient.ensureQueryData(cruisesQuery()) },
   component: PageLayout,
 })
 
-function isActive(start: string) {
-  const formattedDateStart = new Date(start)
-  const now = new Date(); 
-  return now < formattedDateStart
-}
-
-function filterActiveCruises(cruises: Cruise[]) {
-  if (!Array.isArray(cruises))
-    return []
-  return cruises.filter((cruise) => isActive(cruise.date_start) && cruise.is_enabled == true)
-}
 
 
-type HomepageProps = {
-  activeCruises: Cruise[]
-}
 
-function Homepage({ activeCruises }: HomepageProps){
-  // const {data: cruises} = useSuspenseQuery(cruisesQuery())
-  // const [filteredCruises, setFilteredCruises] = useState<Cruise[]>([])
-  // const activeCruises = filterActiveCruises(filteredCruises.length ? filteredCruises : cruises)
-  // const { mutate: searchCruises } = useMutation({
-  //     mutationFn: (params: searchCruiseSchemaType) => fetchFilteredCruises({params}),
-  //     onMutate: async () => {
-  //       const previousCruises = activeCruises
-  //       return { previousCruises }
-  //     },
-  //     onSuccess: (data) => {
-  //       setFilteredCruises(data)
-  //     },
-  //     onError: (error, _params, context) => {
-  //       if (context?.previousCruises) {
-  //         setFilteredCruises(context.previousCruises)
-  //       }
-  //       toast.error(error.message, {position: "top-center"})
-  //     }
-  // })
-  // const handleSearchCruises = (params: searchCruiseSchemaType) => {
-  //   searchCruises(params)
-  // }    
+function Homepage() {
+  const [activeCruises, setActiveCruises] = useState<Cruise[]>([])
+  const [activePlaces, setActivePlaces] = useState<Place[]>([])
+  const handleDataUpdate = (cruises: Cruise[]) => {
+    const filtered = cruises.filter(c => new Date(c.date_start) > new Date() && c.is_enabled)
+    setActiveCruises(filtered)
+  }
+  
+  const handleDataPlaceUpdate = (place: Place[]) => {
+    const filtered = place.filter(c =>  c.is_enabled)
+     console.log("Dati filtrati (is_enabled):", filtered)
+    setActivePlaces(filtered)
+  }
+  // 1 navbar
+  
+  // promozioni con : per offerte (devono essere mette sopra a searchcruise) <div
+
+// partecruise
+
+// parte mappa(a sinistra) con affianco tabella itinerario  --> mappa modifica mettendo parte di filtri (ora nel carosello destination x i dati sulla mappa e collegamento backend)
+// parte place (ora è il carosello destination)
+
+// fine della home commenti (destra) e stat (sinistra)
+
   return (
-<>
-{/* <div className="pb-10 flex justify-center items-center">
-  <div className="font-extrabold text-5xl h-16 text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-600 inline-flex items-center gap-3 drop-shadow-md">
-    Find your next cruise
-    <img src="/cruise-icon.svg" className="w-12 h-12 drop-shadow-md" />
-  </div>
-</div>
+    <>
 
-<div className="flex justify-center items-center mt-6">
-  <HomepageSearchbar onSearchCruises={(params) => handleSearchCruises(params)} />
-</div> */}
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 p-10 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner">
-      {activeCruises.map((cruise: Cruise) => (
-        <div
-          key={cruise.id}
-          className="w-full h-[400px] flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
-        >
-          <div className="flex-1 flex flex-col">
-            <CruiseCard cruise={cruise} />
-          </div>
+      <div className="flex justify-center items-center mt-7 px-10">
+        <HeroSection
+            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
+            title="Welcome to Our Site"
+            description="Discover amazing content and connect with the community."
+            buttonText="Join Now"
+            onButtonClick={() => console.log("Button clicked!")}/>
+        <HeroSection
+            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
+            title="Welcome to Our Site"
+            description="Discover amazing content and connect with the community."
+            buttonText="Join Now"
+            onButtonClick={() => console.log("Button clicked!")}/>
+        <HeroSection
+            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
+            title="Welcome to Our Site"
+            description="Discover amazing content and connect with the community."
+            buttonText="Join Now"
+            onButtonClick={() => console.log("Button clicked!")}/>
+        
+
+      </div>
+      <div className="flex justify-start items-center px-10 mt-10">
+        <div className="font-extrabold text-5xl text-black inline-flex items-center gap-3 drop-shadow-sm">
+          Find your next cruise
+          <img src="/cruise-icon.svg" className="w-12 h-12 drop-shadow-sm" />
         </div>
-      ))}
-    </div>
-</>
+      </div>
 
+      <div className="flex justify-start items-center mt-7 px-10">
+        <CruiseSearchbar onDataUpdate={handleDataUpdate} />
+      </div>
+
+      <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
+        {activeCruises.map(cruise => (
+          <div
+            key={cruise.id}
+            className="flex-none w-[450px] h-[470px] flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105">
+            <div className="flex-1 flex flex-col">
+              <CruiseCard cruise={cruise} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex justify-center items-center px-10 mt-10">
+        <MapDestinations /> 
+      </div>
+            
+      <div className="flex justify-start items-center px-10 mt-10">
+        <div className="font-extrabold text-5xl text-black inline-flex items-center gap-3 drop-shadow-sm">
+          Destination of the month
+          <MapPinnedIcon className="w-12 h-12 drop-shadow-sm" />
+        </div>
+      </div>
+      <div className="flex justify-start items-center mt-7 px-10">
+        <PlaceSearchbar onDataPlaceUpdate={handleDataPlaceUpdate} />
+      </div>
+      <div className="flex gap-8 overflow-x-auto no-scrollbar gap-10 px-10 py-6  bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
+        {activePlaces.map((desti) => (
+          <div
+            key={desti.id}
+            className="flex-none w-[500px] h-[300px]  flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
+          >
+            <div className="flex-1 flex flex-col">
+              <PlaceCard place={desti} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+  <div className="flex gap-6 px-10 mt-10">
+    {/* COLONNA SINISTRA */}
+    <div className="flex-1 flex flex-col gap-6">
+      <CruiseReviews />
+    </div>
+    {/* COLONNA DESTRA */}
+    <div className="flex flex-col w-[35%] h-full mt-30 gap-6">
+      <div className="flex-1 p-4 rounded-2xl">
+        <StatsCards />
+      </div> 
+    </div>
+  </div>
+
+
+    </>
   )
 }

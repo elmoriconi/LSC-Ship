@@ -10,108 +10,114 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-
-import { createPlaceMutationOptions, updatePlaceMutationOptions, deletePlaceMutationOptions } from '@/service/place-admin'
-import { destinationsListPlaces } from '@/service/destination-admin'
-import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { toast } from 'sonner'
+import { queryClient } from '@/integrations/tanstack-query/root-provider'
+import { 
+  createPlaceMutationOptions,
+  updatePlaceMutationOptions,
+  deletePlaceMutationOptions,
+  uploadPlaceMutationOptions
+} from '@/service/place-admin'
+import { destinationsListPlaces } from '@/service/destination-admin'
 
 type NewPlace = {
-  place_name: string
+  name_place: string
   destination_id: string
 }
 
 export function FormPlace({ destinationId }: { destinationId: string }) {
-  const createMutation = useMutation(createPlaceMutationOptions(destinationId))
-  const updateMutation = useMutation(updatePlaceMutationOptions())
-  const deleteMutation = useMutation(deletePlaceMutationOptions())
-  const { data: arrayPlaces, isLoading, error } = useQuery(destinationsListPlaces(destinationId))
-
   const [formData, setFormData] = useState<NewPlace>({
-    place_name: '',
+    name_place: '',
     destination_id: destinationId,
   })
+
+  const { data: arrayPlaces, isLoading, error } = useQuery(destinationsListPlaces(destinationId))
+  const createMutation = useMutation(createPlaceMutationOptions())
+  const updateMutation = useMutation(updatePlaceMutationOptions())
+  const deleteMutation = useMutation(deletePlaceMutationOptions())
 
   if (isLoading) return <div className="text-center mt-6 text-gray-500">Caricamento...</div>
   if (error) return <div className="text-center mt-6 text-red-500">Errore nel caricamento: {(error as Error).message}</div>
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
   }
-async function handleCreate(e: React.FormEvent) {
-  e.preventDefault()
-  if (!formData.place_name.trim()) return
-  createMutation.mutate(
-    { data: { name_place: formData.place_name } },
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-        toast.success("Place creato con successo!")
-        setFormData({ place_name: '', destination_id: destinationId })
-      },
-      onError: (err: any) => {
-        toast.error(err?.message ?? "Errore durante la creazione")
+
+  const handleCreate = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!formData.name_place.trim()) return
+    createMutation.mutate(
+      { data: { name_place: formData.name_place, destination_id: destinationId } },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
+          toast.success("Place creato con successo!")
+          setFormData({ name_place: '', destination_id: destinationId })
+        },
+        onError: (err: any) => {
+          toast.error(err?.message ?? "Errore durante la creazione")
+        }
       }
+    )
+  }
+
+  const handleUpdate = async (place_id: string, oldName: string) => {
+    const newName = prompt("Modifica nome del place", oldName)
+    if (newName && newName.trim()) {
+      updateMutation.mutate(
+        { place_id, data: { name_place: newName } },
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
+            toast.success("Place aggiornato con successo!")
+          },
+          onError: (err: any) => {
+            toast.error(err?.message ?? "Errore durante l'aggiornamento")
+          }
+        }
+      )
     }
-  )
-}
-
-async function handleUpdate(place_id: string, oldName: string) {
-  const newName = prompt("Modifica nome del place", oldName)
-  if (newName && newName.trim()) {
-    updateMutation.mutate(
-      { place_id, data: { name_place: newName } },
-      {
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-          toast.success("Place aggiornato con successo!")
-        },
-        onError: (err: any) => {
-          toast.error(err?.message ?? "Errore durante l'aggiornamento")
-        }
-      }
-    )
   }
-}
 
-async function handleDelete(place_id: string) {
-  if (confirm("Vuoi davvero eliminare questo place?")) {
-    deleteMutation.mutate(
-      { place_id },
-      {
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-          toast.success("Place eliminato con successo!")
-        },
-        onError: (err: any) => {
-          toast.error(err?.message ?? "Errore durante l'eliminazione")
+  const handleDelete = async (place_id: string) => {
+    if (confirm("Vuoi davvero eliminare questo place?")) {
+      deleteMutation.mutate(
+        { place_id },
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
+            toast.success("Place eliminato con successo!")
+          },
+          onError: (err: any) => {
+            toast.error(err?.message ?? "Errore durante l'eliminazione")
+          }
         }
-      }
-    )
+      )
+    }
   }
-}
-
 
   return (
     <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
       <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg transition-all hover:scale-[1.01] hover:shadow-2xl">
         <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600 dark:text-blue-400">Gestisci luoghi</CardTitle>
+          <CardTitle className="text-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            Gestisci luoghi
+          </CardTitle>
           <CardDescription className="text-center text-gray-600 dark:text-gray-300">
             Aggiungi, modifica o elimina i luoghi per questa destinazione
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6 mt-4">
-          {/* Form per nuovo place */}
+          {/* Form nuovo place */}
           <div className="flex items-center gap-2">
-            <Label htmlFor="place_name" className="sr-only">Nome Place</Label>
+            <Label htmlFor="name_place" className="sr-only">Nome Place</Label>
             <Input
-              id="place_name"
+              id="name_place"
               type="text"
-              name="place_name"
-              value={formData.place_name}
+              name="name_place"
+              value={formData.name_place}
               onChange={handleChange}
               placeholder="Inserisci nuovo place"
               className="w-2/3 text-sm rounded-lg border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
@@ -125,36 +131,124 @@ async function handleDelete(place_id: string) {
             </Button>
           </div>
 
-          {/* Lista dei posti */}
-          <div>
-            <h3 className="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-200">Lista dei posti</h3>
-            {arrayPlaces?.places && arrayPlaces.places.length > 0 ? (
-              <ul className="pl-5 space-y-2 text-gray-700 dark:text-gray-300">
-                {arrayPlaces.places.map((place: any) => (
-                  <li key={place.place_id} className="flex justify-between items-center bg-gray-50 dark:bg-gray-700 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+          {/* Lista dei place */}
+          {arrayPlaces && arrayPlaces.length > 0 ? (
+            <ul className="space-y-2">
+              {arrayPlaces.map((place: any) => (
+                <li key={place.place_id} className="flex flex-col bg-gray-50 dark:bg-gray-700 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                  <div className="flex justify-between items-center">
                     <span className="flex-1">
-                      {place.place_name}
+                      {place.name_place}
                       <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
                         ({place.is_enabled ? "✅ attivo" : "❌ disattivo"})
                       </span>
                     </span>
                     <div className="flex gap-2">
-                      <Button type="button" variant="outline" onClick={() => handleUpdate(place.place_id, place.place_name)} className="text-sm px-2 py-1">
+                      <Button type="button" variant="outline" onClick={() => handleUpdate(place.id, place.name_place)} className="text-sm px-2 py-1">
                         ⋯ Modifica
                       </Button>
-                      <Button type="button" variant="destructive" onClick={() => handleDelete(place.place_id)} className="text-sm px-2 py-1">
+                      <Button type="button" variant="destructive" onClick={() => handleDelete(place.id)} className="text-sm px-2 py-1">
                         ❌ Elimina
                       </Button>
                     </div>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-gray-500 dark:text-gray-400">Nessun place presente.</p>
-            )}
-          </div>
+                  </div>
+
+                  {/* Upload immagine place */}
+                  <div className="mt-2">
+                    <UploadPlace placeId={place.id} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-gray-500 dark:text-gray-400">Nessun place presente.</p>
+          )}
         </CardContent>
       </Card>
+    </div>
+  )
+}
+
+function UploadPlace({ placeId }: { placeId: string }) {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const mutation = useMutation(uploadPlaceMutationOptions())
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setSelectedFile(file)
+      setPreviewUrl(URL.createObjectURL(file))
+    }
+  }
+
+  const handleUpload = () => {
+    if (!selectedFile) return
+    mutation.mutate(
+      { file: selectedFile, place_id: placeId },
+      {
+        onError: (err: any) => {
+          toast.error(err?.message ?? "Errore durante upload")
+        }
+      }
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-3 mt-2">
+      <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">
+        Carica immagine place
+      </Label>
+
+      <Input
+        type="file"
+        accept="image/*"
+        onChange={handleFileChange}
+        className="border-gray-300 dark:border-gray-600"
+      />
+
+      {previewUrl && (
+        <div className="flex flex-col gap-2 mt-2">
+          <div className="flex gap-4 items-start">
+            {/* Anteprima */}
+            <div className="flex flex-col gap-1">
+              <p className="text-sm text-gray-500">Anteprima immagine:</p>
+              <img
+                src={previewUrl}
+                alt="Anteprima"
+                className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+              />
+            </div>
+
+            {/* Upload completato */}
+            {mutation.isSuccess && mutation.data?.url && (
+              <div className="flex flex-col items-center gap-1">
+                <p className="text-green-600 font-medium">Upload completato!</p>
+                <img
+                  src={mutation.data.url}
+                  alt="Uploaded Place"
+                  className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+                />
+              </div>
+            )}
+          </div>
+
+          <Button
+            type="button"
+            onClick={handleUpload}
+            className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            disabled={mutation.isPending}
+          >
+            Conferma
+          </Button>
+        </div>
+      )}
+
+      {mutation.isError && (
+        <p className="text-red-500 text-sm mt-1">
+          {mutation.error instanceof Error ? mutation.error.message : 'Errore durante upload'}
+        </p>
+      )}
     </div>
   )
 }

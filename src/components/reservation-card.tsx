@@ -19,7 +19,6 @@ export function ReservationCard({reservation}: CardListProps) {
         <Card className="bg-gradient-to-br from-white via-slate-100 to-white p-6 rounded-2xl shadow-md hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 border border-gray-200">
             <div className="flex flex-wrap -mx-3 justify-between items-center">
                 
-                {/* Info prenotazione */}
                 <div className="px-3 flex-1">
                     <CardHeader>
                         <CardTitle className="font-extrabold text-[#1b2a41] text-2xl mb-2">{reservation.cruise.name_cruise}</CardTitle>

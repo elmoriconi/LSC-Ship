@@ -5,7 +5,7 @@ import { Button } from "./ui/button";
 import { ChevronsDown } from "lucide-react";
 import { withForm } from "@/hooks/form";
 import { formatDateString } from "@/lib/utils";
-import { searchFormParams } from "@/routes/_guestLayout/homepage/-components/search-form";
+import { searchFormParams } from "@/routes/_guestLayout/-homepage/-components/search-form";
 
 export const SelectDates = withForm({
   ...searchFormParams,

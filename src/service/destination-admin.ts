@@ -103,10 +103,11 @@ export const destinationsListPlaces = (destination_id : string) => {
   return queryOptions({
     queryKey: ['destination-list-place', destination_id],
     queryFn: () => fetchListPlace(destination_id),
+    enabled: true
   });
 }
 
-async function fetchListPlace(destination_id: string) {
+export async function fetchListPlace(destination_id: string) {
     
     const response = await fetch(`http://localhost/api/v0/destination/${destination_id}/places`, {
         method: 'GET',
@@ -125,7 +126,7 @@ export const filterDestinationMutationOptions = () =>
     
   });
 
-export async function filterDestination(data : any) {
+ async function filterDestination(data : any) {
   const response = await fetch('http://localhost/api/v0/destination/filter', {
     method: 'POST',
     headers: {
@@ -139,3 +140,29 @@ export async function filterDestination(data : any) {
   return await response.json();
 }
 
+
+
+export const uploadDestinationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['upload-destination'],
+    mutationFn: ({ file, destination_id }: { file: File; destination_id: string }) =>
+      uploadDestination(file, destination_id),
+  });
+
+async function uploadDestination(file: File, destination_id: string) {
+  const formData = new FormData();
+  formData.append('file', file); 
+
+  
+  const response = await fetch(`http://localhost/api/v0/files/upload-destination?destination_id=${destination_id}`, {
+    method: 'POST',
+    credentials: "include",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw new Error('Upload failed');
+  }
+
+  return await response.json();
+}

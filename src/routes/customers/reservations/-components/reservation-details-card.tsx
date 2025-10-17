@@ -113,7 +113,11 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                                         <span className="inline-flex">{renderStars(Number(reservation.ship.gradoconf))}</span>
                                     </li>
                                     <li>
-                                        <Link className="text-blue-600 hover:text-blue-500" to="/">Itinerary: {reservation.itinerary_name}</Link>
+                                          <Link className="text-blue-600 hover:text-blue-500"
+                                                to="/customers/itineraries/$itineraryId"
+                                                params={{ itineraryId: reservation.itinerary_id }}>
+                                                Itinerary: {reservation.itinerary_name}
+                                            </Link>
                                     </li>
                                     {reservation.cabins.map((item) => (
                                         <li key={item.num}>Cabin: {item.num}, {item.type_cabin}</li>

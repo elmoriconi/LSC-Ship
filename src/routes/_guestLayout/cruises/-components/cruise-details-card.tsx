@@ -119,10 +119,10 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                     <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">
                         <img loading="lazy" className="w-full rounded-xl" 
-                        src={`http://localhost/static/${cruise.img_url}`} 
+                        src={`http://localhost/static/${cruise.img_url} `} 
                         alt={cruise.name_cruise}
                         onError={(e) => {                        
-                            e.currentTarget.src = "/public/placeholder.png";
+                            e.currentTarget.src = "/public/registration-background.png";
                             e.currentTarget.onerror = null;
                         }} />
                     </div>

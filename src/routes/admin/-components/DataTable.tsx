@@ -32,14 +32,17 @@ import { useState } from "react"
 type DataTableProps<TData, TValue> = {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
-  column_filter: string
+  column_filter?: string 
   message_filter: string
   sorting?: SortingState
   onSortingChange?: (updater: SortingState) => void
   onSearch?: (column: string, value: string) => void
   searchValue?: string
   defaultSearchValue?: string
+  pageSize?: number
+  showColumnDropdown?: boolean 
 }
+import { type PaginationState } from "@tanstack/react-table";
 
 export function DataTable<TData, TValue>({
   columns,
@@ -51,6 +54,8 @@ export function DataTable<TData, TValue>({
   onSearch,
   searchValue: controlledSearchValue,
   defaultSearchValue = "",
+  pageSize = 10,
+  showColumnDropdown = true // di default è visibile
 }: DataTableProps<TData, TValue>) {
   const [internalSorting, setInternalSorting] = useState<SortingState>(sorting || [])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
@@ -58,39 +63,33 @@ export function DataTable<TData, TValue>({
 
   const searchValue = controlledSearchValue !== undefined ? controlledSearchValue : uncontrolledSearch
   const setSearchValue = (value: string) => {
-    if (controlledSearchValue === undefined) {
-      setUncontrolledSearch(value)
-    }
-    if (onSearch) {
-      onSearch(column_filter, value)
-    }
+    if (controlledSearchValue === undefined) setUncontrolledSearch(value)
+    if (onSearch && column_filter) onSearch(column_filter, value)
   }
 
   const actualSorting = sorting ?? internalSorting
   const actualOnSortingChange: OnChangeFn<SortingState> = (updater) => {
-  if (onSortingChange) {
-    if (typeof updater === "function") {
-      onSortingChange(updater(actualSorting))
-    } else {
-      onSortingChange(updater)
-    }
-  } else {
-    setInternalSorting(updater)
+    if (onSortingChange) {
+      if (typeof updater === "function") onSortingChange(updater(actualSorting))
+      else onSortingChange(updater)
+    } else setInternalSorting(updater)
   }
-}
+
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize,
+  })
 
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: actualOnSortingChange,
     onColumnVisibilityChange: setColumnVisibility,
-    state: {
-      sorting: actualSorting,
-      columnVisibility,
-    },
+    state: { sorting: actualSorting, columnVisibility, pagination },
+    onPaginationChange: setPagination,
   })
 
   return (
@@ -103,31 +102,37 @@ export function DataTable<TData, TValue>({
           onChange={(e) => setSearchValue(e.target.value)}
           className="max-w-sm rounded-md border border-blue-300 focus:ring-2 focus:ring-blue-400 shadow-sm"
         />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              className="ml-auto border border-gray-300 hover:bg-gradient-to-r hover:from-blue-100 hover:to-blue-200 transition-all shadow-sm"
+
+        {showColumnDropdown && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className="ml-auto border border-gray-300 hover:bg-gradient-to-r hover:from-blue-100 hover:to-blue-200 transition-all shadow-sm"
+              >
+                Columns
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="rounded-md shadow-lg border border-gray-200 dark:border-gray-800"
             >
-              Columns
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="rounded-md shadow-lg border border-gray-200 dark:border-gray-800">
-            {table
-              .getAllColumns()
-              .filter((column) => column.getCanHide())
-              .map((column) => (
-                <DropdownMenuCheckboxItem
-                  key={column.id}
-                  className="capitalize hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
-                  checked={column.getIsVisible()}
-                  onCheckedChange={(value) => column.toggleVisibility(!!value)}
-                >
-                  {column.id}
-                </DropdownMenuCheckboxItem>
-              ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+              {table
+                .getAllColumns()
+                .filter((column) => column.getCanHide())
+                .map((column) => (
+                  <DropdownMenuCheckboxItem
+                    key={column.id}
+                    className="capitalize hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
+                    checked={column.getIsVisible()}
+                    onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                  >
+                    {column.id}
+                  </DropdownMenuCheckboxItem>
+                ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
 
       {/* Tabella */}
@@ -158,7 +163,10 @@ export function DataTable<TData, TValue>({
                   className="hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="py-3 px-4 text-sm text-gray-700 dark:text-gray-300">
+                    <TableCell
+                      key={cell.id}
+                      className="py-3 px-4 text-sm text-gray-700 dark:text-gray-300"
+                    >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}

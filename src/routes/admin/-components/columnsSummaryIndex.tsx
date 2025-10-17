@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router"
 import ActionsDropdown from "@/components/action-dropdown"
 
 export type Payment = {
-  num_place: number
+  num_places: number
   customer_email: string
   cruise_name: string
   customer_id: string
@@ -17,7 +17,7 @@ export const columnsSummaryReservations: ColumnDef<Payment, any>[] = [
     header: "Email",
   },
   {
-    accessorKey: "num_place",
+    accessorKey: "num_places",
     header: "Posti cabina",
   },
   {
