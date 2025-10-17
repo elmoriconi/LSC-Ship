@@ -13,9 +13,7 @@ export function DataTable<TData, TValue>({
   columns, data, filters = {}
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  )
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
   const handlePageChange = (page: number) => {
     table.setPageIndex(page - 1)
   }

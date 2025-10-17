@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
-import { Link, ZoomIn } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ZoomIn } from "lucide-react";
 import React from "react";
 
 export type DestinationDetails = {
@@ -10,8 +11,10 @@ export type DestinationDetails = {
     name_destination: string,
     continent: string,
     type_destination: "Divertente" | "Romantica",
+    img_url: string,
     places: {
         name_place: string
+        img_url: string
     } [],
     itineraries: {
         id: string,
@@ -30,7 +33,13 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
             <CardContent className="px-4">
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                     <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">
-                        {/* MISSING IMG */}
+                        <img loading="lazy" className="w-full rounded-xl" 
+                            src={`http://localhost/static/${destination.img_url} `} 
+                            alt={destination.name_destination}
+                            onError={(e) => {                        
+                                e.currentTarget.src = "/public/registration-background.png";
+                                e.currentTarget.onerror = null;
+                        }} />                    
                     </div>
                     <div className="lg:w-6/12 mx-auto">
                         <CardTitle className="font-bold text-[#344767] text-3xl">{destination.name_destination}</CardTitle>
@@ -51,7 +60,7 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
                                 <CollapsibleContent className="flex flex-col">
                                     {destination.itineraries.map((itinerary) => (
                                         <div>
-                                            <span><Link className="hover:text-blue-500" to="/">- Itinerary: {itinerary.name_itinerary}</Link></span>
+                                            <Link className="hover:text-blue-500" to="/">{itinerary.name_itinerary}</Link>
                                         </div>
                                     ))}
                                 </CollapsibleContent>
@@ -63,7 +72,16 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
                                     <TableCell className="bg-white">
                                         <div className="inline-flex gap-5 p-2">
                                             {destination.places.map((place) => (
+                                                <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">
+                                                    <img loading="lazy" className="w-full rounded-xl" 
+                                                        src={`http://localhost/static/${place.img_url} `} 
+                                                        alt={destination.name_destination}
+                                                        onError={(e) => {                        
+                                                            e.currentTarget.src = "/public/registration-background.png";
+                                                            e.currentTarget.onerror = null;
+                                                    }} />                    
                                                 <p>Place Cards Component {place.name_place}</p>
+                                                </div>
                                             ))}
                                         </div>
                                     </TableCell>
@@ -75,5 +93,4 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
             </CardContent>
         </Card>
     )
-
 }

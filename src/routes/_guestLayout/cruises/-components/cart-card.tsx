@@ -17,7 +17,8 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
   const { isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const total = Number(
-    cartCardItem.cabins.reduce((accumulator, cab) => accumulator + cab.price, 0).toFixed(2)
+    cartCardItem.cabins.reduce((accumulator, cab) => 
+      accumulator + cab.price, 0).toFixed(2)
   );
   const formattedTotal = new Intl.NumberFormat("it-IT", {
     style: "currency",
@@ -25,14 +26,14 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
   }).format(total);
   const cruiseId = cartCardItem.cruise.id
   const handleClick = () => {
-      if (!!isAuthenticated) {
-          navigate({
-              to: '/customers/new_reservation/$cruiseId', 
-              params: {cruiseId: cruiseId}
-          })
-      } else {
-          navigate({to: '/login'})
-      }
+    if (!!isAuthenticated) {
+      navigate({
+        to: '/customers/new_reservation/$cruiseId', 
+        params: {cruiseId: cruiseId}
+      })
+    } else {
+      navigate({to: '/login'})
+    }
   }
   return (
     <div className="m-4 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 w-full max-w-md">
@@ -54,7 +55,6 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
             </div>
           )}
         </CardHeader>
-
         <CardContent className="flex flex-col items-center gap-4 p-4">
           <CollapsibleContent className="w-full flex flex-col items-center gap-4">
             <div className="w-full space-y-2">
@@ -63,26 +63,24 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
                   <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} />
                 ))}
             </div>
-
             <CardContent className="font-bold text-xl text-[#344767] w-full text-right">
               Tot: {formattedTotal}
             </CardContent>
-
             <CardFooter className="w-full flex justify-end">
               {!!cartCardItem.cabins.length &&
-                                <Button type="button" 
-                                  className="w-fit rounded-lg bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 hover:to-blue-300 text-white font-semibold px-5 py-2 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
-                                    onClick={handleClick}>Reserve now ➜</Button>
-                            }
+                <Button type="button" className="w-fit rounded-lg bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 
+                  hover:to-blue-300 text-white font-semibold px-5 py-2 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
+                  onClick={handleClick}>
+                  Reserve now ➜
+                </Button>
+              }
             </CardFooter>
           </CollapsibleContent>
         </CardContent>
-
         <Separator className="h-px my-2 bg-gradient-to-r from-transparent via-black/40 to-transparent" />
       </Collapsible>
     </div>
   );
 }
-
 
 // link RESERVE NOW to="/new_reservation_route" params={{cabinId: cabin.id}} if logged in, else login then new_reservation

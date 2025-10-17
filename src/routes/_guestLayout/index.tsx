@@ -15,7 +15,6 @@ import { PlaceSearchbar, type Place } from './-homepage/search-place'
 import { PlaceCard } from '@/components/place-card'
 import { HeroSection } from './-homepage/herosection'
 
-
 export type Cruise = {
   id: string
   name_cruise: string
@@ -38,8 +37,6 @@ function PageLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const { clearCart } = useCart()
-
-  
   const handleLogout = async () => {
     const response = await logout()
     if (response) {
@@ -50,8 +47,6 @@ function PageLayout() {
       toast.error("Error while logging out")
     }
   }
-  
-
   return (
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
       <nav className="flex items-center px-6 py-6 bg-gradient-to-r from-white to-blue-300 dark:from-slate-900 dark:via-gray-950 dark:to-slate-900 shadow-lg transition-colors duration-500">
@@ -113,17 +108,11 @@ function PageLayout() {
   )
 }
 
-
-
-
 export const Route = createFileRoute('/_guestLayout/')({
   loader: ({context}) => {
     context.queryClient.ensureQueryData(cruisesQuery()) },
   component: PageLayout,
 })
-
-
-
 
 function Homepage() {
   const [activeCruises, setActiveCruises] = useState<Cruise[]>([])
@@ -151,8 +140,6 @@ function Homepage() {
 
   return (
     <>
-
-
       <div className="flex justify-center items-center mt-7 px-10">
         <HeroSection
             backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
@@ -172,8 +159,6 @@ function Homepage() {
             description="Discover amazing content and connect with the community."
             buttonText="Join Now"
             onButtonClick={() => console.log("Button clicked!")}/>
-        
-
       </div>
       <div className="flex justify-start items-center px-10 mt-10">
         <div className="font-extrabold text-5xl text-black inline-flex items-center gap-3 drop-shadow-sm">
@@ -181,11 +166,9 @@ function Homepage() {
           <img src="/cruise-icon.svg" className="w-12 h-12 drop-shadow-sm" />
         </div>
       </div>
-
       <div className="flex justify-start items-center mt-7 px-10">
         <CruiseSearchbar onDataUpdate={handleDataUpdate} />
       </div>
-
       <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
         {activeCruises.map(cruise => (
           <div
@@ -197,11 +180,9 @@ function Homepage() {
           </div>
         ))}
       </div>
-
       <div className="flex justify-center items-center px-10 mt-10">
         <MapDestinations /> 
-      </div>
-            
+      </div>       
       <div className="flex justify-start items-center px-10 mt-10">
         <div className="font-extrabold text-5xl text-black inline-flex items-center gap-3 drop-shadow-sm">
           Destination of the month
@@ -215,29 +196,25 @@ function Homepage() {
         {activePlaces.map((desti) => (
           <div
             key={desti.id}
-            className="flex-none w-[500px] h-[300px]  flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
-          >
+            className="flex-none w-[500px] h-[300px]  flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105">
             <div className="flex-1 flex flex-col">
               <PlaceCard place={desti} />
             </div>
           </div>
         ))}
       </div>
-
-  <div className="flex gap-6 px-10 mt-10">
-    {/* COLONNA SINISTRA */}
-    <div className="flex-1 flex flex-col gap-6">
-      <CruiseReviews />
-    </div>
-    {/* COLONNA DESTRA */}
-    <div className="flex flex-col w-[35%] h-full mt-30 gap-6">
-      <div className="flex-1 p-4 rounded-2xl">
-        <StatsCards />
-      </div> 
-    </div>
-  </div>
-
-
+      <div className="flex gap-6 px-10 mt-10">
+        {/* COLONNA SINISTRA */}
+        <div className="flex-1 flex flex-col gap-6">
+          <CruiseReviews />
+        </div>
+        {/* COLONNA DESTRA */}
+        <div className="flex flex-col w-[35%] h-full mt-30 gap-6">
+          <div className="flex-1 p-4 rounded-2xl">
+            <StatsCards />
+          </div> 
+        </div>
+      </div>
     </>
   )
 }
