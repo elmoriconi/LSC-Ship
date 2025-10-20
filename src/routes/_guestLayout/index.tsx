@@ -215,7 +215,6 @@ function Homepage() {
   
   const handleDataPlaceUpdate = (place: Place[]) => {
     const filtered = place.filter(c =>  c.is_enabled)
-     console.log("Dati filtrati (is_enabled):", filtered)
     setActivePlaces(filtered)
   }
   // 1 navbar
@@ -270,15 +269,15 @@ function Homepage() {
         {activeCruises.map(cruise => (
           <div
             key={cruise.id}
-            className="flex-none w-[450px] h-[470px] flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105">
-            <div className="flex-1 flex flex-col">
+            className="flex-none w-[450px] flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105">
+            <div className="flex-1 flex flex-col ">
               <CruiseCard cruise={cruise} />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="flex justify-center items-center px-10 mt-10">
+      <div className="  w-full h-full  mt-10">
         <MapDestinations /> 
       </div>
             
@@ -293,9 +292,10 @@ function Homepage() {
       </div>
       <div className="flex gap-8 overflow-x-auto no-scrollbar gap-10 px-10 py-6  bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
         {activePlaces.map((desti) => (
+          console.log(desti),
           <div
             key={desti.id}
-            className="flex-none w-[500px] h-[300px]  flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
+            className="flex-none w-[500px] h-[400px] py-9 flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
           >
             <div className="flex-1 flex flex-col">
               <PlaceCard place={desti} />

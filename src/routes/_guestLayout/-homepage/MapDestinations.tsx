@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl } from "react-leaflet";
-import L, { type LatLngExpression } from "leaflet";
+import L, { type LatLngExpression, type LatLngTuple } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useQuery } from "@tanstack/react-query";
 import { mapDestinations } from "@/service/destination-service";
@@ -49,43 +49,45 @@ export default function MapDestinations() {
       const avgLng = data.reduce((s : number, d : Destination) => s + d.longitude, 0) / data.length;
       return [avgLat, avgLng];
     }
-    return [20, 0];
+    return [41.9028,12.4964];
   }, [activeDestinations, destinations]);
-
-  const bounds = [
-  [40.0, -5.0],  // sud-ovest
-  [50.0, 20.0],  // nord-est
-]
-
   if (isLoading) return <div>Caricamento mappa...</div>;
   if (isError) return <div>Errore nel caricamento delle destinazioni</div>;
+  
+
+const bounds: [LatLngTuple, LatLngTuple] = [
+  [-85, -200], // sud-ovest
+  [85, 200],   // nord-est
+];
 
   return (
-    <section className="w-full py-8">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <section className="w-full h-full py-8">
+      <div className="max-w-10xl mx-auto px-4 lg:px-8">
           {/* testo sopra mappa + Searchbar */}
           <div className="flex flex-row flex-wrap items-center gap-4 mb-6">
-            <div className="flex-1 min-w-[250px]">
+            <div className="flex-1 min-w-[750px]">
               <h2 className="text-3xl font-bold">🌍 Dove navighiamo</h2>
               <p className="text-sm text-gray-600 mt-1">
                 Clicca su un punto per scoprire le destinazioni.
               </p>
             </div>
-            <div className="flex-shrink-0 flex-1 min-w-[300px] relative z-[1000]">
+            <div className="flex justify-end flex-shrink-0 flex-1 min-w-[300px] relative z-[1000]">
               <DestinationSearchbar onDataDestinationUpdate={handleDataDestinationUpdate} />
             </div>
           </div>
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Mappa */}
-          <div className="flex-1 min-h-[500px] rounded-lg overflow-hidden shadow-md">
-<MapContainer
-  center={[45.0, 7.5]} // centro iniziale
-  zoom={5}
-  minZoom={2}
-  maxBounds={bounds}          // limiti della mappa
-  maxBoundsViscosity={1.0}   // blocco totale: non lascia trascinare oltre i confini
-  style={{ height: "500px", width: "100%" }}
->
+          <div className="flex-1 min-h-[600px] rounded-lg overflow-hidden shadow-md">
+              <MapContainer
+                center={center}
+                zoom={3}
+                minZoom={2}              
+                scrollWheelZoom={false}
+                style={{ height: "100%", minHeight: "800px", width: "100%" }}
+                zoomControl={false}     
+                maxBounds={bounds}      
+                maxBoundsViscosity={1.0} 
+              >
               <ZoomControl position="topright" />
               <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -148,10 +150,10 @@ export default function MapDestinations() {
                 <>
                   <img
                     width="320"
-                    height="160"
+                    height="180"
                     src={selected.img_url ?? "/placeholder.png"}
                     alt={selected.name}
-                    className="w-full h-40 object-cover rounded-md mt-4"
+                    className="w-full h-85 object-cover rounded-md mt-4"
                   />
                   <div className="mt-4 space-y-3">
                     {selected.itineraries.map(it => (

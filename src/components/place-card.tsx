@@ -11,10 +11,10 @@ type CardListProps = {
 export function PlaceCard({ place }: CardListProps) {
   const DestinationId = place.destination_id;
   return (
-    <Card className="w-[450px] max-w-4xl  rounded-2xl p-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden  flex flex-col">
+    <Card className="w-[450px] gap-0 max-w-4xl mt-0 rounded-2xl p-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden grid   flex flex-col">
       
-      <CardHeader className="p-0 h-[200px]  overflow-hidden relative">
-        <img
+      <CardHeader className="p-0 display:flex w-full h-[270px] overflow-hidden relative">
+        <img  
           loading="lazy"
           className="w-full h-full object-cover object-center  "
           alt={place.name_place}
@@ -26,17 +26,18 @@ export function PlaceCard({ place }: CardListProps) {
         />
       </CardHeader>
 
-      <CardContent className="flex items-center justify-between px-3 py-3 bg-white/90 ">
-        <h2 className="text-xl font-bold text-[#1b2a41] truncate">
-          {place.name_place}
-        </h2>
-        <Link to ="/destinations/$DestinationId" 
-          params = {{DestinationId}}
-          className="px-4 py-2 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300"
-        >
-          See Place ➜
-        </Link>
-      </CardContent>
+<CardContent className="flex items-center justify-between mt-0 px-3 py-2 bg-white/90 border-t border-gray-100">
+  <h2 className="text-lg font-semibold text-[#1b2a41] truncate">
+    {place.name_place}
+  </h2>
+  <Link 
+    to={`/destinations/$DestinationId`} params={{ DestinationId }}
+    className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 font-medium text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300"
+  >
+    See Place ➜
+  </Link>
+</CardContent>
+
     </Card>
   );
 }

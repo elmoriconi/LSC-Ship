@@ -57,7 +57,6 @@ const filterTableWrapper = (params: {
     const newFilters = { ...activeFilters, ...params };
     setActiveFilters(newFilters);
     localStorage.setItem("cruiseFilters", JSON.stringify(newFilters));
-    console.log("daje roma (iniziale)", newFilters);
     filterMutation.mutate({ data: newFilters });
     return;
   }

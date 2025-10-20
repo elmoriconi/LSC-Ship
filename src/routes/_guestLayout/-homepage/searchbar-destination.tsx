@@ -32,13 +32,6 @@ type Props = {
 
 export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
   const queryClient = useQueryClient()
-  // const { data: destinations } = useSuspenseQuery(mapDestinations())
-
-  // Al caricamento iniziale invia tutte le destinazioni
-  // useEffect(() => {
-  //   if (destinations) onDataDestinationUpdate(destinations)
-  // }, [destinations])
-
   const mutation = useMutation({
     mutationFn: searchDestination,
     onSuccess: (data: Destination[]) => {
@@ -64,17 +57,17 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
   })
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        form.handleSubmit()
-      }}
-      className="flex flex-wrap items-center justify-between gap-4"
-    >
-      
-      <ContinentSelect form={form} />
-      <TypeSelect form={form} />
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          form.handleSubmit()
+        }}
+        className="flex flex-wrap items-center justify-center  sm:gap-11 gap-4"
+      >
+        
+        <TypeSelect form={form} />
+        <ContinentSelect form={form} />
 
       <Button
         type="submit"

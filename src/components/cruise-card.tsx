@@ -42,14 +42,14 @@ export function CruiseCard({ cruise }: CardListProps) {
     
 
     return (
-<Card className="w-full max-w-4xl mx-auto rounded-2xl py-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden h-[460px]">
+<Card className="w-full gap-4 h-full   mx-auto rounded-2xl py-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden ">
 
-<CardHeader className="p-0 h-72 overflow-hidden relative">
-  <img
+      <CardHeader className="p-0  w-full h-[300px] flex overflow-hidden relative">
+        <img
     loading="lazy"
-    className="w-full h-full object-cover object-center"
+    className="w-full h-auto object-cover h-full mb-0  object-center"
     alt={cruise.name_cruise}
-    src={cruise.img_url ? `http://localhost/static/${cruise.img_url}` : "/cruise_background.png"} //immagini 800×800
+    src={cruise.img_url ?? "/cruise_background.png"} //immagini 800×800
     onError={(e) => {
       e.currentTarget.src = "/placeholder.png"; // fallback
       e.currentTarget.onerror = null;
@@ -58,7 +58,7 @@ export function CruiseCard({ cruise }: CardListProps) {
 </CardHeader>
 
 
-  <CardContent className="px-4 py-0  flex justify-between">
+  <CardContent className="px-4 py-0 mt-0  flex justify-between">
     <h2 className="text-lg font-bold text-[#1b2a41] truncate">{cruise.name_cruise}</h2>
     <a 
       href={`/cruises/${cruise.id}`} 
