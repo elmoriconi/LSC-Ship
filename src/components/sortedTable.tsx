@@ -23,7 +23,6 @@ export function sortedTable<TData>(
     setTableData(initialData || []);
   }, [initialData]);
 
- 
   useEffect(() => {
     if (sorting.length === 0) return;
 

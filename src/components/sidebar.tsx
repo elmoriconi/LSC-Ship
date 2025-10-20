@@ -118,6 +118,7 @@ export function AppSidebar({items}: AppSidebarProps) {
               <SidebarGroupContent className="mt-2">
                 <SidebarMenu>
                   {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
+                  
                 </SidebarMenu>
               </SidebarGroupContent>
 

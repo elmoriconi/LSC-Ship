@@ -21,8 +21,11 @@ export const Route = createFileRoute('/_guestLayout/login/')({
   component: RouteComponent,
   beforeLoad: async ({ context, search }) => {
     const isAuthenticated = await context.auth.isAuthenticated
-    if (isAuthenticated) {
+    if (isAuthenticated && context.auth.user?.type_user === "customer") {
       return redirect({ to: (search as any)?.from || '/customers'})
+    }
+    if (isAuthenticated){
+      return redirect({ to: '/admin'})
     }
   }
 })

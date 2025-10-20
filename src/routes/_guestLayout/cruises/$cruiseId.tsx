@@ -17,6 +17,11 @@ export const Route = createFileRoute('/_guestLayout/cruises/$cruiseId')({
     ])
   },
   component: RouteComponent,
+  staticData: {
+    bread: {
+      title: "Cruise details"
+    }
+  }
 })
 
 function RouteComponent() {
@@ -36,24 +41,41 @@ function RouteComponent() {
   return( 
     <>
       <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
-        <nav className="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-slate-900">
-          <div>
-            <GenericBreadcrumb items={[{ label: "Homepage", href: "/" }]} />
-            <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Cruise Details</h6>
-          </div>
-          <div className="flex items-center gap-2">
-            <CartDrawer />
-            { !!user ? <button className='rounded-xl bg-gradient-to-tl from-red-600 to-red-400 py-2 px-4 -mr-1 font-bold' onClick={handleLogout} type='button'>Logout</button> : <Link to="/login" className='rounded-xl bg-gradient-to-tl from-blue-600 to-cyan-400 py-2 px-4 -mr-1 font-bold text-slate-900'>Login</Link> }           
-          </div>
-        </nav>
-        <div className='container-fluid py-4 w-full'>
-          <div className='flex flex-wrap -mt-0'>
-            <div className='flex-none w-full  p-6 flex-1'>
+          <nav className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-white to-blue-300 transition-colors duration-500">
+          <div className="flex items-center justify-between w-full">
+            <div className="flex items-center gap-4">
+              <CartDrawer />
+              <div>
+                <GenericBreadcrumb items={[{ label: "Homepage", href: "/" }]} />
+                <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Cruise Details</h6>
+              </div>
+            </div>
+            <div >
+              {user ? 
+              <button onClick={handleLogout} className="rounded-lg px-6 py-3 font-semibold text-white  bg-gradient-to-r from-red-600 to-red-500  hover:from-red-500 homer: o-red-400 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 shadow-md hover:shadow-lg transition-all duration-300">
+                  Logout
+              </button>
+              :
+              <Link 
+              to="/login" 
+              className="rounded-lg px-6 py-3 text-white font-semibold bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 shadow-md hover:shadow-lg transition-all duration-300">
+                  Login
+              </Link>
+              }
+            </div>
+        </div>
+      </nav>
+      <div className="container mx-auto py-6 w-full">
+        <div className="flex flex-wrap -mt-2">
+          <div className="flex-1 w-full p-6">
+            <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
               <CruiseDetailsCard cruise={cruise} />
             </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
+
+  </>
   )
 }

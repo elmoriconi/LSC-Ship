@@ -15,7 +15,7 @@ const fakeCruise = {
   date_start: "2099-01-01T00:00:00Z",
   date_end: "2099-01-10T00:00:00Z",
   lowest_price: 499,
-  highesty_price: 999,           
+  highest_price: 999,           
   type_cruise: "Per famiglia" as const,
   img_url: "test.jpg",
   is_enabled: true,             

@@ -7,7 +7,7 @@ export const placesQueryOptions = () => {
     });
 }
 
-async function fetchPlaces() {
+export async function fetchPlaces() {
     
     const response = await fetch("http://localhost/api/v0/place", {
         method: 'GET',
@@ -56,14 +56,14 @@ export async function updatePlace(place_id: string, updatedData: any) {
 }
 
 
-export const createPlaceMutationOptions = (desti_id: string) =>
+export const createPlaceMutationOptions = () =>
   mutationOptions({
-    mutationKey: ['create-place', desti_id],
-    mutationFn: ({ data }: { data: any }) => createPlace(desti_id, data),
+    mutationKey: ['create-place'],
+    mutationFn: ({ data }: { data: any }) => createPlace( data),
   });
 
-export async function createPlace(desti_id: string, data: any) {
-  const response = await fetch(`http://localhost/api/v0/place/${desti_id}`, {
+export async function createPlace( data: any) {
+  const response = await fetch(`http://localhost/api/v0/place`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -92,6 +92,33 @@ export async function deletePlace(place_id : any) {
     credentials: "include",
     body: JSON.stringify(place_id),
   });
+
+  return await response.json();
+}
+
+
+
+export const uploadPlaceMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['upload-place'],
+    mutationFn: ({ file, place_id }: { file: File; place_id: string }) =>
+      uploadPlace(file, place_id),
+  });
+
+async function uploadPlace(file: File, place_id: string) {
+  const formData = new FormData();
+  formData.append('file', file); 
+
+  
+  const response = await fetch(`http://localhost/api/v0/files/upload-place?place_id=${place_id}`, {
+    method: 'POST',
+    credentials: "include",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw new Error('Upload failed');
+  }
 
   return await response.json();
 }

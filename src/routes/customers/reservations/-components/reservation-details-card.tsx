@@ -48,81 +48,91 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         style: "currency",
         currency: "EUR",
     }).format(reservation.price)
-    if (!(reservation.status == "Cancelled")) {
+
+    if (!(reservation.status === "Cancelled")) {
         const now = new Date();
-        if (now < new Date(reservation.cruise.date_start)) {
-            reservation.status = "Active"
-        } else {
-            reservation.status = "Passed"
-        }
+        reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
     }
+
     function renderStars(count: number) {
         const maxStars = 5;
         const filledStars = Array.from({ length: count }, (_, i) => (
             <img
-            key={`filled-${i}`}
-            className="ml-1"
-            src="/star-icon-filled.svg"
-            width="16"
-            height="16"
-            alt="filled star"
+                key={`filled-${i}`}
+                className="ml-1"
+                src="/star-icon-filled.svg"
+                width="16"
+                height="16"
+                alt="filled star"
             />
-        ));
+        ))
         const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
             <img
-            key={`empty-${i}`}
-            className="ml-1"
-            src="/star-icon.svg"
-            width="16"
-            height="16"
-            alt="empty star"
+                key={`empty-${i}`}
+                className="ml-1"
+                src="/star-icon.svg"
+                width="16"
+                height="16"
+                alt="empty star"
             />
-        ));
-        return [...filledStars, ...emptyStars];
-    }  
+        ))
+        return [...filledStars, ...emptyStars]
+    }
+
     return (
-        <Card>
-            <CardContent className="px-4">
-                <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
-                    <div className="xl:w-5/12 lg:w-5/12 justify-items-start lg:mt-0 lg:flex-none ">
-                        <img loading="lazy" className="w-full rounded-xl" 
-                        src={`http://localhost/static/${reservation.cruise.img_url}`}
-                        alt={`Image of ${reservation.cruise.name_cruise}`} 
-                        onError={(e) => {                        
-                            e.currentTarget.src = "/public/placeholder.png";
-                            e.currentTarget.onerror = null;
-                        }} />
+        <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+            <CardContent className="p-6">
+                <div className="flex flex-col lg:flex-row gap-6 lg:gap-12">
+                    <div className="lg:w-5/12 flex-shrink-0">
+                        <img
+                            loading="lazy"
+                            className="w-full h-[240px] lg:h-full object-cover rounded-xl shadow-md"
+                            src={`http://localhost/static/${reservation.cruise.img_url}`}
+                            alt={`Image of ${reservation.cruise.name_cruise}`}
+                            onError={(e) => { e.currentTarget.src = "/placeholder.png"; e.currentTarget.onerror = null }}
+                        />
                     </div>
-                    <div className="lg:w-6/12 mx-auto">
-                        <CardTitle className="font-bold text-[#344767] text-3xl">{reservation.cruise.name_cruise}</CardTitle>
-                        <h5 className="text-sm font-bold text-[#344767] justify-left">{formattedStart} - {formattedEnd}</h5>
-                        <div className="mt-6 font-bold text-[#344767]">
-                            <h6 className="text-sm">Price</h6>
-                            <h5 className="dark:text-white">{formattedPrice}</h5>
-                            <StatusComponent reservation={reservation} />
+                    <div className="lg:w-7/12 flex flex-col justify-between">
+                        <div>
+                            <CardTitle className="text-2xl lg:text-3xl font-extrabold text-[#1b2a41]">{reservation.cruise.name_cruise}</CardTitle>
+                            <h5 className="text-sm text-gray-600 mt-1">{formattedStart} - {formattedEnd}</h5>
+
+                            <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                                <div>
+                                    <h6 className="text-xs text-gray-500 uppercase font-semibold">Price</h6>
+                                    <span className="text-lg font-bold text-blue-700">{formattedPrice}</span>
+                                </div>
+                                <StatusComponent reservation={reservation} />
+                            </div>
+                            <CardTitle className="mt-6 mb-2 text-xs font-bold text-slate-700">Description</CardTitle>
+                            <CardDescription className="text-gray-700 text-sm">
+                                <ul className="pl-6 list-disc space-y-1">
+                                    <li>Cruise type: {reservation.cruise.type_cruise}</li>
+                                    <li>
+                                        Ship info: {reservation.ship.name_ship}, {reservation.ship.gradoconf}{" "}
+                                        <span className="inline-flex">{renderStars(Number(reservation.ship.gradoconf))}</span>
+                                    </li>
+                                    <li>
+                                          <Link className="text-blue-600 hover:text-blue-500"
+                                                to="/customers/itineraries/$itineraryId"
+                                                params={{ itineraryId: reservation.itinerary_id }}>
+                                                Itinerary: {reservation.itinerary_name}
+                                            </Link>
+                                    </li>
+                                    {reservation.cabins.map((item) => (
+                                        <li key={item.num}>Cabin: {item.num}, {item.type_cabin}</li>
+                                    ))}
+                                </ul>
+                            </CardDescription>
                         </div>
-                        <CardTitle className="inline-block mt-6 mb-2 ml-1 font-bold text-xs text-slate-700 dark:text-white/80">Description</CardTitle>
-                        <CardDescription className="text-[#344767]">
-                            <ul className="pl-8 mt-0 mb-4 list-disc text-sm">
-                                <li>Cruise type: {reservation.cruise.type_cruise}</li>
-                                <li>
-                                    <div className="inline-flex items-center justify-between">
-                                        Ship info: {reservation.ship.name_ship}, {reservation.ship.gradoconf}
-                                        {renderStars(Number(reservation.ship.gradoconf))}
-                                    </div>
-                                </li>
-                                <li><Link className="hover:text-blue-500" to="/">Itinerary: {reservation.itinerary_name}</Link></li>
-                                {reservation.cabins.map((item) => (
-                                    <li key={item.num}>Cabin: {item.num}, {item.type_cabin}</li>
-                                ))}
-                            </ul>
-                        </CardDescription>
-                        {reservation.status == 'Active' && <CancellationAlert id={reservation.id} />}
+
+                        {reservation.status === 'Active' && <div className="mt-4"><CancellationAlert id={reservation.id} /></div>}
                     </div>
                 </div>
             </CardContent>
         </Card>
     )
 }
+
 // itinerary link to="/$itineraryName" to see details (list of destinations)
 
