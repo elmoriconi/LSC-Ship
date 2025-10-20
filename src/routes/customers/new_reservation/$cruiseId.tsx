@@ -16,7 +16,7 @@ function RouteComponent() {
                     { label: "Homepage", href: "/" },
                     { label: "Customers", href: "/customers" },
                     ]}/>
-                    <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Book now</h6>
+                    <h6 className="text-sm font-bold capitalize text-[#1b2a41] dark:text-white">Book now</h6>
                 </div>
             </nav>
             <div className='container-fluid py-4 w-full'>

@@ -1,14 +1,14 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
-export const destinationDetailsByPlaceQuery = ( placeId: string ) => {
+export const destinationDetailsQuery = ( destinationId: string ) => {
     return queryOptions({
-        queryKey: ["placeId", placeId],
-        queryFn: () => fetchDestinationDetailsByPlace(placeId),
+        queryKey: ["destinationId", destinationId],
+        queryFn: () => fetchDestinationDetails(destinationId),
     });
 }
 
-async function fetchDestinationDetailsByPlace( placeId: string ) {
-    const response = await fetch(`http://localhost/api/v0/place/place_destination/${placeId}`, {
+async function fetchDestinationDetails( destinationId: string ) {
+    const response = await fetch(`http://localhost/api/v0/destination/details/${destinationId}`, {
         method: 'GET',
         credentials: 'include',
     });

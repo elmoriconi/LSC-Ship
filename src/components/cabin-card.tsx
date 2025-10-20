@@ -18,14 +18,14 @@ export function CabinCard({cruise, cabin, className}: {cruise: CruiseDetails | u
   }).format(cabin.price)
   function renderGuests(type_cabin: 'singola' | 'doppia' | 'famigliare') {
     if (type_cabin == 'singola') {
-      return <UserRound className="font-bold text-[#344767]" />
+      return <UserRound className="font-bold text-[#1b2a41]" />
     } else if (type_cabin == 'doppia') {
-      return <UsersRound className="font-bold text-[#344767]"/>
+      return <UsersRound className="font-bold text-[#1b2a41]"/>
     } else {
       return  (
         <div className="inline-flex">
-          <UsersRound className="font-bold text-[#344767]"/>
-          <UsersRound className="font-bold text-[#344767]"/>
+          <UsersRound className="font-bold text-[#1b2a41]"/>
+          <UsersRound className="font-bold text-[#1b2a41]"/>
         </div>
       )
     }
@@ -41,7 +41,7 @@ export function CabinCard({cruise, cabin, className}: {cruise: CruiseDetails | u
           </div>
         </CardHeader>
         {/* Contenuto */}
-        <CardContent className="px-3 mt-1 text-[#344767] font-semibold">
+        <CardContent className="px-3 mt-1 text-[#1b2a41] font-semibold">
           <p className="text-sm">{cabin.num_places} guests</p>
           <CardTitle className="text-lg font-bold text-[#1b2a41] mt-1 p-1">{formattedPrice}</CardTitle>
         </CardContent>
@@ -52,8 +52,8 @@ export function CabinCard({cruise, cabin, className}: {cruise: CruiseDetails | u
               variant={"default"}
               className={`w-full rounded-xl py-1.5 px-3 font-bold shadow-md transition-all duration-300
                 ${!isSelected 
-                  ? " bg-blue-500  text-black hover:bg-cyan-400  hover:shadow-lg"
-                  : " bg-red-600  text-white  hover:bg-orange-500  hover:shadow-lg"
+                  ? " bg-blue-500 text-black hover:bg-cyan-400  hover:shadow-lg"
+                  : " bg-red-600 text-white  hover:bg-orange-500  hover:shadow-lg"
                 }`
               }
               onClick={() => {

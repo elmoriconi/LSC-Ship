@@ -9,7 +9,7 @@ export const Route = createFileRoute('/customers/reservations/$reservationId')({
   component: RouteComponent,
   staticData: {
     bread: {
-      title: "Reservation details"
+      title: "Reservation Details"
     } 
   }
 })

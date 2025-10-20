@@ -71,18 +71,18 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                 form.handleSubmit()
             }}>
                 <div className="grid grid-cols-3 gap-8 -mr-[0.75rem] p-10 pb-5">
-                    <Card className="col-span-2 font-bold text-[#344767] p-10 text-5xl">
-                        <CardContent className="">
+                    <Card className="col-span-2 font-bold text-[#1b2a41] p-10 text-5xl">
+                        <CardContent>
                             <p>{cartItem!.cruise.name_cruise}</p>
                             <div className="py-3">
-                                <h4 className="inline-flex items-center gap-3 text-2xl underline font-bold text-[#344767] mt-1 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
+                                <h4 className="inline-flex items-center gap-3 text-2xl underline font-bold text-[#1b2a41] mt-1 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2} /></h4>
                             </div>
                             <div className="grid grid-cols-4 text-lg py-3 gap-8">
                                 {filteredCabins?.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cartItem!.cruise} cabin={item} />})}
                             </div>
                             { ((filteredCabins.length === MAX_FILTERED_CABINS) && !loadAllCabins) && cartItem!.cabins.length > MAX_FILTERED_CABINS
                                 ? <div className="flex justify-end pb-3">
-                                    <Button type="button" className="text-lg bg-slate-200 text-[#344767] py-5 px-4" variant={"outline"} onClick={() => setLoadAllCabins(true)}>Load all cabins</Button>
+                                    <Button type="button" className="text-lg bg-slate-200 text-[#1b2a41] py-5 px-4" variant={"outline"} onClick={() => setLoadAllCabins(true)}>Load all cabins</Button>
                                 </div>
                                 : null
                             }
@@ -113,7 +113,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                             </div>
                             <div>
                                 {(form.state.values.cabins!.length > 0 && form.state.values.adults >= form.state.values.cabins!.length && form.state.values.adults + form.state.values.kids <= cartItem!.max_guests) 
-                                    ? <Button variant={"outline"} type="button" className='inline-flex items-center mt-2 w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'
+                                    ? <Button variant={"outline"} type="button" className='inline-flex items-center mt-2 w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#1b2a41]'
                                         onClick={() => {setRenderGuestsForm(true)
                                             document.getElementById("guests-form")?.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'})
                                     }}>Next</Button>     
@@ -126,11 +126,11 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                         {!!renderPaymentForm  
                             ? <Card className="p-10 ">
                                 <CardContent className="px-1">
-                                    <h3 className="font-bold text-[#344767] text-5xl mb-7">Payment details</h3>
+                                    <h3 className="font-bold text-[#1b2a41] text-5xl mb-7">Payment details</h3>
                                     <PaymentCard />
                                     <div className="mt-7 flex justify-end ">
                                         <form.AppForm>
-                                            <form.Button type="submit" className='w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#344767]'>Pay</form.Button>
+                                            <form.Button type="submit" className='w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#1b2a41]'>Pay</form.Button>
                                         </form.AppForm>
                                     </div>
                                 </CardContent>
@@ -143,7 +143,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
             <div id="guests-form" className="mb-5 w-full p-10 pt-5">
                 {!!renderGuestsForm 
                     ? <>                        
-                        <h3 className="font-bold text-[#344767] text-3xl w-fit mb-10">Enter guests' information</h3>
+                        <h3 className="font-bold text-[#1b2a41] text-3xl w-fit mb-10">Enter guests' information</h3>
                         <div className="w-full grid grid-cols-3 gap-x-18 gap-y-8 mb-10">
                             {Array.from({ length: form.state.values.adults + form.state.values.kids }, () =>
                                 <div className="inline-flex items-center"> 
@@ -151,7 +151,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                                 </div>
                             )}
                         </div>
-                        <Button variant={"outline"} type="button" className='inline-flex items-center w-max bg-gradient-to-tl from-blue-500 to-cyan-300 rounded-lg py-7 px-4 font-bold text-2xl text-[#344767]'
+                        <Button variant={"outline"} type="button" className='inline-flex items-center w-max bg-gradient-to-tl from-blue-500 to-cyan-300 rounded-lg py-7 px-4 font-bold text-2xl text-[#1b2a41]'
                             onClick={() => {setRenderPaymentForm(true)
                                 document.getElementById("payment-elem")?.scrollIntoView({behavior: 'smooth', block: 'end', inline: 'nearest'})
                             }}>

@@ -9,7 +9,7 @@ function AuthHeader() {
         <div className="flex flex-wrap justify-center -mx-3">
           <div className="w-full max-w-full px-3 mx-auto text-center lg:w-1/3">
             <h1 className="mt-12 mb-2 text-white text-4xl font-bold">Welcome!</h1>
-            <p className="text-white ">Use these awesome forms to login or create new account in your project for free.</p>
+            <p className="text-white">Use these awesome forms to login or create new account in your project for free.</p>
           </div>
         </div>
       </div>

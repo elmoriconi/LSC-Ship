@@ -42,7 +42,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
           {!!cartCardItem.cabins.length && (
             <div className="w-full">
               <div className="flex items-center justify-between">
-                <CardTitle className="font-bold text-xl text-[#344767]">{cartCardItem.cruise.name_cruise}</CardTitle>
+                <CardTitle className="font-bold text-xl text-[#1b2a41]">{cartCardItem.cruise.name_cruise}</CardTitle>
                 <CollapsibleTrigger asChild>
                   <Button variant="link" className="p-2">
                     <ChevronsDown className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
@@ -63,7 +63,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
                   <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} />
                 ))}
             </div>
-            <CardContent className="font-bold text-xl text-[#344767] w-full text-right">
+            <CardContent className="font-bold text-xl text-[#1b2a41] w-full text-right">
               Tot: {formattedTotal}
             </CardContent>
             <CardFooter className="w-full flex justify-end">

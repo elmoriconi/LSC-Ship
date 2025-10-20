@@ -15,7 +15,7 @@ export const Route = createFileRoute('/customers/')({
   component: RouteComponent,
   staticData: {
     bread: {
-      title: "customer dashboard"
+      title: "Customer"
     } 
   }
 })

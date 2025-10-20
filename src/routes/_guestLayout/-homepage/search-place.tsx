@@ -91,7 +91,6 @@ export function PlaceSearchbar({ onDataPlaceUpdate }: Props) {
 export function DestinationSelect({ form }: { form: any }) {
   const { data: destinations } = useQuery(limitInfoDestination())
   const [open, setOpen] = useState(false)
-
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -100,7 +99,7 @@ export function DestinationSelect({ form }: { form: any }) {
           role="combobox"
           aria-expanded={open}
           className="w-[180px] bg-white text-blue-900 font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center">
-          <span className="truncate text-[#344767] font-bold">
+          <span className="truncate text-[#1b2a41] font-bold">
             {destinations?.find(
               (d: any) => d.id === form?.state?.values?.destination_id
             )?.name_destination || 'Select Destination'}
@@ -108,7 +107,6 @@ export function DestinationSelect({ form }: { form: any }) {
           <ChevronsDown className="opacity-80" />
         </Button>
       </PopoverTrigger>
-
       <PopoverContent className="z-[2000] w-full p-4 rounded-xl backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-4">
         <form.AppField name="destination_id">
           {(field: any) => (

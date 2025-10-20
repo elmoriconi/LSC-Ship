@@ -269,7 +269,7 @@ export function MultipleOptsSelection({ options }: { options: ({ value: string |
   const field = useFieldContext<(string | number)[]>()
   const value = field.state.value ?? []
   return (
-    <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#344767] font-bold">
+    <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#1b2a41] font-bold">
       <div className='flex flex-col'>
         {options.map((opt) => (
           <div className='inline-flex gap-5 p-1'>

@@ -9,7 +9,7 @@ type CardListProps = {
 
 export function PlaceCard({ place }: CardListProps) {
   return (
-    <Card className="w-[450px] max-w-4xl  rounded-2xl p-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden  flex flex-col">
+    <Card className="w-[450px] max-w-4xl rounded-2xl p-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col">
       <CardHeader className="p-0 h-[200px]  overflow-hidden relative">
         <img
           loading="lazy"
@@ -26,8 +26,7 @@ export function PlaceCard({ place }: CardListProps) {
         <h2 className="text-xl font-bold text-[#1b2a41] truncate">
           {place.name_place}
         </h2>
-        <Link to ="/destinations/$placeId" 
-          params = {{placeId:place.id}}
+        <Link to ="/destinations/$destinationId" params = {{destinationId:place.destination_id}}
           className="px-4 py-2 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300"
         >
           See Place ➜
