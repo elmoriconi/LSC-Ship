@@ -14,7 +14,6 @@ export function ReservationCard({reservation}: CardListProps) {
         style: "currency",
         currency: "EUR",
     }).format(reservation.price);
-
     return (
         <Card className="bg-gradient-to-br from-white via-slate-100 to-white p-6 rounded-2xl shadow-md hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 border border-gray-200">
             <div className="flex flex-wrap -mx-3 justify-between items-center">
@@ -23,8 +22,7 @@ export function ReservationCard({reservation}: CardListProps) {
                     <CardHeader>
                         <CardTitle className="font-extrabold text-[#1b2a41] text-2xl mb-2">{reservation.cruise.name_cruise}</CardTitle>
                     </CardHeader>
-                    
-                    <CardContent className="space-y-1 text-[#344767] font-semibold">
+                    <CardContent className="space-y-1 text-[#1b2a41] font-semibold">
                         <p className="text-sm text-gray-500">{formattedStart} - {formattedEnd}</p>
                         <p className="text-lg text-blue-600 font-bold">{formattedPrice}</p>
                         <p className={`inline-block px-3 py-1 mt-1 rounded-full text-xs font-semibold

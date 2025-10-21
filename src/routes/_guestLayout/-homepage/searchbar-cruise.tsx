@@ -1,6 +1,5 @@
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useEffect } from 'react'
-import { useCart } from '@/integrations/cart/cart-provider'
 import { useAppForm } from '@/hooks/form'
 import { searchFormParams, type searchCruiseSchemaType } from './-components/search-form'
 import { SearchItinerary } from "@/components/search-itinerary-combobox"
@@ -19,8 +18,6 @@ type Props = {
 }
 
 export function CruiseSearchbar({ onDataUpdate }: Props) {
-  const { selectGuests } = useCart()
-
   const { data: cruises } = useSuspenseQuery(cruisesQuery())
   useEffect(() => {
     if (cruises) {
@@ -31,7 +28,6 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
   const form = useAppForm({
     ...searchFormParams,
     onSubmit: ({ value }) => {
-      selectGuests(value.adults, value.kids)
       searchMutation.mutate(value)
     },
   })

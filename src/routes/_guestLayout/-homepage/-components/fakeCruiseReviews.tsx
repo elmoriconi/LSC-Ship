@@ -105,7 +105,7 @@ export default function CruiseReviews() {
           <Ship className="text-blue-500 w-6 h-6" />
           <h2 className="text-xl font-bold text-slate-800">Recent Cruise Reviews</h2>
         </div>
-        <p className="text-xs text-muted-foreground">Esperienze vere dei nostri viaggiatori</p>
+        <p className="text-md text-muted-foreground">What do clients think of our trips?</p>
       </CardHeader>
 
       <CardContent>

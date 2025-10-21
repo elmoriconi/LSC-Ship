@@ -20,10 +20,10 @@ export type ReservationDetails = {
     }
     itinerary_id: string,
     itinerary_name: string
-    cabins: Array< {
+    cabins: Array<{
         num: string
         type_cabin: 'singola' | 'doppia' | 'famigliare'
-    }> //prende 1 lista
+    }>
 
 }
 
@@ -53,7 +53,6 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         const now = new Date();
         reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
     }
-
     function renderStars(count: number) {
         const maxStars = 5;
         const filledStars = Array.from({ length: count }, (_, i) => (
@@ -78,7 +77,6 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         ))
         return [...filledStars, ...emptyStars]
     }
-
     return (
         <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
             <CardContent className="p-6">
@@ -96,14 +94,11 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                         <div>
                             <CardTitle className="text-2xl lg:text-3xl font-extrabold text-[#1b2a41]">{reservation.cruise.name_cruise}</CardTitle>
                             <h5 className="text-sm text-gray-600 mt-1">{formattedStart} - {formattedEnd}</h5>
-
-                            <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-4">
-                                <div>
-                                    <h6 className="text-xs text-gray-500 uppercase font-semibold">Price</h6>
-                                    <span className="text-lg font-bold text-blue-700">{formattedPrice}</span>
-                                </div>
-                                <StatusComponent reservation={reservation} />
+                            <div className="mt-3 mb-3">
+                                <h6 className="text-xs text-gray-500 uppercase font-semibold">Price</h6>
+                                <span className="text-lg font-bold text-blue-700">{formattedPrice}</span>
                             </div>
+                            <StatusComponent reservation={reservation} />
                             <CardTitle className="mt-6 mb-2 text-xs font-bold text-slate-700">Description</CardTitle>
                             <CardDescription className="text-gray-700 text-sm">
                                 <ul className="pl-6 list-disc space-y-1">
@@ -113,11 +108,11 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                                         <span className="inline-flex">{renderStars(Number(reservation.ship.gradoconf))}</span>
                                     </li>
                                     <li>
-                                          <Link className="text-blue-600 hover:text-blue-500"
-                                                to="/customers/itineraries/$itineraryId"
-                                                params={{ itineraryId: reservation.itinerary_id }}>
-                                                Itinerary: {reservation.itinerary_name}
-                                            </Link>
+                                        <Link className="text-blue-600 hover:text-blue-500"
+                                            to="/itineraries/$itineraryId"
+                                            params={{ itineraryId: reservation.itinerary_id }}>
+                                            Itinerary: {reservation.itinerary_name}
+                                        </Link>
                                     </li>
                                     {reservation.cabins.map((item) => (
                                         <li key={item.num}>Cabin: {item.num}, {item.type_cabin}</li>
@@ -133,6 +128,3 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         </Card>
     )
 }
-
-// itinerary link to="/$itineraryName" to see details (list of destinations)
-

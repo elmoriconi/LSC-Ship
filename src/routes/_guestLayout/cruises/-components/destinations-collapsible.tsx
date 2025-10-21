@@ -20,7 +20,7 @@ export function DestinationsCollapsible({destinations}: DestinationsCollapsibleT
     return (
         <Collapsible open={isOpen} onOpenChange={setIsOpen} className="flex w-fit max-w-fit flex-col gap-2">
             <div className="flex items-center justify-between max-w-fit">
-                <h4 className="text-sm">Destinations</h4>
+                <h4 className="text-sm">- Destinations</h4>
                 <CollapsibleTrigger asChild>
                     <Button variant="link" className="size-7 -mt-2">
                         <ZoomIn className="mt-2"/>

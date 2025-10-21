@@ -15,7 +15,7 @@ export function GenericBreadcrumb({ items }: { items: BreadcrumbEntry[] }) {
                 {items.map((item, idx) => {
                     const isLast = idx === items.length - 1
                 return (
-                    <div className="text-[#344767] flex items-center gap-2" key={`item_${item.label}_${idx}`}>
+                    <div className="text-[#1b2a41] flex items-center gap-2" key={`item_${item.label}_${idx}`}>
                     <BreadcrumbItem>
                         {item.href && !item.isCurrent ? (
                         <BreadcrumbLink asChild>

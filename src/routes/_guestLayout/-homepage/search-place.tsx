@@ -91,7 +91,6 @@ export function PlaceSearchbar({ onDataPlaceUpdate }: Props) {
 export function DestinationSelect({ form }: { form: any }) {
   const { data: destinations } = useQuery(limitInfoDestination())
   const [open, setOpen] = useState(false)
-
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -108,7 +107,6 @@ export function DestinationSelect({ form }: { form: any }) {
           <ChevronsDown className="opacity-80" />
         </Button>
       </PopoverTrigger>
-
       <PopoverContent className="z-[2000] w-full p-4 rounded-xl backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-4">
         <form.AppField name="destination_id">
           {(field: any) => (

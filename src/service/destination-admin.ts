@@ -8,14 +8,11 @@ export const destinationsQueryOptions = () => {
 }
 
 async function fetchDestinations() {
-    
-    const response = await fetch("http://localhost/api/v0/destination", {
-        method: 'GET',
-        credentials: "include",
-    })
-    return await response.json();
-    
-
+  const response = await fetch("http://localhost/api/v0/destination", {
+    method: 'GET',
+    credentials: "include",
+  })
+  return await response.json();
 }
 
 export const destinationDetailQuery = (id: string) => {
@@ -26,19 +23,18 @@ export const destinationDetailQuery = (id: string) => {
 }
 
 async function fetchDestination(id : string) {
-    const response = await fetch(`http://localhost/api/v0/destination/${id}`, {
-        method: 'GET',
-        credentials: "include",
-        })
-        return await response.json();
-        } 
+  const response = await fetch(`http://localhost/api/v0/destination/${id}`, {
+    method: 'GET',
+    credentials: "include",
+  })
+  return await response.json();
+} 
 
 
 export const updateDestinationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['update-destination'],
     mutationFn: ({ destination_id, data }: { destination_id: string; data: any }) => updateDestination(destination_id, data),
-    
   });
 
 export async function updateDestination(destination_id: string, updatedData: any) {
@@ -46,7 +42,6 @@ export async function updateDestination(destination_id: string, updatedData: any
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
-      
     },
     credentials: "include",
     body: JSON.stringify(updatedData),
@@ -60,8 +55,6 @@ export const createDestinationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['create-destination'],
     mutationFn: ({ data }: {  data: any }) => createDestination(data),
-
-    
   });
 
 export async function createDestination(data : any) {
