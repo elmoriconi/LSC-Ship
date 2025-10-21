@@ -238,7 +238,9 @@ function Homepage() {
             title="Welcome to Our Site"
             description="Discover amazing content and connect with the community."
             buttonText="Join Now"
-            onButtonClick={() => console.log("Button clicked!")}/>
+            onButtonClick={() => console.log("Button clicked!")}
+            items={activeCruises} // lista di destinazioni o crociere
+           path="cruises" />
         <HeroSection
             backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
             title="Welcome to Our Site"
