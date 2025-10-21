@@ -165,6 +165,32 @@ function Homepage() {
 // mt-7 px-10
   return (
     <>
+
+
+      <div className="flex justify-center items-center mt-7 px-10">
+        <HeroSection
+            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
+            title="Welcome to Our Site"
+            description="Discover amazing content and connect with the community."
+            buttonText="Join Now"
+            onButtonClick={() => console.log("Button clicked!")}
+            items={activeCruises} // lista di destinazioni o crociere
+           path="cruises" />
+        <HeroSection
+            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
+            title="Welcome to Our Site"
+            description="Discover amazing content and connect with the community."
+            buttonText="Join Now"
+            onButtonClick={() => console.log("Button clicked!")}/>
+        <HeroSection
+            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
+            title="Welcome to Our Site"
+            description="Discover amazing content and connect with the community."
+            buttonText="Join Now"
+            onButtonClick={() => console.log("Button clicked!")}/>
+        
+
+      </div>
       <div className="flex justify-start items-center px-10 mt-10">
         <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">
           Find your next cruise
