@@ -33,7 +33,7 @@ type DataTableProps<TData, TValue> = {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
   column_filter?: string 
-  message_filter: string
+  message_filter?: string
   sorting?: SortingState
   onSortingChange?: (updater: SortingState) => void
   onSearch?: (column: string, value: string) => void

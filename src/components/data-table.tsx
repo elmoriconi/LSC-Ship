@@ -12,6 +12,13 @@ interface DataTableProps<TData, TValue> {
 export function DataTable<TData, TValue>({
   columns, data, filters = {}
 }: DataTableProps<TData, TValue>) {
+  // const filterMutation = useMutation(filterReservationsMutationOptions())
+  // const [activeFilters, setActiveFilters] = useState<{
+  //   column_search?: string;
+  //   text?: string;
+  //   column_sort?: string;
+  //   order?: "asc" | "desc";
+  // }>();
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
   const handlePageChange = (page: number) => {
@@ -90,7 +97,7 @@ export function DataTable<TData, TValue>({
         {/* Info entries */}
         <div className="dataTable-info text-sm font-medium text-gray-600 dark:text-gray-400">
           Showing <span className="font-bold text-blue-600 dark:text-blue-400">{table.getRowModel().rows.length}</span> 
-          of <span className="font-bold text-blue-600 dark:text-blue-400">{table.getFilteredRowModel().rows.length}</span> entries
+          <span> </span>of <span className="font-bold text-blue-600 dark:text-blue-400">{table.getFilteredRowModel().rows.length}</span> entries
         </div>
         {/* Pagination */}
         <TablePagination

@@ -42,7 +42,7 @@ function RouteComponent() {
   const filteredReservations = filterData<Reservations>(filters, reservations)
   return (
     <>
-      <div className="sm:flex justify-end items-center mb-6 gap-4">
+      <div className="sm:flex justify-end items-center mb-6 gap-4 px-3">
         {/* Filter dropdown */}
         <div className="w-full sm:w-auto">
           <FilterDropdown 
@@ -83,7 +83,7 @@ function RouteComponent() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-3xl shadow-inner transition-all duration-300">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-3xl shadow-inner transition-all duration-300 mx-3">
           {filteredReservations.map((reservation: Reservations) => (
             <ReservationCard 
               key={reservation.id} 
