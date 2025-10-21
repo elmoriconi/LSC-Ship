@@ -1,11 +1,14 @@
 import React, { useMemo } from "react"
 import { Button } from "@/components/ui/button"
 import { Link } from "@tanstack/react-router"
+import { cn } from "@/lib/utils"
+
 
 type HeroSectionProps = {
   backgroundImage: string
   title: string
   description: string
+  className?: string
   buttonText?: string
   onButtonClick?: () => void
   items?: any[]  // lista facoltativa di oggetti con ID
@@ -17,6 +20,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   title,
   description,
   buttonText = "Get Started",
+  className = "",
   onButtonClick,
   items,
   path,
@@ -30,14 +34,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <section
-      className="relative min-h-[500px] flex items-center justify-center bg-cover bg-center"
+      className={cn("relative min-h-[500px] flex items-center justify-center bg-cover bg-center", className)}
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/50"></div>
-
       {/* Content */}
-      <div className="relative z-10 text-center text-white px-4">
+      <div className="relative z-10 text-center text-slate-100 px-4">
         <div className="max-w-md mx-auto">
           <h1 className="text-5xl font-bold mb-5">{title}</h1>
           <p className="mb-5">{description}</p>

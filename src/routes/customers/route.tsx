@@ -1,4 +1,3 @@
-
 import { SidebarProvider } from '@/components/ui/sidebar'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { AdminNavbar } from '@/components/AdminNavbar'
@@ -20,12 +19,10 @@ export const Route = createFileRoute('/customers')({
 
 function RouteComponent() {
   return <div className='bg-slate-50 '>
-      <SidebarProvider>
-        {/* <AppSidebar items = {items} /> */}
-          
-        <AdminNavbar text= "Customer Area" type= "customer" />  {/*outlet e SidebarTrigger qua dentro */}
-        {/* <Outlet /> */}
-        
-      </SidebarProvider>
-    </div>
+    <SidebarProvider>
+      {/* <AppSidebar items = {items} /> */}
+      <AdminNavbar text= "Customer Area" type= "customer" />  {/*outlet e SidebarTrigger qua dentro */}
+      {/* <Outlet /> */}
+    </SidebarProvider>
+  </div>
 }

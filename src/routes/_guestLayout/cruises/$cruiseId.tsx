@@ -47,7 +47,7 @@ function RouteComponent() {
               <CartDrawer />
               <div>
                 <GenericBreadcrumb items={[{ label: "Homepage", href: "/" }]} />
-                <h6 className="text-sm font-bold capitalize text-[#344767] dark:text-white">Cruise Details</h6>
+                <h6 className="text-sm font-bold capitalize text-[#1b2a41] dark:text-white">Cruise Details</h6>
               </div>
             </div>
             <div >
