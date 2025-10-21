@@ -25,12 +25,14 @@ export type DetailItinerary = {
     name_cruise: string,
     type_cruise: string,
     date_start: string,
-    date_end: string
+    date_end: string,
+    img_url: string
   }[],
   destinations: {
     id: string,
     name_destination: string,
     continent: string,
+    img_url: string,
     type_destination: "Divertente" | "Romantica"
   }[]
 }

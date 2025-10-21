@@ -103,6 +103,21 @@ export async function deleteItinerary(itinerary_id : any) {
   return await response.json();
 }
 
+export const removeDestinationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['remove-destination-from-itinerary'],
+    mutationFn: ({ itinerary_id, destination_id }:  { itinerary_id: string; destination_id: string }) =>
+      removeDestinationFromItinerary(itinerary_id, destination_id)
+  })
+
+async function removeDestinationFromItinerary(itinerary_id: string, destination_id: string) {
+  const response = await fetch(`http://localhost/api/v0/itinerary/remove_destination/${itinerary_id}?destination_id=${destination_id}`, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+     credentials: 'include'
+  })
+  return await response.json()
+}
 
 export const updateItineraryDestinationMutationOptions = () =>
   mutationOptions({
@@ -127,8 +142,6 @@ export const filterItineraryMutationOptions = () =>
   mutationOptions({
     mutationKey: ['filter-itinerary'],
     mutationFn: ({ data }: {  data: any }) => filterItinerary(data),
-
-    
   });
 
 export async function filterItinerary(data : any) {

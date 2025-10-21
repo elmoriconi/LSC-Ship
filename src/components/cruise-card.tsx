@@ -44,7 +44,7 @@ export function CruiseCard({ cruise }: CardListProps) {
           loading="lazy"
           className="w-full h-full object-cover mb-0 object-center"
           alt={cruise.name_cruise}
-          src={cruise.img_url ? `http://localhost/static/${cruise.img_url}` : "/cruise_background.png"} //immagini 800×800
+          src={cruise.img_url ?? "/cruise_background.png"} //immagini 800×800
           onError={(e) => {
             e.currentTarget.src = "/placeholder.png"; // fallback
             e.currentTarget.onerror = null;
