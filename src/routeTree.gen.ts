@@ -26,10 +26,6 @@ import { Route as GuestLayoutLoginIndexRouteImport } from './routes/_guestLayout
 import { Route as GuestLayoutCruisesIndexRouteImport } from './routes/_guestLayout/cruises/index'
 import { Route as CustomersReservationsReservationIdRouteImport } from './routes/customers/reservations/$reservationId'
 import { Route as CustomersNew_reservationCruiseIdRouteImport } from './routes/customers/new_reservation/$cruiseId'
-<<<<<<< HEAD
-import { Route as CustomersItinerariesItineraryIdRouteImport } from './routes/customers/itineraries/$itineraryId'
-=======
->>>>>>> 14-destination-detail-page
 import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users/$userId'
 import { Route as AdminShipsCreateRouteImport } from './routes/admin/ships/create'
@@ -136,15 +132,6 @@ const CustomersNew_reservationCruiseIdRoute =
   CustomersNew_reservationCruiseIdRouteImport.update({
     id: '/new_reservation/$cruiseId',
     path: '/new_reservation/$cruiseId',
-<<<<<<< HEAD
-    getParentRoute: () => CustomersRouteRoute,
-  } as any)
-const CustomersItinerariesItineraryIdRoute =
-  CustomersItinerariesItineraryIdRouteImport.update({
-    id: '/itineraries/$itineraryId',
-    path: '/itineraries/$itineraryId',
-=======
->>>>>>> 14-destination-detail-page
     getParentRoute: () => CustomersRouteRoute,
   } as any)
 const AdminUsersCreateRoute = AdminUsersCreateRouteImport.update({
@@ -273,10 +260,6 @@ export interface FileRoutesByFullPath {
   '/admin/ships/create': typeof AdminShipsCreateRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
-<<<<<<< HEAD
-  '/customers/itineraries/$itineraryId': typeof CustomersItinerariesItineraryIdRoute
-=======
->>>>>>> 14-destination-detail-page
   '/customers/new_reservation/$cruiseId': typeof CustomersNew_reservationCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/cruises': typeof GuestLayoutCruisesIndexRoute
@@ -312,10 +295,6 @@ export interface FileRoutesByTo {
   '/admin/ships/create': typeof AdminShipsCreateRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
-<<<<<<< HEAD
-  '/customers/itineraries/$itineraryId': typeof CustomersItinerariesItineraryIdRoute
-=======
->>>>>>> 14-destination-detail-page
   '/customers/new_reservation/$cruiseId': typeof CustomersNew_reservationCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/cruises': typeof GuestLayoutCruisesIndexRoute
@@ -355,10 +334,6 @@ export interface FileRoutesById {
   '/admin/ships/create': typeof AdminShipsCreateRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/admin/users/create': typeof AdminUsersCreateRoute
-<<<<<<< HEAD
-  '/customers/itineraries/$itineraryId': typeof CustomersItinerariesItineraryIdRoute
-=======
->>>>>>> 14-destination-detail-page
   '/customers/new_reservation/$cruiseId': typeof CustomersNew_reservationCruiseIdRoute
   '/customers/reservations/$reservationId': typeof CustomersReservationsReservationIdRoute
   '/_guestLayout/cruises/': typeof GuestLayoutCruisesIndexRoute
@@ -398,10 +373,6 @@ export interface FileRouteTypes {
     | '/admin/ships/create'
     | '/admin/users/$userId'
     | '/admin/users/create'
-<<<<<<< HEAD
-    | '/customers/itineraries/$itineraryId'
-=======
->>>>>>> 14-destination-detail-page
     | '/customers/new_reservation/$cruiseId'
     | '/customers/reservations/$reservationId'
     | '/cruises'
@@ -437,10 +408,6 @@ export interface FileRouteTypes {
     | '/admin/ships/create'
     | '/admin/users/$userId'
     | '/admin/users/create'
-<<<<<<< HEAD
-    | '/customers/itineraries/$itineraryId'
-=======
->>>>>>> 14-destination-detail-page
     | '/customers/new_reservation/$cruiseId'
     | '/customers/reservations/$reservationId'
     | '/cruises'
@@ -479,10 +446,6 @@ export interface FileRouteTypes {
     | '/admin/ships/create'
     | '/admin/users/$userId'
     | '/admin/users/create'
-<<<<<<< HEAD
-    | '/customers/itineraries/$itineraryId'
-=======
->>>>>>> 14-destination-detail-page
     | '/customers/new_reservation/$cruiseId'
     | '/customers/reservations/$reservationId'
     | '/_guestLayout/cruises/'
@@ -627,16 +590,6 @@ declare module '@tanstack/react-router' {
       path: '/new_reservation/$cruiseId'
       fullPath: '/customers/new_reservation/$cruiseId'
       preLoaderRoute: typeof CustomersNew_reservationCruiseIdRouteImport
-<<<<<<< HEAD
-      parentRoute: typeof CustomersRouteRoute
-    }
-    '/customers/itineraries/$itineraryId': {
-      id: '/customers/itineraries/$itineraryId'
-      path: '/itineraries/$itineraryId'
-      fullPath: '/customers/itineraries/$itineraryId'
-      preLoaderRoute: typeof CustomersItinerariesItineraryIdRouteImport
-=======
->>>>>>> 14-destination-detail-page
       parentRoute: typeof CustomersRouteRoute
     }
     '/admin/users/create': {
@@ -858,10 +811,6 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 
 interface CustomersRouteRouteChildren {
   CustomersIndexRoute: typeof CustomersIndexRoute
-<<<<<<< HEAD
-  CustomersItinerariesItineraryIdRoute: typeof CustomersItinerariesItineraryIdRoute
-=======
->>>>>>> 14-destination-detail-page
   CustomersNew_reservationCruiseIdRoute: typeof CustomersNew_reservationCruiseIdRoute
   CustomersReservationsReservationIdRoute: typeof CustomersReservationsReservationIdRoute
   CustomersReservationsIndexRoute: typeof CustomersReservationsIndexRoute
@@ -869,10 +818,6 @@ interface CustomersRouteRouteChildren {
 
 const CustomersRouteRouteChildren: CustomersRouteRouteChildren = {
   CustomersIndexRoute: CustomersIndexRoute,
-<<<<<<< HEAD
-  CustomersItinerariesItineraryIdRoute: CustomersItinerariesItineraryIdRoute,
-=======
->>>>>>> 14-destination-detail-page
   CustomersNew_reservationCruiseIdRoute: CustomersNew_reservationCruiseIdRoute,
   CustomersReservationsReservationIdRoute:
     CustomersReservationsReservationIdRoute,
