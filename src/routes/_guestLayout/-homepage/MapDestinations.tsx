@@ -5,7 +5,6 @@ import "leaflet/dist/leaflet.css";
 import { useQuery } from "@tanstack/react-query";
 import { mapDestinations } from "@/service/destination-service";
 import { DestinationSearchbar, type Destination as SearchDestination } from "./searchbar-destination";
-
 import iconRetinaUrl from "leaflet/dist/images/marker-icon-2x.png";
 import iconUrl from "leaflet/dist/images/marker-icon.png";
 import shadowUrl from "leaflet/dist/images/marker-shadow.png";
@@ -27,20 +26,16 @@ interface Destination extends SearchDestination {
 export default function MapDestinations() {
   const [selected, setSelected] = useState<Destination | null>(null);
   const [activeDestinations, setActiveDestinations] = useState<Destination[]>([]);
-
   const { data: destinations = [], isLoading, isError } = useQuery(mapDestinations());
-
   // Aggiorna destinazioni attive filtrate
   const handleDataDestinationUpdate = (updatedDestinations: Destination[]) => {
     const filtered = updatedDestinations.filter(d => d.is_enabled);
     setActiveDestinations(filtered);
   };
-
   // Imposta le destinazioni attive al caricamento iniziale
   useMemo(() => {
     if (destinations.length > 0) handleDataDestinationUpdate(destinations);
   }, [destinations]);
-
   // Centro della mappa
   const center = useMemo<LatLngExpression>(() => {
     const data = activeDestinations.length > 0 ? activeDestinations : destinations;
@@ -51,27 +46,24 @@ export default function MapDestinations() {
     }
     return [41.9028,12.4964];
   }, [activeDestinations, destinations]);
-  if (isLoading) return <div>Caricamento mappa...</div>;
-  if (isError) return <div>Errore nel caricamento delle destinazioni</div>;
-  
-
-const bounds: [LatLngTuple, LatLngTuple] = [
-  [-85, -200], // sud-ovest
-  [85, 200],   // nord-est
-];
-
+  if (isLoading) return <div>Loading map...</div>;
+  if (isError) return <div>Error in destinations loading</div>;
+  const bounds: [LatLngTuple, LatLngTuple] = [
+    [-85, -200], // sud-ovest
+    [85, 200],   // nord-est
+  ];
   return (
     <section className="w-full h-full py-8">
       <div className="max-w-10xl mx-auto px-4 lg:px-8">
           {/* testo sopra mappa + Searchbar */}
           <div className="flex flex-row flex-wrap items-center gap-4 mb-6">
             <div className="flex-1 min-w-[750px]">
-              <h2 className="text-3xl font-bold">🌍 Dove navighiamo</h2>
+              <h2 className="text-3xl font-bold">🌍 Where we sail</h2>
               <p className="text-sm text-gray-600 mt-1">
-                Clicca su un punto per scoprire le destinazioni.
+                Click anywhere to discover our destinations.
               </p>
             </div>
-            <div className="flex justify-end flex-shrink-0 flex-1 min-w-[300px] relative z-[1000]">
+            <div className="flex justify-end flex-shrink-0 flex-1 min-w-[300px] relative z-[1000] px-4">
               <DestinationSearchbar onDataDestinationUpdate={handleDataDestinationUpdate} />
             </div>
           </div>
@@ -101,9 +93,7 @@ const bounds: [LatLngTuple, LatLngTuple] = [
                 >
                   <Popup>
                     <div className="max-w-xs">
-
                       <h3 className="font-semibold">{dest.name}</h3>
-                      
                       <p className="text-xs text-gray-600">{dest.continent}</p>
                       <img
                         src={dest.img_url ?? "/placeholder.png"}
@@ -116,36 +106,34 @@ const bounds: [LatLngTuple, LatLngTuple] = [
               ))}
             </MapContainer>
           </div>
-
           {/* Parte laterale */}
           <aside className="w-full lg:w-1/3">
             <div
-              className={`bg-white rounded-lg shadow-md p-4 transition-all duration-300 ${
-                selected ? "opacity-100 translate-y-0" : "opacity-80"
-              }`}
+              className={`bg-white rounded-lg shadow-md p-4 transition-all duration-300 
+                ${selected ? "opacity-100 translate-y-0" : "opacity-80"}`
+              }
             >
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-xl font-semibold">
-                    {selected ? selected.name : "Seleziona una destinazione"}
+                    {selected ? selected.name : "Select a destination"}
                   </h3>
                   <p className="text-sm text-gray-500">
                     {selected
                       ? selected.continent
-                      : "Clicca su uno dei punti sulla mappa per vedere i dettagli."}
+                      : "Click on waypoints to see all details."}
                   </p>
                 </div>
                 {selected && (
                   <button
                     onClick={() => setSelected(null)}
                     className="text-gray-400 hover:text-gray-700"
-                    aria-label="Chiudi pannello"
+                    aria-label="Close"
                   >
                     ✕
                   </button>
                 )}
               </div>
-
               {selected && (
                 <>
                   <img
@@ -163,11 +151,11 @@ const bounds: [LatLngTuple, LatLngTuple] = [
                       >
                         <div>
                           <h4 className="font-semibold">{it.name_itinerary}</h4>
-                          <p className="text-sm text-gray-500">Dettagli itinerario</p>
+                          <p className="text-sm text-gray-500">Itinerary Details</p>
                         </div>
                         <div className="text-right">
                           <button className="mt-2 inline-block px-3 py-1 text-sm bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded">
-                            dettagli
+                            Details
                           </button>
                         </div>
                       </div>
@@ -175,10 +163,9 @@ const bounds: [LatLngTuple, LatLngTuple] = [
                   </div>
                 </>
               )}
-
               {!selected && (
                 <div className="mt-6 text-sm text-gray-600">
-                  Nella mappa sono presenti solo le destinazioni attualmente disponibili
+                  Map only shows destinations we currently travel to
                 </div>
               )}
             </div>

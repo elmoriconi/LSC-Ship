@@ -116,12 +116,13 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                     <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">
                         <img loading="lazy" className="w-full rounded-xl" 
-                        src={`http://localhost/static/${cruise.img_url} `} 
-                        alt={cruise.name_cruise}
-                        onError={(e) => {                        
-                            e.currentTarget.src = "/public/registration-background.png";
-                            e.currentTarget.onerror = null;
-                        }} />
+                            src={cruise.img_url ?? "/placeholder.png"} 
+                            alt={cruise.name_cruise}
+                            onError={(e) => {                        
+                                e.currentTarget.src = "/public/registration-background.png";
+                                e.currentTarget.onerror = null;
+                            }}
+                        />
                     </div>
                     <div className="lg:w-6/12 mx-auto">
                         <CardTitle className="font-bold text-[#1b2a41] text-3xl">{cruise.name_cruise}</CardTitle>
@@ -159,10 +160,12 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                                 <TableRow>
                                     <TableCell className="bg-white">
                                         <div className="inline-flex gap-5 p-2">
-                                            {
-                                            !!filteredCabins.length 
-                                            ? filteredCabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />})
-                                            : cabins.cabins.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />})
+                                            {!!filteredCabins.length 
+                                                ? filteredCabins.map((item: Cabin) => {
+                                                    return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />
+                                                }) : cabins.cabins.map((item: Cabin) => {
+                                                    return <CabinCard key={item.id} cruise={cruise} cabin={item} className="w-50" />
+                                                })
                                             }
                                         </div>
                                     </TableCell>

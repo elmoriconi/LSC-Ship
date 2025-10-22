@@ -5,26 +5,22 @@ import { Star, Ship, Heart } from "lucide-react";
 export default function CruiseReviews() {
   const listRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
-
   // Effetto di auto-scroll 
   useEffect(() => {
     const container = listRef.current;
     if (!container) return;
-
     const scrollSpeed = 0.7; // velocità scroll
     const interval = setInterval(() => {
       if (!isPaused) {
         if (container.scrollHeight - container.scrollTop <= container.clientHeight + 1) {
-          container.scrollTop = 0; // torna all’inizio
+          container.scrollTop = 0; // torna all'inizio
         } else {
           container.scrollTop += scrollSpeed;
         }
       }
     }, 20);
-
     return () => clearInterval(interval);
   }, [isPaused]);
-
   const reviews = [
     {
       id: 1,
@@ -38,7 +34,7 @@ export default function CruiseReviews() {
       name: "Sara Bellini",
       title: "Nordic Explorer",
       avatar: "https://img.daisyui.com/images/profile/demo/2@94.webp",
-      text: "Ho amato i fiordi norvegesi! Le viste mozzafiato e la nave super confortevole. Un’esperienza che rifarei subito!",
+      text: "Ho amato i fiordi norvegesi! Le viste mozzafiato e la nave super confortevole. Un'esperienza che rifarei subito!",
     },
     {
       id: 3,
@@ -52,14 +48,14 @@ export default function CruiseReviews() {
       name: "Elena Moretti",
       title: "Baltic Treasures",
       avatar: "https://img.daisyui.com/images/profile/demo/4@94.webp",
-      text: "Una crociera tra città d’arte e cultura nordica. L’organizzazione è stata perfetta in ogni dettaglio.",
+      text: "Una crociera tra città d'arte e cultura nordica. L'organizzazione è stata perfetta in ogni dettaglio.",
     },
     {
       id: 5,
       name: "Francesco Bianchi",
       title: "Greek Odyssey",
       avatar: "https://img.daisyui.com/images/profile/demo/5@94.webp",
-      text: "Santorini al tramonto dalla nave è stata un’emozione unica. Ottimo cibo e cabina con vista spettacolare!",
+      text: "Santorini al tramonto dalla nave è stata un'emozione unica. Ottimo cibo e cabina con vista spettacolare!",
     },
     {
       id: 6,
@@ -73,7 +69,7 @@ export default function CruiseReviews() {
       name: "Riccardo Leone",
       title: "Atlantic Adventure",
       avatar: "https://img.daisyui.com/images/profile/demo/7@94.webp",
-      text: "Un viaggio epico attraverso l’Atlantico! Ho conosciuto persone fantastiche e visto panorami indimenticabili.",
+      text: "Un viaggio epico attraverso l'Atlantico! Ho conosciuto persone fantastiche e visto panorami indimenticabili.",
     },
     {
       id: 8,
@@ -87,14 +83,14 @@ export default function CruiseReviews() {
       name: "Matteo Gallo",
       title: "Arctic Lights",
       avatar: "https://img.daisyui.com/images/profile/demo/9@94.webp",
-      text: "Vedere l’aurora boreale dal ponte è stato un sogno. Crociera tranquilla e affascinante.",
+      text: "Vedere l'aurora boreale dal ponte è stato un sogno. Crociera tranquilla e affascinante.",
     },
     {
       id: 10,
       name: "Chiara Fontana",
       title: "Pacific Escape",
       avatar: "https://img.daisyui.com/images/profile/demo/10@94.webp",
-      text: "Un’avventura nel Pacifico tra isole remote e paesaggi mozzafiato. Tornerò sicuramente!",
+      text: "Un'avventura nel Pacifico tra isole remote e paesaggi mozzafiato. Tornerò sicuramente!",
     },
   ];
 
@@ -103,11 +99,10 @@ export default function CruiseReviews() {
       <CardHeader>
         <div className="flex items-center gap-2">
           <Ship className="text-blue-500 w-6 h-6" />
-          <h2 className="text-xl font-bold text-slate-800">Recent Cruise Reviews</h2>
+          <h2 className="text-xl font-bold text-slate-800">Recent Reviews</h2>
         </div>
         <p className="text-md text-muted-foreground">What do clients think of our trips?</p>
       </CardHeader>
-
       <CardContent>
         <div
           ref={listRef}

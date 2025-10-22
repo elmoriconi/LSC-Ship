@@ -152,46 +152,15 @@ function Homepage() {
     const filtered = place.filter(c =>  c.is_enabled)
     setActivePlaces(filtered)
   }
-  // 1 navbar
-  
-  // promozioni con : per offerte (devono essere mette sopra a searchcruise) <div
-
-// partecruise
-
-// parte mappa(a sinistra) con affianco tabella itinerario  --> mappa modifica mettendo parte di filtri (ora nel carosello destination x i dati sulla mappa e collegamento backend)
-// parte place (ora è il carosello destination)
-
-// fine della home commenti (destra) e stat (sinistra)
-// mt-7 px-10
+  // navbar
+  // promozioni 
+  // cruise
+  // mappa(sx) --> mappa modifica mettendo parte di filtri
+  // place
+  // commenti (sx) e stat (dx)
   return (
     <>
-
-
-      <div className="flex justify-center items-center mt-7 px-10">
-        <HeroSection
-            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
-            title="Welcome to Our Site"
-            description="Discover amazing content and connect with the community."
-            buttonText="Join Now"
-            onButtonClick={() => console.log("Button clicked!")}
-            items={activeCruises} // lista di destinazioni o crociere
-           path="cruises" />
-        <HeroSection
-            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
-            title="Welcome to Our Site"
-            description="Discover amazing content and connect with the community."
-            buttonText="Join Now"
-            onButtonClick={() => console.log("Button clicked!")}/>
-        <HeroSection
-            backgroundImage="https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp"
-            title="Welcome to Our Site"
-            description="Discover amazing content and connect with the community."
-            buttonText="Join Now"
-            onButtonClick={() => console.log("Button clicked!")}/>
-        
-
-      </div>
-      <div className="flex justify-start items-center px-10 mt-10">
+      <div className="flex justify-start items-center px-8 mt-10">
         <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">
           Find your next cruise
           <img src="/cruise-icon.svg" className="w-12 h-12 drop-shadow-sm" />
@@ -200,7 +169,7 @@ function Homepage() {
       <div className="flex justify-start items-center mt-7 px-10">
         <CruiseSearchbar onDataUpdate={handleDataUpdate} />
       </div>
-      <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
+      <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activeCruises.map(cruise => (
           <div
             key={cruise.id}
@@ -211,10 +180,10 @@ function Homepage() {
           </div>
         ))}
       </div>
-      <div className="  w-full h-full  mt-10">
+      <div className="w-full h-full mt-10">
         <MapDestinations /> 
       </div>       
-      <div className="flex justify-start items-center px-10 mt-10">
+      <div className="flex justify-start items-center px-8 mt-10">
         <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">
           Places to discover
           <MapPinnedIcon className="w-12 h-12 drop-shadow-sm" />
@@ -223,12 +192,12 @@ function Homepage() {
       <div className="flex justify-start items-center mt-7 px-10">
         <PlaceSearchbar onDataPlaceUpdate={handleDataPlaceUpdate} />
       </div>
-      <div className="flex gap-8 overflow-x-auto no-scrollbar gap-10 px-10 py-6  bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
+      <div className="flex gap-3 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activePlaces.map((desti) => (
           console.log(desti),
           <div
             key={desti.id}
-            className="flex-none w-[500px] h-[400px] py-9 flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
+            className="flex-none w-fit h-fit flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
           >
             <div className="flex-1 flex flex-col">
               <PlaceCard place={desti} />

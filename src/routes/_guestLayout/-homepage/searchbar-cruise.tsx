@@ -24,14 +24,12 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
       onDataUpdate(cruises) 
     }
   }, [cruises])
-
   const form = useAppForm({
     ...searchFormParams,
     onSubmit: ({ value }) => {
       searchMutation.mutate(value)
     },
   })
-
   const searchMutation = useMutation({
     mutationFn: (params: searchCruiseSchemaType) => fetchFilteredCruises({ params }),
     onSuccess: (data) => {
@@ -41,7 +39,6 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
       toast.error(error?.message || "Error", { position: "top-center" })
     },
   })
-
   return (
     <form
       onSubmit={(e) => {
@@ -57,10 +54,9 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
       <SelectDates form={form} />
       <CruiseTypeSelection form={form} />
       <ComfortLevelSelection form={form} />
-
       <Button
         type="submit"
-        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
+        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
       >
         Search
       </Button>
