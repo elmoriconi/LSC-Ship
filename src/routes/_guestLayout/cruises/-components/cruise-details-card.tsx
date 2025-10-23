@@ -111,11 +111,11 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         return [...filledStars, ...emptyStars];
     }  
     return (
-        <Card>
-            <CardContent className="px-4">
+        <Card className="p-8">
+            <CardContent className="px-0">
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
-                    <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">
-                        <img loading="lazy" className="w-full rounded-xl" 
+                    <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none">
+                        <img loading="lazy" className="w-full min-h-107 max-h-107 rounded-xl" 
                             src={cruise.img_url ?? "/placeholder.png"} 
                             alt={cruise.name_cruise}
                             onError={(e) => {                        
@@ -125,26 +125,31 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                         />
                     </div>
                     <div className="lg:w-6/12 mx-auto">
-                        <CardTitle className="font-bold text-[#1b2a41] text-3xl">{cruise.name_cruise}</CardTitle>
-                        <h4 className="inline-flex items-center gap-3 text-xl underline font-bold text-[#1b2a41] mt-2 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
-                        <div className="mt-3 flex gap-3">
-                            <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-100 text-center align-baseline font-bold leading-none text-rose-700">{cruise.type_cruise}</span>    
+                        <CardTitle className="gap-5 inline-flex">
+                            <h1 className="font-bold text-[#1b2a41] -mt-1 text-3xl">{cruise.name_cruise}</h1>
                             <span className="inline-flex items-center justify-between py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-blue-200 text-center align-baseline font-bold leading-none text-blue-700">{cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}</span>
+                        </CardTitle>
+                        <div className="mt-2 flex gap-3">
+                            <h4 className="inline-flex items-center gap-1 text-xl underline font-bold text-[#1b2a41]  justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2}/></h4>
+                            <span className="py-2 px-3 text-md rounded-sm inline-block whitespace-nowrap bg-rose-100 text-center align-baseline font-bold leading-none text-rose-700">{cruise.type_cruise}</span>    
                         </div>                    
-                        <CardTitle className="inline-block mt-6 mb-2 ml-1 font-bold text-md text-slate-700 dark:text-white/80">Description</CardTitle>
-                        <CardDescription className="text-[#1b2a41] ml-1">
-                            <span>- Ship: {cruise.ship.name_ship}</span><br />
-                            <span>
-                                <Link className="hover:text-blue-500" to="/itineraries/$itineraryId" params={{itineraryId:cruise.itinerary_id}}>- Itinerary: {cruise.itinerary_name}</Link>
+                        <CardTitle className="inline-block my-2 ml-1 font-bold text-md text-[#1b2a41] dark:text-white/80">Description</CardTitle>
+                        <CardDescription className="text-[#1b2a41] ml-4.5 space-y-1">
+                            <span className="list-item">Ship: {cruise.ship.name_ship}</span>
+                            <br />
+                            <span  className="list-item -mt-6">
+                                <Link className="text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline" to="/itineraries/$itineraryId" params={{itineraryId:cruise.itinerary_id}}>Itinerary: {cruise.itinerary_name}</Link>
                             </span>
-                            <DestinationsCollapsible destinations={cruise.destination_associations.map((dest) => ({
-                                id: dest.id,
-                                name_destination: dest.destination.name_destination,
-                                arrive: dest.arrive,
-                                departure: dest.departure
-                            }))} />
+                            <span className="list-item">
+                                <DestinationsCollapsible destinations={cruise.destination_associations.map((dest) => ({
+                                    id: dest.id,
+                                    name_destination: dest.destination.name_destination,
+                                    arrive: dest.arrive,
+                                    departure: dest.departure
+                                }))} />
+                            </span>
                         </CardDescription>
-                        <div className="sm:flex justify-end mr-1 items-center mb-4 gap-6">
+                        <div className="sm:flex justify-end items-center gap-6">
                             <FiltersDialog cruise_type={cruise.type_cruise} cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
                             <Tooltip>
                                 <TooltipTrigger asChild>
@@ -158,7 +163,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                         <Table>
                             <TableBody>
                                 <TableRow>
-                                    <TableCell className="bg-white">
+                                    <TableCell className="bg-white p-0">
                                         <div className="inline-flex gap-5 p-2">
                                             {!!filteredCabins.length 
                                                 ? filteredCabins.map((item: Cabin) => {

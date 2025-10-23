@@ -13,7 +13,7 @@ export function PlaceCard({ place }: CardListProps) {
       <CardHeader className="p-0 display:flex w-full h-[270px] overflow-hidden relative">
         <img
           loading="lazy"
-          className="w-full h-full object-cover object-center  "
+          className="w-full h-full min-h-[289px] object-cover object-center  "
           alt={place.name_place}
           src={place.img_url ?? "/placeholder.png"}
           onError={(e) => {

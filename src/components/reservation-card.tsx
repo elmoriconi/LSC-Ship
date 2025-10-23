@@ -27,7 +27,8 @@ export function ReservationCard({reservation}: CardListProps) {
                         <p className={`inline-block px-3 py-1.5 mt-1 rounded-lg text-xs font-semibold
                             ${reservation.status === 'Active' ? 'bg-green-300 text-green-800' 
                             : reservation.status === 'Passed' ? 'bg-yellow-300 text-yellow-800' 
-                            : 'bg-red-300 text-red-800'}`}>
+                            : 'bg-red-300 text-red-800'}`}
+                        >
                             {reservation.status.toUpperCase()}
                         </p>
                     </CardContent>
@@ -59,4 +60,3 @@ export function ReservationCard({reservation}: CardListProps) {
         </Card>
     );
 }
-
