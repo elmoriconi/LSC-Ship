@@ -16,6 +16,7 @@ import { Route as CustomersIndexRouteImport } from './routes/customers/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as GuestLayoutIndexRouteImport } from './routes/_guestLayout/index'
 import { Route as CustomersReservationsIndexRouteImport } from './routes/customers/reservations/index'
+import { Route as CustomersCustomer_pageIndexRouteImport } from './routes/customers/customer_page/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminShipsIndexRouteImport } from './routes/admin/ships/index'
 import { Route as AdminItinerariesIndexRouteImport } from './routes/admin/itineraries/index'
@@ -79,6 +80,12 @@ const CustomersReservationsIndexRoute =
   CustomersReservationsIndexRouteImport.update({
     id: '/reservations/',
     path: '/reservations/',
+    getParentRoute: () => CustomersRouteRoute,
+  } as any)
+const CustomersCustomer_pageIndexRoute =
+  CustomersCustomer_pageIndexRouteImport.update({
+    id: '/customer_page/',
+    path: '/customer_page/',
     getParentRoute: () => CustomersRouteRoute,
   } as any)
 const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
@@ -270,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/admin/itineraries': typeof AdminItinerariesIndexRoute
   '/admin/ships': typeof AdminShipsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
+  '/customers/customer_page': typeof CustomersCustomer_pageIndexRoute
   '/customers/reservations': typeof CustomersReservationsIndexRoute
   '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
   '/admin/destinations/update/$updateDestinationId': typeof AdminDestinationsUpdateUpdateDestinationIdRoute
@@ -305,6 +313,7 @@ export interface FileRoutesByTo {
   '/admin/itineraries': typeof AdminItinerariesIndexRoute
   '/admin/ships': typeof AdminShipsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
+  '/customers/customer_page': typeof CustomersCustomer_pageIndexRoute
   '/customers/reservations': typeof CustomersReservationsIndexRoute
   '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
   '/admin/destinations/update/$updateDestinationId': typeof AdminDestinationsUpdateUpdateDestinationIdRoute
@@ -344,6 +353,7 @@ export interface FileRoutesById {
   '/admin/itineraries/': typeof AdminItinerariesIndexRoute
   '/admin/ships/': typeof AdminShipsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
+  '/customers/customer_page/': typeof CustomersCustomer_pageIndexRoute
   '/customers/reservations/': typeof CustomersReservationsIndexRoute
   '/admin/cruises/update/$updateCruiseId': typeof AdminCruisesUpdateUpdateCruiseIdRoute
   '/admin/destinations/update/$updateDestinationId': typeof AdminDestinationsUpdateUpdateDestinationIdRoute
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/admin/itineraries'
     | '/admin/ships'
     | '/admin/users'
+    | '/customers/customer_page'
     | '/customers/reservations'
     | '/admin/cruises/update/$updateCruiseId'
     | '/admin/destinations/update/$updateDestinationId'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/admin/itineraries'
     | '/admin/ships'
     | '/admin/users'
+    | '/customers/customer_page'
     | '/customers/reservations'
     | '/admin/cruises/update/$updateCruiseId'
     | '/admin/destinations/update/$updateDestinationId'
@@ -456,6 +468,7 @@ export interface FileRouteTypes {
     | '/admin/itineraries/'
     | '/admin/ships/'
     | '/admin/users/'
+    | '/customers/customer_page/'
     | '/customers/reservations/'
     | '/admin/cruises/update/$updateCruiseId'
     | '/admin/destinations/update/$updateDestinationId'
@@ -520,6 +533,13 @@ declare module '@tanstack/react-router' {
       path: '/reservations'
       fullPath: '/customers/reservations'
       preLoaderRoute: typeof CustomersReservationsIndexRouteImport
+      parentRoute: typeof CustomersRouteRoute
+    }
+    '/customers/customer_page/': {
+      id: '/customers/customer_page/'
+      path: '/customer_page'
+      fullPath: '/customers/customer_page'
+      preLoaderRoute: typeof CustomersCustomer_pageIndexRouteImport
       parentRoute: typeof CustomersRouteRoute
     }
     '/admin/users/': {
@@ -813,6 +833,7 @@ interface CustomersRouteRouteChildren {
   CustomersIndexRoute: typeof CustomersIndexRoute
   CustomersNew_reservationCruiseIdRoute: typeof CustomersNew_reservationCruiseIdRoute
   CustomersReservationsReservationIdRoute: typeof CustomersReservationsReservationIdRoute
+  CustomersCustomer_pageIndexRoute: typeof CustomersCustomer_pageIndexRoute
   CustomersReservationsIndexRoute: typeof CustomersReservationsIndexRoute
 }
 
@@ -821,6 +842,7 @@ const CustomersRouteRouteChildren: CustomersRouteRouteChildren = {
   CustomersNew_reservationCruiseIdRoute: CustomersNew_reservationCruiseIdRoute,
   CustomersReservationsReservationIdRoute:
     CustomersReservationsReservationIdRoute,
+  CustomersCustomer_pageIndexRoute: CustomersCustomer_pageIndexRoute,
   CustomersReservationsIndexRoute: CustomersReservationsIndexRoute,
 }
 

@@ -13,7 +13,7 @@ export type ItemType = {
   isCurrent?: boolean
 }
 
-export function AdminNavbar({ text, type }: { text: string, type: string } ) {
+export async function AdminNavbar({ text, type }: { text: string, type: string } ) {
   const { logout } = useAuth()
   const navigate = useNavigate()
   const router = useRouter()
@@ -63,63 +63,52 @@ const matchedRoutes = flatRoutes.filter(r => {
     return self.findIndex(x => x.href === item.href) === index
   }).sort((a, b) => a.href.split("/").length - b.href.split("/").length) 
 
-let listItems: ItemType[] = matchedRoutes.map((item, idx, arr) => {
+  let listItems: ItemType[] = matchedRoutes.map((item, idx, arr) => {
     if (item.href === "/admin") {
       return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
     }
     //filtri type  admin
     if (type !== "customer") {
-    if (item.href === "/admin") {
-      return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
+      if (item.href === "/admin") {
+        return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
+      }
+      if (item.label.startsWith("/_")) return null
+      if (/\/update$/.test(item.href)) return null
+      if (/\/customer$/.test(item.href)) return null
+    }
+    // type customer
+    if (item.label.startsWith("/_")){
+      return { label: "Homepage", href: "/", isCurrent: idx === arr.length - 1 }
     }
     if (item.label.startsWith("/_")) return null
-    if (/\/update$/.test(item.href)) return null
-    if (/\/customer$/.test(item.href)) return null
-    }
-
-    // type customer
-
-      if (item.label.startsWith("/_")){
-      return { label: "Homepage", href: "/", isCurrent: idx === arr.length - 1 }
-     }
-     if (item.label.startsWith("/_")) return null
-     if (/\/reservations$/.test(item.href)) return null
-     if (/\/cruises$/.test(item.href)) return null
-
-
-
+    if (/\/reservations$/.test(item.href)) return null
+    if (/\/cruises$/.test(item.href)) return null
     return { label: item.label, href: item.href, isCurrent: idx === arr.length - 1 }
   }).filter(Boolean) as ItemType[]
 
-
-
-return (
-  <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
-    <nav className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-white to-blue-300 shadow-lg transition-colors duration-500">
-      
- <div className="flex items-center gap-4">
-        {type === "customer" ? (
-          <CartDrawer />
-        ) : (
-          <SidebarTrigger />
-        )}
-        <div className="flex flex-col gap-1">
-          <GenericBreadcrumb items={listItems} />
-          <h6 className="text-sm font-bold text-gray-800 dark:text-white capitalize tracking-wide drop-shadow-sm">
-            {text}
-          </h6>
+  return (
+    <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
+      <nav className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-white to-blue-300 shadow-lg transition-colors duration-500">
+        <div className="flex items-center gap-4">
+          {type === "customer" ? (
+            <CartDrawer />
+          ) : (
+            <SidebarTrigger />
+          )}
+          <div className="flex flex-col gap-1">
+            <GenericBreadcrumb items={listItems} />
+            <h6 className="text-sm font-bold text-gray-800 dark:text-white capitalize tracking-wide drop-shadow-sm">
+              {text}
+            </h6>
+          </div>
         </div>
-      </div>
-      <button onClick={handleLogout} className="rounded-lg px-6 py-3 font-semibold text-white  bg-gradient-to-r from-red-600 to-red-500  hover:from-red-500 homer: o-red-400 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 shadow-md hover:shadow-lg transition-all duration-300">
+        <button onClick={handleLogout} className="rounded-lg px-6 py-3 font-semibold text-white  bg-gradient-to-r from-red-600 to-red-500  hover:from-red-500 homer: o-red-400 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 shadow-md hover:shadow-lg transition-all duration-300">
           Logout
-      </button>
-
-    </nav>
-
-    <main className="flex-1 p-6 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
-      <Outlet />
-    </main>
-  </div>
-)
-
+        </button> 
+      </nav>
+      <main className="flex-1 p-6 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
+        <Outlet />
+      </main>
+    </div>
+  )
 }

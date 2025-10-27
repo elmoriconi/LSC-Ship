@@ -1,11 +1,9 @@
 import { CruiseCard } from '@/components/cruise-card'
 import { useAuth } from '@/integrations/auth/auth-provider'
 import { cruisesQuery } from '@/service/cruise-service'
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { toast } from 'sonner'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { CartDrawer } from './cruises/-components/cart-drawer'
-import { useCart } from '@/integrations/cart/cart-provider'
 import { CruiseSearchbar } from './-homepage/searchbar-cruise'
 import StatsCards from './-homepage/StatCards'
 import {  MapPinnedIcon } from 'lucide-react'
@@ -15,6 +13,9 @@ import { PlaceSearchbar, type Place } from './-homepage/search-place'
 import { PlaceCard } from '@/components/place-card'
 import { HeroSection } from './-homepage/herosection'
 import { Card, CardContent } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import GuestDropdown from '@/components/guest-dropdown'
+import UserDropdown from '@/components/user-dropdown'
 
 export type Cruise = {
   id: string
@@ -35,49 +36,10 @@ export type Cruise = {
 }
 
 function PageLayout() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
-  const { clearCart } = useCart()
-  const handleLogout = async () => {
-    const response = await logout()
-    if (response) {
-      localStorage.removeItem("cart_itemKey")
-      clearCart()
-      navigate({ to: "/" })
-    } else {
-      toast.error("Error while logging out")
-    }
-  }
+  const { user } = useAuth()
   return (
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
-      <nav className="flex items-center px-6 py-6 bg-gradient-to-r from-sky-50 to-blue-300 dark:from-slate-900 dark:via-gray-950 dark:to-slate-900 shadow-lg transition-colors duration-500">
-        <div className="flex items-center gap-4">
-          {user && user.type_user === "customer" && (
-            <Link
-              to="/customers"
-              className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300"
-            >
-              Area Clienti
-            </Link>
-          )}
-          {user && (user.type_user === "admin" || user.type_user === "marketing") && (
-            <>
-              <Link
-                to="/admin"
-                className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 shadow-md hover:shadow-lg transition-all duration-300"
-              >
-                Area Admin
-              </Link>
-              <Link
-                to="/customers"
-                className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300"
-              >
-                Area Clienti
-              </Link>
-            </>
-          )}
-          <CartDrawer />
-        </div>
+      <nav className="flex items-center px-9 py-6 bg-gradient-to-r from-sky-50 to-blue-300 dark:from-slate-900 dark:via-gray-950 dark:to-slate-900 shadow-lg transition-colors duration-500">
         <div className="absolute left-1/2 transform -translate-x-1/2 font-extrabold text-7xl z-10 flex items-center gap-3 -mb-17">
           <Card className="w-90 h-90 rounded-full items-center justify-center border-0 shadow-none bg-gradient-to-r from-sky-100 to-blue-200 -mt-35">
             <CardContent className="text-center -mt-3">
@@ -85,23 +47,13 @@ function PageLayout() {
             </CardContent>
           </Card>
         </div>
-        <div className="ml-auto flex items-center gap-4">
-          {user ? (
-            <button
-              onClick={handleLogout}
-              type="button"
-              className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 shadow-md hover:shadow-lg transition-all duration-300"
-            >
-              Logout
-            </button>
-          ) : (
-            <Link
-              to="/login"
-              className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-md hover:shadow-lg transition-all duration-300"
-            >
-              Login
-            </Link>
-          )}
+        <div className="ml-auto flex items-center gap-10">
+          <CartDrawer />
+          <Separator orientation='vertical' className='bg-slate-800 w-0.5 h-10 -my-2'/>
+          { !!user
+            ? <UserDropdown />
+            : <GuestDropdown />
+          }
         </div>
       </nav>
         <main className="flex-1 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
@@ -135,8 +87,7 @@ function PageLayout() {
 }
 
 export const Route = createFileRoute('/_guestLayout/')({
-  loader: ({context}) => {
-    context.queryClient.ensureQueryData(cruisesQuery()) },
+  loader: ({context}) => {context.queryClient.ensureQueryData(cruisesQuery())},
   component: PageLayout,
 })
 
@@ -194,7 +145,6 @@ function Homepage() {
       </div>
       <div className="flex gap-3 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activePlaces.map((desti) => (
-          console.log(desti),
           <div
             key={desti.id}
             className="flex-none w-fit h-fit flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"

@@ -24,6 +24,7 @@ export const makeReservationSchema = z.object({
 }, { message: "At least one adult per cabin", path: ["adults"] })
 
 export type makeReservationSchemaType = z.infer<typeof makeReservationSchema>
+
 const MAX_FILTERED_CABINS = 4
 
 export function NewResCard({cruiseId}: {cruiseId: string}) {
@@ -164,5 +165,3 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
         </>
     )
 }
-
-// https://dribbble.com/shots/22609874-WEB-Payment-Page
