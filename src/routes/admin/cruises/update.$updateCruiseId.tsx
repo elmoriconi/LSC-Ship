@@ -33,7 +33,13 @@ export function RouteComponent() {
   const { data: cruise } = useSuspenseQuery(cruiseDetailQuery(updateCruiseId))
   const mutation = useMutation(updateCruiseMutationOptions())
   const { data: ships } = useSuspenseQuery(shipsQueryOptions())
-  const { data: iti } = useSuspenseQuery(itinerariesQueryOptions())
+ 
+  //componente che gestisce itinerario destinazioni e cruise 
+   const { data: iti } = useSuspenseQuery(itinerariesQueryOptions())  //itinerario e destinazioni
+   //add_destination di cruise
+   //remove_destination di cruise
+  
+
 
   const arrayShips = ships?.map((ship: any) => ({
     label: ship.name_ship,

@@ -63,7 +63,7 @@ export const createPlaceMutationOptions = () =>
   });
 
 export async function createPlace( data: any) {
-  const response = await fetch(`http://localhost/api/v0/place`, {
+  const response = await fetch(`http://localhost/api/v0/place/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

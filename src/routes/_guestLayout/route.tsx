@@ -1,4 +1,6 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { AdminNavbar } from '@/components/AdminNavbar'
+import { SidebarProvider } from '@/components/ui/sidebar'
+import { createFileRoute} from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_guestLayout')({
   component: RouteComponent,
@@ -7,7 +9,9 @@ export const Route = createFileRoute('/_guestLayout')({
 function RouteComponent() {
   return <div>
     <main className='mt-0 transition-all duration-200 ease-soft-in-out'>
-         <Outlet />
+      <SidebarProvider>
+          <AdminNavbar text= "Guest Area" type='guest'/>  {/*outlet e SidebarTrigger qua dentro */}
+      </SidebarProvider>
     </main> 
   </div>
 }

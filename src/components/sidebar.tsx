@@ -113,10 +113,10 @@ export function AppSidebar({items}: AppSidebarProps) {
         <SidebarContent className="bg-slate-50 shadow-lg">
           <SidebarGroup>
               <SidebarGroupLabel className="flex items-center justify-center px-4 py-10 mb-8">
-                <img src="/logoProvvisorio1.png" alt="Logo" className="h-30 w-auto" />
+                <img src="/logoProvvisorio.png" alt="Logo" className=" mt-20 w-auto" />
               </SidebarGroupLabel>
-              <SidebarGroupContent className="mt-2">
-                <SidebarMenu>
+              <SidebarGroupContent className="mt-20 ">
+                <SidebarMenu className=" gap-3">
                   {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
                   
                 </SidebarMenu>

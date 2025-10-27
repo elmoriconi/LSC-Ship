@@ -64,104 +64,172 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
     const [renderPaymentForm, setRenderPaymentForm] = React.useState<boolean>(false);
     const [loadAllCabins, setLoadAllCabins] = React.useState<boolean>(false);
     const filteredCabins = cartItem?.cabins.slice(0, loadAllCabins ? cartItem.cabins.length : MAX_FILTERED_CABINS) || []
-    return (
-        <>   
-            <form onSubmit={(e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                form.handleSubmit()
-            }}>
-                <div className="grid grid-cols-3 gap-8 -mr-[0.75rem] p-10 pb-5">
-                    <Card className="col-span-2 font-bold text-[#1b2a41] p-10 text-5xl">
-                        <CardContent>
-                            <p>{cartItem!.cruise.name_cruise}</p>
-                            <div className="py-3">
-                                <h4 className="inline-flex items-center gap-3 text-2xl underline font-bold text-[#1b2a41] mt-1 justify-left">{formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2} /></h4>
-                            </div>
-                            <div className="grid grid-cols-4 text-lg py-3 gap-8">
-                                {filteredCabins?.map((item: Cabin) => {return <CabinCard key={item.id} cruise={cartItem!.cruise} cabin={item} />})}
-                            </div>
-                            { ((filteredCabins.length === MAX_FILTERED_CABINS) && !loadAllCabins) && cartItem!.cabins.length > MAX_FILTERED_CABINS
-                                ? <div className="flex justify-end pb-3">
-                                    <Button type="button" className="text-lg bg-slate-200 text-[#1b2a41] py-5 px-4" variant={"outline"} onClick={() => setLoadAllCabins(true)}>Load all cabins</Button>
-                                </div>
-                                : null
-                            }
-                            <div className="inline-flex items-center gap-5 text-xl mt-2">
-                                <div className="shadow rounded-xl w-xs">
-                                    <form.AppField name="adults" 
-                                        listeners={{onChange: ({value}) => selectGuests(cruiseId, value, cartItem!.guests[1])}}>
-                                            {(field) => {return <field.PlusMinus label="Adults" 
-                                                max={(form.state.values.adults + form.state.values.kids) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
-                                                min={form.state.values.cabins!.length} />}}
-                                    </form.AppField>
-                                </div>
-                                <div className="shadow rounded-xl w-xs">
-                                    {!!(cartItem!.cruise.type_cruise == "Per famiglia e bambini" || cartItem!.cruise.type_cruise == "Per famiglia") ?
-                                        <form.AppField name="kids" 
-                                            listeners={{onChange: ({value}) => selectGuests(cruiseId, cartItem!.guests[0], value)}}>
-                                                {(field) => <field.PlusMinus label="Children" 
-                                                    max={(form.state.values.adults + form.state.values.kids) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
-                                                    min={0} />}
-                                        </form.AppField>
-                                        : null
-                                    }
-                                </div>
-                            </div>
-                            <div className="mt-4 py-3 flex items-center gap-15">
-                                <p className="text-2xl">Total </p>
-                                <p className="text-4xl">{formattedTotal}</p>
-                            </div>
-                            <div>
-                                {(form.state.values.cabins!.length > 0 && form.state.values.adults >= form.state.values.cabins!.length && form.state.values.adults + form.state.values.kids <= cartItem!.max_guests) 
-                                    ? <Button variant={"outline"} type="button" className='inline-flex items-center mt-2 w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#1b2a41]'
-                                        onClick={() => {setRenderGuestsForm(true)
-                                            document.getElementById("guests-form")?.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'})
-                                    }}>Next</Button>     
-                                    : null
-                                }
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <div id="payment-elem" className="col-span-1">
-                        {!!renderPaymentForm  
-                            ? <Card className="p-10 ">
-                                <CardContent className="px-1">
-                                    <h3 className="font-bold text-[#1b2a41] text-5xl mb-7">Payment details</h3>
-                                    <PaymentCard />
-                                    <div className="mt-7 flex justify-end ">
-                                        <form.AppForm>
-                                            <form.Button type="submit" className='w-fit rounded-lg bg-gradient-to-tl from-blue-500 to-cyan-300 py-6 px-4 font-bold text-2xl text-[#1b2a41]'>Pay</form.Button>
-                                        </form.AppForm>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                            : null
-                        } 
-                    </div>
-                </div>
-            </form> 
-            <div id="guests-form" className="mb-5 w-full p-10 pt-5">
-                {!!renderGuestsForm 
-                    ? <>                        
-                        <h3 className="font-bold text-[#1b2a41] text-3xl w-fit mb-10">Enter guests' information</h3>
-                        <div className="w-full grid grid-cols-3 gap-x-18 gap-y-8 mb-10">
-                            {Array.from({ length: form.state.values.adults + form.state.values.kids }, () =>
-                                <div className="inline-flex items-center"> 
-                                    <GuestsDetailsCard />
-                                </div>
-                            )}
-                        </div>
-                        <Button variant={"outline"} type="button" className='inline-flex items-center w-max bg-gradient-to-tl from-blue-500 to-cyan-300 rounded-lg py-7 px-4 font-bold text-2xl text-[#1b2a41]'
-                            onClick={() => {setRenderPaymentForm(true)
-                                document.getElementById("payment-elem")?.scrollIntoView({behavior: 'smooth', block: 'end', inline: 'nearest'})
-                            }}>
-                                Go to payment
-                        </Button>
-                    </>
-                    : null
-                }
+    return ( <>
+   <form onSubmit={(e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  form.handleSubmit();
+}}>
+  <div className="grid grid-cols-3 gap-8 -mr-[0.75rem] p-10 pb-5">
+
+    
+    <Card className="col-span-2 font-bold text-[#1b2a41] p-10 text-5xl bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl transition-all duration-300 hover:bg-white/20 hover:shadow-cyan-500/50">
+      <CardContent>
+        <p>{cartItem!.cruise.name_cruise}</p>
+        <div className="py-3">
+          <h4 className="inline-flex items-center gap-3 text-2xl underline font-bold mt-1 justify-left">
+            {formattedStart} - {formattedEnd} <CalendarDays strokeWidth={2} />
+          </h4>
+        </div>
+
+        
+        <div className="grid grid-cols-4 text-lg py-3 gap-8">
+          {(loadAllCabins ? cartItem!.cabins : filteredCabins)?.map((item: Cabin) => (
+            <CabinCard key={item.id} cruise={cartItem!.cruise} cabin={item} />
+          ))}
+        </div>
+
+        {cartItem!.cabins.length > MAX_FILTERED_CABINS && (
+          <div className="flex justify-end gap-4 pb-3">
+            {!loadAllCabins && filteredCabins.length === MAX_FILTERED_CABINS && (
+              <Button
+                type="button"
+                className="text-lg bg-slate-200 text-[#1b2a41] py-3 px-4 rounded-lg hover:bg-slate-300 transition-colors"
+                onClick={() => setLoadAllCabins(true)}
+              >
+                Load all cabins
+              </Button>
+            )}
+            {loadAllCabins && (
+              <Button
+                type="button"
+                className="text-lg bg-red-400 text-white py-3 px-4 rounded-lg hover:bg-red-500 transition-colors"
+                onClick={() => setLoadAllCabins(false)}
+              >
+                Riduci
+              </Button>
+            )}
+          </div>
+        )}
+
+
+        <div className="inline-flex items-center gap-5 text-xl mt-2">
+          <div className="shadow rounded-xl w-xs p-4 bg-white/10 backdrop-blur-sm">
+            <form.AppField name="adults" listeners={{onChange: ({value}) => selectGuests(cruiseId, value, cartItem!.guests[1])}}>
+              {(field) => (
+                <field.PlusMinus 
+                  label="Adults" 
+                  max={(form.state.values.adults + form.state.values.kids) >= cartItem!.max_guests ? field.state.value : cartItem!.max_guests} 
+                  min={form.state.values.cabins!.length} 
+                />
+              )}
+            </form.AppField>
+          </div>
+  {(cartItem!.cruise.type_cruise === "Per famiglia e bambini" || cartItem!.cruise.type_cruise === "Per famiglia") && (
+     <div className="shadow rounded-xl w-xs p-4 bg-white/10 backdrop-blur-sm">
+    <form.AppField
+      name="kids"
+      listeners={{ onChange: ({ value }) => selectGuests(cruiseId, cartItem!.guests[0], value) }}
+    >
+      {(field) => (
+        <field.PlusMinus
+          label="Children"
+          max={
+            form.state.values.adults + form.state.values.kids >= cartItem!.max_guests
+              ? field.state.value
+              : cartItem!.max_guests - form.state.values.adults
+          }
+          min={0}
+        />
+      )}
+
+    </form.AppField>
+    </div> 
+  )}
+
+
+
+        </div> 
+
+        
+        <div className="mt-4 py-3 flex items-center gap-15">
+          <p className="text-2xl">Total </p>
+          <p className="text-4xl">{formattedTotal}</p>
+        </div>
+
+        
+        {(form.state.values.cabins!.length > 0 &&
+          form.state.values.adults >= form.state.values.cabins!.length &&
+          form.state.values.adults + form.state.values.kids <= cartItem!.max_guests) && (
+          <Button 
+            variant="outline" 
+            type="button" 
+            className="rounded-lg px-12 py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
+            onClick={() => {
+              setRenderGuestsForm(true);
+              document.getElementById("guests-form")?.scrollIntoView({behavior: 'smooth', block: 'start'});
+            }}
+          >
+            Next
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+
+
+    <div id="payment-elem" className="col-span-1">
+      {renderPaymentForm && (
+        <Card className="p-10 bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl transition-all duration-300 hover:shadow-cyan-500/50">
+          <CardContent className="px-1">
+            <h3 className="font-bold text-[#1b2a41] text-5xl mb-7">Payment details</h3>
+            <PaymentCard />
+            <div className="mt-7 flex justify-end">
+              <form.AppForm>
+                <form.Button 
+                type="submit" 
+                className="rounded-lg px-12 py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none">
+
+                
+                  Pay
+                </form.Button>
+              </form.AppForm>
             </div>
-        </>
-    )
+          </CardContent>
+        </Card>
+      )}
+    </div>
+
+  </div>
+</form>
+
+
+<div id="guests-form" className="mb-5 w-full p-10 pt-5">
+  {renderGuestsForm && (
+    <>
+      <h3 className="font-bold text-[#1b2a41] text-3xl w-fit mb-10">Enter guests' information</h3>
+      <div className="w-full grid grid-cols-3 gap-x-18 gap-y-8 mb-10">
+        {Array.from({ length: form.state.values.adults + form.state.values.kids }, (_, idx) => (
+          <div key={idx} className="inline-flex items-center"> 
+            <GuestsDetailsCard />
+          </div>
+        ))}
+      </div>
+      <Button 
+        variant="outline" 
+        type="button" 
+        className="rounded-lg px-12 py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
+        onClick={() => {
+          setRenderPaymentForm(true);
+          document.getElementById("payment-elem")?.scrollIntoView({behavior: 'smooth', block: 'end'});
+        }}
+      >
+        Go to payment
+      </Button>
+    </>
+  )}
+</div>
+
+   </> )
 }
+
+// https://dribbble.com/shots/22609874-WEB-Payment-Page

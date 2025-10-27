@@ -57,7 +57,6 @@ export function RouteComponent() {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['destination', updateDestinationId] })
             toast.success("Destinazione aggiornata con successo!")
-            setTimeout(() => navigate({ to: "/admin/destinations" }), 2000)
           },
           onError: (err: any) => {
             toast.error(err?.message ?? "Errore durante aggiornamento")
@@ -67,86 +66,91 @@ export function RouteComponent() {
     },
   })
 
-  return (
-    <form
-      className="p-6 flex flex-col h-full w-full dark:bg-gray-900"
-      onSubmit={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        form.handleSubmit()
-      }}
-    >
-      <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
-        <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
-          <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400">
-            Aggiorna Destinazione
-          </CardTitle>
-          <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
-            Modifica i campi della destinazione
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-8 mt-4">
+return (
+  <form
+    className="p-6 flex flex-col h-full w-10/12 mx-auto dark:bg-gray-900"
+    onSubmit={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      form.handleSubmit();
+    }}
+  >
+    <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
+      
+      {/* HEADER */}
+      <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
+        <CardTitle className="text-center text-4xl font-extrabold text-blue-600 dark:text-blue-400">
+          Aggiorna Destinazione
+        </CardTitle>
+        <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
+          Modifica i campi della destinazione
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="mt-6 flex flex-col gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <form.AppField name="name_destination">
-            {(field) => (
-              <div className="flex flex-col">
-                <field.TextField label="Nome destinazione" />
-              </div>
-            )}
+            {(field) => <field.TextField label="Nome destinazione" />}
           </form.AppField>
 
           <form.AppField name="continent">
+            {(field) => <field.TextField label="Continente" />}
+          </form.AppField>
+
+
+          <form.AppField name="img_url">
             {(field) => (
-              <div className="flex flex-col">
-                <field.TextField label="Continente" />
-              </div>
+              <UploadDestination
+                destinationId={updateDestinationId}
+                onImageUploaded={(url) => {
+                  field.setValue(url);
+                  toast.success("Immagine aggiornata con successo!");
+                }}
+              />
             )}
           </form.AppField>
 
           <form.AppField name="type_destination">
             {(field) => (
-              <div className="flex flex-col">
-                <field.Select
-                  label="Tipo destinazione"
-                  values={[
-                    { label: "Divertente", value: "Divertente" },
-                    { label: "Romantica", value: "Romantica" },
-                  ]}
-                />
-              </div>
+              
+              <field.Select
+                label='Tipo destinazione'
+                values={[
+                  { label: "Divertente", value: "Divertente" },
+                  { label: "Romantica", value: "Romantica" },
+                ]}
+              />
             )}
           </form.AppField>
+        </div>
 
-          {/* IMMAGINE UPLOAD */}
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
-            <form.AppField name="img_url">
-              {(field) => (
-                <UploadDestination
-                  destinationId={updateDestinationId}
-                  onImageUploaded={(url) => {
-                    // Aggiorna il campo img_url tramite il field stesso
-                    field.setValue(url)
-                    toast.success("Immagine aggiornata con successo!")
-                  }}
-                />
-              )}
-            </form.AppField>
-          </div>
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
-            <FormPlace destinationId={updateDestinationId} />
-          </div>
-        </CardContent>
-
-        <CardFooter className="flex flex-col gap-3 mt-4">
+        <div className="mt-4 w-full flex justify-start">
           <form.AppForm>
             <form.SubscribeButton
-              label="Aggiorna"
+              label="Aggiorna Destinazione"
               className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
             />
           </form.AppForm>
-        </CardFooter>
-      </Card>
-    </form>
-  )
+        </div>
+          <div className="border-t border-gray-200 dark:border-gray-700 my-6">
+          {/* FORM POSTI */}
+          <FormPlace destinationId={updateDestinationId} />
+          </div>
+
+
+
+      </CardContent>
+      <Button
+        type="button"
+        onClick={() => {toast.success("Ritorno alla dashboard"), setTimeout(() => navigate({ to: "/admin/destinations" }), 1000)
+        } }  className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
+            > Destination Dashboard
+      </Button>
+    </Card>
+  </form>
+);
+
+
+
 }
 
 
@@ -191,15 +195,13 @@ function UploadDestination({
   }
 
   return (
-    <div className="flex flex-col gap-3 mt-4">
-      <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">
-        Carica immagine destinazione
-      </Label>
+    <div className="flex flex-col gap-3 ">
+
 
       <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600"/>
 
     {previewUrl && (
-      <div className="flex flex-col gap-2 mt-2">
+      <div className="flex flex-col gap-2 mt-2 border">
         <div className="flex gap-4 items-start">
           {/* Anteprima */}
           <div className="flex flex-col gap-1">

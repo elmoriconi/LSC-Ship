@@ -98,75 +98,89 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
   }
 
   return (
-    <div className="p-6 flex flex-col h-full w-full dark:bg-gray-900">
-      <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg transition-all hover:scale-[1.01] hover:shadow-2xl">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-blue-600 dark:text-blue-400">
-            Gestisci luoghi
-          </CardTitle>
-          <CardDescription className="text-center text-gray-600 dark:text-gray-300">
-            Aggiungi, modifica o elimina i luoghi per questa destinazione
-          </CardDescription>
-        </CardHeader>
+    <Card className="mt-6 border-0 shadow-none p-6 ">
+      {/* HEADER PLACES */}
+      <CardHeader className="border-none p-0 text-center">
+        <CardTitle className="text-5xl font-bold text-blue-600 dark:text-blue-400">
+          Gestisci luoghi
+        </CardTitle>
+        <CardDescription className="text-gray-600 dark:text-gray-300 mt-1">
+          Aggiungi, modifica o elimina i luoghi per questa destinazione
+        </CardDescription>
+      </CardHeader>
 
-        <CardContent className="space-y-6 mt-4">
-          {/* Form nuovo place */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="name_place" className="sr-only">Nome Place</Label>
-            <Input
-              id="name_place"
-              type="text"
-              name="name_place"
-              value={formData.name_place}
-              onChange={handleChange}
-              placeholder="Inserisci nuovo place"
-              className="w-2/3 text-sm rounded-lg border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-            />
-            <Button
-              type="button"
-              className="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition"
-              onClick={handleCreate}
-            >
-              ➕
-            </Button>
-          </div>
+      {/* CONTENT PLACES */}
+      <CardContent className="space-y-6 mt-4 border-none p-0">
+        {/* Form nuovo place */}
+        <div className="flex items-center gap-2 border-b pb-6 border-gray-200">
+          <Label htmlFor="name_place" className="sr-only">Nome Place</Label>
+          <Input
+            id="name_place"
+            type="text"
+            name="name_place"
+            value={formData.name_place}
+            onChange={handleChange}
+            placeholder="Inserisci nuovo place"
+            className="w-2/3 text-sm rounded-lg border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
+          />
+          <Button
+            type="button"
+            className="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition text-3xl h-12 flex items-center justify-center"
+            onClick={handleCreate}
+          >
+            +
+          </Button>
+        </div>
 
-          {/* Lista dei place */}
-          {arrayPlaces && arrayPlaces.length > 0 ? (
-            <ul className="space-y-2">
-              {arrayPlaces.map((place: any) => (
-                <li key={place.place_id} className="flex flex-col bg-gray-50 dark:bg-gray-700 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
-                  <div className="flex justify-between items-center">
-                    <span className="flex-1">
-                      {place.name_place}
-                      <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
-                        ({place.is_enabled ? "✅ attivo" : "❌ disattivo"})
-                      </span>
+        {/* Lista places 2 colonne */}
+        {arrayPlaces && arrayPlaces.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 mt-4 ">
+            {arrayPlaces.map((place: any) => (
+              <div
+                key={place.place_id}
+                className="flex flex-col  dark:bg-gray-700 p-2 border border-gray-200 lg:shadow hover:shadow-lg hover:scale-105 rounded-lg  dark:hover:bg-gray-600 transition"
+              >
+                <div className="flex justify-between items-center">
+                  <span className="flex-1">
+                    {place.name_place}
+                    <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
+                      ({place.is_enabled ? "✅ attivo" : "❌ disattivo"})
                     </span>
-                    <div className="flex gap-2">
-                      <Button type="button" variant="outline" onClick={() => handleUpdate(place.id, place.name_place)} className="text-sm px-2 py-1">
-                        ⋯ Modifica
-                      </Button>
-                      <Button type="button" variant="destructive" onClick={() => handleDelete(place.id)} className="text-sm px-2 py-1">
-                        ❌ Elimina
-                      </Button>
-                    </div>
+                  </span>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => handleUpdate(place.id, place.name_place)}
+                      className="text-sm px-2 py-1"
+                    >
+                      ...Modifica
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      onClick={() => handleDelete(place.id)}
+                      className="text-sm px-2 py-1"
+                    >
+                      ❌ Elimina
+                    </Button>
                   </div>
+                </div>
 
-                  {/* Upload immagine place */}
-                  <div className="mt-2">
-                    <UploadPlace placeId={place.id} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-gray-500 dark:text-gray-400">Nessun place presente.</p>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  )
+                {/* Upload immagine place */}
+                <div className="mt-2">
+                  <UploadPlace placeId={place.id} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-gray-500 dark:text-gray-400 mt-4">Nessun place presente.</p>
+        )}
+      </CardContent>
+    </Card>
+  );
+
 }
 
 function UploadPlace({ placeId }: { placeId: string }) {

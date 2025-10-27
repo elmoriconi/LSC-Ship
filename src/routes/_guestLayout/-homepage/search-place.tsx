@@ -1,11 +1,12 @@
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useAppForm } from "@/hooks/form"
 import { destinationsListPlaces } from "@/service/destination-admin"
 import { limitInfoDestination } from "@/service/destination-service"
 import { placesQueryOptions } from "@/service/place-admin"
 import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
-import { ChevronsDown } from "lucide-react"
+import { ChevronsDown, Eraser } from "lucide-react"
 import { useState } from "react"
 import { useEffect } from "react"
 
@@ -48,6 +49,13 @@ export function PlaceSearchbar({ onDataPlaceUpdate }: Props) {
     }
   }, [places, selectedDestination])
 
+
+  const handleReset = () => {
+            onDataPlaceUpdate(places)
+            form.reset()
+            queryClient.refetchQueries({queryKey: ["places"]})
+        }
+
   // Fetch dei posti filtrati quando selectedDestination è definito
   useEffect(() => {
     if (!selectedDestination) return
@@ -69,6 +77,8 @@ export function PlaceSearchbar({ onDataPlaceUpdate }: Props) {
     fetchFilteredPlaces()
   }, [selectedDestination])
 
+  
+
   return (
     <form
       onSubmit={(e) => {
@@ -85,6 +95,22 @@ export function PlaceSearchbar({ onDataPlaceUpdate }: Props) {
       >
         Search
       </Button>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleReset} 
+              className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
+              Reset
+              <Eraser className="w-5 h-5 dark:text-gray-300" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Erase Filters</p>
+          </TooltipContent>
+        </Tooltip>
     </form>
   )
 }
