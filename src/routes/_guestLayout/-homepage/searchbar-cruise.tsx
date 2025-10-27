@@ -12,6 +12,9 @@ import { cruisesQuery, fetchFilteredCruises } from '@/service/cruise-service'
 import { type Cruise } from '@/routes/_guestLayout'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Eraser } from 'lucide-react'
+import { queryClient } from '@/integrations/tanstack-query/root-provider'
 
 type Props = {
   onDataUpdate: (cruises: Cruise[]) => void
@@ -24,6 +27,13 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
       onDataUpdate(cruises) 
     }
   }, [cruises])
+
+  const handleReset = () => {
+          onDataUpdate(cruises)
+          form.reset()
+          queryClient.refetchQueries({queryKey: ["allCruises"]})
+      }
+
   const form = useAppForm({
     ...searchFormParams,
     onSubmit: ({ value }) => {
@@ -60,6 +70,25 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
       >
         Search
       </Button>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button 
+        variant="ghost" 
+        size="sm" 
+        onClick={handleReset} 
+        className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
+        Reset
+        <Eraser className="w-5 h-5 dark:text-gray-300" />
+      </Button>
+    </TooltipTrigger>
+    <TooltipContent>
+      <p>Erase Filters</p>
+    </TooltipContent>
+  </Tooltip>
+
+
+        
+        
     </form>
   )
 }

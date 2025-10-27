@@ -10,8 +10,7 @@ export function CartDrawer() {
         <Drawer direction="right">
             <DrawerTrigger asChild>
                 <Button
-                    className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:text-black hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
-                >
+                    className="rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:text-black hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none">
                     <ShoppingCart strokeWidth={3} />
                 </Button>
             </DrawerTrigger>

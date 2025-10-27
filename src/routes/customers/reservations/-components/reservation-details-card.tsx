@@ -32,6 +32,16 @@ type ReservationsDetailsProps = {
     reservation: ReservationDetails
 }
 
+// function StatusComponent({ reservation }: ReservationsDetailsProps) {
+//     if (reservation.status == "Active"){
+//         return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-lime-200 text-center align-baseline font-bold leading-none text-lime-700">Active</span>
+//     } else if (reservation.status == "Passed") {
+//         return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-gray-200 text-center align-baseline font-bold leading-none text-gray-700">Passed</span>
+//     } else {
+//         return <span className="py-1 px-2 text-xs rounded-sm inline-block whitespace-nowrap bg-red-200 text-center align-baseline font-bold leading-none text-red-700">Cancelled</span>
+//     }
+// }
+
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
     const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium")
@@ -75,8 +85,8 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                     <div className="lg:w-5/12 flex-shrink-0">
                         <img
                             loading="lazy"
-                            className="w-full h-[240px] lg:h-full object-cover rounded-xl shadow-md"
-                            src={reservation.cruise.img_url ?? "/placeholder.png"}
+                            className="w-full h-[240px] lg:h-[450px] object-cover rounded-xl shadow-md"
+                            src={reservation.cruise.img_url ?? "public/placeholder.png"}
                             alt={`Image of ${reservation.cruise.name_cruise}`}
                             onError={(e) => { e.currentTarget.src = "/placeholder.png"; e.currentTarget.onerror = null }}
                         />
