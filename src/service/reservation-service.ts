@@ -1,6 +1,7 @@
 import type { User } from "@/integrations/auth/auth-provider";
+import type { ReservationFilters } from "@/routes/customers";
 import type { makeReservationSchemaType } from "@/routes/customers/new_reservation/-components/new-res-card";
-import { queryOptions } from "@tanstack/react-query";
+import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
 export const reservationQueryOptions = ( user: User | null ) => {
     return queryOptions({
@@ -48,4 +49,25 @@ export async function makeReservationQuery(params: makeReservationSchemaType) {
         throw new Error("Could not make reservation")
     }
     return await response.json(); 
+}
+
+
+export const filterReservationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['filter-reservation'],
+    mutationFn: ({ data }: {  data: any }) => fetchReservationFilter(data),
+
+    
+  });
+
+async function fetchReservationFilter(data: ReservationFilters) {
+  const response = await fetch("http://localhost:8000/api/v0/customers/filter/reservations", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) throw new Error(`Errore nella richiesta: ${response.statusText}`);
+  return await response.json(); // ← parse della risposta JSON
 }

@@ -22,7 +22,7 @@ export function PlaceCard({ place }: CardListProps) {
           }}
         />
       </CardHeader>
-      <CardContent className="flex items-center justify-betweenmt-0 px-3 py-2 bg-white/90 border-t border-gray-100">
+      <CardContent className="flex items-center justify-between mt-0 px-3 py-2 bg-white/90 border-t border-gray-100">
         <h2 className="text-lg font-semibold text-[#1b2a41] truncate">
           {place.name_place}
         </h2>

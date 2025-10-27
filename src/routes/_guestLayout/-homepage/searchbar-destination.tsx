@@ -6,8 +6,9 @@ import { searchDestination } from '@/service/destination-service'
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Button } from '@/components/ui/button'
-import { ChevronsDown } from 'lucide-react'
+import { ChevronsDown, Eraser } from 'lucide-react'
 import React from 'react'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export type Itinerary = {
   id: string
@@ -43,6 +44,12 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
     },
   })
 
+  const handleReset = () => {
+            onDataDestinationUpdate([])
+            form.reset()
+            queryClient.refetchQueries({queryKey: ["destinations"]})
+        }
+
   const form = useAppForm({
     defaultValues: {
       continent: undefined,
@@ -71,10 +78,24 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
 
       <Button
         type="submit"
-        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
-      >
+        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70">
         Search
       </Button>
+      <Tooltip>
+          <TooltipTrigger asChild>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleReset} 
+              className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
+              Reset
+              <Eraser className="w-5 h-5 dark:text-gray-300" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Erase Filters</p>
+          </TooltipContent>
+        </Tooltip>
     </form>
   )
 }
@@ -120,7 +141,7 @@ function TypeSelect({ form }: { form: any }) {
 }
 
 function ContinentSelect({ form }: { form: any }) {
-  const continents = ['Europe', 'North America', 'Asia', 'Oceania']
+  const continents = ['Europe', 'North America','Central America', 'South America', 'Africa','Asia', 'Oceania']
   const [open, setOpen] = React.useState(false)
 
   return (

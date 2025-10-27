@@ -51,7 +51,7 @@ export function ReservationCard({reservation}: CardListProps) {
                     <img
                         loading="lazy"
                         className="w-full min-h-[120px] max-h-[150px] rounded-xl object-cover shadow-lg hover:scale-105 transition-transform duration-300"
-                        src={`http://localhost/static/${reservation.cruise.img_url}`}
+                        src= {reservation.cruise.img_url ?? "public/placeholder.png"}
                         onError={(e) => {
                             e.currentTarget.src = "public/placeholder.png";
                             e.currentTarget.onerror = null;

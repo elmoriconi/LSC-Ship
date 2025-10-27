@@ -9,6 +9,8 @@ import { DestinationSearchbar, type Destination as SearchDestination } from "./s
 import iconRetinaUrl from "leaflet/dist/images/marker-icon-2x.png";
 import iconUrl from "leaflet/dist/images/marker-icon.png";
 import shadowUrl from "leaflet/dist/images/marker-shadow.png";
+import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 
 delete (L.Icon.Default as any).prototype._getIconUrl;
 L.Icon.Default.mergeOptions({ iconRetinaUrl, iconUrl, shadowUrl });
@@ -166,9 +168,11 @@ const bounds: [LatLngTuple, LatLngTuple] = [
                           <p className="text-sm text-gray-500">Dettagli itinerario</p>
                         </div>
                         <div className="text-right">
-                          <button className="mt-2 inline-block px-3 py-1 text-sm bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded">
-                            dettagli
-                          </button>
+                          <Link to={`/itineraries/$itineraryId`} params={{ itineraryId: it.id }}
+                            className="mt-2 inline-block px-3 py-1 text-sm bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded">
+                           dettagli</Link>
+
+
                         </div>
                       </div>
                     ))}
