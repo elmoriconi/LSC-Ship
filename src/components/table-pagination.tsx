@@ -61,7 +61,7 @@ export function TablePagination<TData>({table, currentPage, totalPages, onPageCh
                     onPageChange(item);
                   }}
                   className={cn(
-                    "rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300",
+                    "rounded-full px-4 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300",
                     currentPage === item ? "opacity-100" : "opacity-70"
                   )}
                 >

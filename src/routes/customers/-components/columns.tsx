@@ -208,7 +208,6 @@ export const columns: ColumnDef<Reservations>[] = [
     header: "Status",
     cell: ({ row }) => {
       if (row.getValue("status") === "Cancelled") return <div>Cancelled</div>;
-
       const date_start = row.original.cruise.date_start;
       const formattedDateStart = new Date(date_start);
       const now = new Date();
@@ -218,7 +217,7 @@ export const columns: ColumnDef<Reservations>[] = [
   },
   {
     accessorKey: "id",
-    header: "",
+    header: "Actions",
     cell: ({ row }) => (
       <ActionsDropdown
         items={[

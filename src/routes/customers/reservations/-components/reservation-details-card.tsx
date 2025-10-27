@@ -33,7 +33,6 @@ type ReservationsDetailsProps = {
 }
 
 
-
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
     const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium")

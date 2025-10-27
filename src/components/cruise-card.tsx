@@ -38,7 +38,7 @@ export function CruiseCard({ cruise }: CardListProps) {
     return [...filledStars, ...emptyStars];
   }
   return (
-    <Card className="w-full max-w-4xl mx-auto rounded-2xl py-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden gap-4 h-full">
+    <Card className="w-full max-w-4xl mx-auto rounded-2xl py-0 bg-white hover:shadow-md transition-shadow duration-300 overflow-hidden gap-4 h-full">
       <CardHeader className="p-0 w-full h-[300px] flex overflow-hidden relative">
         <img
           loading="lazy"

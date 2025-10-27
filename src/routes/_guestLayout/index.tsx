@@ -43,7 +43,8 @@ function PageLayout() {
   //     toast.error("Error while logging out")
   //   }
   // }
-  return (
+  return ( 
+
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500 ">
 
         <main className="flex-1 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500 ">
@@ -108,7 +109,7 @@ function Homepage() {
       <div className="flex justify-start items-center mt-7 px-10">
         <CruiseSearchbar onDataUpdate={handleDataUpdate} />
       </div>
-      <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
+      <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activeCruises.map(cruise => (
           <div
             key={cruise.id}
@@ -119,10 +120,10 @@ function Homepage() {
           </div>
         ))}
       </div>
-      <div className="  w-full h-full  mt-10">
+      <div className="w-full h-full mt-10">
         <MapDestinations /> 
       </div>       
-      <div className="flex justify-start items-center px-10 mt-10">
+      <div className="flex justify-start items-center px-8 mt-10">
         <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">
           Places to discover
           <MapPinnedIcon className="w-12 h-12 drop-shadow-sm" />
@@ -131,12 +132,12 @@ function Homepage() {
       <div className="flex justify-start items-center mt-7 px-10">
         <PlaceSearchbar onDataPlaceUpdate={handleDataPlaceUpdate} />
       </div>
-      <div className="flex gap-8 overflow-x-auto no-scrollbar gap-10 px-10 py-6  bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6">
+      <div className="flex gap-3 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activePlaces.map((desti) => (
           console.log(desti),
           <div
             key={desti.id}
-            className="flex-none w-[500px] h-[400px] py-9 flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
+            className="flex-none w-fit h-fit flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
           >
             <div className="flex-1 flex flex-col">
               <PlaceCard place={desti} />

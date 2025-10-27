@@ -16,9 +16,11 @@ export const Route = createFileRoute('/customers/')({
   loader: ({ context }) =>
     context.queryClient.ensureQueryData(reservationQueryOptions(context.auth.user)),
   component: RouteComponent,
-  staticData: { 
-    bread: { title: 'Customer Reservations' },
-  },
+  staticData: {
+    bread: {
+      title: "Reservations"
+    } 
+  }
 })
 
 export type ReservationFilters = {

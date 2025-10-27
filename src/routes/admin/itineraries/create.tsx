@@ -26,7 +26,7 @@ export const Route = createFileRoute('/admin/itineraries/create')({
   }
 })
 
-type Destination = {
+export type Destination = {
   id: string
   name_destination: string
 }
@@ -123,8 +123,6 @@ function RouteComponent() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-6 mt-4 text-gray-700 dark:text-gray-200">
-
-            
             <div>
               <h3 className="text-lg font-semibold mb-2">Destinazioni disponibili</h3>
               {isLoading && <p>Caricamento destinazioni...</p>}

@@ -21,11 +21,11 @@ export const columnsItinerary: ColumnDef<GeneralSummaryItinerary, any>[] = [
     filterFn: "includesString",
     cell: ({ row }) => {
       const itinerary = row.original;
-      const ItineraryId = row.original.id; 
+      const itineraryId = row.original.id; 
       return (
         <Link
-          to="/itineraries/$ItineraryId"
-          params={{ ItineraryId }} 
+          to="/itineraries/$itineraryId"
+          params={{ itineraryId }} 
           className=" font-semibold hover:underline"
           title={itinerary.name_itinerary}
         >

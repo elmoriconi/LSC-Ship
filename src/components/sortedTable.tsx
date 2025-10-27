@@ -18,7 +18,6 @@ export function sortedTable<TData>(
   const [tableData, setTableData] = useState<TData[]>(initialData);
   const [sorting, setSorting] = useState<SortingState>([]);
 
-
   useEffect(() => {
     setTableData(initialData || []);
   }, [initialData]);
@@ -47,7 +46,6 @@ export function sortedTable<TData>(
         header: ({ column }) => {
           const sort = column.getIsSorted();
           return (
-
             <div className="flex items-center gap-1 cursor-pointer select-none" onClick={() => column.toggleSorting()} >
               {columnKey}
               <span className="flex flex-col leading-none text-xs">

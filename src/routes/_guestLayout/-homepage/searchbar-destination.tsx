@@ -70,7 +70,7 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
           e.stopPropagation()
           form.handleSubmit()
         }}
-        className="flex flex-wrap items-center justify-center  sm:gap-11 gap-4"
+        className="flex flex-wrap items-center justify-center gap-4"
       >
         
         <TypeSelect form={form} />
@@ -78,7 +78,8 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
 
       <Button
         type="submit"
-        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70">
+        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
+      >
         Search
       </Button>
       <Tooltip>
@@ -111,7 +112,7 @@ function TypeSelect({ form }: { form: any }) {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[180px] bg-white text-blue-900 font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center"
+          className="w-[180px] bg-white text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center"
         >
           <span className="truncate text-[#1b2a41] font-bold">
             {form?.state?.values?.type_destination || 'Select Type'}
@@ -151,7 +152,7 @@ function ContinentSelect({ form }: { form: any }) {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[180px] bg-white text-blue-900 font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center"
+          className="w-[180px] bg-white text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center"
         >
           <span className="truncate text-[#1b2a41] font-bold">
             {form?.state?.values?.continent || 'Select Continent'}

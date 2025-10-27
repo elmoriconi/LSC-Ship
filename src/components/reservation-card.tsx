@@ -17,7 +17,6 @@ export function ReservationCard({reservation}: CardListProps) {
     return (
         <Card className="bg-gradient-to-br from-white via-slate-100 to-white p-6 rounded-2xl shadow-md hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 border border-gray-200">
             <div className="flex flex-wrap -mx-3 justify-between items-center">
-                
                 <div className="px-3 flex-1">
                     <CardHeader>
                         <CardTitle className="font-extrabold text-[#1b2a41] text-2xl mb-2">{reservation.cruise.name_cruise}</CardTitle>
@@ -25,14 +24,14 @@ export function ReservationCard({reservation}: CardListProps) {
                     <CardContent className="space-y-1 text-[#1b2a41] font-semibold">
                         <p className="text-sm text-gray-500">{formattedStart} - {formattedEnd}</p>
                         <p className="text-lg text-blue-600 font-bold">{formattedPrice}</p>
-                        <p className={`inline-block px-3 py-1 mt-1 rounded-full text-xs font-semibold
-                            ${reservation.status === 'Active' ? 'bg-green-100 text-green-700' :
-                              reservation.status === 'Passed' ? 'bg-yellow-100 text-yellow-700' :
-                              'bg-red-100 text-red-700'}`}>
+                        <p className={`inline-block px-3 py-1.5 mt-1 rounded-lg text-xs font-semibold
+                            ${reservation.status === 'Active' ? 'bg-green-300 text-green-800' 
+                            : reservation.status === 'Passed' ? 'bg-yellow-300 text-yellow-800' 
+                            : 'bg-red-300 text-red-800'}`}
+                        >
                             {reservation.status.toUpperCase()}
                         </p>
                     </CardContent>
-                    
                     <CardFooter>
                         <CardAction className="mt-3 text-sm font-bold text-[#1b2a41]">
                             <Link
@@ -45,13 +44,12 @@ export function ReservationCard({reservation}: CardListProps) {
                         </CardAction>
                     </CardFooter>
                 </div>
-
                 {/* Immagine crociera */}
                 <div className="max-w-full max-h-full px-3 mt-4 text-center rounded-xl lg:mt-0 lg:w-4/12 flex items-center justify-center">
                     <img
                         loading="lazy"
                         className="w-full min-h-[120px] max-h-[150px] rounded-xl object-cover shadow-lg hover:scale-105 transition-transform duration-300"
-                        src= {reservation.cruise.img_url ?? "public/placeholder.png"}
+                        src={reservation.cruise.img_url ?? "/placeholder.png"}
                         onError={(e) => {
                             e.currentTarget.src = "public/placeholder.png";
                             e.currentTarget.onerror = null;
@@ -62,4 +60,3 @@ export function ReservationCard({reservation}: CardListProps) {
         </Card>
     );
 }
-
