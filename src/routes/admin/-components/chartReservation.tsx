@@ -1,22 +1,24 @@
-
-
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
-
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { ChartColumn, ChartColumnBig } from "lucide-react"
+import { useState } from "react"
 
 type chartData = {
+  continent: string,
+  itineraries: {
     itinerary_name: string,
     count_reservations: number
+  }[],
+  tot_res: number
 }
 
-
 const chartConfig = {
-  count_reservations: {
-    label: "prenotazioni",
-    color: "#2563eb",
-  },
-
+  tot_res: {
+    label: "Reservations",
+    color: "#2563ebff",
+  }
 } satisfies ChartConfig
 
 type Props = {
@@ -26,29 +28,86 @@ type Props = {
 }
 
 export function ChartReservations({ data, isLoading, error }: Props) {
-  
-  if (isLoading) return <div>Caricamento...</div>
-  if (error) return <div>Errore nel caricamento dei dati</div>
-  if (!data) return <div>Nessun dato disponibile</div>
-
-    
-
+  const transformedData = data?.map(chartDataItem => {
+    const row: Record<string, any> = {continent: chartDataItem.continent};
+    chartDataItem.itineraries.forEach(itinerary => {
+      row[itinerary.itinerary_name] = itinerary.count_reservations
+    })
+    return row
+  }) ?? []
+  const itineraryNames = Array.from(
+    new Set(data?.flatMap(d => d.itineraries.map(it => it.itinerary_name)) ?? [])
+  );
+  if (isLoading) return <div>Loading...</div>
+  if (error) return <div>Error Loading Data</div>
+  if (!data) return <div>No Data Available</div>
+  const [layout, setLayout] = useState<'tot_res' | 'each_it'>('tot_res')
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full p-4 mt-8">
-      <BarChart accessibilityLayer data={data}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-            dataKey="itinerary_name"
-            tickLine={false}
-            tickMargin={10}
-            axisLine={false}
-            tickFormatter={(value)=>  value.length > 15 ? `${value.slice(0, 12)}...` : value }/>
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        
-        <Bar dataKey="count_reservations" fill="var(--color-count_reservations)" radius={4} />
-       
-      </BarChart>
-    </ChartContainer>
+    <>
+      <div className="sm:flex flex-wrap justify-end items-center gap-4 px-8 -mb-8">
+        <ToggleGroup
+          variant="outline"
+          type="single"
+          onValueChange={value => value && setLayout(value as 'tot_res' | 'each_it')}
+          className="rounded-xl border border-gray-300 bg-white shadow-sm dark:bg-gray-800 dark:border-gray-700 flex"
+        >
+          <ToggleGroupItem value="each_it" className="px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
+            <ChartColumn />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="tot_res" className="px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
+            <ChartColumnBig />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+      {layout === "tot_res"
+        ? (
+          <ChartContainer config={chartConfig} className="min-h-[200px] w-full p-4 mt-8">
+            <BarChart accessibilityLayer data={data}>
+              <CartesianGrid vertical={false} />
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                interval={1}
+                allowDecimals={false}
+              />
+              <XAxis
+                  dataKey="continent"
+                  tickLine={false}
+                  tickMargin={10}
+                  axisLine={false}
+                  tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value }/>
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <ChartLegend content={<ChartLegendContent />} />
+              <Bar dataKey="tot_res" fill="var(--color-tot_res)" radius={4} />
+            </BarChart>
+          </ChartContainer>
+        ) : (
+          <ChartContainer config={chartConfig} className="min-h-[200px] w-full p-4 mt-8">
+            <BarChart accessibilityLayer data={transformedData}>
+              <CartesianGrid vertical={false} />
+               <YAxis
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                interval={1}
+                allowDecimals={false}
+              />
+              <XAxis
+                dataKey="continent"
+                tickLine={false}
+                tickMargin={10}
+                axisLine={false}
+                tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value }/>
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <ChartLegend content={<ChartLegendContent />} />
+              {itineraryNames.map((name) => (
+                <Bar key={name} dataKey={name} name={name} fill="#2563ebff" radius={4} />
+              ))}
+            </BarChart>
+          </ChartContainer>
+        )
+      }
+    </>
   )
 }

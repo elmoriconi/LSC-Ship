@@ -1,28 +1,9 @@
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-
-} from "@/components/ui/sidebar"
-
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+import {Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem} from "@/components/ui/sidebar"
+import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/ui/collapsible"
 import { useAuth } from "@/integrations/auth/auth-provider"
-
 import { Link } from "@tanstack/react-router"
 import type { SidebarItem } from "@/routes/customers/-navigation-links-customer"
 import type { LucideIcon } from "lucide-react"
-
 
 type AppSidebarProps = {
   items: SidebarItem[]
@@ -39,17 +20,14 @@ function WrapItem({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
   );
 }
 
-
 function ItemSidebar({ item }: { item: SidebarItem }) {
   const { user } = useAuth();
-
   const itemClasses = `
     flex items-center rounded-lg transition-all duration-300 
     hover:bg-gradient-to-r hover:from-white-500 hover:via-white-300 hover:to-blue-500 
     hover:text-white transform hover:scale-105
     px-2 py-5
   `
-
   return (
     (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
       item.children && item.children.length > 0 ? (
@@ -103,32 +81,23 @@ function ItemSidebar({ item }: { item: SidebarItem }) {
   );
 }
 
-
-
 export function AppSidebar({items}: AppSidebarProps) {
-    
   return (
-    <>
-      <Sidebar className="border-none">
-        <SidebarContent className="bg-slate-50 shadow-lg">
-          <SidebarGroup>
-              <SidebarGroupLabel className="flex items-center justify-center px-4 py-10 mb-8">
-                <img src="/logoProvvisorio.png" alt="Logo" className=" mt-20 w-auto" />
-              </SidebarGroupLabel>
-              <SidebarGroupContent className="mt-20 ">
-                <SidebarMenu className=" gap-3">
-                  {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
-                  
-                </SidebarMenu>
-              </SidebarGroupContent>
-
-          </SidebarGroup>
-        </SidebarContent> 
-        
-      </Sidebar>
-    
-      
-
-    </>
+    <Sidebar className="border-none">
+      <SidebarContent className="bg-slate-50 shadow-lg">
+        <SidebarGroup>
+            <SidebarGroupLabel className="flex items-center justify-center px-2 py-10 mb-5">
+              <Link to="/"> 
+                <img src="/logoProvvisorio.png" alt="Logo" className="mt-25 w-60 h-55" />
+              </Link>
+            </SidebarGroupLabel>
+            <SidebarGroupContent className="mt-20">
+              <SidebarMenu className="gap-3">
+                {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent> 
+    </Sidebar>
   )
 }

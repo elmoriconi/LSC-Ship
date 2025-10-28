@@ -1,25 +1,12 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-
-import {
-  customerDetailQuery,
-  customerReservationsDetailQuery,
-} from "@/service/customer-admin";
-
+import {Card, CardContent, CardHeader, CardTitle, CardDescription} from "@/components/ui/card";
+import {customerDetailQuery, customerReservationsDetailQuery} from "@/service/customer-admin";
 import { useState } from "react";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { deleteReservationMutationOptions } from "@/service/reservation-admin";
 import { DeactivateAlert } from "../../-components/DeactivateAlert";
-
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 
@@ -59,14 +46,10 @@ export type ReservationUser = {
   price: number; 
 };
 
-
 interface DialogCabinProps {
   cabin: CabinAllInfo | null;  
   onClose: () => void;
 }
-
-
-
 
 function DialogCabin({ cabin, onClose }: DialogCabinProps) {
   return (
@@ -94,7 +77,6 @@ function DialogCabin({ cabin, onClose }: DialogCabinProps) {
             <p><strong>Abilitata:</strong> {cabin.is_enabled ? "Sì" : "No"}</p>
           </div>
         )}
-
         <DialogFooter>
           <Button onClick={onClose}>Chiudi</Button>
         </DialogFooter>
@@ -158,152 +140,149 @@ const onConfirmDelete = (reservationId: string) => {
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore utente: {(error as Error).message}</div>;
   if (resError) return <div className="text-center py-10 text-red-600 font-semibold">Errore prenotazioni utente: {(resError as Error).message}</div>;
 
+  return (
+    <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
+      <Card className="max-w-7xl mx-auto shadow-xl border border-gray-200 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
+        <CardHeader className="bg-gradient-to-r from-blue-100 to-indigo-400 text-white p-6">
+          <CardTitle className="text-center text-3xl font-extrabold tracking-wide drop-shadow-lg">
+            {customer.email}
+          </CardTitle>
+          <CardDescription className="text-center text-lg opacity-90">
+            Dettagli utente
+          </CardDescription>
 
-return (
-  <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
-    <Card className="max-w-7xl mx-auto shadow-xl border border-gray-200 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-blue-100 to-indigo-400 text-white p-6">
-        <CardTitle className="text-center text-3xl font-extrabold tracking-wide drop-shadow-lg">
-          {customer.email}
-        </CardTitle>
-        <CardDescription className="text-center text-lg opacity-90">
-          Dettagli utente
-        </CardDescription>
-
-        <div className="flex justify-center items-center gap-4 mt-4">
-          <div
-            className={`px-3 py-1 rounded-full text-sm font-semibold ${
-              customer.type_user === "admin"
-                ? "bg-blue-100 text-blue-800"
-                : customer.type_user === "marketing"
-                ? "bg-yellow-100 text-yellow-800"
-                : "bg-gray-100 text-gray-800"
-            }`}
-          >
-            {customer.type_user.toUpperCase()}
-          </div>
-          <div
-            className={`px-3 py-1 rounded-full text-sm font-semibold ${
-              customer.is_enabled
-                ? "bg-green-100 text-green-800"
-                : "bg-red-100 text-red-800"
-            }`}
-          >
-            {customer.is_enabled ? "Attivo" : "Disattivato"}
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent className="p-8 text-gray-700 dark:text-gray-200 space-y-8">
-        <div>
-          <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
-            Informazioni Cliente
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-3">
-            <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <strong>ID:</strong> {customer.id}
+          <div className="flex justify-center items-center gap-4 mt-4">
+            <div
+              className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                customer.type_user === "admin"
+                  ? "bg-blue-100 text-blue-800"
+                  : customer.type_user === "marketing"
+                  ? "bg-yellow-100 text-yellow-800"
+                  : "bg-gray-100 text-gray-800"
+              }`}
+            >
+              {customer.type_user.toUpperCase()}
             </div>
-            <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <strong>Nome:</strong> {customer.name_customer} {customer.surname}
-            </div>
-            <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <strong>Data di nascita:</strong> {customer.date_birth}
-            </div>
-            <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <strong>Indirizzo:</strong> {customer.address_customer}
-            </div>
-            <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <strong>Creato il:</strong> {new Date(customer.created_at).toLocaleString()}
-            </div>
-            <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <strong>Aggiornato il:</strong> {new Date(customer.updated_at).toLocaleString()}
+            <div
+              className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                customer.is_enabled
+                  ? "bg-green-100 text-green-800"
+                  : "bg-red-100 text-red-800"
+              }`}
+            >
+              {customer.is_enabled ? "Attivo" : "Disattivato"}
             </div>
           </div>
-        </div>
-        <div>
-          <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
-            Prenotazioni Cliente
-          </h2>
+        </CardHeader>
+        <CardContent className="p-8 text-gray-700 dark:text-gray-200 space-y-8">
+          <div>
+            <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
+              Informazioni Cliente
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-3">
+              <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>ID:</strong> {customer.id}
+              </div>
+              <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Nome:</strong> {customer.name_customer} {customer.surname}
+              </div>
+              <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Data di nascita:</strong> {customer.date_birth}
+              </div>
+              <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Indirizzo:</strong> {customer.address_customer}
+              </div>
+              <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Creato il:</strong> {new Date(customer.created_at).toLocaleString()}
+              </div>
+              <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Aggiornato il:</strong> {new Date(customer.updated_at).toLocaleString()}
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
+              Prenotazioni Cliente
+            </h2>
 
-          {Array.isArray(reservations) && reservations.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {reservations.map((res: ReservationUser) => (
-                <Card
-                  key={res.reservation_id}
-                  className="p-3 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex flex-col justify-between "
-                >
-                  <div className="flex flex-col gap-1.5 text-gray-700 dark:text-gray-200">
-                    <p><strong>Crociera:</strong> {res.name_cruise}</p>
-                    <p><strong>Prezzo:</strong> €{res.price}</p>
-                    <div className="flex flex-col gap-0.5">
-                      <strong>Cabine:</strong>
-                      {res.cabins && res.cabins.length > 0 ? (
-                        res.cabins.map((cabin) => (
-                          <p
-                            key={cabin.id}
-                            className="cursor-pointer hover:underline text-blue-600 "
-                            onClick={() => setSelectedCabinId(cabin.id)}
-                          >
-                            Cabina n° {cabin.num}
-                          </p>
-                        ))
-                      ) : (
-                        <p className="text-gray-500 ">Nessuna cabina</p>
+            {Array.isArray(reservations) && reservations.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                {reservations.map((res: ReservationUser) => (
+                  <Card
+                    key={res.reservation_id}
+                    className="p-3 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex flex-col justify-between "
+                  >
+                    <div className="flex flex-col gap-1.5 text-gray-700 dark:text-gray-200">
+                      <p><strong>Crociera:</strong> {res.name_cruise}</p>
+                      <p><strong>Prezzo:</strong> €{res.price}</p>
+                      <div className="flex flex-col gap-0.5">
+                        <strong>Cabine:</strong>
+                        {res.cabins && res.cabins.length > 0 ? (
+                          res.cabins.map((cabin) => (
+                            <p
+                              key={cabin.id}
+                              className="cursor-pointer hover:underline text-blue-600 "
+                              onClick={() => setSelectedCabinId(cabin.id)}
+                            >
+                              Cabina n° {cabin.num}
+                            </p>
+                          ))
+                        ) : (
+                          <p className="text-gray-500 ">Nessuna cabina</p>
+                        )}
+                      </div>
+
+                      <p><strong>ID:</strong> {res.reservation_id}</p>
+
+                      <p>
+                        <strong>Stato:</strong>{" "}
+                        <span
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                            res.cancelled
+                              ? "bg-red-100 text-red-800"
+                              : "bg-green-100 text-green-800"
+                          }`}
+                        >
+                          {res.cancelled ? "Disattivata" : "Attiva"}
+                        </span>
+                      </p>
+
+                      {res.cancelled_at && (
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <strong>Cancellata:</strong>{" "}
+                          {new Date(res.cancelled_at).toLocaleDateString()}
+                        </p>
                       )}
                     </div>
-
-                    <p><strong>ID:</strong> {res.reservation_id}</p>
-
-                    <p>
-                      <strong>Stato:</strong>{" "}
-                      <span
-                        className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
-                          res.cancelled
-                            ? "bg-red-100 text-red-800"
-                            : "bg-green-100 text-green-800"
-                        }`}
+                    <div className="flex justify-end mt-3">
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        className="h-7 px-2 text-xs"
+                        onClick={() => setShowDeleteAlertId(res.reservation_id)}
                       >
-                        {res.cancelled ? "Disattivata" : "Attiva"}
-                      </span>
-                    </p>
-
-                    {res.cancelled_at && (
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
-                        <strong>Cancellata:</strong>{" "}
-                        {new Date(res.cancelled_at).toLocaleDateString()}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex justify-end mt-3">
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      className="h-7 px-2 text-xs"
-                      onClick={() => setShowDeleteAlertId(res.reservation_id)}
-                    >
-                      Elimina
-                    </Button>
-                    {showDeleteAlertId === res.reservation_id && (
-                      <DeactivateAlert
-                        message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
-                        onCancel={onCancel}
-                        onConfirm={() => onConfirmDelete(res.reservation_id)}
-                      />
-                    )}
-                  </div>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-gray-500 dark:text-gray-400">
-              Nessuna prenotazione trovata
-            </p>
-          )}
-        </div>
-      </CardContent>
-    </Card>
-    <DialogCabin cabin={selectedCabin} onClose={() => setSelectedCabinId(null)} />
-  </div>
-);
-
-
+                        Elimina
+                      </Button>
+                      {showDeleteAlertId === res.reservation_id && (
+                        <DeactivateAlert
+                          message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
+                          onCancel={onCancel}
+                          onConfirm={() => onConfirmDelete(res.reservation_id)}
+                        />
+                      )}
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <p className="text-center text-gray-500 dark:text-gray-400">
+                Nessuna prenotazione trovata
+              </p>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+      <DialogCabin cabin={selectedCabin} onClose={() => setSelectedCabinId(null)} />
+    </div>
+  )
 }

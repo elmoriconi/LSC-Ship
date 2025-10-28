@@ -1,6 +1,3 @@
-
-
-
 import { useState, useEffect } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useAuth } from '@/integrations/auth/auth-provider'
@@ -12,9 +9,9 @@ import { columns, type Reservations } from './-components/columns'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { ReservationCard } from '@/components/reservation-card'
 import { filterReservationMutationOptions, reservationQueryOptions } from '@/service/reservation-service'
+
 export const Route = createFileRoute('/customers/')({
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(reservationQueryOptions(context.auth.user)),
+  loader: ({ context }) => context.queryClient.ensureQueryData(reservationQueryOptions(context.auth.user)),
   component: RouteComponent,
   staticData: {
     bread: {
@@ -34,7 +31,6 @@ function RouteComponent() {
   const [sortBy, setSortBy] = useState<'date_start' | 'date_end' | 'price' | null>(null)
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc')
   const [reservations, setReservations] = useState<Reservations[]>([])
-
   const { user } = useAuth()
   const { data: initialReservations } = useSuspenseQuery(reservationQueryOptions(user))
   useEffect(() => {
@@ -63,36 +59,34 @@ function RouteComponent() {
 
   return (
     <>
-
-
+    
       {/* Filtri backend e layout toggle */}
-      <div className="sm:flex flex-wrap justify-end items-center mb-6 gap-4">
-      <div className="w-full sm:w-auto  rounded-lg">
-        <FilterDropdown
-          label="Status"
-          field="status"
-          options={['Active', 'Passed', 'Cancelled']}
-          onFilter={(_field, value) => setStatusFilter(value)}
-        />
-      </div>
-        <div className="w-full sm:w-auto">
+      <div className="sm:flex flex-wrap justify-end items-center gap-4 p-8">
+        <div className="w-full sm:w-auto bg-white shadow-sm rounded-xl">
+          <FilterDropdown
+            label="Status"
+            field="status"
+            options={['Active', 'Passed', 'Cancelled']}
+            onFilter={(_field, value) => setStatusFilter(value)}
+          />
+        </div>
+        <div className="w-full sm:w-auto bg-white shadow-sm rounded-xl">
           <FilterDropdown
             label="Sort by"
             field="sort"
-            options={['date_start', 'date_end', 'price']}
+            options={['Start Date', 'End Date', 'Price']}
             onFilter={(_field, value) => {
               if (!value) return
               setSortBy(value as 'date_start' | 'date_end' | 'price')
               // setSortOrder(sortOrder)
-              
             }}
           />
         </div>
-        <div className="w-full sm:w-auto">
+        <div className="w-full sm:w-auto bg-white shadow-sm rounded-xl">
           <FilterDropdown
             label="Order"
             field="order"
-            options={['asc', 'desc']}
+            options={['Lowest first', 'Highest first']}
             onFilter={(_field, value) => {
               if (!value) return
               setSortOrder(value as 'asc' | 'desc')
@@ -120,15 +114,14 @@ function RouteComponent() {
           No results.
         </div>
       ) : layout === 'grid' ? (
-        <div className="w-full px-3">
+        <div className="w-full px-8">
           <DataTable
             columns={columns} 
-            data={filteredReservations} 
-             
+            data={filteredReservations}
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-3xl shadow-inner transition-all duration-300">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-2xl shadow-inner transition-all duration-300 mx-8">
           {filteredReservations.map(reservation => (
             <ReservationCard key={reservation.id} reservation={reservation} />
           ))}

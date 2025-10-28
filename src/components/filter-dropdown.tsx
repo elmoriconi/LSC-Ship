@@ -47,7 +47,7 @@ export default function FilterDropdown({
           <Button
             className="ring ring-offset-2 ring-offset-transparent ring-transparent shadow py-2 inline-block px-6 font-bold text-center uppercase align-right 
               transition-all bg-transparent border border-solid rounded-lg shadow-none cursor-pointer select-auto hover:scale-102 leading-pro text-xs ease-soft-in 
-              tracking-tight-soft active:opacity-85 active:shadow-soft-xs border-slate-700 text-slate-700 hover:border-slate-700 hover:bg-transparent 
+              tracking-tight-soft active:opacity-85 active:shadow-soft-xs border-gray-300 text-slate-700 hover:border-slate-700 hover:bg-transparent 
               hover:opacity-75 active:border-slate-700 active:bg-slate-700 active:text-white"
             variant="outline"
           >

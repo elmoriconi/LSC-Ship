@@ -26,7 +26,7 @@ export const chartReservationsQueryOptions = () => {
 };
 
 async function fetchChartReservations() {
-  const response = await fetch("http://localhost:8000/api/v0/itinerary/reservations", {
+  const response = await fetch("http://localhost:8000/api/v0/itinerary/reservations_chart", {
     method: "GET",
     credentials: "include",
     headers: { "Content-Type": "application/json" },

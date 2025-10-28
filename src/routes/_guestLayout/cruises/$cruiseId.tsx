@@ -29,7 +29,7 @@ function RouteComponent() {
   return( 
     <>
       <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
-      <div className="container mx-auto py-6 w-full">
+      <div className="container mx-auto p-20 w-full">
         <div className="flex flex-wrap -mt-2">
           <div className="flex-1 w-full p-6">
             <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">

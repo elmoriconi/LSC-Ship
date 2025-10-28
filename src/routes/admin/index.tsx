@@ -1,11 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-
 import ReservationSummary from './-components/reservationSummary'
 import { CardUserCount } from './-components/UserSummaryCount'
 import { CruiseList } from './-components/CruiseSummary'
 import { ChartReservations } from './-components/chartReservation'
-
 import { columnsSummaryReservations } from './-components/columnsSummaryIndex'
 import {chartReservationsQueryOptions,cruiseSummaryQueryOptions,reservationSummaryQueryOptions,userSummaryQueryOptions} from '@/service/index-admin'
 
@@ -21,7 +19,6 @@ export const Route = createFileRoute('/admin/')({
 })
 
 function RouteComponent() {
-
   const {data: chartData,isLoading: chartLoading,error: chartError,} = useQuery(chartReservationsQueryOptions())
   const {data: userSummaryData,isLoading: userSummaryLoading,error: userSummaryError,} = useQuery(userSummaryQueryOptions())
   const {data: cruiseSummaryData,isLoading: cruiseSummaryLoading,error: cruiseSummaryError,} = useQuery(cruiseSummaryQueryOptions())

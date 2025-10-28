@@ -49,13 +49,13 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
                   </Button>
                 </CollapsibleTrigger>
               </div>
-              <CardTitle className="font-semibold text-gray-600 text-sm mt-1">
+              <CardTitle className="font-semibold text-gray-600 text-sm mt-2">
                 {parseStringToDate(cartCardItem.cruise.date_start as string, "medium")} - {parseStringToDate(cartCardItem.cruise.date_end as string, "medium")}
               </CardTitle>
             </div>
           )}
         </CardHeader>
-        <CardContent className="flex flex-col items-center gap-4 p-4">
+        <CardContent className={`flex flex-col items-center gap-4 ${isOpen ? "p-4" : "p-1"}`}>
           <CollapsibleContent className="w-full flex flex-col items-center gap-4">
             <div className="w-full space-y-2">
               {!!cartCardItem.cabins.length &&

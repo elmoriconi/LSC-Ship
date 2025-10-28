@@ -13,7 +13,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        "text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5 flex flex-wrap pt-1 mr-12 bg-transparent rounded-lg sm:mr-16",
+        "text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5 flex flex-wrap pt-1 bg-transparent rounded-lg",
         className
       )}
       {...props}
