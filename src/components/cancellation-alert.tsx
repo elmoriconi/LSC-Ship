@@ -22,7 +22,6 @@ export function CancellationAlert({id}: {id: string}) {
       const response = await fetch(`http://localhost/api/v0/reservation/${id}`, {
         method: "DELETE",
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({id: id}),
         credentials: "include",
       })
       if (response.ok) {

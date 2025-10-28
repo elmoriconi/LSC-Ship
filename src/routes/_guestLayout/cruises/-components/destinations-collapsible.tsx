@@ -9,6 +9,7 @@ import { Link } from "@tanstack/react-router";
 type DestinationsCollapsibleType = {
     destinations: {
         id: string,
+        destination_id: string,
         name_destination: string,
         arrive: string,
         departure: string
@@ -30,7 +31,7 @@ export function DestinationsCollapsible({destinations}: DestinationsCollapsibleT
             <CollapsibleContent className="flex flex-col -mt-1 ml-2 mb-1">
                 {destinations.map((item) => (
                     <div className="px-1 py-0.5 text-sm list-item" key={item.id}>
-                        <Link to="/destinations/$destinationId" params={{destinationId:item.id}} className="text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline">
+                        <Link to="/destinations/$destinationId" params={{destinationId:item.destination_id}} className="text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline">
                             {item.name_destination}
                         </Link>
                         , Arrival {formatDateString(item.arrive)} - Departure {formatDateString(item.departure)}</div>

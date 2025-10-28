@@ -29,7 +29,7 @@ export type DestinationDetailsProps = {
 export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
     const [isOpen, setIsOpen] = React.useState(false)
     return (
-        <Card  className="p-8">
+        <Card className="p-8">
             <CardContent className="px-0">
                 <div className="flex flex-wrap gap-12 -mt-0 -mr-[0.75rem]">
                     <div className="xl:w-5/11 lg:w-5/12 justify-items-start lg:mt- lg:flex-none ">

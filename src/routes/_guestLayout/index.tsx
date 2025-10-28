@@ -30,23 +30,8 @@ export type Cruise = {
 }
 
 function PageLayout() {
-  // const { user, logout } = useAuth()
-  // const navigate = useNavigate()
-  // const { clearCart } = useCart()
-  // const handleLogout = async () => {
-  //   const response = await logout()
-  //   if (response) {
-  //     localStorage.removeItem("cart_itemKey")
-  //     clearCart()
-  //     navigate({ to: "/" })
-  //   } else {
-  //     toast.error("Error while logging out")
-  //   }
-  // }
   return ( 
-
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500 ">
-
         <main className="flex-1 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500 ">
           <Homepage />
         </main>
@@ -55,8 +40,7 @@ function PageLayout() {
 }
 
 export const Route = createFileRoute('/_guestLayout/')({
-  loader: ({context}) => {
-    context.queryClient.ensureQueryData(cruisesQuery()) },
+  loader: ({context}) => {context.queryClient.ensureQueryData(cruisesQuery())},
   component: PageLayout,
 })
 
@@ -134,7 +118,6 @@ function Homepage() {
       </div>
       <div className="flex gap-3 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activePlaces.map((desti) => (
-          console.log(desti),
           <div
             key={desti.id}
             className="flex-none w-fit h-fit flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"

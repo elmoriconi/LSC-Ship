@@ -33,6 +33,7 @@ export type CruiseDetails = {
         arrive: string,
         departure: string,
         destination: {
+            id: string,
             name_destination: string,
             continent: string,
             destination_type: "Divertente" | "Romantica"
@@ -143,6 +144,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                             <span className="list-item">
                                 <DestinationsCollapsible destinations={cruise.destination_associations.map((dest) => ({
                                     id: dest.id,
+                                    destination_id: dest.destination.id,
                                     name_destination: dest.destination.name_destination,
                                     arrive: dest.arrive,
                                     departure: dest.departure

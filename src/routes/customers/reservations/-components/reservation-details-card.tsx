@@ -40,7 +40,6 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         style: "currency",
         currency: "EUR",
     }).format(reservation.price)
-
     if (!(reservation.status === "Cancelled")) {
         const now = new Date();
         reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"

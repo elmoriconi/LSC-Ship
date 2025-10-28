@@ -36,7 +36,7 @@ export  default function StatsCards() {
             <div className="text-4xl font-bold text-[#1b2a41]">{data?.count_reservations}</div>
             <div className="relative">
               <Users size={32} strokeWidth={2.5} className="mx-auto" stroke="#1b2a41" />
-              <span className="absolute bottom-0 right-0 block w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
+              <span className="absolute bottom-0 right-0 block w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
             </div>
           </div>
           <CardDescription className="mt-2 text-sm text-muted-foreground">+21% in the past month</CardDescription>

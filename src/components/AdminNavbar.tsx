@@ -16,7 +16,6 @@ export type ItemType = {
 }
 
 export function AdminNavbar({ text, type }: { text: string, type: string } ) {
-
   const router = useRouter()
   const location = useLocation()
   const isHomepage = location.pathname === "/"
@@ -35,20 +34,6 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
         toast.error("Error while logging out")
       }
     }
-
-  // const { mutate } = useMutation({
-  //   mutationFn: logout,
-  //   onSuccess: () => {
-  //     navigate({ to: "/" })
-  //   },
-  //   onError: () => {
-  //     toast.error("Error while logging out")
-  //   },
-  // })
-
-  // const handleLogout = () => {
-  //   mutate()
-  // }
 
 const flatRoutes = router.flatRoutes  // array con tutte le rotte
 const pathname = location.pathname
@@ -188,7 +173,16 @@ return (
     </main>
   </div>
 )
-
-
-
 }
+
+{/*
+  ADD TO NAVBAR
+  <div className="ml-auto flex items-center gap-10">
+            <CartDrawer />
+            <Separator orientation='vertical' className='bg-slate-800 w-0.5 h-10 -my-2'/>
+            { !!user
+              ? <UserDropdown />
+              : <GuestDropdown />
+            }
+          </div>
+  */}
