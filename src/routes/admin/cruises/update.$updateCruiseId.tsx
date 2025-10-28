@@ -1,6 +1,6 @@
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { cruiseDetailQuery, updateCruiseMutationOptions } from '@/service/cruise-admin-service'
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
+import { useMutation,  useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from "zod"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -8,11 +8,12 @@ import { useAppForm } from "@/hooks/form"
 import { toast } from "sonner"
 import { shipsQueryOptions } from '@/service/ship-admin'
 import { itinerariesQueryOptions } from '@/service/itinerary-admin'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { uploadCruiseMutationOptions } from '@/service/cruise-service'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { UpdateDesArr } from './-component/UpdateDepArr'
 
 export const Route = createFileRoute('/admin/cruises/update/$updateCruiseId')({
   loader: async ({ params, context }) => {
@@ -29,17 +30,11 @@ export const Route = createFileRoute('/admin/cruises/update/$updateCruiseId')({
 
 export function RouteComponent() {
   const navigate = useNavigate()
-  const { updateCruiseId } = Route.useLoaderData()
-  const { data: cruise } = useSuspenseQuery(cruiseDetailQuery(updateCruiseId))
+  const { updateCruiseId } = Route.useLoaderData()  
+  const {data : cruise} = useSuspenseQuery(cruiseDetailQuery(updateCruiseId))
   const mutation = useMutation(updateCruiseMutationOptions())
   const { data: ships } = useSuspenseQuery(shipsQueryOptions())
- 
-  //componente che gestisce itinerario destinazioni e cruise 
-   const { data: iti } = useSuspenseQuery(itinerariesQueryOptions())  //itinerario e destinazioni
-   //add_destination di cruise
-   //remove_destination di cruise
-  
-
+  const { data: iti } = useSuspenseQuery(itinerariesQueryOptions())
 
   const arrayShips = ships?.map((ship: any) => ({
     label: ship.name_ship,
@@ -79,10 +74,10 @@ export function RouteComponent() {
       mutation.mutate(
         { cruise_id: updateCruiseId, data: value },
         {
-          onSuccess: () => {
+          onSuccess :  ()  => {
             queryClient.invalidateQueries({ queryKey: ['cruise', updateCruiseId] })
+            queryClient.invalidateQueries({ queryKey: ['depArr', updateCruiseId] }) 
             toast.success("Crociera aggiornata con successo!")
-            setTimeout(() => { navigate({ to: "/admin/cruises" }) }, 2000)
           },
           onError: (err: any) => {
             toast.error(err?.message ?? "Errore durante aggiornamento")
@@ -91,6 +86,13 @@ export function RouteComponent() {
       )
     },
   })
+const [selectedItinerary, setSelectedItinerary] = useState<string>("")
+
+useEffect(() => {
+  if (cruise?.itinerary_id) {
+    setSelectedItinerary(cruise.itinerary_id)
+  }
+}, [cruise])
 
   return (
     <form
@@ -101,94 +103,137 @@ export function RouteComponent() {
         form.handleSubmit()
       }}
     >
-      <Card className="p-6 max-w-3xl mx-auto w-full shadow-xl border border-gray-200 rounded-2xl bg-white transition">
+      <Card className="p-6 w-full mx-auto w-full shadow-xl border border-gray-200 rounded-2xl bg-white transition">
+        <CardHeader className="p-6 w-full rounded-t-2xl border-b border-gray-400 dark:border-gray-700">
+          <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400 tracking-wide">
+            Update Cruise
+          </CardTitle>
+          <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1 opacity-90">
+            Update Cruise's Fields
+          </CardDescription>
+        </CardHeader>
 
-      <CardHeader className="p-6 w-full rounded-t-2xl border-b border-gray-200 dark:border-gray-700">
-        <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400 tracking-wide">
-          Aggiorna Crociera
-        </CardTitle>
-        <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1 opacity-90">
-          Modifica i campi della crociera
-        </CardDescription>
-      </CardHeader>
+          <CardContent className="grid grid-cols-1 md:grid-cols-[0.4fr_0.8fr] gap-8">
+            {/* ---COLONNA SINISTRA--- */}
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">
+                Cruise details
+              </h3>
 
-        <CardContent className="space-y-6">
+              <form.AppField name="name_cruise">
+                {(field) => (
+                  <div className="rounded-lg">
+                    <field.TextField placeholder="Nome crociera" />
+                  </div>
+                )}
+              </form.AppField>
 
-          <form.AppField name="name_cruise">
-            {(field) => (
-              <div className="rounded-lg">
-                <field.TextField placeholder="Nome crociera" />
+              <div className="grid grid-cols-2 gap-4">
+                <form.AppField name="date_start">
+                  {(field) => (
+                    <div className="rounded-lg">
+                      <field.TextField label="Data Inizio" type="date" />
+                    </div>
+                  )}
+                </form.AppField>
+
+                <form.AppField name="date_end">
+                  {(field) => (
+                    <div className="rounded-lg">
+                      <field.TextField label="Data Fine" type="date" />
+                    </div>
+                  )}
+                </form.AppField>
               </div>
-            )}
-          </form.AppField>
 
-          <div className="grid grid-cols-2 gap-4">
-            <form.AppField name="date_start">
-              {(field) => (
-                <div className="rounded-lg">
-                  <field.TextField label="Data Inizio" type="date" />
-                </div>
-              )}
-            </form.AppField>
+              <form.AppField name="type_cruise">
+                {(field) => (
+                  <div className="rounded-lg">
+                    <field.Select
+                      label="Tipo crociera"
+                      values={[
+                        { label: "Per famiglia e bambini", value: "Per famiglia e bambini" },
+                        { label: "Luna di miele tradizionale", value: "Luna di miele tradizionale" },
+                        { label: "Per famiglia", value: "Per famiglia" },
+                        { label: "Luna di miele alternativa", value: "Luna di miele alternativa" }
+                      ]}
+                    />
+                  </div>
+                )}
+              </form.AppField>
 
-            <form.AppField name="date_end">
-              {(field) => (
-                <div className="rounded-lg">
-                  <field.TextField label="Data Fine" type="date" />
-                </div>
-              )}
-            </form.AppField>
+              <form.AppField name="ship_id">
+                {(field) => (
+                  <div className="rounded-lg">
+                    <field.Select label="Nave" values={arrayShips} />
+                  </div>
+                )}
+              </form.AppField>
+
+              <form.AppField name="itinerary_id">
+                {(field: any) => (
+                  <field.Select
+                    label="Itinerario"
+                    values={arrayIti} 
+                    value={field.value}
+                    onValueChange={(val: string) => {
+                      setSelectedItinerary(val)
+                      field.setValue(val)
+                    }}
+                  />
+                )}
+              </form.AppField>
+
+              <UploadCruise cruiseId={updateCruiseId} />
+
+              <CardFooter className="flex justify-center pt-6">
+                <form.AppForm>
+                  <form.SubscribeButton
+                    className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
+                    label="Aggiorna crociera"
+                  />
+                </form.AppForm>
+              </CardFooter>
+            </div>
+
+            {/* --- COLONNA DESTRA---- */}
+            <div className="space-y-4 p-0 border-l border-gray-400 dark:border-gray-700">
+              <UpdateDesArr updateCruiseId={updateCruiseId} itinerary_id={selectedItinerary} itiList={iti} />
+            </div>
+          </CardContent>
+
+          <div className="flex justify-center mt-8">
+            <Button 
+              type="button"
+              className="text-center bg-blue-600 text-white px-8 py-3 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
+              onClick={() => {
+                toast.success("Ritorno alla Cruise Dashboard!")
+                setTimeout(() => { navigate({ to: "/admin/cruises" }) }, 1000)
+              }}
+            >
+              Torna alla Dashboard
+            </Button>
           </div>
-
-          <form.AppField name="type_cruise">
-            {(field) => (
-              <div className="rounded-lg">
-                <field.Select
-                  label="Tipo crociera"
-                  values={[
-                    { label: "Per famiglia e bambini", value: "Per famiglia e bambini" },
-                    { label: "Luna di miele tradizionale", value: "Luna di miele tradizionale" },
-                    { label: "Per famiglia", value: "Per famiglia" },
-                    { label: "Luna di miele alternativa", value: "Luna di miele alternativa" }
-                  ]}
-                />
-              </div>
-            )}
-          </form.AppField>
-
-          <form.AppField name="ship_id">
-            {(field) => (
-              <div className="rounded-lg">
-                <field.Select label="Nave" values={arrayShips} />
-              </div>
-            )}
-          </form.AppField>
-
-          <form.AppField name="itinerary_id">
-            {(field) => (
-              <div className="rounded-lg">
-                <field.Select label="Itinerario" values={arrayIti} />
-              </div>
-            )}
-          </form.AppField>
-
-          <UploadCruise cruiseId={updateCruiseId} />
-
-        </CardContent>
-
-        <CardFooter className="flex justify-center pt-6">
-          <form.AppForm>
-            <form.SubscribeButton
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
-              label="Aggiorna"
-            />
-          </form.AppForm>
-        </CardFooter>
 
       </Card>
     </form>
+
   )
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 function UploadCruise({

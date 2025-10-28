@@ -102,3 +102,67 @@ export async function filterCruise(data : any) {
   });
   return await response.json();
 }
+
+
+
+
+export const addDestinationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['add-destination'],
+    mutationFn: ({ cruise_id, data }: { cruise_id: string; data: any }) =>
+      addDestination(cruise_id, data),
+  });
+
+async function addDestination(cruise_id : any, data : any) {
+    const response = await fetch(`http://localhost/api/v0/cruise/add_destinations/${cruise_id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        
+      },
+      credentials: "include",
+      body: JSON.stringify(data),
+    });
+  
+    return await response.json();
+  }
+
+export const delDestinationMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ['del-destination'],
+    mutationFn: ({ cruise_id, data }: { cruise_id: string; data: any[] }) =>
+      delDestination(cruise_id, data),
+  });
+
+async function delDestination(cruise_id: string, data: { deparr_id: string }[]) {
+  const response = await fetch(`http://localhost/api/v0/cruise/remove_destinations/${cruise_id}`, {
+    method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Delete failed: ${response.status}`);
+  }
+
+  return await response.json();
+}
+
+
+export const depArrQuery = (cruiseId: string) => {
+    return queryOptions({
+        queryKey: ["depArr", cruiseId],
+        queryFn: () => fetchDepArr(cruiseId),
+    });
+}
+
+async function fetchDepArr(cruiseId: string) {
+    const response = await fetch(`http://localhost/api/v0/cruise/depArr/${cruiseId}`, {
+        method: 'GET',
+        credentials: 'include'
+    })
+    return await response.json()
+}
