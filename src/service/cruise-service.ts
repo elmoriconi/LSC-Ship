@@ -138,30 +138,3 @@ async function uploadCruise(file: File, cruise_id: string) {
 
   return await response.json();
 }
-
-
-
-
-
-
-
-export const addDestinationMutationOptions = () =>
-  mutationOptions({
-    mutationKey: ['add-destination'],
-    mutationFn: ({ cruise_id, data }: { cruise_id: string; data: any }) =>
-      addDestination(cruise_id, data),
-  });
-
-async function addDestination(cruise_id : any, data : any) {
-    const response = await fetch(`http://localhost/api/v0/cruise/add_destination/${cruise_id}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        
-      },
-      credentials: "include",
-      body: JSON.stringify(data),
-    });
-  
-    return await response.json();
-  }

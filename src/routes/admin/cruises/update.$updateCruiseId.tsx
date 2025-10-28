@@ -76,8 +76,8 @@ export function RouteComponent() {
         {
           onSuccess :  ()  => {
             queryClient.invalidateQueries({ queryKey: ['cruise', updateCruiseId] })
+            queryClient.invalidateQueries({ queryKey: ['depArr', updateCruiseId] }) 
             toast.success("Crociera aggiornata con successo!")
-            // setTimeout(() => { navigate({ to: "/admin/cruises" }) }, 2000)
           },
           onError: (err: any) => {
             toast.error(err?.message ?? "Errore durante aggiornamento")
@@ -104,20 +104,20 @@ useEffect(() => {
       }}
     >
       <Card className="p-6 w-full mx-auto w-full shadow-xl border border-gray-200 rounded-2xl bg-white transition">
-        <CardHeader className="p-6 w-full rounded-t-2xl border-b border-gray-200 dark:border-gray-700">
+        <CardHeader className="p-6 w-full rounded-t-2xl border-b border-gray-400 dark:border-gray-700">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400 tracking-wide">
-            Aggiorna Crociera
+            Update Cruise
           </CardTitle>
           <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1 opacity-90">
-            Modifica i campi della crociera
+            Update Cruise's Fields
           </CardDescription>
         </CardHeader>
 
           <CardContent className="grid grid-cols-1 md:grid-cols-[0.4fr_0.8fr] gap-8">
-            {/* ------------------- COLONNA SINISTRA: FORM ------------------- */}
+            {/* ---COLONNA SINISTRA--- */}
             <div className="space-y-6">
               <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">
-                Dettagli Crociera
+                Cruise details
               </h3>
 
               <form.AppField name="name_cruise">
@@ -196,10 +196,8 @@ useEffect(() => {
               </CardFooter>
             </div>
 
-            {/* ------------------- COLONNA DESTRA: DESTINAZIONI ------------------- */}
-            <div className="space-y-4 p-0 border-l border-gray-200 dark:border-gray-700">
-             
-
+            {/* --- COLONNA DESTRA---- */}
+            <div className="space-y-4 p-0 border-l border-gray-400 dark:border-gray-700">
               <UpdateDesArr updateCruiseId={updateCruiseId} itinerary_id={selectedItinerary} itiList={iti} />
             </div>
           </CardContent>
