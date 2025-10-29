@@ -1,8 +1,7 @@
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
-import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { ChartColumn, ChartColumnBig } from "lucide-react"
+
 import { useState } from "react"
 
 type chartData = {
@@ -49,15 +48,25 @@ export function ChartReservations({ data, isLoading, error }: Props) {
           variant="outline"
           type="single"
           onValueChange={value => value && setLayout(value as 'tot_res' | 'each_it')}
-          className="rounded-xl border border-gray-300 bg-white shadow-sm dark:bg-gray-800 dark:border-gray-700 flex"
+          className=" border-none bg-white  dark:bg-gray-800 dark:border-gray-700 flex"
         >
-          <ToggleGroupItem value="each_it" className="px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
-            <ChartColumn />
+          <ToggleGroupItem
+            value="each_it"
+            className="px-6 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors 
+                      data-[state=on]:bg-blue-600 border-none dark:data-[state=on]:bg-blue-600 data-[state=on]:text-white "
+          >
+            <p>Each itinerary</p>
           </ToggleGroupItem>
-          <ToggleGroupItem value="tot_res" className="px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
-            <ChartColumnBig />
+
+          <ToggleGroupItem
+            value="tot_res"
+            className="px-6 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors 
+                      data-[state=on]:bg-blue-600 dark:data-[state=on]:bg-blue-600 data-[state=on]:text-white "
+          >
+            <p>Total</p>
           </ToggleGroupItem>
         </ToggleGroup>
+
       </div>
       {layout === "tot_res"
         ? (
@@ -78,7 +87,7 @@ export function ChartReservations({ data, isLoading, error }: Props) {
                   axisLine={false}
                   tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value }/>
               <ChartTooltip content={<ChartTooltipContent />} />
-              <ChartLegend content={<ChartLegendContent />} />
+              
               <Bar dataKey="tot_res" fill="var(--color-tot_res)" radius={4} />
             </BarChart>
           </ChartContainer>
@@ -99,10 +108,9 @@ export function ChartReservations({ data, isLoading, error }: Props) {
                 tickMargin={10}
                 axisLine={false}
                 tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value }/>
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <ChartLegend content={<ChartLegendContent />} />
-              {itineraryNames.map((name) => (
-                <Bar key={name} dataKey={name} name={name} fill="#2563ebff" radius={4} />
+              <ChartTooltip content={<ChartTooltipContent className="w-[200px] " labelClassName="border-b border-gray-400 " />} />
+                {itineraryNames.map((name) => (
+                <Bar  key={name} dataKey={name} name={name} fill="#2563ebff" radius={4} />
               ))}
             </BarChart>
           </ChartContainer>

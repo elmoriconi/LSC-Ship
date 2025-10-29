@@ -76,6 +76,9 @@ function RouteComponent() {
             field="sort"
             options={['Start Date', 'End Date', 'Price']}
             onFilter={(_field, value) => {
+              if (value === 'Start Date') value = 'date_start'
+              if (value === 'End Date') value = 'date_end'
+              if (value === 'Price') value = 'price'
               if (!value) return
               setSortBy(value as 'date_start' | 'date_end' | 'price')
               // setSortOrder(sortOrder)
@@ -88,6 +91,8 @@ function RouteComponent() {
             field="order"
             options={['Lowest first', 'Highest first']}
             onFilter={(_field, value) => {
+              if (value === 'Lowest first') value = 'asc'
+              if (value === 'Highest first') value = 'desc'
               if (!value) return
               setSortOrder(value as 'asc' | 'desc')
             }}

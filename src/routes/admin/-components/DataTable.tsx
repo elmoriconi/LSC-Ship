@@ -1,14 +1,12 @@
 import {
   type ColumnDef,
-  type OnChangeFn,
-  type SortingState,
   type VisibilityState,
   flexRender,
   getCoreRowModel,
   getPaginationRowModel,
-  getSortedRowModel,
   useReactTable,
-} from "@tanstack/react-table"
+  type SortingState,
+} from "@tanstack/react-table";
 
 import {
   Table,
@@ -17,84 +15,77 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
-import { useState } from "react"
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
+import { type PaginationState } from "@tanstack/react-table";
 
 type DataTableProps<TData, TValue> = {
-  columns: ColumnDef<TData, TValue>[]
-  data: TData[]
-  column_filter?: string 
-  message_filter?: string
-  sorting?: SortingState
-  onSortingChange?: (updater: SortingState) => void
-  onSearch?: (column: string, value: string) => void
-  searchValue?: string
-  defaultSearchValue?: string
-  pageSize?: number
-  showColumnDropdown?: boolean 
-}
-import { type PaginationState } from "@tanstack/react-table";
+  columns: ColumnDef<TData, TValue>[];
+  data: TData[];
+  column_filter?: string;
+  message_filter?: string;
+  onSearch?: (column: string, value: string) => void;
+  searchValue?: string;
+  defaultSearchValue?: string;
+  pageSize?: number;
+  showColumnDropdown?: boolean;
+  //  Props per sorting lato backend
+  sorting?: SortingState;
+  onSortingChange?: React.Dispatch<React.SetStateAction<SortingState>>;
+};
 
 export function DataTable<TData, TValue>({
   columns,
   data,
   column_filter,
   message_filter,
-  sorting,
-  onSortingChange,
   onSearch,
   searchValue: controlledSearchValue,
   defaultSearchValue = "",
   pageSize = 10,
-  showColumnDropdown = true // di default è visibile
+  showColumnDropdown = true,
+  sorting,
+  onSortingChange,
 }: DataTableProps<TData, TValue>) {
-  const [internalSorting, setInternalSorting] = useState<SortingState>(sorting || [])
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
-  const [uncontrolledSearch, setUncontrolledSearch] = useState(defaultSearchValue)
-
-  const searchValue = controlledSearchValue !== undefined ? controlledSearchValue : uncontrolledSearch
-  const setSearchValue = (value: string) => {
-    if (controlledSearchValue === undefined) setUncontrolledSearch(value)
-    if (onSearch && column_filter) onSearch(column_filter, value)
-  }
-
-  const actualSorting = sorting ?? internalSorting
-  const actualOnSortingChange: OnChangeFn<SortingState> = (updater) => {
-    if (onSortingChange) {
-      if (typeof updater === "function") onSortingChange(updater(actualSorting))
-      else onSortingChange(updater)
-    } else setInternalSorting(updater)
-  }
-
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+  const [uncontrolledSearch, setUncontrolledSearch] = useState(defaultSearchValue);
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize,
-  })
+  });
 
+  const searchValue =
+    controlledSearchValue !== undefined ? controlledSearchValue : uncontrolledSearch;
+
+  const setSearchValue = (value: string) => {
+    if (controlledSearchValue === undefined) setUncontrolledSearch(value);
+    if (onSearch && column_filter) onSearch(column_filter, value);
+  };
+
+  // manualSorting = true per backend
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    onSortingChange: actualOnSortingChange,
     onColumnVisibilityChange: setColumnVisibility,
-    state: { sorting: actualSorting, columnVisibility, pagination },
+    state: { columnVisibility, pagination, sorting },
     onPaginationChange: setPagination,
-  })
+    onSortingChange,
+    manualSorting: true,
+  });
 
   return (
     <>
-      {/* Barra filtri */}
       <div className="flex items-center py-4 gap-3">
         <Input
           placeholder={message_filter}
@@ -135,7 +126,7 @@ export function DataTable<TData, TValue>({
         )}
       </div>
 
-      {/* Tabella */}
+      {/* 📋 Table */}
       <div className="overflow-hidden rounded-md border border-gray-200 dark:border-gray-800 shadow-md">
         <Table>
           <TableHeader className="bg-gradient-to-r from-blue-100 to-blue-200 dark:from-gray-800 dark:to-gray-900">
@@ -154,6 +145,7 @@ export function DataTable<TData, TValue>({
               </TableRow>
             ))}
           </TableHeader>
+
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
@@ -186,14 +178,12 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {/* Pagination */}
       <div className="flex items-center justify-end space-x-2 py-4">
         <Button
           variant="outline"
           size="sm"
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
-          className="border border-gray-300 hover:bg-gradient-to-r hover:from-blue-200 hover:to-blue-300 transition-all"
         >
           Previous
         </Button>
@@ -202,11 +192,10 @@ export function DataTable<TData, TValue>({
           size="sm"
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
-          className="border border-gray-300 hover:bg-gradient-to-r hover:from-blue-200 hover:to-blue-300 transition-all"
         >
           Next
         </Button>
       </div>
     </>
-  )
+  );
 }

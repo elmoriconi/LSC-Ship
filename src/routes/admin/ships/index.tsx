@@ -1,29 +1,29 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { DataTable } from '../-components/DataTable';
-import { columnsShip } from '../-components/columnsShip';
-import { sortedTable } from '@/components/sortedTable';
-import { shipsQueryOptions, filterShipMutationOptions } from '@/service/ship-admin';
-import { useRef, useState } from 'react';
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { DataTable } from "../-components/DataTable";
+import { columnsShip } from "../-components/columnsShip";
+import { sortedTable } from "@/components/sortedTable";
+import { shipsQueryOptions, filterShipMutationOptions } from "@/service/ship-admin";
+import { useEffect, useRef, useState } from "react";
 
-export const Route = createFileRoute('/admin/ships/')({
+export const Route = createFileRoute("/admin/ships/")({
   loader: () => shipsQueryOptions(),
   component: RouteComponent,
   pendingComponent: () => <div>Loading...</div>,
   staticData: {
     bread: {
       title: "Ship Dashboard",
-    }
-  }
+    },
+  },
 });
 
 function RouteComponent() {
-  const { data: initialData = [] } = useQuery(shipsQueryOptions());
+  const { data: initialData = [], isLoading, error } = useQuery(shipsQueryOptions());
   const filterMutation = useMutation(filterShipMutationOptions());
 
   const getStoredFilters = () => {
     try {
-      const stored = localStorage.getItem('shipFilters');
+      const stored = localStorage.getItem("shipFilters");
       return stored ? JSON.parse(stored) : {};
     } catch {
       return {};
@@ -34,27 +34,39 @@ function RouteComponent() {
     column_search?: string;
     text?: string;
     column_sort?: string;
-    order?: 'asc' | 'desc';
-  }>(getStoredFilters());
+    order?: "asc" | "desc"  ;
+  }>({});
 
   const didApplyInitialFilters = useRef(false);
   const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  //  Applica filtri salvati al primo render
+  useEffect(() => {
+    const stored = getStoredFilters();
+    if (stored && Object.keys(stored).length > 0) {
+      setActiveFilters(stored);
+
+      // Se c’è testo filtrato, scatta subito la mutazione
+      if (stored.text) {
+        filterMutation.mutate({ data: stored });
+      }
+    }
+  }, []);
+
+  // Applica automaticamente filtri salvati 
+  useEffect(() => {
+    if (Object.keys(activeFilters).length > 0 && !didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      filterMutation.mutate({ data: activeFilters });
+    }
+  }, [activeFilters]);
 
   const filterTableWrapper = (params: {
     column_search?: string;
     text?: string;
     column_sort?: string;
-    order?: 'asc' | 'desc';
+    order?: "asc" | "desc";
   }) => {
-    if (!didApplyInitialFilters.current) {
-      didApplyInitialFilters.current = true;
-      const newFilters = { ...activeFilters, ...params };
-      setActiveFilters(newFilters);
-      localStorage.setItem('shipFilters', JSON.stringify(newFilters));
-      filterMutation.mutate({ data: newFilters });
-      return;
-    }
-
     const newFilters = { ...activeFilters, ...params };
 
     const filtersChanged =
@@ -66,7 +78,7 @@ function RouteComponent() {
     if (!filtersChanged) return;
 
     setActiveFilters(newFilters);
-    localStorage.setItem('shipFilters', JSON.stringify(newFilters));
+    localStorage.setItem("shipFilters", JSON.stringify(newFilters));
 
     if (params.text !== undefined) {
       if (searchDebounceTimeout.current) clearTimeout(searchDebounceTimeout.current);
@@ -78,21 +90,22 @@ function RouteComponent() {
     }
   };
 
-  const { sorting, setSorting, updatedColumns } = sortedTable(
+  const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
     columnsShip,
-    ['gradoconf'],
+    ["gradoconf"], 
     filterTableWrapper,
-    initialData
+    initialData,
   );
 
-  let currentData: any[] = initialData;
+  let currentData: any[] = tableData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data && filterMutation.data.length > 0
-      ? filterMutation.data
-      : [];
-  } else if (filterMutation.data && filterMutation.data.length > 0) {
+    currentData = filterMutation.data?.length ? filterMutation.data : tableData;
+  } else if (filterMutation.data?.length) {
     currentData = filterMutation.data;
   }
+
+  if (isLoading) return <div>Caricamento...</div>;
+  if (error) return <div>Errore nel caricamento dei dati</div>;
 
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
@@ -123,3 +136,4 @@ function RouteComponent() {
     </div>
   );
 }
+
