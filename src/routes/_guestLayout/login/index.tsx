@@ -3,13 +3,12 @@ import { LoginCard } from './-components/form-login'
 
 function AuthHeader() {
   return (
-    <div className="pb-56 pt-12 m-4 min-h-50-screen items-start rounded-xl p-0 relative overflow-hidden flex bg-cover bg-center bg-[url(public/cruise_background.jpg)]">
-      <span className="absolute top-0 left-0 w-full h-full bg-center bg-cover opacity-60 bg-gradient-to-tl from-gray-900 to-slate-800"></span>
+    <div className="pb-56 pt-12 m-4 min-h-50-screen items-start rounded-xl p-0 relative overflow-hidden flex bg-cover bg-center bg-[url(public/login-bg.jpg)]">
       <div className="container z-1">
-        <div className="flex flex-wrap justify-center -mx-3">
-          <div className="w-full max-w-full px-3 mx-auto text-center lg:w-1/3">
-            <h1 className="mt-12 mb-2 text-white text-4xl font-bold">Welcome!</h1>
-            <p className="text-white">Use these awesome forms to login or create new account in your project for free.</p>
+        <div className="flex flex-wrap justify-center">
+          <div className="w-55 h-55 py-15 text-lg font-bold text-center rounded-full bg-sky-100/95 text-cyan-900 -my-2">
+            <h1 className="text-4xl font-bold mb-2">Welcome!</h1>
+            <h2 >Let us take you on an adventure</h2>
           </div>
         </div>
       </div>
@@ -35,10 +34,11 @@ function RouteComponent() {
     <>
       <AuthHeader  />
       <div className='container'>
-        <div className='flex flex-wrap justify-center -mx-3 -mt-48 lg:-mt-48 md:-mt-56'>
+        <div className='flex flex-wrap justify-center -mx-3 -mt-50 lg:-mt-50 md:-mt-56'>
           <LoginCard />
         </div>
       </div>
     </>
   )
 }
+// bg-red-800/90 text-orange-100

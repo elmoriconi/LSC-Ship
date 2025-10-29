@@ -51,13 +51,10 @@ export async function makeReservationQuery(params: makeReservationSchemaType) {
     return await response.json(); 
 }
 
-
 export const filterReservationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['filter-reservation'],
-    mutationFn: ({ data }: {  data: any }) => fetchReservationFilter(data),
-
-    
+    mutationFn: ({ data }: {  data: any }) => fetchReservationFilter(data)
   });
 
 async function fetchReservationFilter(data: ReservationFilters) {
@@ -66,8 +63,23 @@ async function fetchReservationFilter(data: ReservationFilters) {
     credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
-  });
-
+  })
   if (!response.ok) throw new Error(`Errore nella richiesta: ${response.statusText}`);
-  return await response.json(); // ← parse della risposta JSON
+  return await response.json()
+}
+
+export const deleteReservationMutationOptions = () =>
+    mutationOptions({
+        mutationKey: ['delete-reservation'],
+        mutationFn: ({resId}: {resId: string}) => deleteReservation(resId)
+    })
+
+async function deleteReservation(resId: string) {
+    const response = await fetch(`http://localhost/api/v0/reservation/${resId}`, {
+        method: "DELETE",
+        headers: {'Content-Type': 'application/json'},
+        credentials: "include",
+    })
+    if (!response.ok) throw new Error('Error during cancellation')
+    return await response.json()
 }

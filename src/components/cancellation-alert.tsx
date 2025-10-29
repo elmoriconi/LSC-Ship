@@ -1,65 +1,41 @@
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
-import { Button } from "./ui/button"
-import { useAppForm } from "@/hooks/form"
-import {z} from "zod"
-import { toast } from "sonner"
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { useNavigate } from "@tanstack/react-router"
-
-const schema = z.object({
-  id: z.string().uuid(),
-})
+import { useMutation } from "@tanstack/react-query"
+import { deleteReservationMutationOptions } from "@/service/reservation-service"
+import { Button } from "./ui/button"
 
 export function CancellationAlert({id}: {id: string}) {
+  const mutation = useMutation(deleteReservationMutationOptions())
   const navigate = useNavigate();
-  const form = useAppForm({
-    defaultValues: {
-      id: id,
-    },
-    validators: {
-      onChange: schema,
-    },
-    onSubmit: async ({}) => {
-      const response = await fetch(`http://localhost/api/v0/reservation/${id}`, {
-        method: "DELETE",
-        headers: {'Content-Type': 'application/json'},
-        credentials: "include",
-      })
-      if (response.ok) {
+  const onConfirmDelete = () => {
+    mutation.mutate({resId: id},
+      {onSuccess: () => {
         navigate({
           to: `/customers/reservations/${id}`,
           reloadDocument: true
         })
-      } else {
-        const errorMessage = await response.json()
-        toast.error(errorMessage.detail);
-      }
-    }
-  })
+      }}
+    )
+  }
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-          <Button className="text-red-500 font-bold text-sm" variant="ghost">Cancel Reservation</Button>
+        <Button className="text-red-500 bg-white hover:bg-slate-100 shadow-none border-none font-bold text-sm">Cancel Reservation</Button>
       </AlertDialogTrigger>
-      <form onClick={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        form.handleSubmit()
-      }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-            <AlertDialogDescription className="font-bold text-red-500">
-              This action cannot be undone. This will permanently delete your reservation.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <form.AppForm>
-              <form.Button>Continue</form.Button>
-            </form.AppForm>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </form>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogDescription className="font-bold text-red-500">
+            This action cannot be undone. This will permanently delete your reservation.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>
+            <button type="submit" onClick={onConfirmDelete}>Continue</button>
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
     </AlertDialog>
   )
 }

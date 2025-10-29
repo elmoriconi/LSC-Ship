@@ -27,7 +27,7 @@ export function GenericBreadcrumb({ items }: { items: BreadcrumbEntry[] }) {
                                     <BreadcrumbPage className={`${ !(item.href?.includes("/admin")) ? !(idx === 0) ? "font-bold -mb-10" : "font-bold mt-0" : "font-bold mt-0"} `}>{item.label}</BreadcrumbPage>
                                 )}
                             </BreadcrumbItem>
-                            {!isLast && !(idx === 0) ? <BreadcrumbSeparator className={`${ !(item.href?.includes("/admin")) ? "font-bold -mb-10 ml-2" : "font-bold mt-0 ml-2"} `} /> : null}
+                            {!isLast && (!(idx === 0) || item.label === "Homepage") ? <BreadcrumbSeparator className={`${ !(item.href?.includes("/admin")) ? "font-bold -mb-10 ml-2" : "font-bold mt-0 ml-2"} `} /> : null}
                         </div>
                     )
                 })}

@@ -54,11 +54,9 @@ export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
       const onConfirmDelete = () => {
         deleteMutation.mutate(
           { destination_id: id },
-          {
-            onSuccess: () => {
-              setShowCancelAlert(false);
-               queryClient.refetchQueries({ queryKey: ["destinations"] });
-            },
+          {onSuccess: () => {
+            setShowCancelAlert(false);
+            queryClient.refetchQueries({ queryKey: ["destinations"] })}
           }
         );
       };
