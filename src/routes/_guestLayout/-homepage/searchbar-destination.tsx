@@ -1,9 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-
 import { useAppForm } from '@/hooks/form'
 import { toast } from 'sonner'
 import { searchDestination } from '@/service/destination-service'
-
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Button } from '@/components/ui/button'
 import { ChevronsDown, Eraser } from 'lucide-react'
@@ -45,10 +43,10 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
   })
 
   const handleReset = () => {
-            onDataDestinationUpdate([])
-            form.reset()
-            queryClient.refetchQueries({queryKey: ["destinations"]})
-        }
+    onDataDestinationUpdate([])
+    form.reset()
+    queryClient.refetchQueries({queryKey: ["destinations"]})
+  }
 
   const form = useAppForm({
     defaultValues: {
@@ -58,45 +56,44 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
     onSubmit: () => {
       const continent = form.state.values.continent || undefined
       const typeDest = form.state.values.type_destination || undefined
-
       mutation.mutate({ continent, type: typeDest })
     },
   })
 
   return (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          form.handleSubmit()
-        }}
-        className="flex flex-wrap items-center justify-center gap-4"
-      >
-        
-        <TypeSelect form={form} />
-        <ContinentSelect form={form} />
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        form.handleSubmit()
+      }}
+      className="flex flex-wrap items-center justify-center gap-4"
+    >
+      
+      <TypeSelect form={form} />
+      <ContinentSelect form={form} />
 
-      <Button
-        type="submit"
-        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
-      >
-        Search
-      </Button>
-      <Tooltip>
-          <TooltipTrigger asChild>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={handleReset} 
-              className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
-              Reset
-              <Eraser className="w-5 h-5 dark:text-gray-300" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            <p>Erase Filters</p>
-          </TooltipContent>
-        </Tooltip>
+    <Button
+      type="submit"
+      className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
+    >
+      Search
+    </Button>
+    <Tooltip>
+        <TooltipTrigger asChild>
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={handleReset} 
+            className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
+            Reset
+            <Eraser className="w-5 h-5 dark:text-gray-300" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>Erase Filters</p>
+        </TooltipContent>
+      </Tooltip>
     </form>
   )
 }
