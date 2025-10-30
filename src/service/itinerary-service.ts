@@ -8,7 +8,7 @@ export const itinerariesQuery = () => {
 }
 
 async function fetchItineraries() {
-    const response = await fetch('http://localhost/api/v0/itinerary', {
+    const response = await fetch('http://localhost/api/v0/itinerary/limitInfo', {
         method: 'GET',
         credentials: 'include',
     })
