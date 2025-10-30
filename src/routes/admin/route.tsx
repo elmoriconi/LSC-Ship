@@ -36,7 +36,7 @@ export const Route = createFileRoute('/admin')({
       user = await getUser() 
     }
     if (!(user?.type_user === "admin" || user?.type_user === "marketing")) {
-      return redirect({ to: '/login', search: { from: location.pathname } })
+      return redirect({ to: '/', search: { from: location.pathname } })
     }
   }
 })

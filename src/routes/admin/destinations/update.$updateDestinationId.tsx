@@ -2,15 +2,13 @@ import { useAppForm } from '@/hooks/form'
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { destinationDetailQuery, updateDestinationMutationOptions, uploadDestinationMutationOptions } from '@/service/destination-admin'
 import { zodResolver } from "@hookform/resolvers/zod"
-
 import { useSuspenseQuery, useMutation } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import z from 'zod'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { FormPlace } from './-components/FormPlace'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 
@@ -245,4 +243,3 @@ function UploadDestination({
     </div>
   )
 }
-

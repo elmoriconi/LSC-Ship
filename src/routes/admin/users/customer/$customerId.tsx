@@ -9,6 +9,7 @@ import { deleteReservationMutationOptions } from "@/service/reservation-admin";
 import { DeactivateAlert } from "../../-components/DeactivateAlert";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { formatDateString } from "@/lib/utils";
 
 export type Customer = {
   id: string;
@@ -193,10 +194,10 @@ const onConfirmDelete = (reservationId: string) => {
                 <strong>Indirizzo:</strong> {customer.address_customer}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Creato il:</strong> {new Date(customer.created_at).toLocaleString()}
+                <strong>Creato il:</strong> {formatDateString(customer.created_at)}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Aggiornato il:</strong> {new Date(customer.updated_at).toLocaleString()}
+                <strong>Aggiornato il:</strong> {formatDateString(customer.updated_at)}
               </div>
             </div>
           </div>
@@ -250,7 +251,7 @@ const onConfirmDelete = (reservationId: string) => {
                       {res.cancelled_at && (
                         <p className="text-xs text-gray-500 dark:text-gray-400">
                           <strong>Cancellata:</strong>{" "}
-                          {new Date(res.cancelled_at).toLocaleDateString()}
+                          {formatDateString(res.cancelled_at)}
                         </p>
                       )}
                     </div>

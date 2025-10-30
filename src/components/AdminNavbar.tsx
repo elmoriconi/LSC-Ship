@@ -131,7 +131,7 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
         {/* Destra: login/logout */}
         <div className="z-20">
           <div className="ml-auto flex items-center gap-10 px-4">
-            { user?.type_user === "customer" 
+            { user?.type_user !== "admin" 
               ? <>
                 <CartDrawer />
                 <Separator orientation='vertical' className='bg-slate-800 w-0.5 h-10 -my-2'/>
