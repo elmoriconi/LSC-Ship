@@ -3,16 +3,19 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsItinerary } from '../-components/columnsItinerary';
 import { sortedTable } from '@/components/sortedTable';
-import { itinerariesQueryOptions, filterItineraryMutationOptions } from '@/service/itinerary-admin';
-import { useRef, useState } from 'react';
+import {
+  itinerariesQueryOptions,
+  filterItineraryMutationOptions,
+} from '@/service/itinerary-admin';
+import { useEffect, useRef, useState } from 'react';
 
 export const Route = createFileRoute('/admin/itineraries/')({
   loader: () => itinerariesQueryOptions(),
   component: RouteComponent,
   staticData: {
     bread: {
-      title: "Itineraries dashboard",
-    }
+      title: 'Itineraries dashboard',
+    },
   },
   pendingComponent: () => <div>Loading...</div>,
 });
@@ -35,10 +38,24 @@ function RouteComponent() {
     text?: string;
     column_sort?: string;
     order?: 'asc' | 'desc';
-  }>(getStoredFilters());
+  }>({});
 
   const didApplyInitialFilters = useRef(false);
   const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const stored = getStoredFilters();
+    if (stored && Object.keys(stored).length > 0) {
+      setActiveFilters(stored);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (Object.keys(activeFilters).length > 0 && !didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      filterMutation.mutate({ data: activeFilters });
+    }
+  }, [activeFilters]);
 
   const filterTableWrapper = (params: {
     column_search?: string;
@@ -46,16 +63,6 @@ function RouteComponent() {
     column_sort?: string;
     order?: 'asc' | 'desc';
   }) => {
-    // chiamata iniziale unica
-    if (!didApplyInitialFilters.current) {
-      didApplyInitialFilters.current = true;
-      const newFilters = { ...activeFilters, ...params };
-      setActiveFilters(newFilters);
-      localStorage.setItem('itineraryFilters', JSON.stringify(newFilters));
-      filterMutation.mutate({ data: newFilters });
-      return;
-    }
-
     const newFilters = { ...activeFilters, ...params };
 
     const filtersChanged =
@@ -88,9 +95,8 @@ function RouteComponent() {
 
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data && filterMutation.data.length > 0
-      ? filterMutation.data
-      : [];
+    currentData =
+      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
   } else if (filterMutation.data && filterMutation.data.length > 0) {
     currentData = filterMutation.data;
   }
@@ -98,7 +104,9 @@ function RouteComponent() {
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6">
-        <h1 className="text-3xl font-bold text-center text-blue-600">Admin Itineraries</h1>
+        <h1 className="text-3xl font-bold text-center text-blue-600">
+          Admin Itineraries
+        </h1>
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
@@ -111,7 +119,7 @@ function RouteComponent() {
             sorting={sorting}
             onSortingChange={setSorting}
             onSearch={(col, txt) => filterTableWrapper({ column_search: col, text: txt })}
-            searchValue={activeFilters.text || ""}
+            searchValue={activeFilters.text || ''}
           />
         </div>
 

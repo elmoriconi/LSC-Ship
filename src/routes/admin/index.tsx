@@ -25,12 +25,12 @@ function RouteComponent() {
 
   return (
     <div className="p-4 space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-[0.4fr_1fr] gap-4">
         <div className="bg-white p-4 shadow rounded-lg">
           <ReservationSummary columns={columnsSummaryReservations}/>
         </div>
 
-        <div className="bg-white p-4 shadow rounded-lg">
+        <div className="bg-white w-full  p-4 shadow rounded-lg">
           <ChartReservations data={chartData} isLoading={chartLoading}error={chartError}/>
         </div>
       </div>

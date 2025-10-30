@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsUser } from '../-components/columnsUser';
 import { usersQueryOptions, filterUserMutationOptions } from '@/service/user-admin';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Select,
   SelectTrigger,
@@ -19,8 +19,8 @@ export const Route = createFileRoute('/admin/users/')({
   staticData: {
     bread: {
       title: "Users dashboard",
-    }
-  }
+    },
+  },
 });
 
 function RouteComponent() {
@@ -40,26 +40,32 @@ function RouteComponent() {
     column_search?: string;
     text?: string;
     type_user?: string;
-  }>(getStoredFilters());
+  }>({});
 
   const didApplyInitialFilters = useRef(false);
   const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // legge i filtri salvati da localStorage al primo mount
+  useEffect(() => {
+    const stored = getStoredFilters();
+    if (stored && Object.keys(stored).length > 0) {
+      setActiveFilters(stored);
+    }
+  }, []);
+
+  //  applica automaticamente i filtri letti da localStorage al primo render
+  useEffect(() => {
+    if (Object.keys(activeFilters).length > 0 && !didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      filterMutation.mutate({ data: activeFilters });
+    }
+  }, [activeFilters]);
 
   const filterTableWrapper = (params: {
     column_search?: string;
     text?: string;
     type_user?: string;
   }) => {
-    if (!didApplyInitialFilters.current) {
-      didApplyInitialFilters.current = true;
-      const newFilters = { ...activeFilters, ...params };
-      if (newFilters.type_user === "all") delete newFilters.type_user;
-      setActiveFilters(newFilters);
-      localStorage.setItem("userFilters", JSON.stringify(newFilters));
-      filterMutation.mutate({ data: newFilters });
-      return;
-    }
-
     const newFilters = { ...activeFilters, ...params };
     if (newFilters.type_user === "all") delete newFilters.type_user;
 
@@ -85,13 +91,13 @@ function RouteComponent() {
 
   let currentData = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data && filterMutation.data.length > 0
-      ? filterMutation.data
-      : [];
-  } else if (activeFilters.type_user && activeFilters.type_user !== 'all') {
-    currentData = filterMutation.data && filterMutation.data.length > 0
-      ? filterMutation.data
-      : initialData;
+    currentData =
+      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
+  } else if (activeFilters.type_user && activeFilters.type_user !== "all") {
+    currentData =
+      filterMutation.data && filterMutation.data.length > 0
+        ? filterMutation.data
+        : initialData;
   }
 
   return (

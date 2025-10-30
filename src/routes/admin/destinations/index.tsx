@@ -3,16 +3,19 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsDestination } from '../-components/columnsDestinations';
 import { sortedTable } from '@/components/sortedTable';
-import { destinationsQueryOptions, filterDestinationMutationOptions } from '@/service/destination-admin';
-import { useRef, useState } from 'react';
+import {
+  destinationsQueryOptions,
+  filterDestinationMutationOptions,
+} from '@/service/destination-admin';
+import { useEffect, useRef, useState } from 'react';
 
 export const Route = createFileRoute('/admin/destinations/')({
   loader: () => destinationsQueryOptions(),
   component: RouteComponent,
   staticData: {
     bread: {
-      title: "Destinations dashboard",
-    }
+      title: 'Destinations dashboard',
+    },
   },
   pendingComponent: () => <div>Loading...</div>,
 });
@@ -21,7 +24,6 @@ function RouteComponent() {
   const { data: initialData = [] } = useQuery(destinationsQueryOptions());
   const filterMutation = useMutation(filterDestinationMutationOptions());
 
-  // Legge filtri da localStorage
   const getStoredFilters = () => {
     try {
       const stored = localStorage.getItem('destinationFilters');
@@ -36,10 +38,24 @@ function RouteComponent() {
     text?: string;
     column_sort?: string;
     order?: 'asc' | 'desc';
-  }>(getStoredFilters());
+  }>({});
 
-  const didApplyInitialFilters = useRef(false); // blocca chiamate multiple
-  const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null); // debounce ricerca
+  const didApplyInitialFilters = useRef(false);
+  const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const stored = getStoredFilters();
+    if (stored && Object.keys(stored).length > 0) {
+      setActiveFilters(stored);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (Object.keys(activeFilters).length > 0 && !didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      filterMutation.mutate({ data: activeFilters });
+    }
+  }, [activeFilters]);
 
   const filterTableWrapper = (params: {
     column_search?: string;
@@ -47,19 +63,8 @@ function RouteComponent() {
     column_sort?: string;
     order?: 'asc' | 'desc';
   }) => {
-    // Chiamata iniziale una sola volta
-    if (!didApplyInitialFilters.current) {
-      didApplyInitialFilters.current = true;
-      const newFilters = { ...activeFilters, ...params };
-      setActiveFilters(newFilters);
-      localStorage.setItem('destinationFilters', JSON.stringify(newFilters));
-      filterMutation.mutate({ data: newFilters });
-      return;
-    }
-
     const newFilters = { ...activeFilters, ...params };
 
-    // Evita chiamata se filtri identici
     const filtersChanged =
       newFilters.column_search !== activeFilters.column_search ||
       newFilters.text !== activeFilters.text ||
@@ -71,13 +76,11 @@ function RouteComponent() {
     setActiveFilters(newFilters);
     localStorage.setItem('destinationFilters', JSON.stringify(newFilters));
 
-    // Debounce per la ricerca
     if (params.text !== undefined) {
       if (searchDebounceTimeout.current) clearTimeout(searchDebounceTimeout.current);
-
       searchDebounceTimeout.current = setTimeout(() => {
         filterMutation.mutate({ data: newFilters });
-      }, 500); // debounce 500ms
+      }, 500);
     } else {
       filterMutation.mutate({ data: newFilters });
     }
@@ -86,28 +89,28 @@ function RouteComponent() {
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsDestination,
     ['continent', 'is_enabled'],
-    filterTableWrapper, // wrapper con debounce
+    filterTableWrapper,
     initialData
   );
 
-  // Gestione dati tabella
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data && filterMutation.data.length > 0
-      ? filterMutation.data
-      : [];
+    currentData =
+      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
   } else if (filterMutation.data && filterMutation.data.length > 0) {
     currentData = filterMutation.data;
   }
 
   return (
-    <div className="flex flex-col h-full w-full">
+    <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6">
-        <h1 className="text-3xl font-bold text-center text-blue-600">Admin Destinations</h1>
+        <h1 className="text-3xl font-bold text-center text-blue-600">
+          Admin Destinations
+        </h1>
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
-        <div className="flex-1 w-full bg-white rounded-2xl shadow-lg p-6">
+        <div className="flex-1 w-full bg-white dark:bg-gray-950 rounded-2xl shadow-lg p-6">
           <DataTable
             columns={updatedColumns}
             data={currentData}
@@ -116,7 +119,7 @@ function RouteComponent() {
             sorting={sorting}
             onSortingChange={setSorting}
             onSearch={(col, txt) => filterTableWrapper({ column_search: col, text: txt })}
-            searchValue={activeFilters.text || ""}
+            searchValue={activeFilters.text || ''}
           />
         </div>
 

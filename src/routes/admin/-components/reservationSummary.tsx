@@ -6,7 +6,7 @@ import { columnsSummaryReservations as defaultColumns } from "./columnsSummaryIn
 import { DataTable } from "./DataTable";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { sortedTable } from "@/components/sortedTable";
 
 type Props = {
@@ -33,10 +33,26 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
     text?: string;
     column_sort?: string;
     order?: "asc" | "desc";
-  }>(getStoredFilters());
+  }>({});
 
   const didApplyInitialFilters = useRef(false);
   const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 🔹 Applica filtri salvati al primo render
+  useEffect(() => {
+    const stored = getStoredFilters();
+    if (stored && Object.keys(stored).length > 0) {
+      setActiveFilters(stored);
+    }
+  }, []);
+
+  // 🔹 Applica automaticamente filtri salvati
+  useEffect(() => {
+    if (Object.keys(activeFilters).length > 0 && !didApplyInitialFilters.current) {
+      didApplyInitialFilters.current = true;
+      filterMutation.mutate({ data: activeFilters });
+    }
+  }, [activeFilters]);
 
   const filterTableWrapper = (params: {
     column_search?: string;
@@ -44,16 +60,8 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
     column_sort?: string;
     order?: "asc" | "desc";
   }) => {
-    if (!didApplyInitialFilters.current) {
-      didApplyInitialFilters.current = true;
-      const newFilters = { ...activeFilters, ...params };
-      setActiveFilters(newFilters);
-      localStorage.setItem("reservationSummaryFilters", JSON.stringify(newFilters));
-      filterMutation.mutate({ data: newFilters });
-      return;
-    }
-
     const newFilters = { ...activeFilters, ...params };
+
     const filtersChanged =
       newFilters.column_search !== activeFilters.column_search ||
       newFilters.text !== activeFilters.text ||
@@ -77,11 +85,12 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
 
   const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
     columns,
-    ["customer_email"],
+    ["customer_email"], // colonne ordinabili
     filterTableWrapper,
     initialData
   );
 
+  // Determina i dati correnti da mostrare
   let currentData: any[] = tableData;
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data && filterMutation.data.length > 0
