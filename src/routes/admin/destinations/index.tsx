@@ -88,7 +88,7 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsDestination,
-    ['continent', 'is_enabled'],
+    ['continent', 'Status'],
     filterTableWrapper,
     initialData
   );
@@ -105,7 +105,7 @@ function RouteComponent() {
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6">
         <h1 className="text-3xl font-bold text-center text-blue-600">
-          Admin Destinations
+          Destinations Data
         </h1>
       </header>
 
@@ -125,7 +125,7 @@ function RouteComponent() {
 
         <Link to="/admin/destinations/create">
           <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
-            Crea nuova Destinazione
+            Add Destination
           </button>
         </Link>
       </main>

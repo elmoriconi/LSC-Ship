@@ -37,15 +37,15 @@ export const columnsUser: ColumnDef<GeneralUser>[] = [
   },
     {
     accessorKey: "type_user",
-    header: "Tipo utente",
+    header: "Type",
   },
 {
   accessorKey: "is_enabled",
-  header: "Stato",
+  header: "Status",
   cell: ({ row }) => {
     const enabledRaw = row.getValue("is_enabled");
     const enabled = Boolean(enabledRaw === true || enabledRaw === "true" || enabledRaw === 1);
-    return <div>{enabled ? "Attivo" : "Inattivo"}</div>;
+    return <div>{enabled ? "Active" : "Inactive"}</div>;
   },
 },
 
@@ -100,7 +100,7 @@ const onConfirmDelete = () => {
           />
           {showCancelAlert && (
             <DeactivateAlert
-              message={`Sei sicuro di eliminare "${name}"?`}
+              message={`Are you sure you want to delete "${name}"?`}
               onCancel={onCancel}
               onConfirm={onConfirmDelete}
             />
@@ -141,7 +141,7 @@ const onConfirmDelete = () => {
         />
         {showCancelAlert && (
           <DeactivateAlert
-            message={`Sei sicuro di eliminare "${name}"?`}
+            message={`Are you sure you want to delete "${name}"?`}
             onCancel={onCancel}
             onConfirm={onConfirmDelete}
           />

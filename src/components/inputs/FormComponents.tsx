@@ -167,7 +167,7 @@ export function PlusMinus({ label, max, min = 0 }: { label: string, max?: number
             variant="outline"
             size="icon"
             type='button'
-            className="h-8 w-8 shrink-0 rounded-full"
+            className="h-8 w-8 shrink-0 rounded-full cursor-pointer"
             onClick={() => field.handleChange((value) => value - 1)}
             disabled={field.state.value <= min}
           ><Minus /></Button>
@@ -178,7 +178,7 @@ export function PlusMinus({ label, max, min = 0 }: { label: string, max?: number
             variant="outline"
             size="icon"
             type='button'
-            className="h-8 w-8 shrink-0 rounded-full"
+            className="h-8 w-8 shrink-0 rounded-full cursor-pointer"
             onClick={() => field.handleChange((value) => value + 1)}
             disabled={max !== undefined && field.state.value >= max}
           ><Plus /></Button>
@@ -206,6 +206,7 @@ export function SearchAndSelect({ label, options, onOptionSelected }:
         <CommandGroup>
           {options.map((option) => (
             <CommandItem
+              className='cursor-pointer'
               key={option.label}
               value={option.value}
               onSelect={(currentValue) => {
@@ -272,8 +273,9 @@ export function MultipleOptsSelection({ options }: { options: ({ value: string |
     <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#1b2a41] font-bold">
       <div className='flex flex-col'>
         {options.map((opt) => (
-          <div className='inline-flex gap-5 p-1'>
+          <div className='inline-flex gap-3 p-1'>
             <Checkbox 
+            className='cursor-pointer'
             key={opt.value}
             disabled={opt.disabled}
             checked={value?.includes(opt.value)}
@@ -299,6 +301,7 @@ export function PriceRangeSlider({ label, min, max }: { label: string, min: numb
       </div>
       <div className='mt-5'>
         <ShadcnSlider defaultValue={[min, max]}
+          className='cursor-pointer'
           value={!!field.state.value?.length ? field.state.value : [min, max]}
           max={max} min={min} 
           step={1} name='Price Range' 

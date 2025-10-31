@@ -58,32 +58,14 @@ function Homepage() {
   }
   return (
     <>
-              <div className="flex justify-center items-center w-full z-0"> 
-            <HeroSection
-              className='flex-1'
-              backgroundImage="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg"
-              title="Families"
-              description="Discover all discounts for families travelling with kids."
-              buttonText="Our Offers"
-              items={activeCruises} // lista di destinazioni o crociere
-              path="cruises" />
-            <HeroSection
-              className='flex-2'
-              backgroundImage="https://images.pexels.com/photos/2131623/pexels-photo-2131623.jpeg"
-              title="Under 30 & Over 65"
-              description="Discover all discounts for people under 30 or over 65 years old."
-              buttonText="Our Offers"
-              items={activeCruises} // lista di destinazioni o crociere
-              path="cruises" />
-            <HeroSection
-              className='flex-1'
-              backgroundImage="https://images.unsplash.com/photo-1719423324139-04edfa77ea0d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y3J1aXNlc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500"
-              title="Off Season"
-              description="Discover popular destinations at amazing prices."
-              buttonText="Our Offers"
-              items={activeCruises} // lista di destinazioni o crociere
-              path="cruises" />
-          </div>
+      <div className="flex justify-center items-center w-full z-0"> 
+        <HeroSection className='flex-1' backgroundImage="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg"
+          title="Families" description="Discover all discounts for families travelling with kids." buttonText="Our Offers" items={activeCruises} path="cruises" />
+        <HeroSection className='flex-2' backgroundImage="https://images.pexels.com/photos/2131623/pexels-photo-2131623.jpeg"
+          title="Under 30 & Over 65" description="Discover all discounts for people under 30 or over 65 years old." buttonText="Our Offers" items={activeCruises} path="cruises" />
+        <HeroSection className='flex-1' backgroundImage="https://images.unsplash.com/photo-1719423324139-04edfa77ea0d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y3J1aXNlc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500"
+          title="Off Season" description="Discover popular destinations at amazing prices." buttonText="Our Offers" items={activeCruises} path="cruises" />
+      </div>
       <div className="flex justify-start items-center px-10 mt-10">
         <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">
           Find your next cruise

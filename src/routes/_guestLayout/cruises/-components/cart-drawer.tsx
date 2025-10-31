@@ -3,10 +3,12 @@ import { ShoppingBasket } from "lucide-react";
 import { useCart, type CartItem } from "@/integrations/cart/cart-provider";
 import { CartCard } from "./cart-card";
 
+// export const [isCartOpen, setIsCartOpen] = useState(false)
+
 export function CartDrawer() {
     const { cartItems } = useCart();
     return (
-        <Drawer direction="right">
+        <Drawer  direction="right">
             <DrawerTrigger asChild>
                 <div className="relative inline-block">
                     <ShoppingBasket strokeWidth={2} size={35} className="hover:text-slate-100" />
@@ -14,7 +16,6 @@ export function CartDrawer() {
                         ? <span className="absolute -top-1 -right-2 block w-6 h-6 bg-red-500 rounded-full border-1 border-black text-base font-bold text-white inline-flex items-center px-1.5">{cartItems.length}</span>
                         : null
                     }
-
                 </div>
             </DrawerTrigger>
             <DrawerContent className="bg-white/95 backdrop-blur-md shadow-2xl rounded-l-3xl flex flex-col">

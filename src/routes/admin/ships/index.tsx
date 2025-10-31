@@ -92,7 +92,7 @@ function RouteComponent() {
 
   const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
     columnsShip,
-    ["gradoconf"], 
+    ["Comfort"], 
     filterTableWrapper,
     initialData,
   );
@@ -104,13 +104,13 @@ function RouteComponent() {
     currentData = filterMutation.data;
   }
 
-  if (isLoading) return <div>Caricamento...</div>;
-  if (error) return <div>Errore nel caricamento dei dati</div>;
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error loading data</div>;
 
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6">
-        <h1 className="text-3xl font-bold text-center text-blue-600">Admin Ships</h1>
+        <h1 className="text-3xl font-bold text-center text-blue-600">Ships Data</h1>
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
@@ -129,7 +129,7 @@ function RouteComponent() {
 
         <Link to="/admin/ships/create">
           <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
-            Crea nuova Nave
+            Add Ship 
           </button>
         </Link>
       </main>

@@ -9,7 +9,7 @@ import React from "react";
 
 export type Itinerary = {
   name_itinerary: string;
-  is_enabled: boolean;
+  id: string;
 };
 
 export const SearchItinerary = withForm({
@@ -17,11 +17,6 @@ export const SearchItinerary = withForm({
   render: ({ form }) => {
     const [open, setOpen] = React.useState(false);
     const { data: itineraries } = useSuspenseQuery(itinerariesQuery());
-    const activeItineraries = filterActiveItineraries(itineraries);
-    function filterActiveItineraries(itineraries: Itinerary[]) {
-      if (!Array.isArray(itineraries)) return [];
-      return itineraries.filter((itinerary) => itinerary.is_enabled === true);
-    }
     return (
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
@@ -29,12 +24,12 @@ export const SearchItinerary = withForm({
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            className=" w-[180px] bg-white text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 ">
+            className=" w-[180px] bg-white cursor-pointer text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 ">
             <span className="truncate text-[#1b2a41] font-bold">
               {form.state.values.itinerary_name
-                ? activeItineraries.find(
-                    (activeItinerary) =>
-                      activeItinerary.name_itinerary === form.state.values.itinerary_name
+                ? itineraries.find(
+                    (itinerary: Itinerary) =>
+                      itinerary.name_itinerary === form.state.values.itinerary_name
                   )?.name_itinerary
                 : "Select itinerary"}
             </span>
@@ -46,7 +41,7 @@ export const SearchItinerary = withForm({
             {(field) => (
               <field.SearchAndSelect
                 label="Search itinerary"
-                options={activeItineraries.map((it) => ({
+                options={itineraries.map((it: Itinerary) => ({
                   label: it.name_itinerary,
                   value: it.name_itinerary,
                 }))}

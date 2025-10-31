@@ -1,11 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
+import {Card, CardContent, CardFooter, CardHeader, CardTitle} from "@/components/ui/card"
 import { User, Lock, ShoppingCart, Users } from "lucide-react"
 
 type CountUsers = {
@@ -30,13 +23,12 @@ type Props = {
 }
 
 export function CardUserCount({ data, isLoading, error }: Props) {
-  if (isLoading) return <div>Caricamento...</div>
-  if (error) return <div>Errore nel caricamento dei dati</div>
-  if (!data) return <div>Nessun dato disponibile</div>
-
+  if (isLoading) return <div>Loading...</div>
+  if (error) return <div>Error loading data</div>
+  if (!data) return <div>No available data</div>
   const cards = [
     {
-      title: "NUMERO TOTALE DI UTENTI",
+      title: "TOTAL USERS",
       icon: <Users size={28} strokeWidth={2} />,
       total: data.count,
       active: data.count_active,
@@ -57,20 +49,17 @@ export function CardUserCount({ data, isLoading, error }: Props) {
       inactive: data.marketing_inactive,
     },
     {
-      title: "CLIENTI",
+      title: "CLIENTS",
       icon: <User size={28} strokeWidth={2} />,
       total: data.customer_total,
       active: data.customer_active,
       inactive: data.customer_inactive,
     },
   ]
-
   return (
     <div className="p-6">
-    <h1 className="text-3xl font-bold mb-8 text-blue-800 text-center">RIEPILOGO CROCIERE</h1>
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 p-6">
-
+    <h1 className="text-3xl font-bold mb-8 text-blue-800 text-center">USERS OVERVIEW</h1>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 p-6">
       {cards.map((c, i) => (
         <Card
           key={i}
@@ -78,9 +67,6 @@ export function CardUserCount({ data, isLoading, error }: Props) {
           bg-gradient-to-br from-blue-800/90 to-cyan-400/90 text-white 
           transition-transform duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl"
         >
-          
-          <div className="absolute inset-0 bg-gradient-to-tr from-white/20 via-transparent to-transparent opacity-30 blur-2xl"></div>
-
           <CardHeader>
             <CardTitle>
               <div className="flex items-center gap-3 text-white drop-shadow-md">
@@ -89,28 +75,26 @@ export function CardUserCount({ data, isLoading, error }: Props) {
               </div>
             </CardTitle>
           </CardHeader>
-
           <CardContent>
             <div className="grid grid-cols-3 gap-6 text-center">
               <div className="hover:scale-105 transition-transform">
-                <p className="text-sm uppercase opacity-80">Totale</p>
-                <h1 className="text-3xl font-extrabold">{c.total ?? 0}</h1>
+                <p className="text-sm uppercase opacity-80">Total</p>
+                <h1 className="text-3xl font-extrabold">{c.total}</h1>
               </div>
               <div className="hover:scale-105 transition-transform">
-                <p className="text-sm uppercase opacity-80">Attivi</p>
+                <p className="text-sm uppercase opacity-80">Active</p>
                 <h1 className="text-3xl font-extrabold text-green-400">
-                  {c.active ?? 0}
+                  {c.active}
                 </h1>
               </div>
               <div className="hover:scale-105 transition-transform">
-                <p className="text-sm uppercase opacity-80">Inattivi</p>
+                <p className="text-sm uppercase opacity-80">Inactive</p>
                 <h1 className="text-3xl font-extrabold text-red-300">
-                  {c.inactive ?? 0}
+                  {c.inactive}
                 </h1>
               </div>
             </div>
           </CardContent>
-
           <CardFooter className="flex-col gap-2"></CardFooter>
         </Card>
       ))}

@@ -53,7 +53,7 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
                                 <div className="flex items-center justify-between max-w-fit ml-4">
                                     <h4 className="text-md list-item">Itineraries</h4>
                                     <CollapsibleTrigger asChild>
-                                        <Button variant="link" className="size-7 -mt-2">
+                                        <Button variant="link" className="size-7 cursor-pointer -mt-2">
                                             <ZoomIn className="mt-2"/>
                                         </Button>
                                     </CollapsibleTrigger>

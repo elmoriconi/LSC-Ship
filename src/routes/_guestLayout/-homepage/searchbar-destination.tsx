@@ -41,13 +41,11 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
       toast.error(error?.message || 'Errore durante la ricerca', { position: 'top-center' })
     },
   })
-
   const handleReset = () => {
     onDataDestinationUpdate([])
     form.reset()
     queryClient.refetchQueries({queryKey: ["destinations"]})
   }
-
   const form = useAppForm({
     defaultValues: {
       continent: undefined,
@@ -59,35 +57,23 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
       mutation.mutate({ continent, type: typeDest })
     },
   })
-
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        form.handleSubmit()
-      }}
-      className="flex flex-wrap items-center justify-center gap-4"
-    >
-      
+    <form onSubmit={(e) => {
+      e.preventDefault()
+      e.stopPropagation()
+      form.handleSubmit()
+    }} className="flex flex-wrap items-center justify-center gap-4">
       <TypeSelect form={form} />
       <ContinentSelect form={form} />
-
-    <Button
-      type="submit"
-      className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
-    >
-      Search
-    </Button>
-    <Tooltip>
+      <Button type="submit" className="relative cursor-pointer bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70">
+        Search
+      </Button>
+      <Tooltip>
         <TooltipTrigger asChild>
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            onClick={handleReset} 
-            className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
-            Reset
-            <Eraser className="w-5 h-5 dark:text-gray-300" />
+          <Button variant="ghost" size="sm" onClick={handleReset} 
+            className=" w-[120px] h-[37px] cursor-pointer relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
+              Reset
+              <Eraser className="w-5 h-5 dark:text-gray-300" />
           </Button>
         </TooltipTrigger>
         <TooltipContent>
@@ -101,23 +87,17 @@ export function DestinationSearchbar({ onDataDestinationUpdate }: Props) {
 function TypeSelect({ form }: { form: any }) {
   const type_destination = ['Divertente', 'Romantica']
   const [open, setOpen] = React.useState(false)
-
   return (
     <Popover open={open} onOpenChange={setOpen} >
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          className="w-[180px] bg-white text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center"
-        >
-          <span className="truncate text-[#1b2a41] font-bold">
-            {form?.state?.values?.type_destination || 'Select Type'}
-          </span>
-          <ChevronsDown className="opacity-80" />
+        <Button variant="outline" role="combobox" aria-expanded={open}
+          className="w-[180px] bg-white cursor-pointer text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center">
+            <span className="truncate text-[#1b2a41] font-bold">
+              {form?.state?.values?.type_destination || 'Select Type'}
+            </span>
+            <ChevronsDown className="opacity-80" />
         </Button>
       </PopoverTrigger>
-
       <PopoverContent className="z-[2000] w-full p-4 rounded-xl backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-4">
         <form.AppField name="type_destination">
           {(field: any) => (
@@ -141,23 +121,17 @@ function TypeSelect({ form }: { form: any }) {
 function ContinentSelect({ form }: { form: any }) {
   const continents = ['Europe', 'North America','Central America', 'South America', 'Africa','Asia', 'Oceania']
   const [open, setOpen] = React.useState(false)
-
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          className="w-[180px] bg-white text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center"
-        >
-          <span className="truncate text-[#1b2a41] font-bold">
-            {form?.state?.values?.continent || 'Select Continent'}
-          </span>
-          <ChevronsDown className="opacity-80" />
+        <Button variant="outline" role="combobox" aria-expanded={open}
+          className="w-[180px] cursor-pointer bg-white text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 flex justify-between items-center">
+            <span className="truncate text-[#1b2a41] font-bold">
+              {form?.state?.values?.continent || 'Select Continent'}
+            </span>
+            <ChevronsDown className="opacity-80" />
         </Button>
       </PopoverTrigger>
-
       <PopoverContent className="z-[2000] w-full p-4 rounded-xl backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-4">
         <form.AppField name="continent">
           {(field: any) => (

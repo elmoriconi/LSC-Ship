@@ -12,6 +12,7 @@ type CruiseType = "Per famiglia e bambini" | "Luna di miele tradizionale" | "Per
 
 export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_type: CruiseType, cabins: CabinsDetails, onSearchCabins: (value: searchCabinsSchemaType) => void}) {
     const [guests, setGuests] = useState<number[]>([0,0])
+    const [open, setOpen] = useState(false)
     const form = useAppForm({
         ...searchCabinsFormParams,
         defaultValues: {
@@ -20,15 +21,16 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
             kids: guests[1] 
         },
         onSubmit: ({value}) => {
+            setOpen(false)
             onSearchCabins(value)
         }
     })
     return (
-        <Dialog>
+        <Dialog open={open}>
             <Tooltip>
                 <TooltipTrigger asChild>
                     <DialogTrigger asChild>
-                        <Button variant={"ghost"}><SlidersHorizontalIcon /></Button>
+                        <Button className="cursor-pointer" variant={"ghost"} onClick={() => setOpen(true)}><SlidersHorizontalIcon /></Button>
                     </DialogTrigger>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -74,7 +76,7 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
                     </div>
                     <DialogFooter>
                         <form.AppForm>
-                            <form.Button className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black shadow-xl" onClick={() => form.handleSubmit()}>Search</form.Button>
+                            <form.Button className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black cursor-pointer shadow-xl" onClick={() => form.handleSubmit()}>Search</form.Button>
                         </form.AppForm>
                     </DialogFooter>
                 </form>

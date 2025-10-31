@@ -24,12 +24,12 @@ export type GeneralShip = {
 export const columnsShip: ColumnDef<GeneralShip, any>[] = [
   {
     accessorKey: "name_ship",
-    header: "Name Ship",
+    header: "Name",
     filterFn: "includesString",
   },
   {
     accessorKey: "gradoconf",
-    header: "Grado Conf.",
+    header: "Comfort",
     meta: { filterVariant: "select" },
     cell: ({ row }) => {
       const grado = row.getValue<1 | 2 | 3 | 4 | 5>("gradoconf");
@@ -42,7 +42,7 @@ export const columnsShip: ColumnDef<GeneralShip, any>[] = [
     meta: { filterVariant: "select" },
     cell: ({ row }) => {
       const enabled: boolean = row.getValue("is_enabled");
-      return <div>{enabled ? "Active" : "Cancelled"}</div>;
+      return <div>{enabled ? "Active" : "Inactive"}</div>;
     },
   },
   {
@@ -104,7 +104,7 @@ export const columnsShip: ColumnDef<GeneralShip, any>[] = [
           />
           {showCancelAlert && (
             <DeactivateAlert
-              message={`Sei sicuro di eliminare "${name}"?`}
+              message={`Are you sure you want to delete "${name}"?`}
               onCancel={onCancel}
               onConfirm={onConfirmDelete}
             />

@@ -18,7 +18,7 @@ export const columnsSummaryReservations: ColumnDef<Payment, any>[] = [
   },
   {
     accessorKey: "num_places",
-    header: "Posti cabina",
+    header: "Places",
   },
   {
     accessorKey: "cruise_name",
@@ -66,4 +66,3 @@ export const columnsSummaryReservations: ColumnDef<Payment, any>[] = [
     },
   },
 ];
-

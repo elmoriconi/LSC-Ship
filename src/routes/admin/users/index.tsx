@@ -103,7 +103,7 @@ function RouteComponent() {
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6 flex flex-col gap-4 items-center">
-        <h1 className="text-3xl font-bold text-center text-blue-600">Admin Users</h1>
+        <h1 className="text-3xl font-bold text-center text-blue-600">Users Data</h1>
       </header>
 
       <main className="flex-1 p-6 overflow-auto">
@@ -135,7 +135,7 @@ function RouteComponent() {
 
         <Link to="/admin/users/create">
           <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
-            Crea nuovo admin | marketing
+            Create Admin/Marketing Account
           </button>
         </Link>
       </main>

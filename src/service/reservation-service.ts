@@ -46,7 +46,8 @@ export async function makeReservationQuery(params: makeReservationSchemaType) {
         credentials: "include"
     })
     if (!response.ok) {
-        throw new Error("Could not make reservation")
+        const errorText = await response.text().catch(() => "")
+        throw new Error(errorText || "Could not make reservation")
     }
     return await response.json(); 
 }

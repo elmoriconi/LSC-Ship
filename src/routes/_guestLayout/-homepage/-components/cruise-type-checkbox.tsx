@@ -21,7 +21,7 @@ export const CruiseTypeSelection = withForm({
           <Button
             variant="outline"
             aria-expanded={open}
-            className="w-[180px] border-white/30 bg-white text-[#1b2a41] font-bold tracking-wideshadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300"
+            className="w-[180px] cursor-pointer border-white/30 bg-white text-[#1b2a41] font-bold tracking-wideshadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300"
           >
             <span>    
               {!!form.state.values.cruise_type?.length ? `${form.state.values.cruise_type.length} selected` : "Select cruise type"}

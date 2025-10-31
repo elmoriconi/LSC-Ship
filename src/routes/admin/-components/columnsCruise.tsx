@@ -39,7 +39,7 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
   },
   {
     accessorKey: "date_end",
-    header: "Ends On",
+    header: "Date End",
     cell: ({ row }) => {
       const date_end = Date.parse(row.getValue("date_end"));
       return <div>{new Intl.DateTimeFormat("it-IT", { dateStyle: "medium" }).format(date_end)}</div>;
@@ -97,7 +97,7 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
           />
           {showCancelAlert && (
             <DeactivateAlert
-              message={`Sei sicuro di eliminare "${name}"?`}
+              message={`Are you sure you want to delete "${name}"?`}
               onCancel={onCancel}
               onConfirm={onConfirmDelete}
             />

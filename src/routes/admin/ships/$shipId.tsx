@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { shipDetailQuery } from "@/service/ship-admin";
-
 import {
   Card,
   CardContent,
@@ -49,8 +48,8 @@ function RouteComponent() {
   const { shipId } = Route.useLoaderData();
   const { data, isLoading, error } = useQuery(shipDetailQuery(shipId));
 
-  if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
-  if (error) return <div className="text-center py-10 text-red-500 font-semibold">Errore: {(error as Error).message}</div>;
+  if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Loading...</div>;
+  if (error) return <div className="text-center py-10 text-red-500 font-semibold">Error: {(error as Error).message}</div>;
 
 return (
   <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
@@ -60,7 +59,7 @@ return (
           {data.name_ship} ({data.gradoconf}⭐)
         </CardTitle>
         <CardDescription className="text-lg opacity-90 mt-1">
-          Stato:{" "}
+          Status:{" "}
           <span
             className={`px-3 py-1 rounded-full text-sm font-semibold ${
               data.is_enabled
@@ -68,14 +67,14 @@ return (
                 : "bg-red-100 text-red-800"
             }`}
           >
-            {data.is_enabled ? "Attiva" : "Disattivata"}
+            {data.is_enabled ? "Active" : "Inactive"}
           </span>
         </CardDescription>
       </CardHeader>
       <CardContent className="p-8 text-gray-700 dark:text-gray-200 space-y-8">
         <div>
           <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
-            Crociere sulla nave
+            Associated Cruises
           </h2>
 
           {data.cruises && data.cruises.length > 0 ? (
@@ -94,10 +93,10 @@ return (
                       {cruise.name_cruise}
                     </Link>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Tipo: <strong>{cruise.type_cruise}</strong>
+                      Type: <strong>{cruise.type_cruise}</strong>
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Periodo:{" "}
+                      Period:{" "}
                       {new Date(cruise.date_start).toLocaleDateString()} →{" "}
                       {new Date(cruise.date_end).toLocaleDateString()}
                     </p>
@@ -107,13 +106,13 @@ return (
             </div>
           ) : (
             <p className="text-center text-gray-500 dark:text-gray-400">
-              Nessuna crociera associata a questa nave.
+              No associated cruises.
             </p>
           )}
         </div>
         <div>
           <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
-            Cabine disponibili
+            Available Cabins
           </h2>
 
           {data.cabins && data.cabins.length > 0 ? (
@@ -125,16 +124,16 @@ return (
                 >
                   <div className="flex flex-col gap-1.5 text-gray-700 dark:text-gray-200">
                     <p>
-                      <strong>Cabina:</strong> {cabin.num}
+                      <strong>Cabin:</strong> {cabin.num}
                     </p>
                     <p>
-                      <strong>Tipo:</strong> {cabin.type_cabin}
+                      <strong>Type:</strong> {cabin.type_cabin}
                     </p>
                     <p>
-                      <strong>Posti:</strong> {cabin.num_places}
+                      <strong>Places:</strong> {cabin.num_places}
                     </p>
                     <p>
-                      <strong>Prezzo:</strong> €{cabin.price.toFixed(2)}
+                      <strong>Price:</strong> €{cabin.price.toFixed(2)}
                     </p>
                   </div>
                 </Card>
@@ -142,14 +141,14 @@ return (
             </div>
           ) : (
             <p className="text-center text-gray-500 dark:text-gray-400">
-              Nessuna cabina disponibile.
+              No available cabin.
             </p>
           )}
         </div>
       </CardContent>
       <CardFooter className="bg-gray-50 dark:bg-gray-900 text-center p-4">
         <p className="w-full text-sm text-gray-500 dark:text-gray-400">
-          ID Nave: {data.id}
+          Ship ID: {data.id}
         </p>
       </CardFooter>
     </Card>

@@ -44,7 +44,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
               <div className="flex items-center justify-between">
                 <CardTitle className="font-bold text-xl text-[#1b2a41]">{cartCardItem.cruise.name_cruise}</CardTitle>
                 <CollapsibleTrigger asChild>
-                  <Button variant="link" className="p-2">
+                  <Button variant="link" className="p-2 cursor-pointer">
                     <ChevronsDown className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
                   </Button>
                 </CollapsibleTrigger>
@@ -68,7 +68,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
             </CardContent>
             <CardFooter className="w-full flex justify-end">
               {!!cartCardItem.cabins.length &&
-                <Button type="button" className="w-fit rounded-lg bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 
+                <Button type="button" className="w-fit cursor-pointer rounded-lg bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-400 
                   hover:to-blue-300 text-white font-semibold px-5 py-2 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
                   onClick={handleClick}>
                   Reserve now ➜

@@ -30,21 +30,23 @@ async function fetchCustomer(customer_id : string) {
   return await response.json();
 } 
 
-export const updateCustomerMutationOptions = () =>
-  mutationOptions({
-    mutationKey: ['update-customer'],
-    mutationFn: ({ customer_id, data }: { customer_id: string; data: any }) => updateCustomer(customer_id, data)  
-  });
+// not used yet
 
-export async function updateCustomer(customer_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/customers/${customer_id}`, {
-    method: 'PUT',
-    headers: {'Content-Type': 'application/json'},
-    credentials: "include",
-    body: JSON.stringify(updatedData),
-  });
-  return await response.json();
-}
+// export const updateCustomerMutationOptions = () =>
+//   mutationOptions({
+//     mutationKey: ['update-customer'],
+//     mutationFn: ({ customer_id, data }: { customer_id: string; data: any }) => updateCustomer(customer_id, data)  
+//   });
+
+// export async function updateCustomer(customer_id: string, updatedData: any) {
+//   const response = await fetch(`http://localhost/api/v0/customers/${customer_id}`, {
+//     method: 'PUT',
+//     headers: {'Content-Type': 'application/json'},
+//     credentials: "include",
+//     body: JSON.stringify(updatedData),
+//   });
+//   return await response.json();
+// }
 
 export const deleteCustomerMutationOptions = () =>
   mutationOptions({
@@ -62,18 +64,18 @@ export async function deleteCustomer(customer_id: string) {
   return await response.json();
 }
 
-export const customerReservationsDetailQuery = (customer_id: string) => {
-  return queryOptions({
-    queryKey: ['customer-list-reservation', customer_id],
-    queryFn: () => fetchCustomerReservations(customer_id),
-  });
-}
+// export const customerReservationsDetailQuery = (customer_id: string) => {
+//   return queryOptions({
+//     queryKey: ['customer-list-reservation', customer_id],
+//     queryFn: () => fetchCustomerReservations(customer_id),
+//   });
+// }
 
-async function fetchCustomerReservations(id: string) {
-  const response = await fetch(`http://localhost/api/v0/customers/${id}/reservations`, {
-    method: 'GET',
-    credentials: "include",
-  })
-  const data = await response.json();
-  return Array.isArray(data) ? data : [];
-}
+// async function fetchCustomerReservations(id: string) {
+//   const response = await fetch(`http://localhost/api/v0/customers/${id}/reservations`, {
+//     method: 'GET',
+//     credentials: "include",
+//   })
+//   const data = await response.json();
+//   return Array.isArray(data) ? data : [];
+// }

@@ -5,7 +5,7 @@ function AuthHeader() {
   return (
     <div className="pb-56 m-4 min-h-50-screen items-start rounded-xl p-0 relative overflow-hidden flex bg-cover bg-center">
       <div className="container z-1">
-        <img loading="lazy" className='absolute left-0 -top-60' src="/login-bg.jpg" />
+        <img loading="lazy" className='absolute left-0 -top-67' src="/login-bg.jpg" />
         <div className="flex flex-wrap justify-center">
           <div className="w-55 h-55 py-15 text-lg font-bold text-center rounded-full bg-sky-100/95 text-cyan-900 mt-11 z-10">
             <h1 className="text-4xl font-bold mb-2">Welcome!</h1>
