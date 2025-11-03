@@ -127,3 +127,18 @@ export async function filterShip(data : any) {
 
   return await response.json();
 }
+
+export const shipsLimitInfoQueryOptions = () => {
+    return queryOptions({
+        queryKey: ["ships-limitInfo"],
+        queryFn: fetchShipsLimitInfo,
+    });
+}
+
+async function fetchShipsLimitInfo() {
+  const response = await fetch("http://localhost/api/v0/ship/limitInfo", {
+    method: 'GET',
+    credentials: "include",
+  })
+  return await response.json();
+}

@@ -3,14 +3,12 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsCruise } from '../-components/columnsCruise';
 import { sortedTable } from '@/components/sortedTable';
-import {
-  cruisesQueryOptions,
-  filterCruiseMutationOptions,
-} from '@/service/cruise-admin-service';
+import {cruisesQueryOptions, filterCruiseMutationOptions} from '@/service/cruise-admin-service';
 import { useEffect, useRef, useState } from 'react';
+import { queryClient } from '@/integrations/tanstack-query/root-provider';
 
 export const Route = createFileRoute('/admin/cruises/')({
-  loader: () => cruisesQueryOptions(),
+  loader: () => queryClient.ensureQueryData(cruisesQueryOptions()),
   component: RouteComponent,
   pendingComponent: () => <div>Loading...</div>,
   staticData: {
@@ -89,7 +87,7 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsCruise,
-    ['Date Start', 'Status'],
+    ['date_start', 'is_enabled'],
     filterTableWrapper,
     initialData
   );
@@ -109,7 +107,6 @@ function RouteComponent() {
           Cruises Data
         </h1>
       </header>
-
       <main className="flex-1 p-6 overflow-auto">
         <div className="flex-1 w-full bg-white dark:bg-gray-950 rounded-2xl shadow-lg p-6">
           <DataTable
@@ -123,9 +120,8 @@ function RouteComponent() {
             searchValue={activeFilters.text || ''}
           />
         </div>
-
         <Link to="/admin/cruises/create">
-          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
+          <button className="mt-4 px-6 py-2 cursor-pointer rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
             Add Cruise
           </button>
         </Link>

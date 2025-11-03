@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
 import { useAppForm } from "@/hooks/form"
+import { queryClient } from "@/integrations/tanstack-query/root-provider"
 import { formatDateString, parseStringToDate } from "@/lib/utils"
 import { updateCustomerMutationOptions } from "@/service/customer-service"
 import { useMutation } from "@tanstack/react-query"
@@ -55,7 +56,10 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
             console.log("mutation")
             mutation.mutate(
                 value,
-                {onSuccess: () => {setUpdate(false), navigate({ to: "/customers/customer_page", reloadDocument: true })},
+                {onSuccess: () => {setUpdate(false), 
+                    queryClient.invalidateQueries({ queryKey: ['customer-details'] }),
+                    navigate({ to: "/customers/customer_page" })
+                },
                 onError: (err: any) => toast.error(err?.message ?? "Error updating")}
             )
         }
@@ -69,7 +73,7 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
                         <div className="font-bold text-[#1b2a41] space-y-2">
                             <div className="inline-flex items-center gap-5">
                                 <h1 className="text-3xl">{customer.name_customer} {customer.surname}</h1>
-                                <button type="button" onClick={() => setUpdate(!update)}>
+                                <button type="button" onClick={() => setUpdate(!update)} className="cursor-pointer">
                                     <PenLine size={25} />
                                 </button>
                             </div>
@@ -85,15 +89,13 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
             </Card>
             <Card>
                 <form onSubmit={(e) => {
-                    console.log("on submit")
-                    console.log(typeof(form.state.values.date_birth))
                     e.preventDefault()
                     e.stopPropagation()
                     form.handleSubmit()
                 }}>
                     <CardHeader className="font-bold text-[#1b2a41] text-2xl mb-5 inline-flex items-center justify-between w-full px-7">
                         <h1>Personal Information</h1>
-                        <button type="button" onClick={() => setUpdate(!update)}>
+                        <button type="button" onClick={() => setUpdate(!update)} className="cursor-pointer">
                             <PenLine size={25} />
                         </button>
                     </CardHeader>

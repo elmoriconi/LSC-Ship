@@ -1,5 +1,4 @@
 import { type ColumnDef } from "@tanstack/react-table"
-import { Button } from "@/components/ui/button"
 import { Link } from "@tanstack/react-router"
 import ActionsDropdown from "@/components/action-dropdown"
 
@@ -30,34 +29,29 @@ export const columnsSummaryReservations: ColumnDef<Payment, any>[] = [
     cell: ({ row }) => {
       const customerId = row.original.customer_id;
       const cruiseId = row.original.cruise_id;
-
       return (
         <ActionsDropdown
           items={[
-            {
-              id: `${customerId}-see-customer`,
+            { id: `${customerId}-see-customer`,
               component: (
-                <Button variant="ghost">
-                  <Link
-                    to="/admin/users/customer/$customerId"
-                    params={{ customerId }}
-                  >
-                    See Customer
-                  </Link>
-                </Button>
+                <Link
+                  to="/admin/users/customer/$customerId"
+                  params={{ customerId }}
+                  className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+                >
+                  See Customer
+                </Link>
               ),
             },
-            {
-              id: `${customerId}-see-cruise`,
+            { id: `${customerId}-see-cruise`,
               component: (
-                <Button variant="ghost">
-                  <Link
-                    to="/admin/cruises/$cruiseId"
-                    params={{ cruiseId }}
-                  >
-                    See Cruise
-                  </Link>
-                </Button>
+                <Link
+                  to="/admin/cruises/$cruiseId"
+                  params={{ cruiseId }} 
+                  className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+                >
+                  See Cruise
+                </Link>
               ),
             },
           ]}

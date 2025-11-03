@@ -1,7 +1,7 @@
 import { useAuth } from "@/integrations/auth/auth-provider"
 import { Outlet, useRouter, useLocation } from "@tanstack/react-router"
 import { GenericBreadcrumb } from "./generic-breadcrumbs"
-import type { JSX } from "react"
+import { useEffect, type JSX } from "react"
 import { SidebarTrigger } from "./ui/sidebar"
 import { CartDrawer } from "@/routes/_guestLayout/cruises/-components/cart-drawer"
 import { Card, CardContent } from "./ui/card"
@@ -19,6 +19,15 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
   const router = useRouter()
   const location = useLocation()
   const isHomepage = location.pathname === "/"
+
+  useEffect(() => {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual"
+    }
+    // Force scroll to top on mount & route change
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [location.pathname])
+
   const { user } = useAuth()
   const flatRoutes = router.flatRoutes  // array con tutte le rotte
   const pathname = location.pathname
@@ -141,7 +150,7 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
         </div>
       </nav>
       {/* Contenuto principale */}
-      <main className="flex-1 p-0 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
+      <main className="flex-1 p-0 bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
         <Outlet />
       </main>
     </div>

@@ -20,9 +20,7 @@ export const Route = createFileRoute('/customers')({
 function RouteComponent() {
   return <div className='bg-slate-50 '>
     <SidebarProvider>
-      {/* <AppSidebar items = {items} /> */}
-      <AdminNavbar text= "Customer Area" type= "customer" />  {/*outlet e SidebarTrigger qua dentro */}
-      {/* <Outlet /> */}
+      <AdminNavbar text= "Customer Area" type= "customer" />
     </SidebarProvider>
   </div>
 }

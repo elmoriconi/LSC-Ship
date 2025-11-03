@@ -1,6 +1,3 @@
-// http://localhost:3000/
-
-
 import type { LucideIcon } from "lucide-react"
 import { Home, Backpack, Map, Ship, MapPinned, User} from "lucide-react"
 
@@ -20,57 +17,45 @@ export const items: SidebarItem[] = [
     icon: Home,
     visibility: ["marketing"],
   },
-
-   {
-    title: "cruise",
+  {
+    title: "Cruises",
     icon: Backpack,
     url: "/admin/cruises/", 
     visibility: ["marketing"],
-    },
-
+  },
   {
-    title: "destinations",
+    title: "Destinations",
     icon: MapPinned,
     url: "/admin/destinations/", 
     visibility: ["marketing"]
-
-
   },
-
-   {
-    title: "itinerary",
+  {
+    title: "Itineraries",
     icon: Map,
     url: "/admin/itineraries/", 
     visibility: ["marketing"]
   },
   {
-    title: "ship",
+    title: "Ships",
     icon: Ship,
     url: "/admin/ships/", 
     visibility: ["marketing"]
-
   },
-
   {
-    title: "users",
+    title: "Users",
     icon: User,
     url: "/admin/users/", 
     visibility: ["marketing"]
-
   },
-
-  //   {
-  //   title: "users",
-  //   icon: User,
-  //   children: [
-  //     { title: "all", url: "/admin/users/", visibility: ["admin"], icon: User },
-  //     { title: "create", url: "/marketing/users", visibility: ["admin"], icon: User },
-     
-  //   ],
-  // },
- 
-  //controllo navitation link 
-  //mark@prova.com prassword 12345678
- 
- 
 ]
+
+    // {
+    // title: "users",
+    // icon: User,
+    // children: [
+    //   { title: "all", url: "/admin/users/", visibility: ["admin"], icon: User },
+    //   { title: "create", url: "/marketing/users", visibility: ["admin"], icon: User },
+    // ]}
+ 
+  //controllo navigation link 
+  //mark@prova.com prassword 12345678

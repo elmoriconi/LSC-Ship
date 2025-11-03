@@ -20,7 +20,7 @@ export function CancellationAlert({id}: {id: string}) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button className="text-red-500 bg-white hover:bg-slate-100 shadow-none border-none font-bold text-sm">Cancel Reservation</Button>
+        <Button className="text-red-500 bg-slate-50 hover:bg-slate-100 shadow-none border-none cursor-pointer font-bold text-sm">Cancel Reservation</Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -30,9 +30,9 @@ export function CancellationAlert({id}: {id: string}) {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel className="cursor-pointer">Cancel</AlertDialogCancel>
           <AlertDialogAction>
-            <button type="submit" onClick={onConfirmDelete}>Continue</button>
+            <button type="submit" className="cursor-pointer" onClick={onConfirmDelete}>Continue</button>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -32,7 +32,7 @@ function ItemSidebar({ item }: { item: SidebarItem }) {
     (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
       item.children && item.children.length > 0 ? (
         <Collapsible key={item.title} className="group/collapsible">
-          <SidebarMenuItem>
+          <SidebarMenuItem className="cursor-pointer">
             <CollapsibleTrigger asChild>
               <div className="py-2">
                 <SidebarMenuButton className={itemClasses}>

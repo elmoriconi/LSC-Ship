@@ -152,7 +152,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                 <Button 
                   variant="outline" 
                   type="button" 
-                  className="rounded-lg px-12 py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
+                  className="rounded-lg px-12 cursor-pointer py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
                   onClick={() => {
                     setRenderGuestsForm(true);
                     document.getElementById("guests-form")?.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -173,7 +173,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
                     <form.AppForm>
                       <form.Button 
                       type="submit" 
-                      className="rounded-lg px-12 py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none">      
+                      className="rounded-lg px-12 py-8 text-3xl cursor-pointer font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none">      
                         Pay
                       </form.Button>
                     </form.AppForm>
@@ -198,7 +198,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
             <Button 
               variant="outline" 
               type="button" 
-              className="rounded-lg px-12 py-8 text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
+              className="rounded-lg px-12 py-8 cursor-pointer text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-400 hover:text-white hover:from-blue-400 hover:to-blue-300 shadow-md hover:shadow-lg transition-all duration-300 border-none"
               onClick={() => {
                 setRenderPaymentForm(true);
                 document.getElementById("payment-elem")?.scrollIntoView({behavior: 'smooth', block: 'end'});
@@ -222,7 +222,7 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogAction>
-                <button type="submit" onClick={() => navigate({to: `/cruises/${cruiseId}`})}>Find another option</button>
+                <button type="submit" className="cursor-pointer" onClick={() => navigate({to: `/cruises/${cruiseId}`})}>Find another option</button>
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

@@ -1,29 +1,7 @@
-import {
-  type ColumnDef,
-  type VisibilityState,
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  useReactTable,
-  type SortingState,
-} from "@tanstack/react-table";
-
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-
+import {type ColumnDef, type VisibilityState, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable, type SortingState} from "@tanstack/react-table";
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import {DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { type PaginationState } from "@tanstack/react-table";
@@ -93,13 +71,12 @@ export function DataTable<TData, TValue>({
           onChange={(e) => setSearchValue(e.target.value)}
           className="max-w-sm rounded-md border border-blue-300 focus:ring-2 focus:ring-blue-400 shadow-sm"
         />
-
         {showColumnDropdown && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="outline"
-                className="ml-auto border border-gray-300 hover:bg-gradient-to-r hover:from-blue-100 hover:to-blue-200 transition-all shadow-sm"
+                className="ml-auto border cursor-pointer border-gray-300 hover:bg-gradient-to-r hover:from-blue-100 hover:to-blue-200 transition-all shadow-sm"
               >
                 Columns
               </Button>
@@ -114,7 +91,7 @@ export function DataTable<TData, TValue>({
                 .map((column) => (
                   <DropdownMenuCheckboxItem
                     key={column.id}
-                    className="capitalize hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
+                    className="capitalize hover:bg-blue-50 dark:hover:bg-gray-800 cursor-pointer transition-colors"
                     checked={column.getIsVisible()}
                     onCheckedChange={(value) => column.toggleVisibility(!!value)}
                   >
@@ -125,7 +102,6 @@ export function DataTable<TData, TValue>({
           </DropdownMenu>
         )}
       </div>
-
       {/* 📋 Table */}
       <div className="overflow-hidden rounded-md border border-gray-200 dark:border-gray-800 shadow-md">
         <Table>
@@ -145,7 +121,6 @@ export function DataTable<TData, TValue>({
               </TableRow>
             ))}
           </TableHeader>
-
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
@@ -177,13 +152,13 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-
       <div className="flex items-center justify-end space-x-2 py-4">
         <Button
           variant="outline"
           size="sm"
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
+          className="cursor-pointer"
         >
           Previous
         </Button>
@@ -192,6 +167,7 @@ export function DataTable<TData, TValue>({
           size="sm"
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
+          className="cursor-pointer"
         >
           Next
         </Button>

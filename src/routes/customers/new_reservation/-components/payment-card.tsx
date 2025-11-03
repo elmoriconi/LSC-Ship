@@ -49,7 +49,7 @@ export function PaymentCard() {
                 <div className="flex items-center mt-5 gap-3 size-auto text-[#1b2a41] font-bold justify-between">
                     <Popover open={openBirthDate} onOpenChange={setOpenBirthDate}>
                         <PopoverTrigger asChild>
-                            <Button variant="outline" className="w-[150px] justify-between text-[#1b2a41] font-bold">
+                            <Button variant="outline" className="w-[150px] cursor-pointer  justify-between text-[#1b2a41] font-bold">
                                 <span>    
                                     {!!form.state.values.date_of_birth
                                     ? `${parseStringToDate(form.state.values.date_of_birth.toDateString())}` 
@@ -86,7 +86,7 @@ export function PaymentCard() {
                     </form.AppField>
                     <Popover open={openExpirationDate} onOpenChange={setOpenExpirationDate}>
                         <PopoverTrigger asChild>
-                            <Button variant="outline" className="w-[150px] text-[#1b2a41] font-bold justify-between">
+                            <Button variant="outline" className="w-[150px] cursor-pointer text-[#1b2a41] font-bold justify-between">
                                 <span>    
                                     {!!form.state.values.expiration_date
                                     ? `${parseStringToDate(form.state.values.expiration_date.toDateString())}` 

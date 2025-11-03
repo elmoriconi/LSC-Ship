@@ -1,5 +1,4 @@
 import ActionsDropdown from "@/components/action-dropdown";
-import { Button } from "@/components/ui/button";
 import { deleteCruiseMutationOptions } from "@/service/cruise-admin-service";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -66,34 +65,52 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
       const name = row.getValue<string>("name_cruise");
       const [showCancelAlert, setShowCancelAlert] = useState(false);
       const deleteMutation = useMutation(deleteCruiseMutationOptions());
-
+      const isEnabled = row.getValue<boolean>("is_enabled");
+      const dateEnd = new Date(Date.parse(row.getValue("date_end")));
+      const now = new Date();
+      const status = !isEnabled ? "Cancelled" : now < dateEnd ? "Active" : "Passed";
+      
       const onConfirmDelete = () => {
         deleteMutation.mutate({ cruise_id: id }, {
           onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["cruises"], refetchType: "active"  });
             setShowCancelAlert(false);
-            queryClient.invalidateQueries({ queryKey: ["cruises"] });
           },
         });
       };
       const onCancel = () => setShowCancelAlert(false);
-
+      const actions = [
+        { id: `${id}-see`,
+          component: (
+            <Link to="/admin/cruises/$cruiseId" params={{ cruiseId: id }}
+              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                See Cruise
+            </Link>
+          ),
+        },
+        { id: `${id}-update`,
+          component: (
+            <Link to="/admin/cruises/update/$updateCruiseId" params={{ updateCruiseId: id }}
+              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                Update Cruise
+            </Link>
+          ),
+        },
+      ]
+      if (status === "Active") {
+        actions.push({id: `${id}-delete`,
+          component: (
+            <button type="button" onClick={() => setShowCancelAlert(true)}
+              className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                Delete Cruise
+            </button>
+          ),
+        })
+      }
+        
       return (
         <>
-          <ActionsDropdown
-            items={[
-              {
-                id: `${id}-see`,
-                component: (<Button variant="ghost"><Link to="/admin/cruises/$cruiseId" params={{ cruiseId: id }}>See Cruise</Link></Button>),
-              },
-              {
-                id: `${id}-update`,
-                component: (<Button variant="ghost"><Link to="/admin/cruises/update/$updateCruiseId" params={{ updateCruiseId: id }}>Update Cruise</Link></Button>),
-              },
-              {
-                id: `${id}-delete`,
-                component: (<Button variant="ghost" onClick={() => setShowCancelAlert(true)}>Delete Cruise</Button>),
-              },
-            ]}
+          <ActionsDropdown items={actions}
           />
           {showCancelAlert && (
             <DeactivateAlert

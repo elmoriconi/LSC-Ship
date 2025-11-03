@@ -34,12 +34,10 @@ export function sortedTable<TData>(
     });
   }, [sorting, filterTable]);
 
-  
-
   const updatedColumns: ColumnDef<TData>[] = columns.map((col) => {
     if (!("accessorKey" in col) || !col.accessorKey) return col;
     const columnKey = String(col.accessorKey);
-    const nameColumnKey = columnKey.replace(/_/g, " ");
+    // const nameColumnKey = columnKey.replace(/_/g, " ");
 
     if (sortableColumnIds.includes(columnKey)) {
       return {
@@ -48,35 +46,28 @@ export function sortedTable<TData>(
         enableSorting: true,
         header: ({ column }) => {
           const sort = column.getIsSorted();
+          const label = typeof col.header === "string" ? col.header : columnKey.replace(/_/g, " ");
           return (
-
-<div
-  className="flex items-center gap-1 cursor-pointer select-none"
-  onClick={() => column.toggleSorting()}
->
-  {nameColumnKey}
-  <span className="flex flex-col justify-center ml-1">
-    {sort === "asc" ? (
-      <ChevronUpIcon className="w-5 h-5 text-blue-600" strokeWidth={3} />
-    ) : sort === "desc" ? (
-      <ChevronDownIcon className="w-5 h-5 text-red-600" strokeWidth={3} />
-    ) : (
-      <>
-        <ChevronUpIcon className="w-5 h-5 text-gray-400 opacity-50 -mb-1" strokeWidth={3} />
-        <ChevronDownIcon className="w-5 h-5 text-gray-400 opacity-50 -mt-1" strokeWidth={3} />
-      </>
-    )}
-  </span>
-</div>
-
-
-
+            <div className="flex items-center gap-1 cursor-pointer select-none" onClick={() => column.toggleSorting()}>
+              {label}
+              <span className="flex flex-col justify-center ml-1">
+                {sort === "asc" ? (
+                  <ChevronUpIcon className="w-4 h-5 text-blue-600" size={1} strokeWidth={2} />
+                ) : sort === "desc" ? (
+                  <ChevronDownIcon className="w-4 h-5 text-red-600" size={1} strokeWidth={2} />
+                ) : (
+                  <>
+                    <ChevronUpIcon className="w-4 h-5 text-slate-900 opacity-50 -mb-1.5" size={1} strokeWidth={2} />
+                    <ChevronDownIcon className="w-4 h-5 text-slate-900 opacity-50 -mt-1.5" size={1} strokeWidth={2} />
+                  </>
+                )}
+              </span>
+            </div>
           );
         },
       } as ColumnDef<TData>;
     }
     return col;
   });
-
   return { tableData, sorting, setSorting, updatedColumns };
 }

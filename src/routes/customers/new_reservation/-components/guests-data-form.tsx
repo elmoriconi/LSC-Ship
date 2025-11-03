@@ -48,7 +48,7 @@ export function GuestsDetailsCard() {
                         <div className="flex items-center justify-between mt-4 size-auto">
                             <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
-                                    <Button variant="outline" aria-expanded={open} className="w-max font-light">
+                                    <Button variant="outline" aria-expanded={open} className="w-max cursor-pointer font-light">
                                         <span>    
                                             {!!form.state.values.date_of_birth
                                             ? `${parseStringToDate(form.state.values.date_of_birth.toDateString())}` 

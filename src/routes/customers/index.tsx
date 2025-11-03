@@ -106,10 +106,10 @@ function RouteComponent() {
           onValueChange={value => value && setLayout(value as 'list' | 'grid')}
           className="rounded-xl border border-gray-300 bg-white shadow-sm dark:bg-gray-800 dark:border-gray-700 flex"
         >
-          <ToggleGroupItem value="grid" className="px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
+          <ToggleGroupItem value="grid" className="px-3 py-2 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
             <LayoutGrid />
           </ToggleGroupItem>
-          <ToggleGroupItem value="list" className="px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
+          <ToggleGroupItem value="list" className="px-3 py-2 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900 transition-colors">
             <LayoutList />
           </ToggleGroupItem>
         </ToggleGroup>
