@@ -95,18 +95,15 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
   return (
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
       <nav className={`relative flex items-center justify-between px-4 } ${type === "admin" ? "p-4" : (isHomepage ? "py-5" : "py-1")} bg-gradient-to-r from-blue-100 to-blue-400 shadow-lg transition-colors duration-500`}>
-
         {/* Sinistra: cart o sidebar + titolo */}
         <div className="flex items-center gap-4 z-20">
           <div className="flex flex-col gap-4">
             {type === "admin" ? <SidebarTrigger /> : null}
           </div>
-          
           <div className="flex flex-col gap-1">
             <GenericBreadcrumb items={listItems} />
           </div>
         </div>
-
         {/* Centro: logo grande (solo homepage) */}
         {isHomepage ? (
           <div className="absolute left-1/2 transform -translate-x-1/2 font-extrabold text-7xl z-10 flex items-center gap-3 -mb-17">
@@ -127,10 +124,9 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
             </h6>
           </div>
         )}
-
         {/* Destra: login/logout */}
         <div className="z-20">
-          <div className="ml-auto flex items-center gap-10 px-4">
+          <div className="ml-auto flex items-center gap-10 px-4 cursor-pointer">
             { user?.type_user !== "admin" 
               ? <>
                 <CartDrawer />
@@ -144,7 +140,6 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
           </div>
         </div>
       </nav>
-
       {/* Contenuto principale */}
       <main className="flex-1 p-0 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500">
         <Outlet />

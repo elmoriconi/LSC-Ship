@@ -87,43 +87,34 @@ export function ChartReservations({ data, isLoading, error }: Props) {
                   axisLine={false}
                   tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value }/>
               <ChartTooltip content={<ChartTooltipContent />} />
-              
               <Bar dataKey="tot_res" fill="var(--color-tot_res)" radius={4} />
             </BarChart>
           </ChartContainer>
         ) : (
-<ChartContainer config={chartConfig} className="p-4 mt-8">
-  <BarChart
-    data={transformedData}
-    barGap={0}           // spazio tra le barre nello stesso gruppo
-    barCategoryGap="0%" // spazio tra i gruppi di barre
-  >
-    <CartesianGrid vertical={false} />
-    <YAxis
-      tickLine={false}
-      axisLine={false}
-      tickMargin={8}
-      interval={1}
-      allowDecimals={false}
-    />
-    <XAxis
-      dataKey="continent"
-      tickLine={false}
-      tickMargin={10}
-      axisLine={false}
-      tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value}
-    />
-    <ChartTooltip content={<ChartTooltipContent className="w-[300px]" labelClassName="border-b border-gray-400 " />} />
-    {itineraryNames.map((name) => (
-      <Bar key={name} dataKey={name} name={name} className=""  fill="#2563ebff" radius={4} />
-    ))}
-  </BarChart>
-</ChartContainer>
-
-
-
-
-  )}
+          <ChartContainer config={chartConfig} className="min-h-[200px] w-full p-4 mt-8">
+            <BarChart className="w-fit" data={transformedData}>
+              <CartesianGrid vertical={false} />
+               <YAxis
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                interval={1}
+                allowDecimals={false}
+              />
+              <XAxis
+                dataKey="continent"
+                tickLine={false}
+                tickMargin={10}
+                axisLine={false}
+                tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value } />
+              <ChartTooltip content={<ChartTooltipContent className="w-[200px] " labelClassName="border-b border-gray-400 " />} />
+              {itineraryNames.map((name) => (
+                <Bar key={name} dataKey={name} name={name} fill="#2563ebff" radius={4} />
+              ))}
+            </BarChart>
+          </ChartContainer>
+        )
+      }
     </>
   )
 }

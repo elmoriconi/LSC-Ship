@@ -8,19 +8,19 @@ import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import z from "zod"
 import { GuestsDetailsCard } from "./guests-data-form";
-import React from "react";
+import React, { useState } from "react";
 import { PaymentCard } from "./payment-card";
 import { makeReservationQuery } from "@/service/reservation-service";
 import { useNavigate } from "@tanstack/react-router";
-import { toast } from "sonner";
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 export const makeReservationSchema = z.object({
-    adults: z.number().min(0),
-    kids: z.number().min(0),
-    cruise_id: z.string(),
-    cabins: z.array(z.string())
+  adults: z.number().min(0),
+  kids: z.number().min(0),
+  cruise_id: z.string(),
+  cabins: z.array(z.string())
 }).refine((data) => {
-    return !(data.cabins!.length > data.adults) 
+  return !(data.cabins!.length > data.adults) 
 }, { message: "At least one adult per cabin", path: ["adults"] })
 
 export type makeReservationSchemaType = z.infer<typeof makeReservationSchema>
@@ -28,45 +28,46 @@ export type makeReservationSchemaType = z.infer<typeof makeReservationSchema>
 const MAX_FILTERED_CABINS = 4
 
 export function NewResCard({cruiseId}: {cruiseId: string}) {
-    const {getCartItem, selectGuests, removeItemFromCart} = useCart()
-    const navigate = useNavigate();
-    const cartItem = getCartItem(cruiseId)
-    const total = Number(cartItem!.cabins.reduce((accumulator, cab) => accumulator + cab.price, 0).toFixed(2))
-    const formattedTotal = new Intl.NumberFormat("it-IT", {
-        style: "currency",
-        currency: "EUR",
-    }).format(total)
-    const form = useAppForm({
-        defaultValues: {
-            adults: cartItem!.cabins.length,
-            kids: cartItem!.guests[1],
-            cruise_id: cartItem!.cruise.id,
-            cabins: cartItem?.cabins.map((cab) => cab.id)
-        } as makeReservationSchemaType,
-        validators: {
-            onChange: makeReservationSchema
-        },
-        onSubmit: async ({value}) => {
-            const response = await makeReservationQuery({adults: value.adults, kids: value.kids, cruise_id: value.cruise_id, cabins: value.cabins})
-            if (response) {
-                removeItemFromCart(cartItem!.cruise.id)
-                navigate({
-                    to: `/customers/reservations/${response}`
-                })
-            } else {
-                toast.error("Could not make reservation") 
-            }
-        },
-    })
-    const formattedStart = parseStringToDate(cartItem!.cruise.date_start as string, "medium")
-    const formattedEnd = parseStringToDate(cartItem!.cruise.date_end as string, "medium")
-    const [renderGuestsForm, setRenderGuestsForm] = React.useState<boolean>(false);
-    const [renderPaymentForm, setRenderPaymentForm] = React.useState<boolean>(false);
-    const [loadAllCabins, setLoadAllCabins] = React.useState<boolean>(false);
-    const filteredCabins = cartItem?.cabins.slice(0, loadAllCabins ? cartItem.cabins.length : MAX_FILTERED_CABINS) || []
-    return ( 
-      <>
-        <form onSubmit={(e) => {
+  const {getCartItem, selectGuests, removeItemFromCart} = useCart()
+  const navigate = useNavigate();
+  const cartItem = getCartItem(cruiseId)
+  const total = Number(cartItem!.cabins.reduce((accumulator, cab) => accumulator + cab.price, 0).toFixed(2))
+  const formattedTotal = new Intl.NumberFormat("it-IT", {
+    style: "currency",
+    currency: "EUR",
+  }).format(total)
+  const [showModal, setShowModal] = useState(false)
+  const form = useAppForm({
+    defaultValues: {
+      adults: cartItem!.cabins.length,
+      kids: cartItem!.guests[1],
+      cruise_id: cartItem!.cruise.id,
+      cabins: cartItem?.cabins.map((cab) => cab.id)
+    } as makeReservationSchemaType,
+    validators: {
+      onChange: makeReservationSchema
+    },
+    onSubmit: async ({value}) => {
+    try {
+      const response = await makeReservationQuery({adults: value.adults, kids: value.kids, cruise_id: value.cruise_id, cabins: value.cabins})
+      removeItemFromCart(cartItem!.cruise.id)
+      navigate({
+        to: `/customers/reservations/${response}`
+      })
+      } catch(error) {
+        setShowModal(true)
+      }
+    }
+  })
+  const formattedStart = parseStringToDate(cartItem!.cruise.date_start as string, "medium")
+  const formattedEnd = parseStringToDate(cartItem!.cruise.date_end as string, "medium")
+  const [renderGuestsForm, setRenderGuestsForm] = React.useState<boolean>(false);
+  const [renderPaymentForm, setRenderPaymentForm] = React.useState<boolean>(false);
+  const [loadAllCabins, setLoadAllCabins] = React.useState<boolean>(false);
+  const filteredCabins = cartItem?.cabins.slice(0, loadAllCabins ? cartItem.cabins.length : MAX_FILTERED_CABINS) || []
+  return ( 
+    <>
+      <form onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
         form.handleSubmit();
@@ -208,8 +209,25 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
           </>
         )}
       </div>
+      <div>  
+        <AlertDialog open={showModal} onOpenChange={setShowModal}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle className="font-bold text-red-500">
+                Error processing reservation
+              </AlertDialogTitle>
+              <AlertDialogDescription className="font-bold text-[#1b2a41]">
+                Sorry, one or more cabins have already been booked
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogAction>
+                <button type="submit" onClick={() => navigate({to: `/cruises/${cruiseId}`})}>Find another option</button>
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </div>
     </>
   )
 }
-
-// https://dribbble.com/shots/22609874-WEB-Payment-Page

@@ -2,18 +2,36 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle, CardDescription} from "@/components/ui/card";
-import {customerDetailQuery, customerReservationsDetailQuery} from "@/service/customer-admin";
+import {customerDetailQuery} from "@/service/customer-admin";
 import { useState } from "react";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { deleteReservationMutationOptions } from "@/service/reservation-admin";
 import { DeactivateAlert } from "../../-components/DeactivateAlert";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { formatDateString } from "@/lib/utils";
+
+export type CabinAllInfo = {
+  id: string;
+  num: string;
+  ship_id: string; 
+  type_cabin: 'singola' | 'doppia' | 'famigliare';
+  num_places: number;
+  price: number
+};
+
+export type ReservationUser = {
+  reservation_id: string; 
+  name_cruise: string;
+  cabins: CabinAllInfo[];
+  cancelled: boolean;
+  cancelled_at?: string; 
+  price: number; 
+};
 
 export type Customer = {
   id: string;
   email: string;
-  password: string;
   type_user: "customer" | "admin" | "marketing";
   is_enabled: boolean;
   created_at: string;
@@ -22,28 +40,7 @@ export type Customer = {
   surname?: string;
   date_birth?: string;
   address_customer?: string;
-};
-
-export type CabinAllInfo = {
-  id: string;
-  num: string;
-  ship_id: string; 
-  type_cabin: 'singola' | 'doppia' | 'famigliare';
-  num_places: number;
-  price?: number; 
-  is_enabled: boolean;
-};
-
-export type ReservationUser = {
-  customer_id: string; 
-  name_customer: string;
-  reservation_id: string; 
-  name_cruise: string;
-  cruise_id: string; 
-  cabins: CabinAllInfo[];
-  cancelled: boolean;
-  cancelled_at?: string; 
-  price: number; 
+  reservations: ReservationUser[]
 };
 
 interface DialogCabinProps {
@@ -74,7 +71,6 @@ function DialogCabin({ cabin, onClose }: DialogCabinProps) {
             <p><strong>Tipo:</strong> {cabin.type_cabin}</p>
             <p><strong>Posti:</strong> {cabin.num_places}</p>
             <p><strong>Prezzo:</strong> €{cabin.price ? cabin.price : "N/A"}</p>
-            <p><strong>Abilitata:</strong> {cabin.is_enabled ? "Sì" : "No"}</p>
           </div>
         )}
         <DialogFooter>
@@ -100,45 +96,38 @@ export const Route = createFileRoute("/admin/users/customer/$customerId")({
 
 function RouteComponent() {
   const { customerId } = Route.useLoaderData();
-
   const { data: customer, isLoading, error } = useQuery(customerDetailQuery(customerId));
-  const { data: reservations, isLoading: resLoading, error: resError } =
-    useQuery(customerReservationsDetailQuery(customerId));
-
   const deleteMutation = useMutation(deleteReservationMutationOptions());
-
   const [showDeleteAlertId, setShowDeleteAlertId] = useState<string | null>(null);
   const [selectedCabinId, setSelectedCabinId] = useState<string | null>(null);
     // Trova la cabina selezionata dai dati delle prenotazioni
   const selectedCabin: CabinAllInfo | null = selectedCabinId
-  ? reservations!
-      .flatMap(res => res.cabins)
-      .find(cabin => cabin.id === selectedCabinId) ?? null
+  ? customer.reservations!
+      .flatMap((res: ReservationUser) => res.cabins)
+      .find((cabin: CabinAllInfo) => cabin.id === selectedCabinId) ?? null
   : null;
-const onConfirmDelete = (reservationId: string) => {
-  deleteMutation.mutate(
-    { reservation_id: reservationId },
-    {
-      onSuccess: () => {
-        setShowDeleteAlertId(null);
-        queryClient.invalidateQueries({
-          queryKey: ["customer-list-reservation", customerId],
-        });
-        toast.success("Prenotazione eliminata con successo!");
-      },
-      onError: (error: any) => {
-        toast.error(error.message || "Errore durante l'eliminazione");
-      },
-    }
-  );
-};
+  const onConfirmDelete = (reservationId: string) => {
+    deleteMutation.mutate(
+      { reservation_id: reservationId },
+      {
+        onSuccess: () => {
+          setShowDeleteAlertId(null);
+          queryClient.invalidateQueries({
+            queryKey: ["customer-list-reservation", customerId],
+          });
+          toast.success("Prenotazione eliminata con successo!");
+        },
+        onError: (error: any) => {
+          toast.error(error.message || "Errore durante l'eliminazione");
+        },
+      }
+    );
+  };
 // border border-gray-200
 
   const onCancel = () => setShowDeleteAlertId(null);
-
-  if (isLoading || resLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
+  if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore utente: {(error as Error).message}</div>;
-  if (resError) return <div className="text-center py-10 text-red-600 font-semibold">Errore prenotazioni utente: {(resError as Error).message}</div>;
 
   return (
     <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
@@ -150,7 +139,6 @@ const onConfirmDelete = (reservationId: string) => {
           <CardDescription className="text-center text-lg opacity-90">
             Dettagli utente
           </CardDescription>
-
           <div className="flex justify-center items-center gap-4 mt-4">
             <div
               className={`px-3 py-1 rounded-full text-sm font-semibold ${
@@ -193,10 +181,10 @@ const onConfirmDelete = (reservationId: string) => {
                 <strong>Indirizzo:</strong> {customer.address_customer}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Creato il:</strong> {new Date(customer.created_at).toLocaleString()}
+                <strong>Creato il:</strong> {formatDateString(customer.created_at)}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Aggiornato il:</strong> {new Date(customer.updated_at).toLocaleString()}
+                <strong>Aggiornato il:</strong> {formatDateString(customer.updated_at)}
               </div>
             </div>
           </div>
@@ -205,9 +193,9 @@ const onConfirmDelete = (reservationId: string) => {
               Prenotazioni Cliente
             </h2>
 
-            {Array.isArray(reservations) && reservations.length > 0 ? (
+            {Array.isArray(customer.reservations) && customer.reservations.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                {reservations.map((res: ReservationUser) => (
+                {customer.reservations.map((res: ReservationUser) => (
                   <Card
                     key={res.reservation_id}
                     className="p-3 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex flex-col justify-between "
@@ -250,27 +238,29 @@ const onConfirmDelete = (reservationId: string) => {
                       {res.cancelled_at && (
                         <p className="text-xs text-gray-500 dark:text-gray-400">
                           <strong>Cancellata:</strong>{" "}
-                          {new Date(res.cancelled_at).toLocaleDateString()}
+                          {formatDateString(res.cancelled_at)}
                         </p>
                       )}
                     </div>
-                    <div className="flex justify-end mt-3">
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        className="h-7 px-2 text-xs"
-                        onClick={() => setShowDeleteAlertId(res.reservation_id)}
-                      >
-                        Delete
-                      </Button>
-                      {showDeleteAlertId === res.reservation_id && (
-                        <DeactivateAlert
-                          message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
-                          onCancel={onCancel}
-                          onConfirm={() => onConfirmDelete(res.reservation_id)}
-                        />
-                      )}
-                    </div>
+                    {!(res.cancelled) 
+                      ? <div className="flex justify-end mt-3">
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          className="h-7 px-2 text-xs"
+                          onClick={() => setShowDeleteAlertId(res.reservation_id)}
+                        >
+                          Elimina
+                        </Button>
+                        {showDeleteAlertId === res.reservation_id && (
+                          <DeactivateAlert
+                            message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
+                            onCancel={onCancel}
+                            onConfirm={() => onConfirmDelete(res.reservation_id)}
+                          />
+                        )}
+                      </div> : null
+                    }
                   </Card>
                 ))}
               </div>

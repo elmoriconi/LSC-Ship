@@ -122,7 +122,8 @@ export default function MapDestinations() {
                   <p className="text-sm text-gray-500">
                     {selected
                       ? selected.continent
-                      : "Click on waypoints to see all details."}
+                      : "Click on waypoints to see all details."
+                    }
                   </p>
                 </div>
                 {selected && (
@@ -152,14 +153,11 @@ export default function MapDestinations() {
                       >
                         <div>
                           <h4 className="font-semibold">{it.name_itinerary}</h4>
-                          <p className="text-sm text-gray-500">Itinerary Details</p>
                         </div>
                         <div className="text-right">
-                          <Link to={`/itineraries/$itineraryId`} params={{ itineraryId: it.id }}
-                            className="mt-2 inline-block px-3 py-1 text-sm bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded">
-                           dettagli</Link>
-
-
+                          <Link to={`/itineraries/$itineraryId`} params={{ itineraryId: it.id }} className="mt-2 inline-block px-3 py-1 font-bold text-sm bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded">
+                            Details
+                          </Link>
                         </div>
                       </div>
                     ))}

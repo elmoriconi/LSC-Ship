@@ -44,23 +44,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-md mx-auto">
           <h1 className="text-5xl font-bold mb-5">{title}</h1>
           <p className="mb-5">{description}</p>
-
           {/* Caso 1: link dinamico se lista e path sono presenti */}
           {randomItem && path ? (
             // @ts-ignore
-            <Link to={`/${path}/${randomItem.id}`}
-              className="inline-block"
-            >
-              <Button size="lg" variant="default">
-                {buttonText}
-              </Button>
+            <Link to={`/${path}/${randomItem.id}`} className="inline-block">
+              <Button size="lg" variant="default" className="cursor-pointer">{buttonText}</Button>
             </Link>
           ) : (
             /* Caso 2: pulsante classico se onButtonClick è definito */
             onButtonClick && (
-              <Button size="lg" variant="default" onClick={onButtonClick}>
-                {buttonText}
-              </Button>
+              <Button size="lg" variant="default" className="cursor-pointer" onClick={onButtonClick}>{buttonText}</Button>
             )
           )}
         </div>

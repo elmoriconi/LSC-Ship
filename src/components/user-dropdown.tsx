@@ -44,25 +44,25 @@ export default function UserDropdown() {
                         <DropdownMenuGroup>
                             {user!.type_user === "customer"
                                 ? <>
-                                    <DropdownMenuItem>
+                                    <DropdownMenuItem asChild className="hover:bg-slate-100 cursor-pointer">
                                         <Link to="/customers/customer_page">Account Settings</Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator className="my-2 bg-gradient-to-r from-transparent via-black/40 to-transparent"/>
-                                    <DropdownMenuItem>
+                                    <DropdownMenuItem asChild className="hover:bg-slate-100 cursor-pointer">
                                         <Link to="/customers">Your Reservations</Link>
                                     </DropdownMenuItem>
                                 </> : <>
-                                    <DropdownMenuItem>
+                                    <DropdownMenuItem asChild className="hover:bg-slate-100 cursor-pointer">
                                         <Link to="/admin">Admin Area</Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator className="my-2 bg-gradient-to-r from-transparent via-black/40 to-transparent"/>
-                                    <DropdownMenuItem>
-                                        <button type="button" onSelect={() => setOpen(true) } className="shadow-none border-none font-bold text-slate-700 px-0 text-sm" onClick={() => {console.log("CUSTOMER AREA BUTTON"), setOpen(true)}}>Customer Area</button>
+                                    <DropdownMenuItem asChild className="hover:bg-slate-100 w-full cursor-pointer">
+                                        <button type="button" onSelect={() => setOpen(true) } className="shadow-none border-none font-bold text-slate-700 px-0 text-sm" onClick={() =>setOpen(true)}>Customer Area</button>
                                     </DropdownMenuItem>
                                 </>
                             }
                             <DropdownMenuSeparator className="my-2 bg-gradient-to-r from-transparent via-black/40 to-transparent"/>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem asChild className="hover:bg-slate-100 w-full cursor-pointer">
                                 <button onClick={handleLogout} type="button" className="text-red-600">
                                     Logout
                                 </button>

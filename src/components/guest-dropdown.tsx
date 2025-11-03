@@ -12,13 +12,13 @@ export default function GuestDropdown() {
                         <span className="absolute bottom-0 right-0 block w-4 h-4 bg-red-600 rounded-full border-2 border-black" />
                     </div>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent  align="end" sideOffset={8} className="shadow-md -mr-2 font-bold text-slate-700">
+                <DropdownMenuContent align="end" sideOffset={8} className="shadow-md -mr-2 font-bold text-slate-700">
                     <DropdownMenuGroup>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem asChild className="hover:bg-slate-100 cursor-pointer">
                             <Link to="/login">Sign In</Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator className="my-2 bg-gradient-to-r from-transparent via-black/40 to-transparent"/>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem asChild className="hover:bg-slate-100 cursor-pointer">
                             <Link to="/register">Sign Up</Link>
                         </DropdownMenuItem>
                     </DropdownMenuGroup>

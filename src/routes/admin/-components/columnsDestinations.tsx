@@ -39,7 +39,7 @@ export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
     meta: { filterVariant: "select" },
     cell: ({ row }) => {
       const enabled: boolean = row.getValue("is_enabled");
-      return <div>{enabled ? "Active" : "Cancelled"}</div>;
+      return <div>{enabled ? "Active" : "Inactive"}</div>;
     },
   },
   {
@@ -108,7 +108,7 @@ export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
           />
           {showCancelAlert && (
             <DeactivateAlert
-              message={`Sei sicuro di eliminare "${name}"?`}
+              message={`Are you sure you want to delete "${name}"?`}
               onCancel={onCancel}
               onConfirm={onConfirmDelete}
             />

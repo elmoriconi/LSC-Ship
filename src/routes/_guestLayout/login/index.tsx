@@ -3,10 +3,11 @@ import { LoginCard } from './-components/form-login'
 
 function AuthHeader() {
   return (
-    <div className="pb-56 pt-12 m-4 min-h-50-screen items-start rounded-xl p-0 relative overflow-hidden flex bg-cover bg-center bg-[url(public/login-bg.jpg)]">
+    <div className="pb-56 m-4 min-h-50-screen items-start rounded-xl p-0 relative overflow-hidden flex bg-cover bg-center">
       <div className="container z-1">
+        <img loading="lazy" className='absolute left-0 -top-67' src="/login-bg.jpg" />
         <div className="flex flex-wrap justify-center">
-          <div className="w-55 h-55 py-15 text-lg font-bold text-center rounded-full bg-sky-100/95 text-cyan-900 -my-2">
+          <div className="w-55 h-55 py-15 text-lg font-bold text-center rounded-full bg-sky-100/95 text-cyan-900 mt-11 z-10">
             <h1 className="text-4xl font-bold mb-2">Welcome!</h1>
             <h2 >Let us take you on an adventure</h2>
           </div>

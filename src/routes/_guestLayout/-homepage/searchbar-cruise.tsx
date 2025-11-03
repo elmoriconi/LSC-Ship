@@ -64,31 +64,21 @@ export function CruiseSearchbar({ onDataUpdate }: Props) {
       <SelectDates form={form} />
       <CruiseTypeSelection form={form} />
       <ComfortLevelSelection form={form} />
-      <Button
-        type="submit"
-        className="relative bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70"
-      >
+      <Button type="submit" className="relative cursor-pointer bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70">
         Search
       </Button>
-  <Tooltip>
-    <TooltipTrigger asChild>
-      <Button 
-        variant="ghost" 
-        size="sm" 
-        onClick={handleReset} 
-        className=" w-[120px] h-[37px]  relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
-        Reset
-        <Eraser className="w-5 h-5 dark:text-gray-300" />
-      </Button>
-    </TooltipTrigger>
-    <TooltipContent>
-      <p>Erase Filters</p>
-    </TooltipContent>
-  </Tooltip>
-
-
-        
-        
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost" size="sm" onClick={handleReset} 
+            className=" w-[120px] h-[37px] cursor-pointer relative bg-gradient-to-r from-slate-300 to-slate-200 text-blue-900 font-extrabold tracking-wide px-8 py-4 rounded-full  overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow--400/70">
+            Reset
+            <Eraser className="w-5 h-5 dark:text-gray-300" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>Erase Filters</p>
+        </TooltipContent>
+      </Tooltip>
     </form>
   )
 }

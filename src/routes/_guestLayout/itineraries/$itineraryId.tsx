@@ -38,7 +38,6 @@ export type DetailItinerary = {
 function RouteComponent() {
   const { itineraryId } = Route.useParams();
   const { data, isLoading, error } = useQuery(itineraryDetailsQuery(itineraryId));
-
   if (isLoading)
     return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
   if (error)
@@ -49,7 +48,6 @@ function RouteComponent() {
     );
   return (
     <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
-
       <div className='container-fluid py-4 w-full'>
         <div className='flex flex-wrap'>
           <div className='flex-none w-full items-center px-30 flex-1'>
@@ -60,5 +58,3 @@ function RouteComponent() {
     </div>
   );
 }
-
-

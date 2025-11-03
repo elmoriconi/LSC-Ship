@@ -155,7 +155,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                             <FiltersDialog cruise_type={cruise.type_cruise} cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <Button variant={"ghost"} onClick={() => handleReset()}><Eraser /></Button> 
+                                    <Button className="cursor-pointer" variant={"ghost"} onClick={() => handleReset()}><Eraser /></Button> 
                                 </TooltipTrigger>
                                 <TooltipContent>
                                     <p>Erase Filters</p>
