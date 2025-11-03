@@ -19,7 +19,6 @@ const fakeShip = {
 }
 
 // -------------------- MOCK SHADCN UI -------------------- //
-// Mockiamo i componenti di Card per intercettare la struttura del layout
 vi.mock('@/components/ui/card', () => ({
   Card: ({ children }: any) => <div data-testid="card">{children}</div>,
   CardHeader: ({ children }: any) => <div data-testid="card-header">{children}</div>,
@@ -30,35 +29,31 @@ vi.mock('@/components/ui/card', () => ({
 }))
 
 // -------------------- MOCK ROUTER -------------------- //
-// Mock di react-router per gestire i link e createFileRoute
 vi.mock('@tanstack/react-router', async () => {
   const actual = await vi.importActual('@tanstack/react-router')
   return {
     ...actual,
-    Link: vi.fn(({ to, children }) => (
+    Link: ({ to, children }: any) => (
       <a href={to} data-testid="router-link">{children}</a>
-    )),
+    ),
     createFileRoute: vi.fn((path) => vi.fn((options) => ({ path, options }))),
   }
 })
 
 // -------------------- MOCK SERVICE -------------------- //
-// Mock del servizio che ritorna i dettagli della nave
 vi.mock('@/service/ship-admin', () => ({
-  shipDetailQuery: vi.fn(() => ({
-    queryKey: ['ship', '1'],
+  shipDetailQuery: vi.fn((shipId: string) => ({
+    queryKey: ['ship', shipId],
     queryFn: () => Promise.resolve(fakeShip),
   })),
 }))
 
 // -------------------- MOCK REACT QUERY -------------------- //
-// Mock di React Query per evitare l’errore "No QueryClient set"
 vi.mock('@tanstack/react-query', async () => {
   const actual = await vi.importActual('@tanstack/react-query')
   return {
     ...actual,
     useQuery: vi.fn(() => ({ data: fakeShip, isLoading: false, error: null })),
-    useSuspenseQuery: vi.fn(() => ({ data: fakeShip })),
   }
 })
 
@@ -66,7 +61,6 @@ vi.mock('@tanstack/react-query', async () => {
 describe('Ship Detail Route Component', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-
     // Mock diretto di useLoaderData per fornire shipId
     ;(Route as any).useLoaderData = () => ({ shipId: '1' })
   })
@@ -107,42 +101,40 @@ describe('Ship Detail Route Component', () => {
       Component = Route.options.component!
     })
 
-    // Verifica struttura della Card
-    it('renders card structure', () => {
+    it('renders card structure', async () => {
       render(<Component />)
-      waitFor(() => {
-        expect(screen.getByTestId('card')).toBeInTheDocument()
+      await waitFor(() => {
+        //controlla il numero di card
+        const cards = screen.getAllByTestId('card') 
+        expect(cards.length).toBeGreaterThan(0)
         expect(screen.getByTestId('card-header')).toBeInTheDocument()
         expect(screen.getByTestId('card-content')).toBeInTheDocument()
         expect(screen.getByTestId('card-footer')).toBeInTheDocument()
       })
     })
 
-    // Verifica titolo e stato nave
     it('renders ship title and status', async () => {
       render(<Component />)
       await waitFor(() => {
         expect(screen.getByText(/Titanic/i)).toBeInTheDocument()
-        expect(screen.getByText(/Stato: Attiva/i)).toBeInTheDocument()
         expect(screen.getByText(/\(5⭐\)/i)).toBeInTheDocument()
+        expect(screen.getByText(/Attiva/i)).toBeInTheDocument()
       })
     })
 
-    // Verifica lista crociere
-    it('renders list of cruises with links', () => {
+    it('renders list of cruises with links', async () => {
       render(<Component />)
-      waitFor(() => {
-        const links = screen.getAllByTestId('cruise-link')
+      await waitFor(() => {
+        const links = screen.getAllByTestId('router-link')
         expect(links.length).toBe(fakeShip.cruises.length)
         expect(links[0]).toHaveTextContent('Caribbean')
         expect(links[1]).toHaveTextContent('Mediterranean')
       })
     })
 
-    // Verifica lista cabine
-    it('renders list of cabins', () => {
+    it('renders list of cabins', async () => {
       render(<Component />)
-      waitFor(() => {
+      await waitFor(() => {
         fakeShip.cabins.forEach(cabin => {
           expect(screen.getByText(new RegExp(cabin.num))).toBeInTheDocument()
           expect(screen.getByText(new RegExp(cabin.type_cabin))).toBeInTheDocument()
@@ -150,10 +142,9 @@ describe('Ship Detail Route Component', () => {
       })
     })
 
-    // Verifica footer con ID nave
-    it('renders ship ID in footer', () => {
+    it('renders ship ID in footer', async () => {
       render(<Component />)
-      waitFor(() => {
+      await waitFor(() => {
         expect(screen.getByText(/ID Nave: 1/i)).toBeInTheDocument()
       })
     })

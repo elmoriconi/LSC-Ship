@@ -55,7 +55,7 @@ export const items: SidebarItem[] = [
     title: "users",
     icon: User,
     url: "/admin/users/", 
-    visibility: ["admin"]
+    visibility: ["marketing"]
 
   },
 

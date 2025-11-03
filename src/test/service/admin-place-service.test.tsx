@@ -156,45 +156,46 @@ describe("createPlaceMutationOptions", () => {
     vi.resetAllMocks();
   });
 
-  it("ritorna mutationOptions con mutationKey ['create-place', desti_id]", () => {
-    const desti_id = "1";
-    const options = createPlaceMutationOptions(desti_id);
-    expect(options.mutationKey).toEqual(["create-place", desti_id]);
+  it("ritorna mutationOptions con mutationKey ['create-place', ]", () => {
+    
+    const options = createPlaceMutationOptions();
+    expect(options.mutationKey).toEqual(["create-place", ]);
     expect(typeof options.mutationFn).toBe("function");
   });
 
   it("createPlace fa la chiamata POST corretta e ritorna JSON", async () => {
-    const desti_id = "1";
+    
     const data = { name: "New York" };
-    const mockResponse = { id: desti_id, ...data };
+    const mockResponse = {  ...data };
 
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => mockResponse,
     }) as any;
 
-    const options = createPlaceMutationOptions(desti_id);
+    const options = createPlaceMutationOptions();
     const result = await options.mutationFn!({ data });
-    expect(desti_id).toEqual("1");
+    
 
     const bodySent = JSON.parse((global.fetch as any).mock.calls[0][1].body);
     expect(bodySent).toHaveProperty("name");
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/${desti_id}`, {
+    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
       body: JSON.stringify(data),
     });
 
+
     expect(result).toEqual(mockResponse);
   });
 
   it("gestione errori se fetch fallisce", async () => {
-    const desti_id = "1";
+    
     const data = { name: "New York" };
 
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
-    const options = createPlaceMutationOptions(desti_id);
+    const options = createPlaceMutationOptions();
 
     await expect(options.mutationFn!({ data })).rejects.toThrow("Network error");
   });

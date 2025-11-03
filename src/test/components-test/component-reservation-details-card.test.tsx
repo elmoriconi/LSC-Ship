@@ -73,7 +73,7 @@ describe("ReservationDetailsCard", () => {
 
 
       // Controllo status
-    expect(screen.getByText("Active")).toBeInTheDocument();
+    expect(screen.getByText("ACTIVE")).toBeInTheDocument();
     });
   });
 
@@ -97,7 +97,7 @@ describe("ReservationDetailsCard", () => {
 
       render(<ReservationDetailsCard reservation={passedReservation} />);
       expect(screen.queryByTestId("cancellation-alert")).not.toBeInTheDocument();
-      expect(screen.getByText("Passed")).toBeInTheDocument();
+      expect(screen.getByText("PASSED")).toBeInTheDocument();
     });
 
     it("renders Cancelled status without CancellationAlert", () => {
@@ -107,7 +107,7 @@ describe("ReservationDetailsCard", () => {
       };
 
       render(<ReservationDetailsCard reservation={cancelledReservation} />);
-      expect(screen.getByText("Cancelled")).toBeInTheDocument();
+      expect(screen.getByText("CANCELLED")).toBeInTheDocument();
       expect(screen.queryByTestId("cancellation-alert")).not.toBeInTheDocument();
     });
   });
@@ -139,7 +139,8 @@ describe("ReservationDetailsCard", () => {
       const img = screen.getAllByRole("img")[0]; // prende la prima immagine
 
       fireEvent.error(img);
-      expect(img).toHaveAttribute("src", "/public/placeholder.png");
+      expect(img).toHaveAttribute("src", "/placeholder.png");
+
     });
   });
 });

@@ -261,7 +261,7 @@ const onConfirmDelete = (reservationId: string) => {
                         className="h-7 px-2 text-xs"
                         onClick={() => setShowDeleteAlertId(res.reservation_id)}
                       >
-                        Elimina
+                        Delete
                       </Button>
                       {showDeleteAlertId === res.reservation_id && (
                         <DeactivateAlert

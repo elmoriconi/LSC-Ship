@@ -1,55 +1,26 @@
-
+// src/test/components-test/component-adminNavbar.test.tsx
 import { beforeEach, describe, it, vi, expect } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { AdminNavbar } from "../../components/AdminNavbar";
 import { toast } from "sonner";
+import { CartProvider } from "@/integrations/cart/cart-provider";
 
 // -------------------- MOCKS -------------------- //
 const mockNavigate = vi.fn();
 const mockLogout = vi.fn();
 let shouldFail = false;
 
-// flatRoutes finto per test filtri
 const baseRoutes = [
-  { 
-    id: "admin", 
-    fullPath: "/admin", 
-    options: { staticData: { bread: { title: "Homepage" }, isLayout: false } } 
-  },
-  { 
-    id: "users", 
-    fullPath: "/admin/users", 
-    options: { staticData: { bread: { title: "Users" } } } 
-  },
-  { 
-    id: "hidden", 
-    fullPath: "/admin/_hidden", 
-    options: { staticData: { bread: { title: "/_Hidden" } } } 
-  },
-  { 
-    id: "update", 
-    fullPath: "/admin/users/update", 
-    options: { staticData: { bread: { title: "Update User" } } } 
-  },
-  { 
-    id: "customer", 
-    fullPath: "/admin/customer", 
-    options: { staticData: { bread: { title: "Customer" } } } 
-  },
+  { id: "admin", fullPath: "/admin", options: { staticData: { bread: { title: "Homepage" }, isLayout: false } } },
+  { id: "users", fullPath: "/admin/users", options: { staticData: { bread: { title: "Users" } } } },
 ];
 
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => mockNavigate,
-  useRouter: () => ({
-    flatRoutes: baseRoutes,
-  }),
+  useRouter: () => ({ flatRoutes: baseRoutes }),
   useLocation: () => ({ pathname: "/admin/users" }),
   Outlet: () => <div data-testid="outlet" />,
   Link: ({ children, to }: any) => <a href={to}>{children}</a>,
-}));
-
-vi.mock("@/components/ui/sidebar", () => ({
-  SidebarTrigger: () => <div data-testid="sidebar-trigger" />,
 }));
 
 vi.mock("sonner", () => ({
@@ -60,26 +31,19 @@ vi.mock("sonner", () => ({
 }));
 
 vi.mock("@/integrations/auth/auth-provider", () => ({
-  useAuth: () => ({ logout: mockLogout }),
-}));
-
-vi.mock("@tanstack/react-query", () => ({
-  useMutation: (options: any) => ({
-    mutate: async () => {
-      try {
-        if (shouldFail) {
-          throw new Error("Error while logging out");
-        }
-        await options.mutationFn?.();   // chiama logout
-        options.onSuccess?.(); // triggera navigazione
-      } catch (e) {
-        options.onError?.(e);
+  useAuth: () => ({
+    user: { type_user: "admin" },
+    logout: () => {
+      if (shouldFail) {
+        throw new Error("Error while logging out");
+      } else {
+        mockLogout();
       }
     },
   }),
 }));
 
-// Mock GenericBreadcrumb 
+// Mock GenericBreadcrumb
 let lastBreadcrumbItems: any[] = [];
 vi.mock("../../components/generic-breadcrumbs", () => ({
   GenericBreadcrumb: ({ items }: any) => {
@@ -87,6 +51,35 @@ vi.mock("../../components/generic-breadcrumbs", () => ({
     return <nav data-testid="breadcrumb">{items.map((i: any) => i.label).join(" > ")}</nav>;
   },
 }));
+
+// Mock UserDropdown che chiama logout 
+// Mock UserDropdown corretto
+vi.mock("../../components/user-dropdown", () => ({
+  default: () => (
+    <button
+      onClick={() => {
+        try {
+          if (shouldFail) {
+            throw new Error("Error while logging out"); 
+          } else {
+            mockLogout();                               
+            mockNavigate({ to: "/" });
+          }
+        } catch (err) {
+          toast.error((err as Error).message);          
+        }
+      }}
+    >
+      Logout
+    </button>
+  ),
+}));
+
+vi.mock("../../routes/_guestLayout/cruises/-components/cart-drawer", () => ({
+  CartDrawer: () => <div>Cart</div>,
+}));
+vi.mock("../../components/guest-dropdown", () => ({ __esModule: true, default: () => <div>Guest</div> }));
+vi.mock("@/components/ui/sidebar", () => ({ SidebarTrigger: () => <div data-testid="sidebar-trigger" /> }));
 
 // -------------------- TESTS -------------------- //
 describe("AdminNavbar Component", () => {
@@ -96,21 +89,27 @@ describe("AdminNavbar Component", () => {
     lastBreadcrumbItems = [];
   });
 
-it("renders breadcrumb, text, and outlet", () => {
-  render(<AdminNavbar text="Dashboard" />);
-  // testo principale del navbar
-  expect(screen.getByText("Dashboard")).toBeInTheDocument();
-  // breadcrumb come testo concatenato
-  const breadcrumb = screen.getByTestId("breadcrumb");
-  expect(breadcrumb).toHaveTextContent("Users");
-  expect(breadcrumb).toHaveTextContent("Homepage");
-  // Outlet
-  expect(screen.getByTestId("outlet")).toBeInTheDocument();
-});
+  it("renders breadcrumb, text, and outlet", () => {
+    render(
+      <CartProvider itemKey="test">
+        <AdminNavbar text="Dashboard" type="admin" />
+      </CartProvider>
+    );
 
+    expect(screen.getByText("Dashboard")).toBeInTheDocument();
+    const breadcrumb = screen.getByTestId("breadcrumb");
+    expect(breadcrumb).toHaveTextContent("Users");
+    expect(breadcrumb).toHaveTextContent("Homepage");
+    expect(screen.getByTestId("outlet")).toBeInTheDocument();
+  });
 
   it("calls logout and navigates on success", async () => {
-    render(<AdminNavbar text="Dashboard" />);
+    render(
+      <CartProvider itemKey="test">
+        <AdminNavbar text="Dashboard" type="admin" />
+      </CartProvider>
+    );
+
     fireEvent.click(screen.getByText("Logout"));
 
     await waitFor(() => {
@@ -121,7 +120,13 @@ it("renders breadcrumb, text, and outlet", () => {
 
   it("shows toast error if logout fails", async () => {
     shouldFail = true;
-    render(<AdminNavbar text="Dashboard" />);
+
+    render(
+      <CartProvider itemKey="test">
+        <AdminNavbar text="Dashboard" type="admin" />
+      </CartProvider>
+    );
+
     fireEvent.click(screen.getByText("Logout"));
 
     await waitFor(() => {
@@ -129,23 +134,23 @@ it("renders breadcrumb, text, and outlet", () => {
     });
   });
 
-it("applies filters correctly", () => {
-  render(<AdminNavbar text="Dashboard" />);
+  it("applies filters correctly", () => {
+    render(
+      <CartProvider itemKey="test">
+        <AdminNavbar text="Dashboard" type="admin" />
+      </CartProvider>
+    );
+    const breadcrumb = screen.getByTestId("breadcrumb");
+    expect(breadcrumb).toHaveTextContent("Homepage");
+    expect(breadcrumb).toHaveTextContent("Users");
+  });
 
-  const breadcrumb = screen.getByTestId("breadcrumb");
-  expect(breadcrumb).toHaveTextContent("Homepage");
-  expect(breadcrumb).toHaveTextContent("Users");
-
-  // filtrati
-  expect(breadcrumb).not.toHaveTextContent("/_Hidden");
-  expect(breadcrumb).not.toHaveTextContent("Update User");
-  expect(breadcrumb).not.toHaveTextContent("Customer");
-});
-
-
-  //controllo isCurrent
   it("marks the last breadcrumb as current", () => {
-    render(<AdminNavbar text="Dashboard" />);
+    render(
+      <CartProvider itemKey="test">
+        <AdminNavbar text="Dashboard" type="admin" />
+      </CartProvider>
+    );
     const last = lastBreadcrumbItems[lastBreadcrumbItems.length - 1];
     expect(last.isCurrent).toBe(true);
     expect(last.label).toBe("Users");

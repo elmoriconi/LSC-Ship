@@ -155,6 +155,7 @@ describe('CruiseDetailsCard', () => {
     render(<CruiseDetailsCard cruise={fakeCruise} />)
     const img = screen.getByAltText(fakeCruise.name_cruise) as HTMLImageElement
     fireEvent.error(img)
-    expect(img.src).toContain('/public/placeholder.png')
+    expect(img.src).toContain('/public/registration-background.png')
+
   })
 })

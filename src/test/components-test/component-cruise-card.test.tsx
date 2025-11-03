@@ -34,7 +34,8 @@ describe("CruiseCard", () => {
     expect(screen.getByText(fakeCruise.ship.name_ship)).toBeInTheDocument();
     
     // Prezzo formattato
-    expect(screen.getByText(/Prices starting from/)).toBeInTheDocument();
+    expect(screen.getByText((content) => content.includes("Lowest Price"))).toBeInTheDocument();
+
     
     // Stelle:controlla che ci siano 5 immagini 
     const stars = screen.getAllByAltText(/star/);
@@ -42,7 +43,8 @@ describe("CruiseCard", () => {
 
     // Link
     const link = screen.getByText(/See Cruise/i);
-    expect(link.closest("a")).toHaveAttribute("href", "/cruises/$cruiseId");
+    expect(link.closest("a")).toHaveAttribute("href", `/cruises/${fakeCruise.id}`);
+
   });
 
   it("falls back to placeholder if image fails", () => {

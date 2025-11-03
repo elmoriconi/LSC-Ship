@@ -104,7 +104,7 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
   if (error) return <div>Errore nel caricamento dei dati</div>;
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="container  w-[100px] px-4 py-10">
       <DataTable
         columns={updatedColumns}
         data={currentData}
