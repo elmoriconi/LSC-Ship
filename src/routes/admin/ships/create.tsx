@@ -1,30 +1,22 @@
 import { useMutation } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-
 import { createShipMutationOptions } from '@/service/ship-admin'
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { toast } from 'sonner'
 
 export const Route = createFileRoute('/admin/ships/create')({
   component: RouteComponent,
-      staticData: {
+  staticData: {
     bread: {
-      title: "Ship create"
-    } }
+      title: "Create Ship"
+    } 
+  }
 })
 
 type newShip = {
@@ -51,10 +43,10 @@ function RouteComponent() {
     mutation.mutate({ data: formData }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['ships'] })
-        toast.success("Nave creata con successo!")
+        toast.success("Ship created successfully!")
         setTimeout(() => { navigate({ to: "/admin/ships" })}, 2000)
       },
-      onError: () => toast.error("Si è verificato un errore durante la creazione della nave"),
+      onError: () => toast.error("Error creating ship"),
     })
   }
 
@@ -67,16 +59,16 @@ function RouteComponent() {
 
         <CardHeader className="mb-6">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
-            Crea Nave
+            New Ship
           </CardTitle>
           <CardDescription className='text-center text-gray-500'>
-            Compila tutti i campi per creare una nuova nave
+            The following fields are required, make sure to fill them all.
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
           <div className={wrapperClass}>
-            <Label htmlFor="name_ship" className="text-gray-700 font-medium mb-2">Nome Nave</Label>
+            <Label htmlFor="name_ship" className="text-gray-700 font-medium mb-2">Name</Label>
             <Input
               id="name_ship"
               type="text"
@@ -89,14 +81,14 @@ function RouteComponent() {
           </div>
 
           <div className={wrapperClass}>
-            <Label htmlFor="gradoconf" className="text-gray-700 font-medium mb-2">Confort</Label>
+            <Label htmlFor="gradoconf" className="text-gray-700 font-medium mb-2">Comfort</Label>
             <Select
-              aria-label="Confort" //per collegarlo alla label sopra
+              aria-label="Comfort" //per collegarlo alla label sopra
               value={formData.gradoconf ?? ''}
               onValueChange={value => setFormData(prev => ({ ...prev, gradoconf: value as newShip["gradoconf"] }))}
             >
-              <SelectTrigger className={`${inputClass} w-full`}>
-                <SelectValue placeholder="Seleziona grado comfort" />
+              <SelectTrigger className={`${inputClass} w-full cursor-pointer`}>
+                <SelectValue placeholder="Select comfort level" />
               </SelectTrigger>
               <SelectContent className="rounded-xl shadow-md">
                 <SelectItem value="1">1</SelectItem>
@@ -112,16 +104,16 @@ function RouteComponent() {
         <CardFooter className="flex flex-col space-y-3 mt-4">
           <Button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+            className="w-full bg-gradient-to-r cursor-pointer from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
-            Crea Nave
+            Create Ship
           </Button>
 
           {mutation.isError && (
             <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
           )}
           {mutation.isSuccess && (
-            <p className="text-green-600 text-center font-medium">Nave creata con successo!</p>
+            <p className="text-green-600 text-center font-medium">Ship created successfully!</p>
           )}
         </CardFooter>
 

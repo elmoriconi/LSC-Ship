@@ -1,5 +1,4 @@
 import ActionsDropdown from "@/components/action-dropdown";
-import { Button } from "@/components/ui/button";
 import { deleteDestinationMutationOptions } from "@/service/destination-admin";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -50,6 +49,7 @@ export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
       const name = row.getValue<string>("name_destination");
       const [showCancelAlert, setShowCancelAlert] = useState(false);
       const deleteMutation = useMutation(deleteDestinationMutationOptions());
+      const status = !row.getValue<boolean>("is_enabled") ? "Inactive" : "Active"
 
       const onConfirmDelete = () => {
         deleteMutation.mutate(
@@ -61,55 +61,49 @@ export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
         );
       };
 
-      const onCancel = () => setShowCancelAlert(false);
-
+      const actions = [
+        { id: `${id}-see`,
+          component: (
+              <Link
+                to="/admin/destinations/$destinationId"
+                params={{ destinationId: id }}
+                className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+              >
+                See Destination
+              </Link>
+          ),
+        },
+        { id: `${id}-update`,
+          component: (
+              <Link
+                to="/admin/destinations/update/$updateDestinationId"
+                params={{ updateDestinationId: id }}
+                className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+              >
+                Update Destination
+              </Link>
+          ),
+        },
+      ]
+      if (status === "Active") {
+        actions.push({ id: `${id}-delete`,
+          component: (
+            <button type="button" 
+              onClick={() => setShowCancelAlert(true)}
+              className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+              Delete Destination
+            </button>
+          ),
+        })
+      }
+      
       return (
         <>
-          <ActionsDropdown
-            items={[
-              {
-                id: `${id}-see`,
-                component: (
-                  <Button variant="ghost">
-                    <Link
-                      to="/admin/destinations/$destinationId"
-                      params={{ destinationId: id }}
-                    >
-                      See Destination
-                    </Link>
-                  </Button>
-                ),
-              },
-              {
-                id: `${id}-update`,
-                component: (
-                  <Button variant="ghost">
-                    <Link
-                      to="/admin/destinations/update/$updateDestinationId"
-                      params={{ updateDestinationId: id }}
-                    >
-                      Update Destination
-                    </Link>
-                  </Button>
-                ),
-              },
-              {
-                id: `${id}-delete`,
-                component: (
-                  <Button
-                    variant="ghost"
-                    onClick={() => setShowCancelAlert(true)}
-                  >
-                    Delete Destination
-                  </Button>
-                ),
-              },
-            ]}
-          />
+          <ActionsDropdown items={actions} />
           {showCancelAlert && (
             <DeactivateAlert
               message={`Are you sure you want to delete "${name}"?`}
-              onCancel={onCancel}
+              onCancel={() => setShowCancelAlert(false)}
               onConfirm={onConfirmDelete}
             />
           )}

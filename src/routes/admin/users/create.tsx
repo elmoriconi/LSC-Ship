@@ -1,21 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-
 import { createUserMutationOptions } from "@/service/user-admin";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { toast } from "sonner";
@@ -56,7 +46,7 @@ function RouteComponent() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!formData.type_user) {
-      toast.error("Seleziona il tipo utente");
+      toast.error("Select user type");
       return;
     }
 
@@ -65,7 +55,7 @@ function RouteComponent() {
       {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: ["users"] });
-          toast.success("Utente creato con successo!");
+          toast.success("User created successfully!");
           setTimeout(() => navigate({ to: "/admin/users" }), 2000);
         },
       }
@@ -78,10 +68,10 @@ function RouteComponent() {
         
         <CardHeader className="mb-6">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
-            Crea Utente
+            New User
           </CardTitle>
           <CardDescription className="text-center text-gray-500">
-            Compila tutti i campi per creare un nuovo utente
+            The following fields are required, make sure to fill them all.
           </CardDescription>
         </CardHeader>
 
@@ -113,15 +103,15 @@ function RouteComponent() {
           </div>
 
           <div className={wrapperClass}>
-            <Label htmlFor="type_user" className="text-gray-700 font-medium mb-2">Tipo utente</Label>
+            <Label htmlFor="type_user" className="text-gray-700 font-medium mb-2">Type</Label>
             <Select
-              aria-label="Tipo utente"
+              aria-label="User Type"
               value={formData.type_user ?? ""}
               onValueChange={(value) =>
                 setFormData((prev) => ({ ...prev, type_user: value as NewUser["type_user"] }))
               }
             >
-              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full">
+              <SelectTrigger className="p-3 rounded-xl cursor-pointer border border-gray-300 hover:shadow-sm transition-shadow w-full">
                 <SelectValue placeholder="Seleziona tipo utente" />
               </SelectTrigger>
               <SelectContent>
@@ -135,16 +125,16 @@ function RouteComponent() {
         <CardFooter className="flex flex-col space-y-3 mt-4">
           <Button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+            className="w-full bg-gradient-to-r cursor-pointer from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
-            Crea Utente
+            Create User
           </Button>
 
           {mutation.isError && (
             <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
           )}
           {mutation.isSuccess && (
-            <p className="text-green-600 text-center font-medium">Utente creato con successo!</p>
+            <p className="text-green-600 text-center font-medium">User created successfully!</p>
           )}
         </CardFooter>
       </Card>

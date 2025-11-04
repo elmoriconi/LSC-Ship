@@ -1,7 +1,6 @@
 import { useAppForm } from "@/hooks/form";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { updateUserMutationOptions, userDetailQuery } from "@/service/user-admin";
-
 import { useSuspenseQuery, useMutation } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -15,10 +14,11 @@ export const Route = createFileRoute("/admin/users/update/$updateUserId")({
     return { updateUserId };
   },
   component: RouteComponent,
-      staticData: {
+  staticData: {
     bread: {
       title: "User update"
-    } }
+    } 
+  }
 });
 
 export function RouteComponent() {
@@ -95,7 +95,7 @@ export function RouteComponent() {
           <form.AppForm>
             <form.SubscribeButton
               label="Update"
-              className="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition disabled:opacity-50"
+              className="bg-blue-600 cursor-pointer text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition disabled:opacity-50"
             />
           </form.AppForm>
         </CardFooter>

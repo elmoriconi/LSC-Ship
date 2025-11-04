@@ -1,5 +1,4 @@
 import ActionsDropdown from "@/components/action-dropdown"
-import { Button } from "@/components/ui/button"
 import { deleteUserMutationOptions } from "@/service/user-admin"
 import { useMutation } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
@@ -29,7 +28,6 @@ declare module '@tanstack/react-table' {
 
 export const columnsUser: ColumnDef<GeneralUser>[] = [
 
-
   {
     accessorKey: "email",
     header: "Email",
@@ -39,117 +37,115 @@ export const columnsUser: ColumnDef<GeneralUser>[] = [
     accessorKey: "type_user",
     header: "Type",
   },
-{
-  accessorKey: "is_enabled",
-  header: "Status",
-  cell: ({ row }) => {
-    const enabledRaw = row.getValue("is_enabled");
-    const enabled = Boolean(enabledRaw === true || enabledRaw === "true" || enabledRaw === 1);
-    return <div>{enabled ? "Active" : "Inactive"}</div>;
+  {
+    accessorKey: "is_enabled",
+    header: "Status",
+    cell: ({ row }) => {
+      const enabledRaw = row.getValue("is_enabled");
+      const enabled = Boolean(enabledRaw === true || enabledRaw === "true" || enabledRaw === 1);
+      return <div>{enabled ? "Active" : "Inactive"}</div>;
+    },
   },
-},
 
-{
-  accessorKey: "actions",
-  header: "Info",
-  cell: ({ row }) => {
-    const id = row.original.id 
-    const name = row.getValue<string>("email");
-    const type = row.getValue<string>("type_user");
-    const [showCancelAlert, setShowCancelAlert] = useState(false);
+  {
+    accessorKey: "actions",
+    header: "Info",
+    cell: ({ row }) => {
+      const id = row.original.id 
+      const name = row.getValue<string>("email");
+      const type = row.getValue<string>("type_user");
+      const [showCancelAlert, setShowCancelAlert] = useState(false);
+      const status = !row.getValue<boolean>("is_enabled") ? "Inactive" : "Active"
+      const deleteMutation = useMutation(deleteUserMutationOptions());
 
-    const deleteMutation = useMutation(deleteUserMutationOptions());
+      const onConfirmDelete = () => {
+        deleteMutation.mutate({ user_id: id }, {
+          onSuccess: () => {
+            setShowCancelAlert(false);
+            queryClient.refetchQueries({ queryKey: ["users"] });
+          }
+        });
+      };
 
-const onConfirmDelete = () => {
-  deleteMutation.mutate({ user_id: id }, {
-    onSuccess: async () => {
-      setShowCancelAlert(false);
-      await queryClient.refetchQueries({ queryKey: ["users"] });
-    }
-  });
-};
+      const actions = []
+      if (type === "customer") {
+        actions.push(
+          { id: `${id}-see`,
+            component: (
+                <Link to="/admin/users/customer/$customerId" params={{ customerId: id }}
+                  className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                  See customer
+                </Link>
+            ),
+          },
+        )
+        if (type === "customer" && status === "Active") {
+          actions.push({id: `${id}-delete`,
+            component: (
+              <button type="button" onClick={() => setShowCancelAlert(true)}
+                className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                Delete customer
+              </button>
+            ),
+          })
+        } 
+      } else {
+        actions.push({ id: `${id}-see`,
+          component: (
+              <Link to="/admin/users/$userId" params={{ userId: id }}
+                className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                See User
+              </Link>
+          ),
+        },
+        { id: `${id}-update`,
+          component: (
+              <Link to="/admin/users/update/$updateUserId" params={{ updateUserId: id }}
+                className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                Update User
+              </Link>
+          ),
+        })
+        if (status === "Active") {
+          actions.push({id: `${id}-delete`,
+            component: (
+              <button type="button" onClick={() => setShowCancelAlert(true)}
+                className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                Delete User
+              </button>
+            ),
+          })
+        }
+      }
 
-
-
-    const onCancel = () => setShowCancelAlert(false);
-
-    // Customer dropdown
-    if (type === "customer") {
-
-      return (
-        <>
-          <ActionsDropdown
-            items={[
-              {id: `${id}-see`,
-                component: (
-                  <Button variant="ghost">
-                    <Link to="/admin/users/customer/$customerId" params={{ customerId: id }}>
-                      See customer
-                    </Link>
-                  </Button>
-                ),
-              },
-              {id: `${id}-delete`,
-                component: (
-                  <Button variant="ghost" onClick={() => setShowCancelAlert(true)}>
-                    Delete customer
-                  </Button>
-                ),
-              },
-            ]}
-          />
-          {showCancelAlert && (
-            <DeactivateAlert
-              message={`Are you sure you want to delete "${name}"?`}
-              onCancel={onCancel}
-              onConfirm={onConfirmDelete}
-            />
-          )}
-        </>
-      );
-    }  else {
-    return (
-      <>
-        <ActionsDropdown
-          items={[
-            {id: `${id}-see`,
-              component: (
-                <Button variant="ghost">
-                  <Link to="/admin/users/$userId" params={{ userId: id }}>
-                    See User
-                  </Link>
-                </Button>
-              ),
-            },
-            {id: `${id}-update`,
-              component: (
-                <Button variant="ghost">
-                  <Link to="/admin/users/update/$updateUserId" params={{ updateUserId: id }}>
-                    Update User
-                  </Link>
-                </Button>
-              ),
-            },
-            {id: `${id}-delete`,
-              component: (
-                <Button variant="ghost" onClick={() => setShowCancelAlert(true)}>
-                  Delete User
-                </Button>
-              ),
-            },
-          ]}
-        />
-        {showCancelAlert && (
-          <DeactivateAlert
-            message={`Are you sure you want to delete "${name}"?`}
-            onCancel={onCancel}
-            onConfirm={onConfirmDelete}
-          />
-        )}
-      </>
-    );
+      // Customer dropdown
+      if (type === "customer") {
+        return (
+          <>
+            <ActionsDropdown items={actions} />
+            {showCancelAlert && (
+              <DeactivateAlert
+                message={`Are you sure you want to delete "${name}"?`}
+                onCancel={() => setShowCancelAlert(false)}
+                onConfirm={onConfirmDelete}
+              />
+            )}
+          </>
+        );
+      } else {
+        return (
+          <>
+            <ActionsDropdown items={actions} />
+            {showCancelAlert && (
+              <DeactivateAlert
+                message={`Are you sure you want to delete "${name}"?`}
+                onCancel={() => setShowCancelAlert(false)}
+                onConfirm={onConfirmDelete}
+              />
+            )}
+          </>
+        );
+      }
+    },
   }
-  },
-}
-
 ];

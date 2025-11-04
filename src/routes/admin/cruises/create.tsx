@@ -19,7 +19,7 @@ export const Route = createFileRoute('/admin/cruises/create')({
   component: RouteComponent,
     staticData: {
       bread: {
-        title: "Create cruise"
+        title: "Create Cruise"
       }
     }
 })
@@ -207,7 +207,7 @@ function RouteComponent() {
             type="submit"
             className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
-            Crea Crociera
+            Create Cruise
           </Button>
 
           {mutation.isError && (

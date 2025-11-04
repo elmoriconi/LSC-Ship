@@ -21,7 +21,6 @@ export const Route = createFileRoute('/admin/cruises/')({
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(cruisesQueryOptions());
   const filterMutation = useMutation(filterCruiseMutationOptions());
-
   const getStoredFilters = () => {
     try {
       const stored = localStorage.getItem('cruiseFilters');
@@ -94,12 +93,12 @@ function RouteComponent() {
 
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData =
-      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  } else if (filterMutation.data && filterMutation.data.length > 0) {
-    currentData = filterMutation.data;
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
   }
-
+  // commentato perché non passa mai i dati del refetch
+  // } else if (filterMutation.data && filterMutation.data.length > 0) {
+  //   currentData = filterMutation.data;
+  // }
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6">

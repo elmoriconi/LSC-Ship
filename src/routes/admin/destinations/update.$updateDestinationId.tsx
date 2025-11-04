@@ -33,8 +33,8 @@ export function RouteComponent() {
   const mutation = useMutation(updateDestinationMutationOptions())
 
   const schema = z.object({
-    name_destination: z.string().min(1, "Nome obbligatorio"),
-    continent: z.string().min(1, "Continente obbligatorio"),
+    name_destination: z.string().min(1, "Field Required"),
+    continent: z.string().min(1, "Field Required"),
     type_destination: z.enum(["Divertente", "Romantica"]),
     img_url: z.string().optional(), 
   })
@@ -79,13 +79,13 @@ export function RouteComponent() {
             Update Destination
           </CardTitle>
           <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
-            Update fields and add Image
+            Update fields and add image
           </CardDescription>
         </CardHeader>
         <CardContent className="mt-6 flex flex-col gap-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <form.AppField name="name_destination">
-              {(field) => <field.TextField label="Destination Name" />}
+              {(field) => <field.TextField label="Name" />}
             </form.AppField>
             <form.AppField name="continent">
               {(field) => <field.TextField label="Continent" />}
@@ -104,7 +104,7 @@ export function RouteComponent() {
             <form.AppField name="type_destination">
               {(field) => (
                 <field.Select
-                  label='Tipo destinazione'
+                  label='Type'
                   values={[
                     { label: "Divertente", value: "Divertente" },
                     { label: "Romantica", value: "Romantica" },
@@ -116,8 +116,8 @@ export function RouteComponent() {
           <div className="mt-4 w-full flex justify-start">
             <form.AppForm>
               <form.SubscribeButton
-                label="Update Destination"
-                className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
+                label="Update"
+                className="bg-blue-600 text-white cursor-pointer px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
               />
             </form.AppForm>
           </div>
@@ -128,8 +128,8 @@ export function RouteComponent() {
         </CardContent>
         <Button
           type="button"
-          onClick={() => {toast.success("Ritorno alla dashboard"), setTimeout(() => navigate({ to: "/admin/destinations" }), 1000)}}  
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
+          onClick={() => {toast.success("Returning to dashboard"), setTimeout(() => navigate({ to: "/admin/destinations" }), 1000)}}  
+          className="bg-blue-600 cursor-pointer text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
         > 
           Destinations Dashboard
         </Button>
@@ -163,8 +163,7 @@ function UploadDestination({
     if (!selectedFile) return
     mutation.mutate(
       { file: selectedFile, destination_id: destinationId },
-      {
-        onSuccess: (data) => {
+      {onSuccess: (data) => {
           // Aggiorna campo img_url del form di destination
           if (data?.url && onImageUploaded) {
             onImageUploaded(data.url)
@@ -181,47 +180,43 @@ function UploadDestination({
 
   return (
     <div className="flex flex-col gap-3 ">
-
-
-      <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600"/>
-
-    {previewUrl && (
-      <div className="flex flex-col gap-2 mt-2 border">
-        <div className="flex gap-4 items-start">
-          {/* Anteprima */}
-          <div className="flex flex-col gap-1">
-            <p className="text-sm text-gray-500">Image Preview:</p>
-            <img
-              src={previewUrl}
-              alt="Preview"
-              className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-            />
-          </div>
-
-          {/* Upload completato*/}
-          {mutation.isSuccess && mutation.data?.url && (
-            <div className="flex flex-col items-center gap-1">
-              <p className="text-green-600 font-medium">Uploaded Successfully!</p>
+      <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600 cursor-pointer"/>
+      {previewUrl && (
+        <div className="flex flex-col gap-2 mt-2 border">
+          <div className="flex gap-4 items-start">
+            {/* Anteprima */}
+            <div className="flex flex-col gap-1">
+              <p className="text-sm text-gray-500">Image Preview:</p>
               <img
-                src={mutation.data.url}
-                alt="Uploaded destination"
+                src={previewUrl}
+                alt="Preview"
                 className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
               />
             </div>
-          )}
+
+            {/* Upload completato*/}
+            {mutation.isSuccess && mutation.data?.url && (
+              <div className="flex flex-col items-center gap-1">
+                <p className="text-green-600 font-medium">Uploaded Successfully!</p>
+                <img
+                  src={mutation.data.url}
+                  alt="Uploaded destination"
+                  className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+                />
+              </div>
+            )}
+          </div>
+
+          <Button
+            type="button"
+            onClick={handleUpload}
+            className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            disabled={mutation.isPending}
+          >
+            Confirm
+          </Button>
         </div>
-
-        <Button
-          type="button"
-          onClick={handleUpload}
-          className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-          disabled={mutation.isPending}
-        >
-          Confirm
-        </Button>
-      </div>
-    )}
-
+      )}
       {mutation.isError && (
         <p className="text-red-500 text-sm mt-1">
           {mutation.error instanceof Error ? mutation.error.message : "Error uploading"}

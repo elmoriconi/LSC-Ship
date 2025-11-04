@@ -109,7 +109,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
           />
           <Button
             type="button"
-            className="bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-3xl pt-5 pb-6 inline-flex items-center justify-center"
+            className="bg-blue-600 text-white cursor-pointer rounded-lg hover:bg-blue-700 transition text-3xl pt-5 pb-6 inline-flex items-center justify-center"
             onClick={handleCreate}
           >
             +
@@ -135,7 +135,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                       type="button"
                       variant="outline"
                       onClick={() => {setPlaceId(place.id), setOpen(true)}}
-                      className="text-sm px-2 py-1"
+                      className="text-sm px-2 py-1 cursor-pointer"
                     >
                       Update
                     </Button>
@@ -143,7 +143,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                       type="button"
                       variant="destructive"
                       onClick={() => handleDelete(place.id)}
-                      className="text-sm px-2 py-1"
+                      className="text-sm px-2 py-1 cursor-pointer"
                     >
                       ❌ Delete
                     </Button>
@@ -208,14 +208,12 @@ function UploadPlace({ placeId }: { placeId: string }) {
   }
   return (
     <div className="flex flex-col gap-3 mt-2">
-      <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">
-        Upload Image
-      </Label>
+      <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">Upload Image</Label>
       <Input
         type="file"
         accept="image/*"
         onChange={handleFileChange}
-        className="border-gray-300 dark:border-gray-600"
+        className="border-gray-300 dark:border-gray-600 cursor-pointer"
       />
       {previewUrl && (
         <div className="flex flex-col gap-2 mt-2">

@@ -1,5 +1,5 @@
 import ActionsDropdown from "@/components/action-dropdown";
-import { deleteCruiseMutationOptions } from "@/service/cruise-admin-service";
+import { cruisesQueryOptions, deleteCruiseMutationOptions } from "@/service/cruise-admin-service";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { type ColumnDef, type RowData } from "@tanstack/react-table";
@@ -73,12 +73,12 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
       const onConfirmDelete = () => {
         deleteMutation.mutate({ cruise_id: id }, {
           onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["cruises"], refetchType: "active"  });
+            queryClient.invalidateQueries(cruisesQueryOptions());
             setShowCancelAlert(false);
           },
         });
       };
-      const onCancel = () => setShowCancelAlert(false);
+
       const actions = [
         { id: `${id}-see`,
           component: (
@@ -107,15 +107,14 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
           ),
         })
       }
-        
+      
       return (
         <>
-          <ActionsDropdown items={actions}
-          />
+          <ActionsDropdown items={actions} />
           {showCancelAlert && (
             <DeactivateAlert
               message={`Are you sure you want to delete "${name}"?`}
-              onCancel={onCancel}
+              onCancel={() => setShowCancelAlert(false)}
               onConfirm={onConfirmDelete}
             />
           )}

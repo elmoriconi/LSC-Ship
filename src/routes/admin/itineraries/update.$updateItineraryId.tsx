@@ -18,10 +18,11 @@ export const Route = createFileRoute('/admin/itineraries/update/$updateItinerary
     return { updateItineraryId }
   },
   component: RouteComponent,
-      staticData: {
-    bread: {
-      title: "Itinerary update"
-    } }
+    staticData: {
+      bread: {
+        title: "Itinerary update"
+      } 
+    }
 })
 
 export function RouteComponent() {
@@ -121,7 +122,7 @@ export function RouteComponent() {
             <form.AppForm>
               <form.SubscribeButton
                 label="Update"
-                className="bg-blue-600 col-span-1 text-white py-3 self-end rounded-md shadow hover:bg-blue-700 transition disabled:opacity-50"
+                className="bg-blue-600 col-span-1 cursor-pointer text-white py-3 self-end rounded-md shadow hover:bg-blue-700 transition disabled:opacity-50"
               />
             </form.AppForm>
           </div>
@@ -150,7 +151,7 @@ export function RouteComponent() {
                             type="button"
                             size="sm"
                             onClick={() => handleRemoveDestination(d.id)}
-                            className="bg-blue-600 text-white px-2.5 py-1 rounded hover:bg-blue-700 transition"
+                            className="bg-red-600 text-white px-2.5 py-1 cursor-pointer rounded hover:bg-blue-700 transition"
                           >
                             ❌
                           </Button>
@@ -185,7 +186,7 @@ export function RouteComponent() {
                             type="button"
                             size="sm"
                             onClick={() => toggleDestination(dest.id)}
-                            className={`text-white px-2.5 py-1 rounded ${
+                            className={`text-white px-2.5 py-1 rounded cursor-pointer ${
                               selectedDestinations.includes(dest.id)
                                 ? "bg-green-600 hover:bg-green-700"
                                 : "bg-blue-600 hover:bg-blue-700"
@@ -215,7 +216,7 @@ export function RouteComponent() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-red-600 text-white px-2.5 py-1 rounded hover:bg-red-700 transition"
+                        className="bg-red-600 text-white px-2.5 py-1 cursor-pointer rounded hover:bg-red-700 transition"
                         onClick={() => toggleDestination(destId)}
                       >
                         ❌
@@ -226,7 +227,7 @@ export function RouteComponent() {
                 {selectedDestinations.length > 0 && (
                   <Button
                     type="button"
-                    className="mt-4 w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
+                    className="mt-4 w-full bg-blue-600 text-white cursor-pointer py-2 rounded-md hover:bg-blue-700 transition"
                     onClick={handleAddDestinationsToItinerary}
                   >
                     Add Destinations
@@ -241,7 +242,7 @@ export function RouteComponent() {
           <Button
             type="button"
             onClick={() => {toast.success("Ritorno alla dashboard"), setTimeout(() => navigate({ to: "/admin/itineraries" }), 1000)}}  
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
+            className="bg-blue-600 text-white px-6 py-3 cursor-pointer rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
           > 
             Itineraries Dashboard
           </Button>

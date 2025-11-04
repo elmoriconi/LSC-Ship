@@ -2,16 +2,9 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-
 import { createItineraryMutationOptions, updateItineraryDestinationMutationOptions } from '@/service/itinerary-admin'
 import { destinationsQueryOptions } from '@/service/destination-admin'
 import { toast } from 'sonner'
@@ -45,10 +38,9 @@ function RouteComponent() {
     e.preventDefault()
     createMutation.mutate(
       { data: { name_itinerary: itineraryName } },
-      {
-        onSuccess: (createdItinerary) => {
+      {onSuccess: (createdItinerary) => {
           setCreatedItineraryId(createdItinerary.id)
-          toast.success("Itinerario creato con successo!")               
+          toast.success("Itinerary created successfully!")               
           queryClient.invalidateQueries({ queryKey: ['itineraries'] })
         },
       }
@@ -67,8 +59,8 @@ function RouteComponent() {
       updateDestinationMutation.mutate(
         { itinerary_id: createdItineraryId, destination_id: destId },
         {
-          onSuccess: () => toast.success("Destinazione aggiunta con successo!"),
-          onError: (err) => console.error('Errore aggiungendo destinazione', err),
+          onSuccess: () => toast.success("Destination added successfully!"),
+          onError: (err) => console.error('Error adding destination', err),
         }
       )
     })
@@ -86,10 +78,10 @@ function RouteComponent() {
       <Card className="p-6 flex flex-col w-full max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
         <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400">
-            Crea Itinerario
+            New Itinerary
           </CardTitle>
           <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
-            Inserisci un nome per l'itinerario
+            Insert name, field required.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 mt-4">
@@ -99,15 +91,15 @@ function RouteComponent() {
               value={itineraryName}
               onChange={e => setItineraryName(e.target.value)}
               required
-              placeholder="Nome itinerario"
+              placeholder="Name"
               className="flex-1 p-3 rounded-xl border border-gray-300 shadow-sm hover:shadow-md focus:outline-none transition"
             />
-            <Button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">
-              Crea
+            <Button type="submit" className="bg-blue-600 text-white cursor-pointer px-4 py-2 rounded-xl hover:bg-blue-700 transition">
+              Create Itinerary
             </Button>
           </form>
-          {createMutation.isSuccess && <p className="text-blue-600 mt-2">Itinerario creato con successo!</p>}
-          {createMutation.isError && <p className="text-red-600 mt-2">Errore: {createMutation.error?.message}</p>}
+          {createMutation.isSuccess && <p className="text-blue-600 mt-2">Itinerary created successfully!</p>}
+          {createMutation.isError && <p className="text-red-600 mt-2">Error: {createMutation.error?.message}</p>}
         </CardContent>
       </Card>
 
@@ -116,17 +108,17 @@ function RouteComponent() {
         <Card className="p-6 flex flex-col w-full max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
           <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
             <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400">
-              Aggiungi Destinazioni
+              Add Destinations
             </CardTitle>
             <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
-              Seleziona le destinazioni da aggiungere all'itinerario
+              Select destinations
             </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-6 mt-4 text-gray-700 dark:text-gray-200">
             <div>
-              <h3 className="text-lg font-semibold mb-2">Destinazioni disponibili</h3>
-              {isLoading && <p>Caricamento destinazioni...</p>}
-              {isError && <p className="text-red-600">Errore nel caricamento</p>}
+              <h3 className="text-lg font-semibold mb-2">All available destinations</h3>
+              {isLoading && <p>Loading...</p>}
+              {isError && <p className="text-red-600">Error loading data</p>}
               <ul className="space-y-2">
                 {destinations?.map((dest: Destination) => (
                   <li key={dest.id} className="flex justify-between items-center rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border border-gray-100 dark:border-gray-700">
@@ -135,28 +127,19 @@ function RouteComponent() {
                       type="button"
                       size="sm"
                       onClick={() => toggleDestination(dest.id)}
-                      className={`text-white px-2 py-1 rounded ${selectedDestinations.includes(dest.id) ? 'bg-cyan-500 hover:bg-cyan-600' : 'bg-cyan-400 hover:bg-cyan-500'} transition`}
+                      className={`text-white px-2 py-1 rounded cursor-pointer ${selectedDestinations.includes(dest.id) ? "bg-green-600 hover:bg-green-700" : "bg-blue-600 hover:bg-blue-700"} transition`}
                     >
-                      {selectedDestinations.includes(dest.id) ? '✔️' : '➕'}
+                      {selectedDestinations.includes(dest.id) ? "✓" : "+"}
                     </Button>
                   </li>
                 ))}
               </ul>
-              {selectedDestinations.length > 0 && (
-                <Button
-                  type="button"
-                  className="mt-4 w-full bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition"
-                  onClick={handleAddDestinationsToItinerary}
-                >
-                  Aggiungi destinazioni all'itinerario
-                </Button>
-              )}
             </div>
 
             {/* Destinazioni selezionate */}
             <div>
-              <h3 className="text-lg font-semibold mb-2">Destinazioni selezionate</h3>
-              {selectedDestinations.length === 0 && <p>Nessuna destinazione selezionata</p>}
+              <h3 className="text-lg font-semibold mb-2">Selected</h3>
+              {selectedDestinations.length === 0 && <p>No destination selected</p>}
               <ul className="space-y-2">
                 {selectedDestinations.map(destId => (
                   <li key={destId} className="flex justify-between items-center rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border border-gray-100 dark:border-gray-700">
@@ -164,7 +147,7 @@ function RouteComponent() {
                     <Button
                       type="button"
                       size="sm"
-                      className="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 transition"
+                      className="self-start bg-red-600 text-white px-3 py-1 text-sm rounded hover:bg-red-700 transition cursor-pointer"
                       onClick={() => toggleDestination(destId)}
                     >
                       ❌
@@ -172,18 +155,27 @@ function RouteComponent() {
                   </li>
                 ))}
               </ul>
-
-              {/* Bottone per tornare alla lista itinerari */}
+              {selectedDestinations.length > 0 && (
+                <Button
+                  type="button"
+                  className="mt-4 w-full bg-blue-600 text-white cursor-pointer py-2 rounded-xl hover:bg-blue-700 transition"
+                  onClick={handleAddDestinationsToItinerary}
+                >
+                  Add Destinations
+                </Button>
+              )}
+            </div>
+          </CardContent>
+          <CardFooter>
+            {/* Bottone per tornare alla lista itinerari */}
               <Button
                 type="button"
-                className="mt-6 w-full bg-gray-500 text-white py-2 rounded-xl hover:bg-gray-600 transition"
+                className="mt-6 w-full bg-blue-600 text-white py-2 cursor-pointer rounded-xl hover:bg-gray-600 transition"
                 onClick={() => navigate({ to: "/admin/itineraries" })}
               >
-                Torna alla lista itinerari
+                Itineraries Dashboard
               </Button>
-            </div>
-
-          </CardContent>
+          </CardFooter>
         </Card>
       )}
 
