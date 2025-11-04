@@ -13,7 +13,7 @@ import { toast } from "sonner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
-import { CalendarDays, Eraser } from "lucide-react"
+import { CalendarDays, Eraser, UsersRound } from "lucide-react"
 
 export type CruiseDetails = {
     id: string,
@@ -61,6 +61,7 @@ export type CruiseDetailsProps = {
 export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
     const { data: cabins } = useSuspenseQuery(availableCabinsQuery(cruise.id))
     const [filteredCabins, setFilteredCabins] = useState<Cabin[]>([])
+    const [filters, setFilters] = useState<(number | string | number[])[]>([])
     const { mutate: searchCabins } = useMutation({
         mutationKey: ["filteredCabins", cruise.id],
         mutationFn: (params: searchCabinsSchemaType) => fetchFilteredCabins(cruise.id, params),
@@ -68,15 +69,22 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
             const previousCabins = filteredCabins.length ? filteredCabins : cabins;
             return {previousCabins}
         },
-        onSuccess: (data) => {
-            setFilteredCabins(data)
+        onSuccess: (data, params) => {
+            setFilteredCabins(data);
+            const newFilters: (number|string|number[])[] = [];
+            if (params.adults + params.kids > 0) newFilters.push(params.adults + params.kids)
+            if (params.singola > 0) newFilters.push("Singola")
+            if (params.doppia > 0) newFilters.push("Doppia")
+            if (params.famigliare > 0) newFilters.push("Famigliare")
+            if (params.price_range && params.price_range?.length > 0) newFilters.push(params.price_range);
+            setFilters(newFilters)
         },
         onError: (error, _params, context) => {
             if (context?.previousCabins) {
                 setFilteredCabins(context.previousCabins)
             }
             toast.error(error.message, {position:"top-center"})
-        }
+        },
     })
     const handleSearchCabins = (params: searchCabinsSchemaType) => {
         searchCabins(params)
@@ -152,6 +160,10 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                             </span>
                         </CardDescription>
                         <div className="sm:flex justify-end items-center gap-6">
+                            {filters.length > 0 
+                                ? <FiltersRecap filters={filters}/>
+                                : null
+                            }
                             <FiltersDialog cruise_type={cruise.type_cruise} cabins={cabins} onSearchCabins={(params) => handleSearchCabins(params)} />
                             <Tooltip>
                                 <TooltipTrigger asChild>
@@ -183,5 +195,33 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
                 </div>
             </CardContent>
         </Card>
+    )
+}
+
+function FiltersRecap({filters}: {filters:(number | string | number[])[]}) {
+    const price_range = filters.find(Array.isArray) as number[] | undefined
+    return (
+        <div className="inline-flex items-center gap-2 mt-0.5">
+            {typeof(filters[0]) === "number" 
+                ? (
+                    <span className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
+                        {filters[0]}
+                        <UsersRound size={17} />
+                    </span>
+                ) : null
+            }
+            {filters.filter((f) => typeof(f) === "string").map((f)=> (
+                <span className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
+                    {f}
+                </span>
+            ))}
+            {!!price_range
+                ? (
+                    <span className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
+                        {price_range[0]}€ - {price_range[1]}€
+                    </span>
+                ) : null
+            }
+        </div>
     )
 }
