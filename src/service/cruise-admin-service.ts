@@ -5,6 +5,7 @@ export const cruisesQueryOptions = () => {
   return queryOptions({
     queryKey: ["cruises"],
     queryFn: fetchCruises,
+    enabled: true
   });
 }
 

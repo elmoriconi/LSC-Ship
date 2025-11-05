@@ -88,17 +88,16 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsItinerary,
-    ['created_at', 'Status'],
+    ['created_at', 'is_enabled'],
     filterTableWrapper,
     initialData
   );
 
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData =
-      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  } else if (filterMutation.data && filterMutation.data.length > 0) {
-    currentData = filterMutation.data;
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
+  // } else if (filterMutation.data && filterMutation.data.length > 0) {
+  //   currentData = filterMutation.data;
   }
 
   return (
@@ -124,7 +123,7 @@ function RouteComponent() {
         </div>
 
         <Link to="/admin/itineraries/create">
-          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
+          <button className="mt-4 px-6 py-2 cursor-pointer rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
             Add Itinerary
           </button>
         </Link>

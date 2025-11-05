@@ -28,7 +28,7 @@ function RouteComponent() {
         <div className="bg-white w-[700px]  p-4 shadow rounded-lg">
           <ReservationSummary columns={columnsSummaryReservations}/>
         </div>
-        <div className="bg-white w-full  p-4 shadow rounded-lg">
+        <div className="bg-white w-full p-4 shadow rounded-lg">
           <ChartReservations data={chartData} isLoading={chartLoading}error={chartError}/>
         </div>
       </div>

@@ -1,10 +1,6 @@
-import {
-  filterReservationSummaryMutationOptions,
-  reservationSummaryQueryOptions,
-} from "@/service/index-admin";
+import {filterReservationSummaryMutationOptions, reservationSummaryQueryOptions} from "@/service/index-admin";
 import { columnsSummaryReservations as defaultColumns } from "./columnsSummaryIndex";
 import { DataTable } from "./DataTable";
-
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useRef, useState, useEffect } from "react";
 import { sortedTable } from "@/components/sortedTable";
@@ -100,8 +96,8 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
     currentData = filterMutation.data;
   }
 
-  if (isLoading) return <div>Caricamento...</div>;
-  if (error) return <div>Errore nel caricamento dei dati</div>;
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error loading data</div>;
 
   return (
     <div className="container  w-[100px] px-4 py-10">

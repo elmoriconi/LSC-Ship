@@ -1,14 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
@@ -21,7 +14,7 @@ export const Route = createFileRoute('/admin/destinations/create')({
   component: RouteComponent,
   staticData: {
     bread: {
-      title: "Destination create",
+      title: "Create Destination",
     },
   },
 })
@@ -57,14 +50,14 @@ function RouteComponent() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!formData.latitude || !formData.longitude) {
-      toast.error("Inserisci coordinate valide (latitudine e longitudine)")
+      toast.error("Insert valid coordinates (latitude and longitude)")
       return
     }
 
     mutation.mutate({ data: formData }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['destinations'] })
-        toast.success("Destinazione creata con successo!")
+        toast.success("Destination created successfully!")
         setTimeout(() => { navigate({ to: "/admin/destinations" }) }, 2000)
       },
     })
@@ -78,10 +71,10 @@ function RouteComponent() {
       <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
         <CardHeader className="mb-6">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
-            Crea Destinazione
+            New Destination
           </CardTitle>
           <CardDescription className='text-center text-gray-500'>
-            Compila tutti i campi per creare una nuova destinazione
+            The following fields are required, make sure to fill them all.
           </CardDescription>
         </CardHeader>
 
@@ -90,7 +83,7 @@ function RouteComponent() {
           {/* Nome destinazione */}
           <div className={wrapperClass}>
             <Label htmlFor="name_destination" className="text-gray-700 font-medium mb-2">
-              Nome Destinazione
+              Name
             </Label>
             <Input
               id="name_destination"
@@ -106,9 +99,9 @@ function RouteComponent() {
           {/* Continente */}
           <div className={wrapperClass}>
             <Label htmlFor="continent" className="text-gray-700 font-medium mb-2">
-              Continente
+              Continent
             </Label>
-            <Input
+            {/* <Input
               id="continent"
               type="text"
               name="continent"
@@ -116,13 +109,27 @@ function RouteComponent() {
               onChange={handleChange}
               required
               className={inputClass}
-            />
+            /> */}
+            <Select value={formData.continent ?? ""} onValueChange={value => setFormData(prev => ({...prev, continent: value}))}>
+              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
+                <SelectValue placeholder="Select continent" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Europe">Europe</SelectItem>
+                <SelectItem value="Asia">Asia</SelectItem>
+                <SelectItem value="North America">North America</SelectItem>
+                <SelectItem value="Africa">Africa</SelectItem>
+                <SelectItem value="Oceania">Oceania</SelectItem>
+                <SelectItem value="Central America">Central America</SelectItem>
+                <SelectItem value="South America">South America</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Latitudine */}
           <div className={wrapperClass}>
             <Label htmlFor="latitude" className="text-gray-700 font-medium mb-2">
-              Latitudine
+              Latitude
             </Label>
             <Input
               id="latitude"
@@ -139,7 +146,7 @@ function RouteComponent() {
           {/* Longitudine */}
           <div className={wrapperClass}>
             <Label htmlFor="longitude" className="text-gray-700 font-medium mb-2">
-              Longitudine
+              Longitude
             </Label>
             <Input
               id="longitude"
@@ -156,14 +163,14 @@ function RouteComponent() {
           {/* Tipo destinazione */}
           <div className={wrapperClass}>
             <Label htmlFor="type_destination" className="text-gray-700 font-medium mb-2">
-              Tipo Destinazione
+              Type
             </Label>
             <Select
               value={formData.type_destination ?? ''}
               onValueChange={value => setFormData(prev => ({ ...prev, type_destination: value as newDestination["type_destination"] }))}
             >
-              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full">
-                <SelectValue placeholder="Seleziona tipo destinazione" />
+              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
+                <SelectValue placeholder="Select type destination" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="Divertente">Divertente</SelectItem>
@@ -177,16 +184,16 @@ function RouteComponent() {
         <CardFooter className="flex flex-col space-y-3 mt-4">
           <Button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+            className="cursor-pointer w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
-            Crea Destinazione
+            Add Destination
           </Button>
 
           {mutation.isError && (
             <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
           )}
           {mutation.isSuccess && (
-            <p className="text-green-600 text-center font-medium">Destinazione creata con successo!</p>
+            <p className="text-green-600 text-center font-medium">Destination created successfully!</p>
           )}
         </CardFooter>
       </Card>

@@ -1,15 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { userDetailQuery } from "@/service/user-admin";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 export type UserDetail = {
   id: string;
@@ -28,10 +20,11 @@ export const Route = createFileRoute("/admin/users/$userId")({
     return { userId };
   },
   component: RouteComponent,
-      staticData: {
+  staticData: {
     bread: {
-      title: "User details"
-    } }
+      title: "User Details"
+    } 
+  }
 });
 
 function RouteComponent() {
@@ -42,47 +35,47 @@ function RouteComponent() {
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore: {(error as Error).message}</div>;
 
   return (
-    <div className="p-6 flex flex-col h-full w-full">
-      <Card className="max-w-4xl mx-auto shadow-xl border border-gray-200 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
-        
-        <CardHeader className="bg-gradient-to-r from-blue-100 to-indigo-400 text-white p-6">
+    <div className="p-8 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800">
+      <Card className="max-w-5xl mx-auto shadow-2xl border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
+        <CardHeader className="bg-gradient-to-r from-blue-300 via-indigo-400 to-blue-600 text-white p-8">
           <CardTitle className="text-center text-3xl font-extrabold tracking-wide drop-shadow-lg">
-            {data.email}
+           {data.email}
           </CardTitle>
-          <CardDescription className="text-center text-lg opacity-90">
-            Dettagli utente
+          <CardDescription className="text-center text-2xl text-white font-semibold mt-2">
+            User Details
           </CardDescription>
 
           <div className="flex justify-center items-center gap-4 mt-4">
             <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
               data.type_user === "admin"
-                ? "bg-blue-100 text-blue-800"
+                ? "bg-sky-300 text-blue-800"
                 : data.type_user === "marketing"
-                ? "bg-yellow-100 text-yellow-800"
-                : "bg-gray-100 text-gray-800"
+                ? "bg-yellow-300 text-yellow-800"
+                : "bg-gray-300 text-gray-800"
             }`}>
               {data.type_user.toUpperCase()}
             </div>
             <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
               data.is_enabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
             }`}>
-              {data.is_enabled ? "Attivo" : "Disattivato"}
+              {data.is_enabled ? "Active" : "Inactive"}
             </div>
           </div>
         </CardHeader>
 
         <CardContent className="flex flex-col gap-4 p-6 text-gray-700">
           <div>
-            <strong>Dettagli utente:</strong>
+            <strong>User Details:</strong>
             <ul className="list-disc list-inside mt-2 space-y-2">
-             <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Creato il:</strong> {new Date(data.created_at).toLocaleString()}</li>
-              <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Aggiornato il:</strong> {new Date(data.updated_at).toLocaleString()}</li>
+             <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Created:</strong> {new Date(data.created_at).toLocaleString()}</li>
+              <li className="px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"><strong>Updated:</strong> {new Date(data.updated_at).toLocaleString()}</li>
             </ul>
           </div>
         </CardContent>
-
-        <CardFooter className="bg-gray-50 text-center p-4">
-          <p className="w-full text-sm text-gray-500">ID Utente: {data.id}</p>
+        <CardFooter className="bg-gray-100 dark:bg-gray-900 text-center p-6">
+          <p className="text-gray-600 dark:text-gray-400 text-lg">
+            ID: <span className="font-semibold">{data.id}</span>
+          </p>
         </CardFooter>
       </Card>
     </div>

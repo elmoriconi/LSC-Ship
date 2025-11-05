@@ -1,5 +1,5 @@
 import type { Cabin, CruiseDetails } from "@/routes/_guestLayout/cruises/-components/cruise-details-card"
-import React, { useEffect } from "react"
+import React, { useEffect, useState } from "react"
 
 export type CartItem = {
     cruise: CruiseDetails
@@ -16,11 +16,15 @@ export type CartContextType = {
     clearCart: () => void
     removeItemFromCart: (cruiseId: string) => void
     getCartItem: (cruiseId: string) => CartItem | undefined
+    isCartOpen: boolean
+    setIsCartOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const CartContext = React.createContext<CartContextType | null>(null)
 
 export function CartProvider({children, itemKey }: {children: React.ReactNode, itemKey: string}) {
+    const [isCartOpen, setIsCartOpen] = useState(false)
+
     const [cartItems, setCartItems] = React.useState<CartItem[]>(() => {
         const stored = localStorage.getItem(`cart_${itemKey}`)
         return stored ? JSON.parse(stored) : []
@@ -121,7 +125,7 @@ export function CartProvider({children, itemKey }: {children: React.ReactNode, i
         )
     }
     return (
-        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, selectGuests, clearCart, removeItemFromCart, getCartItem}} >
+        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, selectGuests, clearCart, removeItemFromCart, getCartItem, isCartOpen, setIsCartOpen}} >
             {children}
         </CartContext.Provider>
     )

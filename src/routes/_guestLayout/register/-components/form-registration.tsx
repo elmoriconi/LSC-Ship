@@ -95,7 +95,7 @@ export function RegistrationForm() {
                         <div className="mb-4">    
                             <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
-                                    <Button variant="outline" aria-expanded={open} className="justify-between w-[205px] text-[#1b2a41] font-bold">
+                                    <Button variant="outline" aria-expanded={open} className="justify-between  cursor-pointer w-[205px] text-[#1b2a41] font-bold">
                                         <span>    
                                             {!!form.state.values.date_birth 
                                                 ? parseStringToDate(form.state.values.date_birth.toDateString())

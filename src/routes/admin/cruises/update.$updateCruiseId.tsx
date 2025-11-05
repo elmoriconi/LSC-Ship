@@ -22,10 +22,11 @@ export const Route = createFileRoute('/admin/cruises/update/$updateCruiseId')({
     return { updateCruiseId }
   },
   component: RouteComponent,
-      staticData: {
-    bread: {
-      title: "Cruise update"
-    } },
+    staticData: {
+      bread: {
+        title: "Cruise update"
+      }
+    },
 })
 
 export function RouteComponent() {
@@ -47,17 +48,17 @@ export function RouteComponent() {
   })) ?? []
 
   const schema = z.object({
-    name_cruise: z.string().min(1, "Nome obbligatorio"),
-    date_start: z.string().min(1, "Data inizio obbligatoria"),
-    date_end: z.string().min(1, "Data fine obbligatoria"),
+    name_cruise: z.string().min(1, "Field Required"),
+    date_start: z.string().min(1, "Field Required"),
+    date_end: z.string().min(1, "Field Required"),
     type_cruise: z.enum([
       "Per famiglia e bambini",
       "Luna di miele tradizionale",
       "Per famiglia",
       "Luna di miele alternativa"
     ]),
-    ship_id: z.string().min(1, "ID nave obbligatorio"),
-    itinerary_id: z.string().min(1, "ID itinerario obbligatorio")
+    ship_id: z.string().min(1, "Field Required"),
+    itinerary_id: z.string().min(1, "Field Required")
   })
 
   const form = useAppForm({
@@ -77,10 +78,10 @@ export function RouteComponent() {
           onSuccess :  ()  => {
             queryClient.invalidateQueries({ queryKey: ['cruise', updateCruiseId] })
             queryClient.invalidateQueries({ queryKey: ['depArr', updateCruiseId] }) 
-            toast.success("Crociera aggiornata con successo!")
+            toast.success("Cruise updated successfully!")
           },
           onError: (err: any) => {
-            toast.error(err?.message ?? "Errore durante aggiornamento")
+            toast.error(err?.message ?? "Error updating")
           }
         }
       )
@@ -109,7 +110,7 @@ useEffect(() => {
             Update Cruise
           </CardTitle>
           <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1 opacity-90">
-            Update Cruise's Fields
+            Update fields and add destinations
           </CardDescription>
         </CardHeader>
 
@@ -123,7 +124,7 @@ useEffect(() => {
               <form.AppField name="name_cruise">
                 {(field) => (
                   <div className="rounded-lg">
-                    <field.TextField placeholder="Nome crociera" />
+                    <field.TextField placeholder="Name" />
                   </div>
                 )}
               </form.AppField>
@@ -132,7 +133,7 @@ useEffect(() => {
                 <form.AppField name="date_start">
                   {(field) => (
                     <div className="rounded-lg">
-                      <field.TextField label="Data Inizio" type="date" />
+                      <field.TextField label="Date Start" type="date" />
                     </div>
                   )}
                 </form.AppField>
@@ -140,7 +141,7 @@ useEffect(() => {
                 <form.AppField name="date_end">
                   {(field) => (
                     <div className="rounded-lg">
-                      <field.TextField label="Data Fine" type="date" />
+                      <field.TextField label="Date End" type="date" />
                     </div>
                   )}
                 </form.AppField>
@@ -150,7 +151,7 @@ useEffect(() => {
                 {(field) => (
                   <div className="rounded-lg">
                     <field.Select
-                      label="Tipo crociera"
+                      label="Type"
                       values={[
                         { label: "Per famiglia e bambini", value: "Per famiglia e bambini" },
                         { label: "Luna di miele tradizionale", value: "Luna di miele tradizionale" },
@@ -165,7 +166,7 @@ useEffect(() => {
               <form.AppField name="ship_id">
                 {(field) => (
                   <div className="rounded-lg">
-                    <field.Select label="Nave" values={arrayShips} />
+                    <field.Select label="Ship" values={arrayShips} />
                   </div>
                 )}
               </form.AppField>
@@ -173,7 +174,7 @@ useEffect(() => {
               <form.AppField name="itinerary_id">
                 {(field: any) => (
                   <field.Select
-                    label="Itinerario"
+                    label="Itinerary"
                     values={arrayIti} 
                     value={field.value}
                     onValueChange={(val: string) => {
@@ -189,8 +190,8 @@ useEffect(() => {
               <CardFooter className="flex justify-center pt-6">
                 <form.AppForm>
                   <form.SubscribeButton
-                    className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
-                    label="Aggiorna crociera"
+                    className="bg-blue-600 text-white px-6 py-3 cursor-pointer rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
+                    label="Update"
                   />
                 </form.AppForm>
               </CardFooter>
@@ -205,13 +206,13 @@ useEffect(() => {
           <div className="flex justify-center mt-8">
             <Button 
               type="button"
-              className="text-center bg-blue-600 text-white px-8 py-3 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
+              className="text-center bg-blue-600 cursor-pointer text-white px-8 py-3 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all disabled:opacity-50 font-semibold"
               onClick={() => {
-                toast.success("Ritorno alla Cruise Dashboard!")
+                toast.success("Returning to Cruise Dashboard!")
                 setTimeout(() => { navigate({ to: "/admin/cruises" }) }, 1000)
               }}
             >
-              Torna alla Dashboard
+              Cruise Dashboard
             </Button>
           </div>
 
@@ -220,21 +221,6 @@ useEffect(() => {
 
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function UploadCruise({
   cruiseId,
@@ -260,17 +246,16 @@ function UploadCruise({
     if (!selectedFile) return
     mutation.mutate(
       { file: selectedFile, cruise_id: cruiseId },
-      {
-        onSuccess: (data) => {
+      {onSuccess: (data) => {
           // Aggiorna campo img_url del form di cruise
           if (data?.url && onImageUploaded) {
             onImageUploaded(data.url)
           }
-          toast.success("Immagine caricata con successo!")
+          toast.success("Image uploaded successfully!")
           
         },
         onError: (err: any) => {
-          toast.error(err?.message ?? "Errore durante upload")
+          toast.error(err?.message ?? "Error uploading")
         },
       }
     )
@@ -279,20 +264,20 @@ function UploadCruise({
   return (
     <div className="flex flex-col gap-3 mt-4">
       <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">
-        Carica immagine destinazione
+        Upload destination image
       </Label>
 
-      <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600"/>
+      <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600 cursor-pointer"/>
 
     {previewUrl && (
       <div className="flex flex-col gap-2 mt-2">
         <div className="flex gap-4 items-start">
           {/* Anteprima */}
           <div className="flex flex-col gap-1">
-            <p className="text-sm text-gray-500">Anteprima immagine:</p>
+            <p className="text-sm text-gray-500">Image Preview:</p>
             <img
               src={previewUrl}
-              alt="Anteprima"
+              alt="Preview"
               className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
             />
           </div>
@@ -300,7 +285,7 @@ function UploadCruise({
           {/* Upload completato*/}
           {mutation.isSuccess && mutation.data?.url && (
             <div className="flex flex-col items-center gap-1">
-              <p className="text-green-600 font-medium">Upload completato!</p>
+              <p className="text-green-600 font-medium">Uploaded successfully!</p>
               <img
                 src={mutation.data.url}
                 alt="Uploaded cruise"
@@ -316,14 +301,14 @@ function UploadCruise({
           className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           disabled={mutation.isPending}
         >
-          Conferma
+          Confirm
         </Button>
       </div>
     )}
 
       {mutation.isError && (
         <p className="text-red-500 text-sm mt-1">
-          {mutation.error instanceof Error ? mutation.error.message : "Errore durante upload"}
+          {mutation.error instanceof Error ? mutation.error.message : "Error uploading"}
         </p>
       )}
     </div>

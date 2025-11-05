@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import type { CartItem } from "@/integrations/cart/cart-provider"
+import { useCart, type CartItem } from "@/integrations/cart/cart-provider"
 import { parseStringToDate } from "@/lib/utils"
 import type { Cabin } from "./cruise-details-card"
 import { CabinCard } from "@/components/cabin-card"
@@ -15,6 +15,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
   // Stato di apertura controllato per ogni crociera
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const { isAuthenticated } = useAuth()
+  const {setIsCartOpen} = useCart()
   const navigate = useNavigate()
   const total = Number(
     cartCardItem.cabins.reduce((accumulator, cab) => 
@@ -26,6 +27,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
   }).format(total);
   const cruiseId = cartCardItem.cruise.id
   const handleClick = () => {
+    setIsCartOpen(false)
     if (!!isAuthenticated) {
       navigate({
         to: '/customers/new_reservation/$cruiseId', 

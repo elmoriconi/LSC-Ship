@@ -32,7 +32,7 @@ export type Cruise = {
 function PageLayout() {
   return ( 
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500 ">
-        <main className="flex-1 overflow-auto bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500 ">
+        <main className="flex-1 bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 transition-colors duration-500 ">
           <Homepage />
         </main>
     </div>

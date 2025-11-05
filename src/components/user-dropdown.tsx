@@ -40,7 +40,7 @@ export default function UserDropdown() {
                             <span className="absolute bottom-0 right-0 block w-4 h-4 bg-green-500 rounded-full border-2 border-black" />
                         </div>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent  align="end" sideOffset={8} className="shadow-md -mr-2 font-bold text-slate-700">
+                    <DropdownMenuContent align="end" sideOffset={8} className="shadow-md -mr-2 font-bold text-slate-700">
                         <DropdownMenuGroup>
                             {user!.type_user === "customer"
                                 ? <>
@@ -57,7 +57,7 @@ export default function UserDropdown() {
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator className="my-2 bg-gradient-to-r from-transparent via-black/40 to-transparent"/>
                                     <DropdownMenuItem asChild className="hover:bg-slate-100 w-full cursor-pointer">
-                                        <button type="button" onSelect={() => setOpen(true) } className="shadow-none border-none font-bold text-slate-700 px-0 text-sm" onClick={() =>setOpen(true)}>Customer Area</button>
+                                        <button type="button" onSelect={() => setOpen(true)} className="shadow-none border-none font-bold text-slate-700 px-0 text-sm" onClick={() =>setOpen(true)}>Customer Area</button>
                                     </DropdownMenuItem>
                                 </>
                             }

@@ -14,7 +14,7 @@ export const Route = createFileRoute('/admin/destinations/')({
   component: RouteComponent,
   staticData: {
     bread: {
-      title: 'Destinations dashboard',
+      title: 'Destinations Dashboard',
     },
   },
   pendingComponent: () => <div>Loading...</div>,
@@ -88,17 +88,16 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsDestination,
-    ['continent', 'Status'],
+    ['continent', 'is_enabled'],
     filterTableWrapper,
     initialData
   );
 
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData =
-      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  } else if (filterMutation.data && filterMutation.data.length > 0) {
-    currentData = filterMutation.data;
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
+  // } else if (filterMutation.data && filterMutation.data.length > 0) {
+  //   currentData = filterMutation.data;
   }
 
   return (
@@ -124,7 +123,7 @@ function RouteComponent() {
         </div>
 
         <Link to="/admin/destinations/create">
-          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
+          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 cursor-pointer transition-all">
             Add Destination
           </button>
         </Link>

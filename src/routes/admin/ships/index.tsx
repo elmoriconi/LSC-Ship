@@ -92,7 +92,7 @@ function RouteComponent() {
 
   const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
     columnsShip,
-    ["Comfort"], 
+    ["gradoconf"], 
     filterTableWrapper,
     initialData,
   );
@@ -100,8 +100,8 @@ function RouteComponent() {
   let currentData: any[] = tableData;
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data?.length ? filterMutation.data : tableData;
-  } else if (filterMutation.data?.length) {
-    currentData = filterMutation.data;
+  // } else if (filterMutation.data?.length) {
+  //   currentData = filterMutation.data;
   }
 
   if (isLoading) return <div>Loading...</div>;
@@ -128,7 +128,7 @@ function RouteComponent() {
         </div>
 
         <Link to="/admin/ships/create">
-          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
+          <button className="mt-4 px-6 py-2 rounded-2xl cursor-pointer bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
             Add Ship 
           </button>
         </Link>

@@ -1,5 +1,4 @@
 import ActionsDropdown from "@/components/action-dropdown"
-import { Button } from "@/components/ui/button"
 import { deleteShipMutationOptions } from "@/service/ship-admin"
 import { useMutation } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
@@ -53,59 +52,56 @@ export const columnsShip: ColumnDef<GeneralShip, any>[] = [
       const name = row.getValue<string>("name_ship");
       const [showCancelAlert, setShowCancelAlert] = useState(false);
       const deleteMutation = useMutation(deleteShipMutationOptions());
+      const status = !row.getValue<boolean>("is_enabled") ? "Inactive" : "Active"
 
       const onConfirmDelete = () => {
         deleteMutation.mutate(
           { ship_id: id },
-          {
-            onSuccess: () => {
-              setShowCancelAlert(false);
-              queryClient.invalidateQueries({ queryKey: ["ships"] });
+          {onSuccess: () => {
+            setShowCancelAlert(false);
+            queryClient.invalidateQueries({ queryKey: ["ships"] });
             },
           }
         );
       }
 
-      const onCancel = () => setShowCancelAlert(false);
+      const actions = [
+        { id: `${id}-see`,
+          component: (
+              <Link to="/admin/ships/$shipId" params={{ shipId: id }}
+                className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                See Ship
+              </Link>
+          ),
+        },
+        { id: `${id}-update`,
+          component: (
+              <Link to="/admin/ships/update/$updateShipId" params={{ updateShipId: id }}
+                className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+                Update Ship
+              </Link>
+          ),
+        },
+      ]
+      if (status === "Active") {
+        actions.push({ id: `${id}-delete`,
+          component: (
+            <button type="button" 
+              onClick={() => setShowCancelAlert(true)}
+              className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+              Delete Ship
+            </button>
+          ),
+        })
+      }
 
       return (
         <>
-          <ActionsDropdown
-            items={[
-              {
-                id: `${id}-see`,
-                component: (
-                  <Button variant="ghost">
-                    <Link to="/admin/ships/$shipId" params={{ shipId: id }}>
-                      See Ship
-                    </Link>
-                  </Button>
-                ),
-              },
-              {
-                id: `${id}-update`,
-                component: (
-                  <Button variant="ghost">
-                    <Link to="/admin/ships/update/$updateShipId" params={{ updateShipId: id }}>
-                      Update Ship
-                    </Link>
-                  </Button>
-                ),
-              },
-              {
-                id: `${id}-delete`,
-                component: (
-                  <Button variant="ghost" onClick={() => setShowCancelAlert(true)}>
-                    Delete Ship
-                  </Button>
-                ),
-              },
-            ]}
-          />
+          <ActionsDropdown items={actions} />
           {showCancelAlert && (
             <DeactivateAlert
               message={`Are you sure you want to delete "${name}"?`}
-              onCancel={onCancel}
+              onCancel={() => setShowCancelAlert(false)}
               onConfirm={onConfirmDelete}
             />
           )}

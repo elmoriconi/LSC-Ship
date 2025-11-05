@@ -266,7 +266,7 @@ function SidebarTrigger({
       variant="ghost"
       size="icon"
       className={cn(
-        "relative size-10 p-3 border border-blue-400 transition-all duration-300 hover:scale-110 hover:bg-gradient-to-br hover:from-white hover:to-blue-500 shadow-lg",
+        "relative cursor-pointer size-10 p-3 border border-blue-400 transition-all duration-300 hover:scale-110 hover:bg-gradient-to-br hover:from-sky-300 hover:to-blue-500 shadow-lg",
         className
       )}
       onClick={(event) => {

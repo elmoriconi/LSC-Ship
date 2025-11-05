@@ -30,7 +30,6 @@ async function fetchDestination(id : string) {
   return await response.json();
 } 
 
-
 export const updateDestinationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['update-destination'],
@@ -46,10 +45,8 @@ export async function updateDestination(destination_id: string, updatedData: any
     credentials: "include",
     body: JSON.stringify(updatedData),
   });
-
   return await response.json();
 }
-
 
 export const createDestinationMutationOptions = () =>
   mutationOptions({

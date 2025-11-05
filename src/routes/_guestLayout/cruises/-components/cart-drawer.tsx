@@ -3,13 +3,11 @@ import { ShoppingBasket } from "lucide-react";
 import { useCart, type CartItem } from "@/integrations/cart/cart-provider";
 import { CartCard } from "./cart-card";
 
-// export const [isCartOpen, setIsCartOpen] = useState(false)
-
 export function CartDrawer() {
-    const { cartItems } = useCart();
+    const { cartItems, isCartOpen, setIsCartOpen } = useCart();
     return (
-        <Drawer  direction="right">
-            <DrawerTrigger asChild>
+        <Drawer open={isCartOpen} onOpenChange={setIsCartOpen} direction="right">
+            <DrawerTrigger asChild onClick={() => setIsCartOpen(true)}>
                 <div className="relative inline-block">
                     <ShoppingBasket strokeWidth={2} size={35} className="hover:text-slate-100" />
                     {cartItems.length !== 0 

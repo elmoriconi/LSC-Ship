@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Dialog, DialogTrigger } from "@radix-ui/react-dialog";
 import { SlidersHorizontalIcon } from "lucide-react";
 import { useAppForm } from "@/hooks/form";
 import { searchCabinsFormParams, type searchCabinsSchemaType } from "./search-cabins-form";
@@ -26,7 +25,7 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
         }
     })
     return (
-        <Dialog open={open}>
+        <Dialog open={open} onOpenChange={setOpen}>
             <Tooltip>
                 <TooltipTrigger asChild>
                     <DialogTrigger asChild>
@@ -74,7 +73,7 @@ export function FiltersDialog({cruise_type, cabins, onSearchCabins}: {cruise_typ
                             </form.AppField>
                         </div>
                     </div>
-                    <DialogFooter>
+                    <DialogFooter className="gap-5">
                         <form.AppForm>
                             <form.Button className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-black cursor-pointer shadow-xl" onClick={() => form.handleSubmit()}>Search</form.Button>
                         </form.AppForm>

@@ -85,9 +85,9 @@ export function UpdateDesArr({ updateCruiseId, itinerary_id, itiList }: UpdateDe
 return (
   <Card className="shadow-none border-0 bg-transparent pl-4 pr-0 py-0">
     <CardHeader className="p-0 mb-2">
-      <CardTitle className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">Destinations in Cruise</CardTitle>
+      <CardTitle className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">Destinations</CardTitle>
     </CardHeader>
-<CardContent className="p-0 grid grid-cols-[1fr_1fr_1fr] gap-4">
+    <CardContent className="p-0 grid grid-cols-[1fr_1fr_1fr] gap-4">
       {/* --- COLONNA 1: Destinazioni correnti --- */}
       <div className="space-y-2 px-3">
         <h4 className=" font-medium text-gray-600 dark:text-gray-400">Current Destinations</h4>
@@ -95,7 +95,7 @@ return (
         <ul className="space-y-1 mt-5">
             {/* @ts-ignore */}
             {depArrListSafe.map(dep => (
-              <li key={dep.id} className="flex gap-25 items-center  py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+              <li key={dep.id} className="flex justify-between items-center py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition">
                 <div className="flex flex-col ">
                   <span className="font-medium">{dep.name_destination}</span>
                   <span className="text-gray-500 dark:text-gray-400">
@@ -103,7 +103,7 @@ return (
                   </span>
                 </div>
                 <Button type="button" size="sm" onClick={() => handleRemoveDepArr(dep.id)}
-                  className="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700 transition">❌</Button>
+                  className="bg-red-600 cursor-pointer text-white px-2 py-1 rounded hover:bg-red-700 transition">❌</Button>
               </li>
             ))}
           </ul>
@@ -121,7 +121,7 @@ return (
               <li key={dest.id} className="flex  justify-between items-center px-2 py-3 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition">
                 <span>{dest.name_destination}</span>
                 <Button type="button" size="sm" onClick={() => toggleDestination(dest.id)}
-                  className={`text-white px-2 py-1 rounded ${selectedDestinations.includes(dest.id) ? "bg-green-600 hover:bg-green-700" : "bg-blue-600 hover:bg-blue-700"} transition`}>
+                  className={`text-white px-2 py-1 rounded cursor-pointer ${selectedDestinations.includes(dest.id) ? "bg-green-600 hover:bg-green-700" : "bg-blue-600 hover:bg-blue-700"} transition`}>
                   {selectedDestinations.includes(dest.id) ? "✓" : "+"}
                 </Button>
               </li>
@@ -140,7 +140,17 @@ return (
               const date = datesMap[id];
               return (
                 <li key={id} className="flex flex-col px-2 py-2  rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition">
-                  <span className="font-medium">{getDestinationName(id)}</span>
+                  <div className="inline-flex items-center gap-5">
+                    <span className="font-medium">{getDestinationName(id)}</span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => toggleDestination(id)}
+                      className="self-start bg-red-600 text-white px-3 py-1 text-sm rounded hover:bg-red-700 transition cursor-pointer"
+                    >
+                      ❌
+                    </Button>
+                  </div>
                   <div className="mt-5 flex flex-col  gap-2">
                     <Label className="text-gray-500 dark:text-gray-400">
                       Arrival:
@@ -150,7 +160,7 @@ return (
                         onChange={e =>
                           setDatesMap(prev => ({ ...prev, [id]: { ...prev[id], arrive: e.target.value } }))
                         }
-                        className="ml-7 border rounded px-2 py-1 w-50 "
+                        className="ml-7 border rounded px-2 py-1 w-50 cursor-pointer"
                       />
                     </Label>
                     <Label className="text-gray-500 dark:text-gray-400">
@@ -161,18 +171,10 @@ return (
                         onChange={e =>
                           setDatesMap(prev => ({ ...prev, [id]: { ...prev[id], departure: e.target.value } }))
                         }
-                        className="ml-1 border rounded px-2 py-1 w-50 "
+                        className="ml-1 border rounded px-2 py-1 w-50 cursor-pointer"
                       />
                     </Label>
                   </div>
-                  <Button
-                    type="button"
-                    size="sm"
-                    onClick={() => toggleDestination(id)}
-                    className="mt-2 self-start bg-red-600 text-white px-3 py-1 text-sm rounded hover:bg-red-700 transition"
-                  >
-                    ❌
-                  </Button>
                 </li>
               );
             })}
@@ -180,7 +182,7 @@ return (
         )}
         <Button
           type="button"
-          className="mt-2 w-full bg-blue-600 text-white py-1.5 text-sm rounded-md hover:bg-blue-700 transition"
+          className="mt-2 w-full bg-blue-600 text-white py-1.5 text-sm rounded-md hover:bg-blue-700 transition cursor-pointer"
           onClick={handleAddDestinations}
         >
           Add Selected Destinations

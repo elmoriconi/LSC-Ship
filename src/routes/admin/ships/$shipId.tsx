@@ -1,14 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { shipDetailQuery } from "@/service/ship-admin";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { StarIcon } from "lucide-react";
 
 export type DetailShip = {
   id: string;
@@ -38,10 +32,11 @@ export const Route = createFileRoute("/admin/ships/$shipId")({
     return { shipId };
   },
   component: RouteComponent,
-      staticData: {
+  staticData: {
     bread: {
-      title: "Ship details"
-    } }
+      title: "Ship Details"
+    } 
+  }
 });
 
 function RouteComponent() {
@@ -52,19 +47,19 @@ function RouteComponent() {
   if (error) return <div className="text-center py-10 text-red-500 font-semibold">Error: {(error as Error).message}</div>;
 
 return (
-  <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
-    <Card className="max-w-6xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 transition-transform hover:scale-[1.01] hover:shadow-2xl overflow-hidden">
-      <CardHeader className="bg-gradient-to-r from-blue-100 to-indigo-400 p-6 text-white text-center">
-        <CardTitle className="text-3xl font-extrabold tracking-wide drop-shadow-lg">
-          {data.name_ship} ({data.gradoconf}⭐)
+ <div className="p-8 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800">
+    <Card className="max-w-5xl mx-auto shadow-2xl border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-blue-300 via-indigo-400 to-blue-600 text-white p-8">
+        <CardTitle className="justify-center text-5xl font-extrabold tracking-wide drop-shadow-lg inline-flex items-center">
+          {data.name_ship} ({data.gradoconf}<StarIcon size={45}/>)
         </CardTitle>
-        <CardDescription className="text-lg opacity-90 mt-1">
-          Status:{" "}
+        <CardDescription className="text-lg text-center text-white font-semibold mt-2">
+          Status:
           <span
-            className={`px-3 py-1 rounded-full text-sm font-semibold ${
+            className={`px-3 py-1 ml-3 rounded-full text-sm font-semibold ${
               data.is_enabled
-                ? "bg-green-100 text-green-800"
-                : "bg-red-100 text-red-800"
+                ? "bg-green-300 text-green-800"
+                : "bg-red-300 text-red-800"
             }`}
           >
             {data.is_enabled ? "Active" : "Inactive"}
@@ -96,7 +91,7 @@ return (
                       Type: <strong>{cruise.type_cruise}</strong>
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Period:{" "}
+                      Dates:{" "}
                       {new Date(cruise.date_start).toLocaleDateString()} →{" "}
                       {new Date(cruise.date_end).toLocaleDateString()}
                     </p>
@@ -141,14 +136,14 @@ return (
             </div>
           ) : (
             <p className="text-center text-gray-500 dark:text-gray-400">
-              No available cabin.
+              No available cabins.
             </p>
           )}
         </div>
       </CardContent>
-      <CardFooter className="bg-gray-50 dark:bg-gray-900 text-center p-4">
-        <p className="w-full text-sm text-gray-500 dark:text-gray-400">
-          Ship ID: {data.id}
+      <CardFooter className="bg-gray-100 dark:bg-gray-900 text-center p-6">
+        <p className="text-gray-600 dark:text-gray-400 text-lg">
+          ID: <span className="font-semibold">{data.id}</span>
         </p>
       </CardFooter>
     </Card>

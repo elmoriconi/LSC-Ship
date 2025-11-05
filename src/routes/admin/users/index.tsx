@@ -4,13 +4,7 @@ import { DataTable } from '../-components/DataTable';
 import { columnsUser } from '../-components/columnsUser';
 import { usersQueryOptions, filterUserMutationOptions } from '@/service/user-admin';
 import { useEffect, useRef, useState } from 'react';
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from '@/components/ui/select';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 
 export const Route = createFileRoute('/admin/users/')({
   loader: () => usersQueryOptions(),
@@ -18,7 +12,7 @@ export const Route = createFileRoute('/admin/users/')({
   pendingComponent: () => <div>Loading...</div>,
   staticData: {
     bread: {
-      title: "Users dashboard",
+      title: "Users Dashboard",
     },
   },
 });
@@ -91,13 +85,12 @@ function RouteComponent() {
 
   let currentData = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData =
-      filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  } else if (activeFilters.type_user && activeFilters.type_user !== "all") {
-    currentData =
-      filterMutation.data && filterMutation.data.length > 0
-        ? filterMutation.data
-        : initialData;
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
+  // } else if (activeFilters.type_user && activeFilters.type_user !== "all") {
+  //   currentData =
+  //     filterMutation.data && filterMutation.data.length > 0
+  //       ? filterMutation.data
+  //       : initialData;
   }
 
   return (
@@ -112,7 +105,7 @@ function RouteComponent() {
             value={activeFilters.type_user || "all"}
             onValueChange={(val) => filterTableWrapper({ type_user: val })}
           >
-            <SelectTrigger className="w-[200px]">
+            <SelectTrigger className="w-[200px] cursor-pointer">
               <SelectValue placeholder="Filter by type" />
             </SelectTrigger>
             <SelectContent>
@@ -134,7 +127,7 @@ function RouteComponent() {
         </div>
 
         <Link to="/admin/users/create">
-          <button className="mt-4 px-6 py-2 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
+          <button className="mt-4 px-6 py-2 cursor-pointer rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition-all">
             Create Admin/Marketing Account
           </button>
         </Link>
