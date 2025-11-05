@@ -6,7 +6,8 @@ import type { SidebarItem } from "@/routes/customers/-navigation-links-customer"
 import type { LucideIcon } from "lucide-react"
 
 type AppSidebarProps = {
-  items: SidebarItem[]
+  items: SidebarItem[],
+  basePath: string
 }
 
 function WrapItem({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
@@ -20,14 +21,12 @@ function WrapItem({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
   );
 }
 
-function ItemSidebar({ item }: { item: SidebarItem }) {
+function ItemSidebar({ item, basePath }: { item: SidebarItem, basePath: string }) {
   const { user } = useAuth();
-  const itemClasses = `
-    flex items-center rounded-lg transition-all duration-300 
+  const itemClasses = `flex items-center rounded-lg transition-all duration-300 
     hover:bg-gradient-to-r hover:from-white-500 hover:via-white-300 hover:to-blue-500 
-    hover:text-white transform hover:scale-105
-    px-2 py-5
-  `
+    hover:text-white transform hover:scale-105 px-2 py-5`
+
   return (
     (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
       item.children && item.children.length > 0 ? (
@@ -53,8 +52,15 @@ function ItemSidebar({ item }: { item: SidebarItem }) {
                         activeProps={{ className: "link-active" }}
                         to={subItem.url}
                       >
-                        {subItem.title}
+                        <WrapItem icon={item.icon} title={item.title} />
                       </Link>
+                      {/* <Link
+                        activeOptions={{ exact: true }}
+                        activeProps={{ className: "link-active" }}
+                        to={subItem.url}
+                      >
+                        {subItem.title}
+                      </Link> */}
                     </SidebarMenuSubItem>
                   ) : null
                 )}
@@ -67,7 +73,7 @@ function ItemSidebar({ item }: { item: SidebarItem }) {
           <div className="py-2">
             <SidebarMenuButton asChild className={itemClasses}>
               <Link
-                activeOptions={{ exact: true }}
+                activeOptions={{ exact: item.url === basePath }}
                 activeProps={{ className: "link-active" }}
                 to={item.url}
               >
@@ -81,7 +87,7 @@ function ItemSidebar({ item }: { item: SidebarItem }) {
   );
 }
 
-export function AppSidebar({items}: AppSidebarProps) {
+export function AppSidebar({items, basePath}: AppSidebarProps) {
   return (
     <Sidebar className="border-none">
       <SidebarContent className="bg-slate-50 shadow-lg">
@@ -93,7 +99,7 @@ export function AppSidebar({items}: AppSidebarProps) {
             </SidebarGroupLabel>
             <SidebarGroupContent className="mt-20">
               <SidebarMenu className="gap-3">
-                {items.map(item => (<ItemSidebar key={item.title} item={item} />))}
+                {items.map(item => (<ItemSidebar basePath={basePath} key={item.title} item={item} />))}
               </SidebarMenu>
             </SidebarGroupContent>
         </SidebarGroup>

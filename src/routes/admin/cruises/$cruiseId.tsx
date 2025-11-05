@@ -2,6 +2,7 @@ import { cruiseDetailQuery } from '@/service/cruise-admin-service';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { StarIcon } from 'lucide-react';
 
 export type DetailCruise = { 
   id: string
@@ -74,14 +75,14 @@ function RouteComponent() {
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex flex-col gap-8 p-8 text-gray-700 dark:text-gray-200">
+        <CardContent className="flex flex-col gap-8 p-8 pt-2.5 text-gray-700 dark:text-gray-200">
           
           {/* Immagine principale della crociera */}
-          <div className="w-full flex  px-0 justify-center border-b border-gray-200 pb-8">
+          <div className="w-full px-0 flex justify-center border-b border-gray-200 pb-8">
             <img
               src= {data.img_url ?? "/placeholder.png" }
               alt={data.name_cruise}
-              className="w-full max-h-[400px] object-cover rounded-2xl shadow-md"
+              className="w-max min-w-130 max-h-80 object-cover rounded-2xl shadow-md"
               loading="lazy"
               onError={(e) => {
                 e.currentTarget.src = "/placeholder.png"
@@ -103,9 +104,9 @@ function RouteComponent() {
               <Link
                 to={`/admin/ships/$shipId`}
                 params={{ shipId: data.ship.id }}
-                className="text-blue-600 dark:text-blue-400 hover:underline hover:font-semibold transition-colors"
+                className="text-blue-600 dark:text-blue-400 hover:underline hover:font-semibold transition-colors inline-flex items-center"
               >
-                {data.ship.name_ship} ({data.ship.gradoconf}⭐)
+                {data.ship.name_ship} ({data.ship.gradoconf}<StarIcon size={20} />)
               </Link>
             </p>
 
@@ -120,12 +121,12 @@ function RouteComponent() {
               </Link>
             </p>
           </div>
-          <div className="mt-12">
+          <div className="mt-5">
             <strong className="text-3xl text-gray-900 dark:text-gray-100 block mb-6">
               Destinations:
             </strong>
 
-            <div className="overflow-x-auto pb-4">
+            <div className="overflow-x-auto pb-4 w-180">
               <ul className="flex flex-row gap-8 text-gray-700 dark:text-gray-300">
                 {data.destination_associations.map((dest: any) => (
                   <li

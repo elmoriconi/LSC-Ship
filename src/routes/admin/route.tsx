@@ -29,7 +29,7 @@ function RouteComponent() {
   return (
     <div className='bg-slate-50 '>
       <SidebarProvider>
-        <AppSidebar items = {items} />    
+        <AppSidebar basePath='/admin' items = {items} />    
         <AdminNavbar text= "Admin Area" type='admin'/>  {/*outlet e SidebarTrigger qua dentro */}
       </SidebarProvider>
     </div>

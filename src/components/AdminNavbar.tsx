@@ -21,6 +21,7 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
   const isHomepage = location.pathname === "/"
 
   useEffect(() => {
+    console.log("LOCATION!!!!!", location)
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual"
     }
