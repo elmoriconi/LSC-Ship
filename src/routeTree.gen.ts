@@ -19,6 +19,7 @@ import { Route as CustomersReservationsIndexRouteImport } from './routes/custome
 import { Route as CustomersCustomer_pageIndexRouteImport } from './routes/customers/customer_page/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminShipsIndexRouteImport } from './routes/admin/ships/index'
+import { Route as AdminReservationsIndexRouteImport } from './routes/admin/reservations/index'
 import { Route as AdminItinerariesIndexRouteImport } from './routes/admin/itineraries/index'
 import { Route as AdminDestinationsIndexRouteImport } from './routes/admin/destinations/index'
 import { Route as AdminCruisesIndexRouteImport } from './routes/admin/cruises/index'
@@ -96,6 +97,11 @@ const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
 const AdminShipsIndexRoute = AdminShipsIndexRouteImport.update({
   id: '/ships/',
   path: '/ships/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminReservationsIndexRoute = AdminReservationsIndexRouteImport.update({
+  id: '/reservations/',
+  path: '/reservations/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminItinerariesIndexRoute = AdminItinerariesIndexRouteImport.update({
@@ -275,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/admin/cruises': typeof AdminCruisesIndexRoute
   '/admin/destinations': typeof AdminDestinationsIndexRoute
   '/admin/itineraries': typeof AdminItinerariesIndexRoute
+  '/admin/reservations': typeof AdminReservationsIndexRoute
   '/admin/ships': typeof AdminShipsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
   '/customers/customer_page': typeof CustomersCustomer_pageIndexRoute
@@ -311,6 +318,7 @@ export interface FileRoutesByTo {
   '/admin/cruises': typeof AdminCruisesIndexRoute
   '/admin/destinations': typeof AdminDestinationsIndexRoute
   '/admin/itineraries': typeof AdminItinerariesIndexRoute
+  '/admin/reservations': typeof AdminReservationsIndexRoute
   '/admin/ships': typeof AdminShipsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
   '/customers/customer_page': typeof CustomersCustomer_pageIndexRoute
@@ -351,6 +359,7 @@ export interface FileRoutesById {
   '/admin/cruises/': typeof AdminCruisesIndexRoute
   '/admin/destinations/': typeof AdminDestinationsIndexRoute
   '/admin/itineraries/': typeof AdminItinerariesIndexRoute
+  '/admin/reservations/': typeof AdminReservationsIndexRoute
   '/admin/ships/': typeof AdminShipsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
   '/customers/customer_page/': typeof CustomersCustomer_pageIndexRoute
@@ -391,6 +400,7 @@ export interface FileRouteTypes {
     | '/admin/cruises'
     | '/admin/destinations'
     | '/admin/itineraries'
+    | '/admin/reservations'
     | '/admin/ships'
     | '/admin/users'
     | '/customers/customer_page'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/admin/cruises'
     | '/admin/destinations'
     | '/admin/itineraries'
+    | '/admin/reservations'
     | '/admin/ships'
     | '/admin/users'
     | '/customers/customer_page'
@@ -466,6 +477,7 @@ export interface FileRouteTypes {
     | '/admin/cruises/'
     | '/admin/destinations/'
     | '/admin/itineraries/'
+    | '/admin/reservations/'
     | '/admin/ships/'
     | '/admin/users/'
     | '/customers/customer_page/'
@@ -554,6 +566,13 @@ declare module '@tanstack/react-router' {
       path: '/ships'
       fullPath: '/admin/ships'
       preLoaderRoute: typeof AdminShipsIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/reservations/': {
+      id: '/admin/reservations/'
+      path: '/reservations'
+      fullPath: '/admin/reservations'
+      preLoaderRoute: typeof AdminReservationsIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/itineraries/': {
@@ -788,6 +807,7 @@ interface AdminRouteRouteChildren {
   AdminCruisesIndexRoute: typeof AdminCruisesIndexRoute
   AdminDestinationsIndexRoute: typeof AdminDestinationsIndexRoute
   AdminItinerariesIndexRoute: typeof AdminItinerariesIndexRoute
+  AdminReservationsIndexRoute: typeof AdminReservationsIndexRoute
   AdminShipsIndexRoute: typeof AdminShipsIndexRoute
   AdminUsersIndexRoute: typeof AdminUsersIndexRoute
   AdminCruisesUpdateUpdateCruiseIdRoute: typeof AdminCruisesUpdateUpdateCruiseIdRoute
@@ -813,6 +833,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCruisesIndexRoute: AdminCruisesIndexRoute,
   AdminDestinationsIndexRoute: AdminDestinationsIndexRoute,
   AdminItinerariesIndexRoute: AdminItinerariesIndexRoute,
+  AdminReservationsIndexRoute: AdminReservationsIndexRoute,
   AdminShipsIndexRoute: AdminShipsIndexRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,
   AdminCruisesUpdateUpdateCruiseIdRoute: AdminCruisesUpdateUpdateCruiseIdRoute,

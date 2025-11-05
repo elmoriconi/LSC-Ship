@@ -89,7 +89,7 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsCruise,
-    ['Date Start', 'Status'],
+    ['date_start', 'is_enabled'],
     filterTableWrapper,
     initialData
   );

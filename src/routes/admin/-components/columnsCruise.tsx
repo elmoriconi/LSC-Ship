@@ -13,6 +13,7 @@ declare module '@tanstack/react-table' {
     filterVariant?: 'text' | 'range' | 'select';
   }
 }
+// https://overview.tremor.so/workflow
 
 export type GeneralCruise = {
   id: string;
