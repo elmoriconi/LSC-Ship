@@ -93,7 +93,7 @@ export function DataTable<TData, TValue>({
         </TableBody>
       </Table>
       {/* Pagination wrapper integrata */}
-      <div className="dataTable-bottom mt-0 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 rounded-b-2xl shadow-inner">
+      <div className="dataTable-bottom mt-0 py-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 rounded-b-2xl shadow-inner">
         {/* Info entries */}
         <div className="dataTable-info text-sm font-medium text-gray-600 dark:text-gray-400">
           Showing <span className="font-bold text-blue-600 dark:text-blue-400">{table.getRowModel().rows.length}</span> 
