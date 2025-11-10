@@ -17,7 +17,7 @@ type Props = {
   onCruiseSelected: (cruiseId?: string, dataCruise?: any) => void
 }
 
-export function SearchReservations({ cruises, onCruiseSelected }: Props) {
+export function SearchReservations({ cruises, onCruiseSelected  }: Props) {
   const queryClient = useQueryClient()
   const [selectedCruise, setSelectedCruise] = useState<string | undefined>()
   const [searchTriggered, setSearchTriggered] = useState(false)

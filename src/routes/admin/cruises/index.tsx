@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsCruise } from '../-components/columnsCruise';
 import { sortedTable } from '@/components/sortedTable';
-import {cruisesQueryOptions, filterCruiseMutationOptions} from '@/service/cruise-admin-service';
+import {cruisesQueryOptions, deleteCruiseMutationOptions, filterCruiseMutationOptions} from '@/service/cruise-admin-service';
 import { useEffect, useRef, useState } from 'react';
 import { queryClient } from '@/integrations/tanstack-query/root-provider';
 
@@ -21,6 +21,7 @@ export const Route = createFileRoute('/admin/cruises/')({
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(cruisesQueryOptions());
   const filterMutation = useMutation(filterCruiseMutationOptions());
+  const deleteMutation = useMutation(deleteCruiseMutationOptions());
   const getStoredFilters = () => {
     try {
       const stored = localStorage.getItem('cruiseFilters');
@@ -55,6 +56,23 @@ function RouteComponent() {
     }
   }, [activeFilters]);
 
+// gestione delete
+const handleDelete = (id: string) => {
+  deleteMutation.mutate({ cruise_id: id }, {
+    onSuccess: () => {
+      queryClient.invalidateQueries(cruisesQueryOptions());
+      filterMutation.mutate({ data: activeFilters });
+    },
+  });
+};
+const columnsWithDelete = columnsCruise.map(col => {
+    if ('accessorKey' in col && col.accessorKey === "actions") {
+    return { ...col, meta: { handleDelete } }; // ora la meta viene impostata
+  }
+  return col;
+});
+
+
   const filterTableWrapper = (params: {
     column_search?: string;
     text?: string;
@@ -85,7 +103,7 @@ function RouteComponent() {
   };
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
-    columnsCruise,
+    columnsWithDelete,
     ['date_start', 'is_enabled'],
     filterTableWrapper,
     initialData
@@ -94,11 +112,10 @@ function RouteComponent() {
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
+  }else {
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : initialData;
   }
-  // commentato perché non passa mai i dati del refetch
-  // } else if (filterMutation.data && filterMutation.data.length > 0) {
-  //   currentData = filterMutation.data;
-  // }
+  
   return (
     <div className="flex flex-col h-full w-full dark:bg-gray-900">
       <header className="p-6">

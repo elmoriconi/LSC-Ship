@@ -2,7 +2,7 @@ import { useState,  useEffect } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { reservationsFilter, reservationsMarketing, statsRes } from '@/service/reservation-admin'
+import { deleteReservationMutationOptions, reservationsFilter, reservationsMarketing, statsRes } from '@/service/reservation-admin'
 import { ChartPieDonut } from './-component/PieChartReservations'
 import { ChartRadialGeneric, type RadialDataItem } from './-component/RadialChartTypeReservations'
 import { ChartRadialShape } from './-component/RadialChartCabins'
@@ -65,6 +65,8 @@ function RouteComponent() {
   const queryClient = useQueryClient()
 
   // ------------------- DATI  ----------------------
+  const deleteMutation = useMutation(deleteReservationMutationOptions());
+  
   const { data: stats } = useQuery(statsRes())
   const { data: reservations } = useQuery(reservationsMarketing(skip, limit))
   const selectedItineraryName = selectedCruiseData && stats?.cruises?.find( (c: { cruise_id: any }) => c.cruise_id === selectedCruiseData.cruise_id )?.itinerary_name
@@ -84,7 +86,7 @@ useEffect(() => {
     const skip = (page - 1) * limit
     
 
-    if (selectedCruiseData) {
+    if (selectedCruiseData ) {
       const data = filterMutation.mutate({
         cruise_id: selectedCruiseData.cruise_id,
         skip,
@@ -104,20 +106,19 @@ useEffect(() => {
   }
 
   fetchData()
-}, [page, selectedCruiseData])
+}, [page, selectedCruiseData ])
 
 
-  const handleCruiseSelected = (_cruiseId?: string, cruiseData?: any ) => {
+const handleCruiseSelected = (_cruiseId?: string, cruiseData?: any ) => {
      setSelectedCruiseData(cruiseData)
     setPage(1) // resetta la pagina
-
 }
 
 const handlePageChange = async (newPage: number) => {
   setPage(newPage)
   const newSkip = (newPage - 1) * limit
 
-  if (selectedCruiseData) {
+  if (selectedCruiseData && reservations) {
     const filtered =  filterMutation.mutate({
       cruise_id: selectedCruiseData.cruise_id,
       skip: newSkip,
@@ -133,6 +134,40 @@ const handlePageChange = async (newPage: number) => {
     setDataList(general)
   }
 }
+
+  const handleDelete = (id: string) => {
+  if (selectedCruiseData) {
+    deleteMutation.mutate(
+      { reservation_id: id },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries(reservationsMarketing());
+          const data = filterMutation.mutate({
+        cruise_id: selectedCruiseData.cruise_id,
+        skip,
+        limit,
+      }, {
+        onSuccess: (data) => {
+          setDataList(data)
+        }
+      })
+          setDataList(data)
+        },
+      }
+    );
+  } else {
+    deleteMutation.mutate(
+      { reservation_id: id },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries(reservationsMarketing());
+          const data =  queryClient.fetchQuery(reservationsMarketing(skip, limit))
+          setDataList(data)
+        },
+      }
+    );
+  }
+  };
 
 
   if (!stats) return <p className="text-center mt-10 text-gray-500">Loading stats...</p>
@@ -186,8 +221,8 @@ const handlePageChange = async (newPage: number) => {
       <div className="flex flex-col w-full gap-6 pt-8 pb-4 px-8 lg:px-20">
         <h1 className="text-blue-600 text-4xl font-bold text-center">Reservations</h1>
         <div className="w-full flex flex-col lg:flex-row justify-end items-center -mt-10 py-10 gap-4">
-          <SearchReservations cruises={cruisesList}onCruiseSelected={handleCruiseSelected}
-          />
+          <SearchReservations cruises={cruisesList}onCruiseSelected={handleCruiseSelected} />
+          
         </div>
       </div>
 
@@ -225,7 +260,6 @@ const handlePageChange = async (newPage: number) => {
             label="Reservations"
             highlightName={selectedItineraryName ? selectedItineraryName : ""}
           /> 
-          {console.log(selectedItineraryName ? selectedItineraryName : "ITINERARY NAME MISSING ")}
 
 
           <div
@@ -257,6 +291,7 @@ const handlePageChange = async (newPage: number) => {
             limit={limit}
             onPageChange={handlePageChange}
             total={dataList?.total}
+            handleDelete = {handleDelete}
           />
         </div>
       </div>

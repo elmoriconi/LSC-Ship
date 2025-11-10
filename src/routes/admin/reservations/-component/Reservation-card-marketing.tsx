@@ -1,31 +1,23 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useMutation } from "@tanstack/react-query";
-import { deleteReservationMutationOptions } from "@/service/reservation-admin";
 import type { ReservationMarketing } from "..";
 
 type ReservationProps = {
   reservation: ReservationMarketing;
+  handleDelete: (id: string) => void
 };
 
-export function ReservationCardMarketing({ reservation }: ReservationProps) {
+export function ReservationCardMarketing({ reservation , handleDelete }: ReservationProps) {
   const [showDeleteAlert, setShowDeleteAlert] = useState(false);
 
-  const deleteMutation = useMutation(deleteReservationMutationOptions());
 
   const onCancel = () => setShowDeleteAlert(false);
   const onConfirmDelete = () => {
-    deleteMutation.mutate({ reservation_id: reservation.reservation_id }, {
-      onSuccess: () => {
+    handleDelete(reservation.reservation_id);
      setShowDeleteAlert(false);
-      },
-      onError: (err) => {
-        console.error("Error deleting reservation", err);
-        setShowDeleteAlert(false);
-      },
-    });
-  };
+    };
+
 
   return (
     <Card className="p-3 w-full shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex flex-col justify-between">

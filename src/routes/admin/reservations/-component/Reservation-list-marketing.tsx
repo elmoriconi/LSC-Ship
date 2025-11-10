@@ -8,6 +8,7 @@ type Props = {
   limit: number
   total: number
   onPageChange: (page: number) => void
+  handleDelete: (id: string) => void
 }
 
 export default function ReservationListMarketing({
@@ -16,6 +17,7 @@ export default function ReservationListMarketing({
   limit,
   total,
   onPageChange,
+  handleDelete,
 }: Props) {
   // Mostra solo i primi 9 elementi per sicurezza 
   const displayedReservations = reservations.slice(0, 9)
@@ -71,6 +73,7 @@ export default function ReservationListMarketing({
             <ReservationCardMarketing
               key={res.reservation_id}
               reservation={res}
+              handleDelete={handleDelete}
             />
           ))
         ) : (

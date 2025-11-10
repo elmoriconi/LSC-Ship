@@ -2,24 +2,22 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsUser } from '../-components/columnsUser';
-import { usersQueryOptions, filterUserMutationOptions } from '@/service/user-admin';
+import { usersQueryOptions, filterUserMutationOptions, deleteUserMutationOptions } from '@/service/user-admin';
 import { useEffect, useRef, useState } from 'react';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
+import { queryClient } from '@/integrations/tanstack-query/root-provider';
 
 export const Route = createFileRoute('/admin/users/')({
   loader: () => usersQueryOptions(),
   component: RouteComponent,
   pendingComponent: () => <div>Loading...</div>,
-  staticData: {
-    bread: {
-      title: "Users Dashboard",
-    },
-  },
+  staticData: { bread: { title: "Users Dashboard" } },
 });
 
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(usersQueryOptions());
   const filterMutation = useMutation(filterUserMutationOptions());
+  const deleteMutation = useMutation(deleteUserMutationOptions());
 
   const getStoredFilters = () => {
     try {
@@ -30,24 +28,18 @@ function RouteComponent() {
     }
   };
 
-  const [activeFilters, setActiveFilters] = useState<{
-    column_search?: string;
-    text?: string;
-    type_user?: string;
-  }>({});
-
+  const [activeFilters, setActiveFilters] = useState<{ column_search?: string; text?: string; type_user?: string }>({});
   const didApplyInitialFilters = useRef(false);
   const searchDebounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // legge i filtri salvati da localStorage al primo mount
   useEffect(() => {
     const stored = getStoredFilters();
     if (stored && Object.keys(stored).length > 0) {
       setActiveFilters(stored);
+      if (stored.text) filterMutation.mutate({ data: stored });
     }
   }, []);
 
-  //  applica automaticamente i filtri letti da localStorage al primo render
   useEffect(() => {
     if (Object.keys(activeFilters).length > 0 && !didApplyInitialFilters.current) {
       didApplyInitialFilters.current = true;
@@ -55,11 +47,23 @@ function RouteComponent() {
     }
   }, [activeFilters]);
 
-  const filterTableWrapper = (params: {
-    column_search?: string;
-    text?: string;
-    type_user?: string;
-  }) => {
+  // Delete centralizzato
+  const handleDelete = (id: string) => {
+    deleteMutation.mutate({ user_id: id }, {
+      onSuccess: () => {
+        queryClient.invalidateQueries(usersQueryOptions());
+        filterMutation.mutate({ data: activeFilters });
+      }
+    });
+  };
+
+  const columnsWithDelete = columnsUser.map(col => {
+    if ('accessorKey' in col && col.accessorKey === "actions") {
+      return { ...col, meta: { handleDelete } };
+    }
+    return col;
+  });
+  const filterTableWrapper = (params: { column_search?: string; text?: string; type_user?: string }) => {
     const newFilters = { ...activeFilters, ...params };
     if (newFilters.type_user === "all") delete newFilters.type_user;
 
@@ -85,12 +89,9 @@ function RouteComponent() {
 
   let currentData = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  // } else if (activeFilters.type_user && activeFilters.type_user !== "all") {
-  //   currentData =
-  //     filterMutation.data && filterMutation.data.length > 0
-  //       ? filterMutation.data
-  //       : initialData;
+    currentData = filterMutation.data?.length ? filterMutation.data : initialData;
+  } else if (activeFilters.type_user && activeFilters.type_user !== "all") {
+    currentData = filterMutation.data?.length ? filterMutation.data : initialData;
   }
 
   return (
@@ -117,7 +118,7 @@ function RouteComponent() {
           </Select>
 
           <DataTable
-            columns={columnsUser}
+            columns={columnsWithDelete}
             data={currentData}
             column_filter="email"
             message_filter="Search by email"

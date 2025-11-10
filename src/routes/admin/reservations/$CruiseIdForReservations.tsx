@@ -40,23 +40,27 @@ const { data, isLoading, error } = useQuery({
   return (
     <div className="p-6 space-y-10">
 
-      <header>
-      <div>
-        <h2 className="text-2xl font-bold mb-2">{data.name_cruise}</h2>
-        <p className="text-gray-600">
-          Ship: <strong>{data.name_ship}</strong> — Total:{" "}
-          <strong>{data.tot_cabins}</strong> Cabins
-        </p>
-      </div>
-      <div className="mt-4 sm:mt-0 flex gap-4">
-        <span className="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-semibold">
-          {data.available_cabins} disponibili
-        </span>
-        <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-semibold">
-          {data.booked_cabins} prenotate
-        </span>
-      </div>
-    </header>
+  <header className="bg-white shadow-md rounded-lg p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 className="text-3xl font-extrabold text-blue-600 mb-2 sm:mb-0">
+        {data.name_cruise}
+      </h2>
+      <p className="text-gray-600 text-sm sm:text-base">
+        Nave: <strong className="text-blue-600">{data.ship?.name_ship}</strong> — 
+        Totali: <strong className="text-blue-600">{data.tot_cabins}</strong> cabine
+      </p>
+    </div>
+
+    <div className="mt-4 sm:mt-0 flex gap-4">
+      <span className="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-semibold shadow-sm">
+        {data.available_cabins} disponibili
+      </span>
+      <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-semibold shadow-sm">
+        {data.booked_cabins} prenotate
+      </span>
+    </div>
+  </header>
+
 
       <div className="flex flex-row  w-full max-w-7xl mx-auto gap-26  justify-beetween">
           <CabinChart

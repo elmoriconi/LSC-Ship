@@ -1,15 +1,13 @@
 import ActionsDropdown from "@/components/action-dropdown";
-import { cruisesQueryOptions, deleteCruiseMutationOptions } from "@/service/cruise-admin-service";
-import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { type ColumnDef, type RowData } from "@tanstack/react-table";
 import { useState } from "react";
-import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { DeactivateAlert } from "./DeactivateAlert";
 
 declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> {
     filterVariant?: 'text' | 'range' | 'select';
+    handleDelete?: (id: string) => void; 
   }
 }
 // https://overview.tremor.so/workflow
@@ -58,69 +56,75 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
     },
   },
 
-  {
-    accessorKey: "actions",
-    header: "Info",
-    cell: ({ row }) => {
-      const id = row.original.id;
-      const name = row.getValue<string>("name_cruise");
-      const [showCancelAlert, setShowCancelAlert] = useState(false);
-      const deleteMutation = useMutation(deleteCruiseMutationOptions());
-      const isEnabled = row.getValue<boolean>("is_enabled");
-      const dateEnd = new Date(Date.parse(row.getValue("date_end")));
-      const now = new Date();
-      const status = !isEnabled ? "Cancelled" : now < dateEnd ? "Active" : "Passed";
-      
-      const onConfirmDelete = () => {
-        deleteMutation.mutate({ cruise_id: id }, {
-          onSuccess: () => {
-            queryClient.invalidateQueries(cruisesQueryOptions());
-            setShowCancelAlert(false);
-          },
-        });
-      };
+{
+  accessorKey: "actions",
+  header: "Info",
+cell: ({ row, column }) => {
+  const id = row.original.id;
+  const name = row.getValue<string>("name_cruise");
+  const [showCancelAlert, setShowCancelAlert] = useState(false);
 
-      const actions = [
-        { id: `${id}-see`,
-          component: (
-            <Link to="/admin/cruises/$cruiseId" params={{ cruiseId: id }}
-              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
-                See Cruise
-            </Link>
-          ),
-        },
-        { id: `${id}-update`,
-          component: (
-            <Link to="/admin/cruises/update/$updateCruiseId" params={{ updateCruiseId: id }}
-              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
-                Update Cruise
-            </Link>
-          ),
-        },
-      ]
-      if (status === "Active") {
-        actions.push({id: `${id}-delete`,
-          component: (
-            <button type="button" onClick={() => setShowCancelAlert(true)}
-              className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
-                Delete Cruise
-            </button>
-          ),
-        })
-      }
-      
-      return (
-        <>
-          <ActionsDropdown items={actions} />
-          {showCancelAlert && (
-            <DeactivateAlert
-              message={`Are you sure you want to delete "${name}"?`}
-              onCancel={() => setShowCancelAlert(false)}
-              onConfirm={onConfirmDelete}
-            />
-          )}
-        </>
-      );
+  // recupera la funzione dal meta della colonna
+  const handleDelete = column.columnDef.meta?.handleDelete;
+
+  const onConfirmDelete = () => {
+    if (!handleDelete) {
+      console.error("handleDelete non è definito");
+      return;
+    }
+    handleDelete(id); // chiama la mutation centrale
+    setShowCancelAlert(false);
+  };
+
+  const isEnabled = row.getValue<boolean>("is_enabled");
+  const dateEnd = new Date(Date.parse(row.getValue("date_end")));
+  const now = new Date();
+  const status = !isEnabled ? "Cancelled" : now < dateEnd ? "Active" : "Passed";
+
+  const actions = [
+    {
+      id: `${id}-see`,
+      component: (
+        <Link to="/admin/cruises/$cruiseId" params={{ cruiseId: id }} className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+          See Cruise
+        </Link>
+      ),
     },
-  },
+    {
+      id: `${id}-update`,
+      component: (
+        <Link to="/admin/cruises/update/$updateCruiseId" params={{ updateCruiseId: id }} className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+          Update Cruise
+        </Link>
+      ),
+    },
+  ];
+
+  if (status === "Active") {
+    actions.push({
+      id: `${id}-delete`,
+      component: (
+        <button type="button" onClick={() => setShowCancelAlert(true)} className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+          Delete Cruise
+        </button>
+      ),
+    });
+  }
+
+  return (
+    <>
+      <ActionsDropdown items={actions} />
+      {showCancelAlert && (
+        <DeactivateAlert
+          message={`Are you sure you want to delete "${name}"?`}
+          onCancel={() => setShowCancelAlert(false)}
+          onConfirm={onConfirmDelete}
+        />
+      )}
+    </>
+  );
+}
+
+}
+
 ];

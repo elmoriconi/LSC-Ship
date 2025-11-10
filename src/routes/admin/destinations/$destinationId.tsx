@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
+
 export const Route = createFileRoute('/admin/destinations/$destinationId')({
   loader: async ({ params, context }) => {
     const { destinationId } = params

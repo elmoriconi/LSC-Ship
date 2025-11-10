@@ -6,23 +6,26 @@ import { sortedTable } from '@/components/sortedTable';
 import {
   itinerariesQueryOptions,
   filterItineraryMutationOptions,
+  deleteItineraryMutationOptions,
 } from '@/service/itinerary-admin';
 import { useEffect, useRef, useState } from 'react';
+import { queryClient } from '@/integrations/tanstack-query/root-provider';
 
 export const Route = createFileRoute('/admin/itineraries/')({
-  loader: () => itinerariesQueryOptions(),
+  loader: () => queryClient.ensureQueryData(itinerariesQueryOptions()),
   component: RouteComponent,
+  pendingComponent: () => <div>Loading...</div>,
   staticData: {
     bread: {
-      title: 'Itineraries dashboard',
+      title: 'Itineraries Dashboard',
     },
   },
-  pendingComponent: () => <div>Loading...</div>,
 });
 
 function RouteComponent() {
   const { data: initialData = [] } = useQuery(itinerariesQueryOptions());
   const filterMutation = useMutation(filterItineraryMutationOptions());
+  const deleteMutation = useMutation(deleteItineraryMutationOptions());
 
   const getStoredFilters = () => {
     try {
@@ -57,6 +60,26 @@ function RouteComponent() {
     }
   }, [activeFilters]);
 
+  // gestione delete centralizzata
+  const handleDelete = (id: string) => {
+    deleteMutation.mutate(
+      { itinerary_id: id },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries(itinerariesQueryOptions());
+          filterMutation.mutate({ data: activeFilters });
+        },
+      }
+    );
+  };
+
+  const columnsWithDelete = columnsItinerary.map(col => {
+    if ('accessorKey' in col && col.accessorKey === "actions") {
+      return { ...col, meta: { handleDelete } };
+    }
+    return col;
+  });
+
   const filterTableWrapper = (params: {
     column_search?: string;
     text?: string;
@@ -87,7 +110,7 @@ function RouteComponent() {
   };
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
-    columnsItinerary,
+    columnsWithDelete,
     ['created_at', 'is_enabled'],
     filterTableWrapper,
     initialData
@@ -96,8 +119,8 @@ function RouteComponent() {
   let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  // } else if (filterMutation.data && filterMutation.data.length > 0) {
-  //   currentData = filterMutation.data;
+     }else {
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : initialData;
   }
 
   return (
