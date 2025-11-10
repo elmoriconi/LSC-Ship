@@ -23,9 +23,10 @@ export function SearchReservations({ cruises, onCruiseSelected }: Props) {
   const [searchTriggered, setSearchTriggered] = useState(false)
 
 //attiva la query solo se selectedCruise e searchTriggered sono definiti
- const { data: dataCruise, isFetching } = useQuery({
+ const { data: dataCruise } = useQuery({
     ...cabinsCruise(selectedCruise!),
     enabled: !!selectedCruise && searchTriggered, 
+    
   })
 
   // Quando la query ha successo passa i dati index
@@ -33,6 +34,7 @@ export function SearchReservations({ cruises, onCruiseSelected }: Props) {
     if (dataCruise && selectedCruise) {
       onCruiseSelected(selectedCruise, dataCruise)
       setSearchTriggered(false) // resetta il flag
+
     }
   }, [dataCruise, selectedCruise])
 
@@ -50,6 +52,7 @@ export function SearchReservations({ cruises, onCruiseSelected }: Props) {
     setSelectedCruise(undefined)
     form.reset()
     onCruiseSelected(undefined)
+    
     queryClient.invalidateQueries({ queryKey: ["statsRes"] })
     queryClient.invalidateQueries({ queryKey: ["reservationsMarketing"] })
   }
@@ -66,10 +69,9 @@ export function SearchReservations({ cruises, onCruiseSelected }: Props) {
 
       <Button
         type="submit"
-        disabled={isFetching}
         className="relative cursor-pointer bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70 disabled:opacity-60"
       >
-        {isFetching ? "Loading..." : "Search"}
+        search
       </Button>
 
       <Tooltip>

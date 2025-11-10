@@ -1,9 +1,9 @@
 import { useState } from "react";
-import type { ReservationMarketing } from "..";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useMutation } from "@tanstack/react-query";
 import { deleteReservationMutationOptions } from "@/service/reservation-admin";
+import type { ReservationMarketing } from "..";
 
 type ReservationProps = {
   reservation: ReservationMarketing;

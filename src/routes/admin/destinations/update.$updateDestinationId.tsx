@@ -36,7 +36,7 @@ export function RouteComponent() {
     name_destination: z.string().min(1, "Field Required"),
     continent: z.string().min(1, "Field Required"),
     type_destination: z.enum(["Divertente", "Romantica"]),
-    img_url: z.string().optional(), 
+    img_url: z.string().nullable().optional(), 
   })
 
   const form = useAppForm({

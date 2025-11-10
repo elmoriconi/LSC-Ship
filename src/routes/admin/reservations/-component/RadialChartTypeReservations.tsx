@@ -1,4 +1,3 @@
-"use client"
 
 import * as React from "react"
 import { Label, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts"
@@ -64,8 +63,9 @@ export function ChartRadialGeneric({
 
   return (
     <Card className="flex flex-col border-none shadow-none bg-transparent">
-      <CardHeader className="items-center pb-0">
+      <CardHeader className=" pb-0 text-center">
         <CardTitle>{title}</CardTitle>
+        
         {subtitle && <CardDescription>{subtitle}</CardDescription>}
       </CardHeader>
 
@@ -74,7 +74,7 @@ export function ChartRadialGeneric({
           config={chartConfig}
           className="mx-auto aspect-square w-full"
         >
-          <RadialBarChart data={stackedData} endAngle={180} innerRadius={80} outerRadius={130}>
+          <RadialBarChart data={stackedData} endAngle={180} innerRadius={80} outerRadius={100}>
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel className="w-[200px]"/>} />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
               <Label

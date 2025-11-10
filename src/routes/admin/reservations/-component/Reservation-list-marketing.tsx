@@ -6,6 +6,7 @@ type Props = {
   reservations: ReservationMarketing[]
   page: number
   limit: number
+  total: number
   onPageChange: (page: number) => void
 }
 
@@ -13,10 +14,9 @@ export default function ReservationListMarketing({
   reservations,
   page,
   limit,
+  total,
   onPageChange,
 }: Props) {
-  const totalShown = reservations?.length ?? 0
-
   // Mostra solo i primi 9 elementi per sicurezza 
   const displayedReservations = reservations.slice(0, 9)
 
@@ -25,9 +25,9 @@ export default function ReservationListMarketing({
       {/* --- PAGINAZIONE --- */}
       <div className="dataTable-bottom flex flex-col sm:flex-row items-center justify-between gap-3 py-2 px-4   mb-6 bg-gray-100 dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 rounded-3xl shadow-inner">
         <div className="dataTable-info text-sm font-medium text-gray-600 dark:text-gray-400">
-          Showing{" "}
+          total{" "}
           <span className="font-semibold text-blue-600 dark:text-blue-400">
-            {totalShown}
+            {total}
           </span>{" "}
           results
         </div>

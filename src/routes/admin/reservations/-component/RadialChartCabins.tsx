@@ -1,4 +1,3 @@
-"use client"
 
 import {
   Label,
@@ -86,8 +85,8 @@ export function ChartRadialShape({
         <RadialBarChart
           data={chartData}
           endAngle={percent * 3.6} // 360° = 100%
-          innerRadius={80}   
-          outerRadius={50}   
+          innerRadius={65}   
+          outerRadius={90}   
         >
           <PolarGrid
             gridType="circle"

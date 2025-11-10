@@ -23,6 +23,7 @@ export const reservationsMarketing = (skip = 0, limit = 12) => {
   return queryOptions({
     queryKey: ["reservations-marketing", skip, limit], 
     queryFn: () => fetchReservationsMarketing(skip, limit)
+    
   });
 };
 async function fetchReservationsMarketing(skip = 0, limit = 12) {
@@ -61,9 +62,31 @@ export const cabinsCruise = (cruise_id: string)  => {
 }
 
 async function fetchCabinsCruise(cruise_id: string) {
-  const response = await fetch(`http://localhost/api/v0/reservation/cabins/${cruise_id}`, {
+  const response = await fetch(`http://localhost/api/v0/reservation/cabinsStats/${cruise_id}`, {
     method: 'GET',
     credentials: 'include',
+  })
+  return await response.json();
+}
+
+export const reservationsFilter = () => {
+  return mutationOptions({
+    mutationKey: ["reservations-filter"],
+    mutationFn: ({ cruise_id, skip, limit }: { cruise_id: string; skip?: number; limit?: number }) =>
+      fetchReservationsFilter({ cruise_id, skip, limit }),
+  })
+}
+
+
+async function fetchReservationsFilter({ cruise_id , skip = 3, limit = 12 }: { cruise_id: string, skip?: number, limit?: number }) {
+  const response = await fetch('http://localhost/api/v0/reservation/filter', {
+    method: 'POST',
+    credentials: "include",
+        headers: {
+      "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({ cruise_id, skip, limit }),
   })
   return await response.json();
 }
