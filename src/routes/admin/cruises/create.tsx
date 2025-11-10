@@ -209,12 +209,11 @@ function RouteComponent() {
           >
             Create Cruise
           </Button>
-
           {mutation.isError && (
-            <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
+            <p className="text-red-600 text-center font-medium">Error creating cruise</p>
           )}
           {mutation.isSuccess && (
-            <p className="text-green-600 text-center font-medium">Crociera creata con successo!</p>
+            <p className="text-green-600 text-center font-medium">Cruise created successfully!</p>
           )}
         </CardFooter>
 

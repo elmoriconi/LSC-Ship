@@ -1,23 +1,14 @@
 import * as React from "react"
 import { Label, Pie, PieChart, Sector } from "recharts"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+
 export type PieDataItem = {
   name: string
   value: number
   fill?: string
 }
+
 type ChartPieDonutProps = {
   title?: string
   subtitle?: string
@@ -25,10 +16,12 @@ type ChartPieDonutProps = {
   highlightName?: string
   label?: string
 }
+
 type PieSectorDataItem = {
   outerRadius?: number
   [key: string]: any
 }
+
 export function ChartPieDonut({
   title = "Pie Chart",
   subtitle = "",
@@ -36,6 +29,7 @@ export function ChartPieDonut({
   label = "Valori",
   highlightName,
 }: 
+
 ChartPieDonutProps) {
   
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>()  // Se highlightName è passato evidenzia quel segmento
@@ -61,7 +55,8 @@ ChartPieDonutProps) {
       <CardHeader className="items-center ">
         <CardTitle>{title}</CardTitle>
         {subtitle && <CardDescription>{subtitle}</CardDescription>}
-      </CardHeader>      <CardContent className="flex-1 pb-0">
+      </CardHeader>      
+      <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={{} as ChartConfig}
           className="mx-auto aspect-square "

@@ -210,22 +210,22 @@ const handlePageChange = async (newPage: number) => {
             />
           )}
           <ChartPieDonut
-            title="Prenotazioni per Crociera"
-            subtitle="Totale per ogni crociera"
+            title="Reservations by Cruise"
+            subtitle="Total for each cruise"
             data={cruiseData}
             label="Reservations"
             highlightName={selectedCruiseData?.name_cruise || ""}
-          />{console.log(selectedCruiseData? selectedCruiseData.name_cruise : "NO NOME CRUISE ")}
+          />{console.log(selectedCruiseData? selectedCruiseData.name_cruise : "CRUISE NAME MISSING")}
 
 
           <ChartPieDonut
-            title="Prenotazioni per Itinerario"
-            subtitle="Totale per ogni itinerario"
+            title="Reservations by Itinerary"
+            subtitle="Total for each itinerary"
             data={itineraryData}
             label="Reservations"
             highlightName={selectedItineraryName ? selectedItineraryName : ""}
           /> 
-          {console.log(selectedItineraryName ? selectedItineraryName : "NO NOME ITINERARIO ")}
+          {console.log(selectedItineraryName ? selectedItineraryName : "ITINERARY NAME MISSING ")}
 
 
           <div
@@ -236,8 +236,8 @@ const handlePageChange = async (newPage: number) => {
           >
             <div className={`${!selectedCruiseData ? "w-[60%]" : "w-full"}`}>
               <ChartRadialGeneric
-                title="Prenotazioni per Destinazione"
-                subtitle="Totale per ogni destinazione"
+                title="Reservations by Destination"
+                subtitle="Total for each destination"
                 data={destinationsData}
                 label="Reservations"
               />

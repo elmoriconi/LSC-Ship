@@ -39,14 +39,13 @@ const { data, isLoading, error } = useQuery({
 
   return (
     <div className="p-6 space-y-10">
-    <header className="bg-white shadow-md rounded-lg p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+
+      <header>
       <div>
-        <h2 className="text-3xl font-extrabold text-blue-600 mb-2 sm:mb-0">
-          {data.name_cruise}
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Nave: <strong className="text-blue-600">{data.ship?.name_ship}</strong> — 
-          Totali: <strong className="text-blue-600">{data.tot_cabins}</strong> cabine
+        <h2 className="text-2xl font-bold mb-2">{data.name_cruise}</h2>
+        <p className="text-gray-600">
+          Ship: <strong>{data.name_ship}</strong> — Total:{" "}
+          <strong>{data.tot_cabins}</strong> Cabins
         </p>
       </div>
       <div className="mt-4 sm:mt-0 flex gap-4">
@@ -75,7 +74,7 @@ const { data, isLoading, error } = useQuery({
 
 
       <section>
-        <h3 className="text-lg font-semibold mb-4">Dettagli cabine</h3>
+        <h3 className="text-lg font-semibold mb-4">Cabins' Details</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {cabins.map((cabin: any) => (
             <div
@@ -86,16 +85,16 @@ const { data, isLoading, error } = useQuery({
                   : "bg-red-100 border-red-300 hover:bg-red-200"
               }`}
             >
-              <p className="font-semibold">Cabina {cabin.num}</p>
+              <p className="font-semibold">Cabin {cabin.num}</p>
               <p className="text-sm text-gray-700">
-                Tipo: {cabin.type_cabin.toUpperCase()}
+                Type: {cabin.type_cabin.toUpperCase()}
               </p>
               <p
                 className={`text-sm font-medium ${
                   cabin.available ? "text-green-700" : "text-red-700"
                 }`}
               >
-                {cabin.available ? "Disponibile" : "Prenotata"}
+                {cabin.available ? "Available" : "Booked"}
               </p>
             </div>
           ))}

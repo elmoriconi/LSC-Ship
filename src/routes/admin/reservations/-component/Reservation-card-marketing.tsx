@@ -30,7 +30,7 @@ export function ReservationCardMarketing({ reservation }: ReservationProps) {
   return (
     <Card className="p-3 w-full shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex flex-col justify-between">
       <div className="flex flex-col gap-1.5 text-gray-700 dark:text-gray-200">
-        <p><strong>Customer email:</strong> {reservation.customer_email}</p>
+        <p><strong>Customer Email:</strong> {reservation.customer_email}</p>
         <p><strong>Cruise:</strong> {reservation.name_cruise}</p>
         <p><strong>Price:</strong> €{reservation.price}</p>
 
@@ -39,10 +39,10 @@ export function ReservationCardMarketing({ reservation }: ReservationProps) {
   {reservation.cabins && reservation.cabins.length > 0 ? (
     reservation.cabins.map((cabin, idx) => (
       // @ts-ignore
-      <p key={idx}>Cabina n° {cabin}</p>
+      <p key={idx}>Cabin n° {cabin}</p>
     ))
   ) : (
-    <p className="text-gray-500">Nessuna cabina</p>
+    <p className="text-gray-500">No cabins</p>
   )}
 </div>
 
@@ -68,16 +68,16 @@ export function ReservationCardMarketing({ reservation }: ReservationProps) {
             className="h-7 px-2 text-xs"
             onClick={() => setShowDeleteAlert(true)}
           >
-            Elimina
+            Delete
           </Button>
 
           {showDeleteAlert && (
             <div className="absolute z-50">
               <div className="bg-white p-4 shadow-lg rounded-lg border">
-                <p>Sei sicuro di eliminare la prenotazione "{reservation.name_cruise}"?</p>
+                <p>Are you sure you want to delete this reservation: {reservation.customer_email}, {reservation.name_cruise}?</p>
                 <div className="flex justify-end gap-2 mt-2">
-                  <Button size="sm" onClick={onCancel}>Annulla</Button>
-                  <Button size="sm" variant="destructive" onClick={onConfirmDelete}>Conferma</Button>
+                  <Button size="sm" onClick={onCancel}>Cancel</Button>
+                  <Button size="sm" variant="destructive" onClick={onConfirmDelete}>Confirm</Button>
                 </div>
               </div>
             </div>
