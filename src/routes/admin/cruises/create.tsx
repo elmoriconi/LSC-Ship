@@ -130,13 +130,13 @@ function RouteComponent() {
           </div>
           <div className={wrapperClass}>
             <Label htmlFor="type_cruise" className="text-gray-700 font-medium mb-2">
-              Type Cruise
+              Type
             </Label>
             <Select
               value={formData.type_cruise ?? ''}
               onValueChange={value => setFormData(prev => ({ ...prev, type_cruise: value as newCruise["type_cruise"] }))}
             >
-              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full">
+              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
                 <SelectValue placeholder="Seleziona tipo crociera" />
               </SelectTrigger>
               <SelectContent>

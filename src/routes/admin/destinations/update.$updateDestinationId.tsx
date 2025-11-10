@@ -11,6 +11,7 @@ import { FormPlace } from './-components/FormPlace'
 import { Input } from '@/components/ui/input'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
 
 export const Route = createFileRoute('/admin/destinations/update/$updateDestinationId')({
   loader: async ({ params, context }) => {
@@ -90,28 +91,34 @@ export function RouteComponent() {
             <form.AppField name="continent">
               {(field) => <field.TextField label="Continent" />}
             </form.AppField>
-            <form.AppField name="img_url">
-              {(field) => (
-                <UploadDestination
+            <CardDescription className="space-y-4">
+              <Label className="mb-2 text-xl font-bold text-[#1b2a41]">Image</Label>
+              <form.AppField name="img_url">
+                {(field) => (
+                  <UploadDestination
                   destinationId={updateDestinationId}
                   onImageUploaded={(url) => {
                     field.setValue(url);
                     toast.success("Image updated successfully!");
                   }}
-                />
-              )}
-            </form.AppField>
-            <form.AppField name="type_destination">
-              {(field) => (
-                <field.Select
+                  />
+                )}
+              </form.AppField>
+            </CardDescription>
+            <CardDescription className="space-y-4">
+              <Label className="mb-2 text-xl font-bold text-[#1b2a41]">Type</Label>
+              <form.AppField name="type_destination">
+                {(field) => (
+                  <field.Select
                   label='Type'
                   values={[
                     { label: "Divertente", value: "Divertente" },
                     { label: "Romantica", value: "Romantica" },
                   ]}
-                />
-              )}
-            </form.AppField>
+                  />
+                )}
+              </form.AppField>
+            </CardDescription>
           </div>
           <div className="mt-4 w-full flex justify-start">
             <form.AppForm>
@@ -182,35 +189,29 @@ function UploadDestination({
     <div className="flex flex-col gap-3 ">
       <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600 cursor-pointer"/>
       {previewUrl && (
-        <div className="flex flex-col gap-2 mt-2 border">
+        <div className="flex flex-col gap-2 mt-2">
           <div className="flex gap-4 items-start">
             {/* Anteprima */}
             <div className="flex flex-col gap-1">
-              <p className="text-sm text-gray-500">Image Preview:</p>
+              <p className="text-sm text-gray-700">Image Preview:</p>
               <img
                 src={previewUrl}
                 alt="Preview"
                 className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
               />
+              {/* Upload completato*/}
+              {mutation.isSuccess && mutation.data?.url && (
+                <div className="flex flex-col items-center gap-1">
+                  <p className="text-green-600 font-medium">Uploaded Successfully!</p>
+                </div>
+              )}
             </div>
-
-            {/* Upload completato*/}
-            {mutation.isSuccess && mutation.data?.url && (
-              <div className="flex flex-col items-center gap-1">
-                <p className="text-green-600 font-medium">Uploaded Successfully!</p>
-                <img
-                  src={mutation.data.url}
-                  alt="Uploaded destination"
-                  className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-                />
-              </div>
-            )}
           </div>
 
           <Button
             type="button"
             onClick={handleUpload}
-            className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             disabled={mutation.isPending}
           >
             Confirm
