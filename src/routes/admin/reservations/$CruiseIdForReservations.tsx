@@ -1,4 +1,3 @@
-
 import { createFileRoute } from "@tanstack/react-router"
 import { mockCabinReservations } from "./-component/mockdata"
 import { CabinChart } from "./-component/CabinsMap"
@@ -42,8 +41,8 @@ function RouteComponent() {
       <header>
         <h2 className="text-2xl font-bold mb-2">{data.name_cruise}</h2>
         <p className="text-gray-600">
-          Nave: <strong>{data.name_ship}</strong> — Totali:{" "}
-          <strong>{data.tot_cabins}</strong> cabine
+          Ship: <strong>{data.name_ship}</strong> — Total:{" "}
+          <strong>{data.tot_cabins}</strong> Cabins
         </p>
       </header>
 
@@ -56,7 +55,7 @@ function RouteComponent() {
 
       {/* --------DETTAGLI CABINE-------- */}
       <section>
-        <h3 className="text-lg font-semibold mb-4">Dettagli cabine</h3>
+        <h3 className="text-lg font-semibold mb-4">Cabins' Details</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {data.cabins.map((cabin) => (
             <div
@@ -67,16 +66,16 @@ function RouteComponent() {
                   : "bg-red-100 border-red-300 hover:bg-red-200"
               }`}
             >
-              <p className="font-semibold">Cabina {cabin.num}</p>
+              <p className="font-semibold">Cabin {cabin.num}</p>
               <p className="text-sm text-gray-700">
-                Tipo: {cabin.type_cabin.toUpperCase()}
+                Type: {cabin.type_cabin.toUpperCase()}
               </p>
               <p
                 className={`text-sm font-medium ${
                   cabin.available ? "text-green-700" : "text-red-700"
                 }`}
               >
-                {cabin.available ? "Disponibile" : "Prenotata"}
+                {cabin.available ? "Available" : "Booked"}
               </p>
             </div>
           ))}

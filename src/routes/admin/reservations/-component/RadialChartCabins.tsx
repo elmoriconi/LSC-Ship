@@ -1,19 +1,5 @@
-
-import {
-  Label,
-  PolarGrid,
-  PolarRadiusAxis,
-  RadialBar,
-  RadialBarChart,
-} from "recharts"
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Label, PolarGrid, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { type ChartConfig, ChartContainer } from "@/components/ui/chart"
 import { Link } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
@@ -62,21 +48,18 @@ export function ChartRadialShape({
   return (
     <Card className="flex flex-col border-none shadow-none bg-transparent ">
       <CardHeader className="items-center  text-center">
-        
         <CardTitle className="ì font-bold">{title}</CardTitle>
         {subtitle && (
           <CardDescription className="flex items-center justify-center gap-3 text-sm text-muted-foreground">
             <span>{subtitle}</span>
             <Link to={navigateTo}>
               <Button className="bg-white border border-gray-300 p-2 text-black hover:text-white hover:bg-blue-600 transition-colors duration-200">
-                all info →
+                More →
               </Button>
             </Link>
           </CardDescription>
         )}
       </CardHeader>
-
-   
       <CardContent className="flex-1 mb-0">
         <ChartContainer
           config={chartConfig}
@@ -132,10 +115,8 @@ export function ChartRadialShape({
             />
           </PolarRadiusAxis>
         </RadialBarChart>
-
         </ChartContainer>
       </CardContent>
-
     </Card>
   )
 }

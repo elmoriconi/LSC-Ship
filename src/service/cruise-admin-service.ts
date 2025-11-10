@@ -65,7 +65,13 @@ export async function createCruise(data : any) {
     credentials: "include",
     body: JSON.stringify(data),
   });
-  return await response.json();
+  const json = await response.json();
+
+  if (!response.ok) {
+    throw new Error("Cruise creation error")
+  }
+  
+  return json;
 }
 
 export const deleteCruiseMutationOptions = () =>

@@ -1,21 +1,7 @@
-
 import * as React from "react"
 import { Label, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts"
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 
 // Tipo generico 
 export type RadialDataItem = {
@@ -114,8 +100,6 @@ export function ChartRadialGeneric({
           </RadialBarChart>
         </ChartContainer>
       </CardContent>
-
-
     </Card>
   )
 }

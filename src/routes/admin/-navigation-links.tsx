@@ -49,7 +49,7 @@ export const items: SidebarItem[] = [
   },
 
 {
-  title: "reservations",
+  title: "Reservations",
   icon: Mails,
   url: "/admin/reservations/", 
   visibility: ["marketing"]

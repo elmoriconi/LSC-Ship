@@ -1,5 +1,3 @@
-
-
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 
 type TicketStatus = {
@@ -20,8 +18,8 @@ export function CabinChart({
   available_cabins,
 }: CabinChartProps) {
   const statuses: TicketStatus[] = [
-    { label: "Prenotate", value: booked_cabins, color: "#ef4444" }, 
-    { label: "Disponibili", value: available_cabins, color: "#22c55e" }, 
+    { label: "Booked", value: booked_cabins, color: "#ef4444" }, 
+    { label: "Available", value: available_cabins, color: "#22c55e" }, 
   ]
 
   const total = tot_cabins
@@ -30,7 +28,7 @@ export function CabinChart({
   return (
     <Card className="w-full max-w-md mx-auto shadow-sm border border-gray-200">
       <CardHeader className="pb-2">
-        <CardTitle className="text-lg font-semibold">Stato Cabine</CardTitle>
+        <CardTitle className="text-lg font-semibold">Cabins Satus</CardTitle>
         <p className="text-3xl font-bold">{total}</p>
       </CardHeader>
 

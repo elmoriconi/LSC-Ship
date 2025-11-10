@@ -1,21 +1,6 @@
-
-import { TrendingUp } from "lucide-react"
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 
 export type LineChartDataItem = {
   month: string
@@ -36,8 +21,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartLine({
-  title = "Prenotazioni per mese",
-  subtitle = "Andamento annuale",
+  title = "Reservations by month",
+  subtitle = "Annual Overview",
   data,
 }: ChartLineDefaultProps) {
   return (
@@ -76,15 +61,6 @@ export function ChartLine({
           </LineChart>
         </ChartContainer>
       </CardContent>
-
-      {/* <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this year <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="text-muted-foreground leading-none">
-          Showing monthly reservations for the last 12 months
-        </div>
-      </CardFooter> */}
     </Card>
   )
 }

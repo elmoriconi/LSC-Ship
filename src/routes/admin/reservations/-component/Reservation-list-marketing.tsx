@@ -25,11 +25,11 @@ export default function ReservationListMarketing({
       {/* --- PAGINAZIONE --- */}
       <div className="dataTable-bottom flex flex-col sm:flex-row items-center justify-between gap-3 py-2 px-4   mb-6 bg-gray-100 dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 rounded-3xl shadow-inner">
         <div className="dataTable-info text-sm font-medium text-gray-600 dark:text-gray-400">
-          total{" "}
+          Total{" "}
           <span className="font-semibold text-blue-600 dark:text-blue-400">
             {total}
           </span>{" "}
-          results
+          Results
         </div>
 
         <h2 className="text-2xl align-center  font-bold text-blue-600  text-center">
@@ -64,8 +64,6 @@ export default function ReservationListMarketing({
         </div>
       </div>
 
-      
-
       {/* --- CARD GRID --- */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-4 pb-10">
         {displayedReservations?.length ? (
@@ -77,7 +75,7 @@ export default function ReservationListMarketing({
           ))
         ) : (
           <p className="text-center text-gray-500 dark:text-gray-400 col-span-full py-10 text-lg italic">
-            Nessuna prenotazione trovata
+            No reservations found
           </p>
         )}
       </div>
