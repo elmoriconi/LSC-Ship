@@ -71,7 +71,7 @@ export function SearchReservations({ cruises, onCruiseSelected }: Props) {
         type="submit"
         className="relative cursor-pointer bg-gradient-to-r from-cyan-300 to-sky-400 text-[#1b2a41] font-extrabold tracking-wide px-8 py-4 rounded-full shadow-xl overflow-hidden transition-all duration-300 ease-out hover:scale-105 hover:shadow-cyan-400/70 disabled:opacity-60"
       >
-        search
+        Search
       </Button>
 
       <Tooltip>
