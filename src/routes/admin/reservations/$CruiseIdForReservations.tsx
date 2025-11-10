@@ -1,64 +1,83 @@
-
 import { createFileRoute } from "@tanstack/react-router"
-import { mockCabinReservations } from "./-component/mockdata"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { cabinsCruise } from "@/service/reservation-admin"
 import { CabinChart } from "./-component/CabinsMap"
+import { ChartBarLabelCabins } from "./-component/CabinsBarChart"
 
-export const Route = createFileRoute(
-  "/admin/reservations/$CruiseIdForReservations"
-)({
+export const Route = createFileRoute("/admin/reservations/$CruiseIdForReservations")({
+  loader: async ({ params, context: { queryClient } }) => {
+    // Prefetch dei dati nel loader
+    await queryClient.ensureQueryData(cabinsCruise(params.CruiseIdForReservations))
+    return { CruiseIdForReservations: params.CruiseIdForReservations }
+  },
   component: RouteComponent,
   staticData: {
     bread: { title: "Cabin Reservations" },
   },
 })
 
-export type CabinLimitInfo = {
-  id: string
-  num: string
-  available: boolean
-  type_cabin: "singola" | "doppia" | "famigliare" | string
-}
-
-export type CabinReservationsStats = {
-  name_cruise: string
-  cruise_id: string
-  tot_cabins: number
-  booked_cabins: number
-  available_cabins: number
-}
-
-export type CabinReservations = CabinReservationsStats & {
-  name_ship: string
-  ship_id: string
-  cabins: CabinLimitInfo[]
-}
-
 function RouteComponent() {
-  const data: CabinReservations = mockCabinReservations
+  const queryClient = useQueryClient()
+  const { CruiseIdForReservations } = Route.useLoaderData()
+const { data, isLoading, error } = useQuery({
+  ...cabinsCruise(CruiseIdForReservations),
+  initialData: () =>
+    queryClient.getQueryData(cabinsCruise(CruiseIdForReservations).queryKey)
+})
+
+  if (isLoading) return <p>Caricamento dati nave...</p>
+  if (error) return <p>Errore: {(error as Error).message}</p>
+  if (!data) return <p>Nessun dato disponibile</p>
+
+  const cabins = data?.cabins ?? data?.ship?.cabins ?? []
+    const chartData = [
+    { tipo: "Singola", tot: data.tot_sing ?? 0 },
+    { tipo: "Doppia", tot: data.tot_dop ?? 0 },
+    { tipo: "Famigliare", tot: data.tot_fam ?? 0 },
+  ]
+
 
   return (
     <div className="p-6 space-y-10">
-
-      <header>
-        <h2 className="text-2xl font-bold mb-2">{data.name_cruise}</h2>
-        <p className="text-gray-600">
-          Nave: <strong>{data.name_ship}</strong> — Totali:{" "}
-          <strong>{data.tot_cabins}</strong> cabine
+    <header className="bg-white shadow-md rounded-lg p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 className="text-3xl font-extrabold text-blue-600 mb-2 sm:mb-0">
+          {data.name_cruise}
+        </h2>
+        <p className="text-gray-600 text-sm sm:text-base">
+          Nave: <strong className="text-blue-600">{data.ship?.name_ship}</strong> — 
+          Totali: <strong className="text-blue-600">{data.tot_cabins}</strong> cabine
         </p>
-      </header>
+      </div>
+      <div className="mt-4 sm:mt-0 flex gap-4">
+        <span className="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-semibold">
+          {data.available_cabins} disponibili
+        </span>
+        <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-semibold">
+          {data.booked_cabins} prenotate
+        </span>
+      </div>
+    </header>
 
-      {/* --------GRAFICI-------- */}
-      <CabinChart
-        tot_cabins={data.tot_cabins}
-        booked_cabins={data.booked_cabins}
-        available_cabins={data.available_cabins}
-      />
+      <div className="flex flex-row  w-full max-w-7xl mx-auto gap-26  justify-beetween">
+          <CabinChart
+            tot_cabins={data.tot_cabins}
+            booked_cabins={data.booked_cabins}
+            available_cabins={data.available_cabins}
+            
+          />
+        
+          <ChartBarLabelCabins
+            chartData={chartData}
+          />
+        
+      </div>
 
-      {/* --------DETTAGLI CABINE-------- */}
+
       <section>
         <h3 className="text-lg font-semibold mb-4">Dettagli cabine</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {data.cabins.map((cabin) => (
+          {cabins.map((cabin: any) => (
             <div
               key={cabin.id}
               className={`p-4 rounded-lg shadow border transition ${

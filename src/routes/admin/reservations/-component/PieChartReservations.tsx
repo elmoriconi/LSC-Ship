@@ -79,7 +79,7 @@ ChartPieDonutProps) {
               strokeWidth={5}
               activeIndex={activeIndex} // Indice del segmento attivo
               activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
-                console.log("Active shape props:", props),
+              
                 <g>
                   <Sector {...props} outerRadius={outerRadius + 10} />
                   <Sector

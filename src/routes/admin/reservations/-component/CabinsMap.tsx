@@ -50,7 +50,6 @@ export function CabinChart({
                   <span>{status.label}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-gray-600">{status.value}</span>
                   <span>{percent}%</span>
                 </div>
               </div>
