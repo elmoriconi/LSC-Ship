@@ -18,8 +18,7 @@ export function ReservationCardMarketing({ reservation }: ReservationProps) {
   const onConfirmDelete = () => {
     deleteMutation.mutate({ reservation_id: reservation.reservation_id }, {
       onSuccess: () => {
-        console.log("Reservation deleted", reservation.reservation_id);
-        setShowDeleteAlert(false);
+     setShowDeleteAlert(false);
       },
       onError: (err) => {
         console.error("Error deleting reservation", err);

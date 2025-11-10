@@ -5,7 +5,7 @@ import { ChevronsDown, Eraser } from "lucide-react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useState, useEffect } from "react"
 import { useAppForm } from "@/hooks/form"
-import { cabinsCruise } from "@/service/reservation-admin"
+import { cabinsStatsCruise } from "@/service/reservation-admin"
 
 type Cruise = {
   cruise_id: string
@@ -24,7 +24,7 @@ export function SearchReservations({ cruises, onCruiseSelected }: Props) {
 
 //attiva la query solo se selectedCruise e searchTriggered sono definiti
  const { data: dataCruise } = useQuery({
-    ...cabinsCruise(selectedCruise!),
+    ...cabinsStatsCruise(selectedCruise!),
     enabled: !!selectedCruise && searchTriggered, 
     
   })

@@ -40,8 +40,7 @@ export function DataTable<TData, TValue>({
   })
   React.useEffect(() => {
     Object.entries(filters).forEach((filter) => {
-      console.log("Filter passed to table: ", filter[0], filter[1])
-      table.getColumn(filter[0])?.setFilterValue(filter[1])
+    table.getColumn(filter[0])?.setFilterValue(filter[1])
     })
   }, [filters])
   return (

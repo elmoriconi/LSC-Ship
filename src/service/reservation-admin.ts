@@ -54,7 +54,7 @@ async function fetchStatsRes() {
   return await response.json();
 }
 
-export const cabinsCruise = (cruise_id: string)  => {
+export const cabinsStatsCruise = (cruise_id: string)  => {
   return queryOptions({
     queryKey: ["cabins-cruise", cruise_id],
     queryFn: () => fetchCabinsCruise(cruise_id),
@@ -87,6 +87,22 @@ async function fetchReservationsFilter({ cruise_id , skip = 3, limit = 12 }: { c
     },
 
     body: JSON.stringify({ cruise_id, skip, limit }),
+  })
+  return await response.json();
+}
+
+
+export const cabinsCruise = (cruise_id: string)  => {
+  return queryOptions({
+    queryKey: ["cabins-cruise", cruise_id],
+    queryFn: () => fetchCabinsDetailsCruise(cruise_id),
+  });
+}
+
+async function fetchCabinsDetailsCruise(cruise_id: string) {
+  const response = await fetch(`http://localhost/api/v0/reservation/cabins/${cruise_id}`, {
+    method: 'GET',
+    credentials: 'include',
   })
   return await response.json();
 }

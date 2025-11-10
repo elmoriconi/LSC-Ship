@@ -99,7 +99,6 @@ function RouteComponent() {
                       alt={place.name_place}
                       src={place.img_url ?? '/placeholder.png'}
                       onError={(e) => {
-                        console.log(place.img_url)
                         e.currentTarget.src = '/placeholder.png'
                         e.currentTarget.onerror = null
                       }}

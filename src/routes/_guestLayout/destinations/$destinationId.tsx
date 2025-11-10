@@ -17,6 +17,7 @@ export const Route = createFileRoute('/_guestLayout/destinations/$destinationId'
 function RouteComponent() {
   const { destinationId } = Route.useParams()
   const { data: destination } = useSuspenseQuery(destinationDetailsQuery(destinationId))
+  console.log(destinationId)
   return( 
     <div className="flex flex-col w-full min-h-screen dark:bg-slate-950">
       <div className="container mx-auto py-6 w-full">

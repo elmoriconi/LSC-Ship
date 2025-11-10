@@ -53,7 +53,6 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
             onChange: updateCustomerSchema
         },
         onSubmit: async ({value}) => {
-            console.log("mutation")
             mutation.mutate(
                 value,
                 {onSuccess: () => {setUpdate(false), 

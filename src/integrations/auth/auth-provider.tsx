@@ -90,7 +90,6 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
                 type_user: data.user_info.type_user
             }
             setUser(user_log)
-            console.log("CONSOLE LOG USER login AFTER SETUSER", user)
             return user_log
         }
         return null
