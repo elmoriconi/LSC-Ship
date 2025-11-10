@@ -50,10 +50,10 @@ const { data, isLoading, error } = useQuery({
       </div>
       <div className="mt-4 sm:mt-0 flex gap-4">
         <span className="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-semibold">
-          {data.available_cabins} disponibili
+          {data.available_cabins} available
         </span>
         <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-semibold">
-          {data.booked_cabins} prenotate
+          {data.booked_cabins} booked
         </span>
       </div>
     </header>
