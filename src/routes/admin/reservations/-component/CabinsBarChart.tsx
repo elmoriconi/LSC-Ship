@@ -41,9 +41,9 @@ export function ChartBarLabelCabins({ chartData }: ChartBarLabelCabinsProps) {
   return (
     <Card className="mx-auto w-full shadow-md rounded-lg overflow-hidden px-6  gap-2">
       <CardHeader className="pb-1">
-        <CardTitle className="text-base font-semibold">Prenotazioni per tipo di cabina</CardTitle>
+        <CardTitle className="text-base font-semibold">Reservations stats by cabin type</CardTitle>
         <CardDescription className="text-sm text-gray-500">
-          Totale cabine prenotate per tipo
+          Total of cabins booked for each type
         </CardDescription>
       </CardHeader>
       <CardContent className="p-2 h-[130px]">
@@ -80,9 +80,6 @@ export function ChartBarLabelCabins({ chartData }: ChartBarLabelCabinsProps) {
           </BarChart>
         </ChartContainer>
       </CardContent>
-
     </Card>
   )
 }
-
-

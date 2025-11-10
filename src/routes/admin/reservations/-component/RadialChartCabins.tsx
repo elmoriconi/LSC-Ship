@@ -53,7 +53,7 @@ export function ChartRadialShape({
           <CardDescription className="flex items-center justify-center gap-3 text-sm text-muted-foreground">
             <span>{subtitle}</span>
             <Link to={navigateTo}>
-              <Button className="bg-white border border-gray-300 p-2 text-black hover:text-white hover:bg-blue-600 transition-colors duration-200">
+              <Button className="bg-white cursor-pointer border border-gray-300 p-2 text-black hover:text-white hover:bg-blue-600 transition-colors duration-200">
                 More →
               </Button>
             </Link>

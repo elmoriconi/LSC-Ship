@@ -47,7 +47,7 @@ export function ReservationCardMarketing({ reservation , handleDelete }: Reserva
                 : "bg-green-100 text-green-800"
             }`}
           >
-            {reservation.cancelled ? "Disattivata" : "Attiva"}
+            {reservation.cancelled ? "Cancelled" : "Active"}
           </span>
         </p>
       </div>

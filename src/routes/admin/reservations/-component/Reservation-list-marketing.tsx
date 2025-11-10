@@ -25,7 +25,7 @@ export default function ReservationListMarketing({
   return (
     <div className="flex flex-col w-full p-6 bg-white rounded-3xl shadow-lg border border-gray-200 transition-all duration-300 hover:shadow-xl">
       {/* --- PAGINAZIONE --- */}
-      <div className="dataTable-bottom flex flex-col sm:flex-row items-center justify-between gap-3 py-2 px-4   mb-6 bg-gray-100 dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 rounded-3xl shadow-inner">
+      <div className="dataTable-bottom flex flex-col sm:flex-row items-center justify-between gap-3 py-2 px-4 mb-6 bg-gray-100 dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 rounded-3xl shadow-inner">
         <div className="dataTable-info text-sm font-medium text-gray-600 dark:text-gray-400">
           Total{" "}
           <span className="font-semibold text-blue-600 dark:text-blue-400">
@@ -34,7 +34,7 @@ export default function ReservationListMarketing({
           Results
         </div>
 
-        <h2 className="text-2xl align-center  font-bold text-blue-600  text-center">
+        <h2 className="text-2xl align-center font-bold text-blue-600 text-center">
         Reservation List
       </h2>
 

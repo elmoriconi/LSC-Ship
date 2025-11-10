@@ -55,7 +55,7 @@ export function ChartRadialGeneric({
         {subtitle && <CardDescription>{subtitle}</CardDescription>}
       </CardHeader>
 
-      <CardContent className="flex  items-center ">
+      <CardContent className="flex items-center ">
         <ChartContainer
           config={chartConfig}
           className="mx-auto aspect-square w-full"

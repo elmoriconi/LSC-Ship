@@ -28,7 +28,7 @@ export function CabinChart({
   return (
     <Card className="w-full max-w-md mx-auto shadow-sm border border-gray-200">
       <CardHeader className="pb-2">
-        <CardTitle className="text-lg font-semibold">Cabins Satus</CardTitle>
+        <CardTitle className="text-lg font-semibold">Cabins Status</CardTitle>
         <p className="text-3xl font-bold">{total}</p>
       </CardHeader>
 

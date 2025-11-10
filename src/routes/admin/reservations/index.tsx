@@ -217,7 +217,7 @@ const handlePageChange = async (newPage: number) => {
 
 
   return (
-    <div className="flex flex-col w-full min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="flex flex-col w-full min-h-screen bg-slate-50 dark:bg-slate-950 p-5">
       <div className="flex flex-col w-full gap-6 pt-8 pb-4 px-8 lg:px-20">
         <h1 className="text-blue-600 text-4xl font-bold text-center">Reservations</h1>
         <div className="w-full flex flex-col lg:flex-row justify-end items-center -mt-10 py-10 gap-4">
@@ -228,7 +228,7 @@ const handlePageChange = async (newPage: number) => {
 
       <div className="flex flex-col lg:flex-row w-full px-8 lg:px-12 mt-0 gap-6">
         {/* ---------- Colonna sinistra ---------- */}
-        <div className="w-full lg:w-[40%] grid grid-cols-1 sm:grid-cols-2 border-r border-gray-200 auto-rows-min self-start -mt-30 gap-4">
+        <div className="w-full lg:w-[40%] grid grid-cols-1 sm:grid-cols-2 border-r border-gray-200 auto-rows-min self-start -mt-24 gap-4">
           {selectedCruiseData && (
             <ChartRadialShape
               title={selectedCruiseData.name_cruise}

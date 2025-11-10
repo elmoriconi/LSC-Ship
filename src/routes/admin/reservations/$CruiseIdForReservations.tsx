@@ -46,22 +46,22 @@ const { data, isLoading, error } = useQuery({
         {data.name_cruise}
       </h2>
       <p className="text-gray-600 text-sm sm:text-base">
-        Nave: <strong className="text-blue-600">{data.ship?.name_ship}</strong> — 
-        Totali: <strong className="text-blue-600">{data.tot_cabins}</strong> cabine
+          Ship: <strong>{data.name_ship}</strong> — Total:{" "}
+          <strong>{data.tot_cabins}</strong> Cabins
       </p>
     </div>
 
     <div className="mt-4 sm:mt-0 flex gap-4">
       <span className="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-semibold shadow-sm">
-        {data.available_cabins} disponibili
+         {data.available_cabins} available
       </span>
       <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-semibold shadow-sm">
-        {data.booked_cabins} prenotate
+         {data.booked_cabins} booked
       </span>
     </div>
   </header>
 
-
+  
       <div className="flex flex-row  w-full max-w-7xl mx-auto gap-26  justify-beetween">
           <CabinChart
             tot_cabins={data.tot_cabins}
