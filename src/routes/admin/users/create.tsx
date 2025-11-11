@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -63,81 +63,87 @@ function RouteComponent() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full">
-      <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
-        
-        <CardHeader className="mb-6">
-          <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
-            New User
-          </CardTitle>
-          <CardDescription className="text-center text-gray-500">
-            The following fields are required, make sure to fill them all.
-          </CardDescription>
-        </CardHeader>
+<form onSubmit={handleSubmit} className="p-6 flex flex-col h-100 w-full items-center">
+  <Card className="p-8 flex flex-col h-full sm:w-[900px] shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
 
-        <CardContent className="space-y-6">
-          <div className={wrapperClass}>
-            <Label htmlFor="email" className="text-gray-700 font-medium mb-2">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            />
-          </div>
+    <CardHeader className="mb-6">
+      <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
+        New User
+      </CardTitle>
+      <CardDescription className="text-center text-gray-500">
+        The following fields are required, make sure to fill them all.
+      </CardDescription>
+    </CardHeader>
 
-          <div className={wrapperClass}>
-            <Label htmlFor="password" className="text-gray-700 font-medium mb-2">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            />
-          </div>
+    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      {/* Email */}
+      <div className={wrapperClass}>
+        <Label htmlFor="email" className="text-gray-700 font-medium mb-2">Email</Label>
+        <Input
+          id="email"
+          type="email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          className={inputClass}
+        />
+      </div>
+      <div className={wrapperClass}>
+        <Label htmlFor="password" className="text-gray-700 font-medium mb-2">Password</Label>
+        <Input
+          id="password"
+          type="password"
+          name="password"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          className={inputClass}
+        />
+      </div>
 
-          <div className={wrapperClass}>
-            <Label htmlFor="type_user" className="text-gray-700 font-medium mb-2">Type</Label>
-            <Select
-              aria-label="User Type"
-              value={formData.type_user ?? ""}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, type_user: value as NewUser["type_user"] }))
-              }
-            >
-              <SelectTrigger className="p-3 rounded-xl cursor-pointer border border-gray-300 hover:shadow-sm transition-shadow w-full">
-                <SelectValue placeholder="Seleziona tipo utente" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="admin">Admin</SelectItem>
-                <SelectItem value="marketing">Marketing</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </CardContent>
+      {/* Type */}
+      <div className={wrapperClass}>
+        <Label htmlFor="type_user" className="text-gray-700 font-medium mb-2">Type</Label>
+        <Select
+          aria-label="User Type"
+          value={formData.type_user ?? ""}
+          onValueChange={(value) =>
+            setFormData((prev) => ({ ...prev, type_user: value as NewUser["type_user"] }))
+          }
+        >
+          <SelectTrigger className={`${inputClass} w-full cursor-pointer`}>
+            <SelectValue placeholder="Seleziona tipo utente" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="admin">Admin</SelectItem>
+            <SelectItem value="marketing">Marketing</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
-        <CardFooter className="flex flex-col space-y-3 mt-4">
-          <Button
-            type="submit"
-            className="w-full bg-gradient-to-r cursor-pointer from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
-          >
-            Create User
-          </Button>
+      <div className={wrapperClass}>
+        <Button
+          type="submit"
+          className="w-full md:w-auto bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold mt-5 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+        >
+          Create User
+        </Button>    
+        {mutation.isError && (
+      <p className="text-red-600 text-center font-medium mt-4">{mutation.error?.message}</p>
+    )}
+    {mutation.isSuccess && (
+      <p className="text-green-600 text-center font-medium mt-4">User created successfully!</p>
+    )}
+      </div>
 
-          {mutation.isError && (
-            <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>
-          )}
-          {mutation.isSuccess && (
-            <p className="text-green-600 text-center font-medium">User created successfully!</p>
-          )}
-        </CardFooter>
-      </Card>
-    </form>
+    </CardContent>
+
+
+
+  </Card>
+</form>
+
   );
 }

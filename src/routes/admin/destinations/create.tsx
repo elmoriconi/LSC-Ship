@@ -67,8 +67,8 @@ function RouteComponent() {
   const wrapperClass = "flex flex-col space-y-3 relative"
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full">
-      <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
+    <form onSubmit={handleSubmit} className="p-6 flex flex-col py-10 w-full items-center">
+      <Card className="p-8 flex flex-col h-full sm:w-[900px] shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
         <CardHeader className="mb-6">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
             New Destination
@@ -78,116 +78,108 @@ function RouteComponent() {
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-6">
+<CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-          {/* Nome destinazione */}
-          <div className={wrapperClass}>
-            <Label htmlFor="name_destination" className="text-gray-700 font-medium mb-2">
-              Name
-            </Label>
-            <Input
-              id="name_destination"
-              type="text"
-              name="name_destination"
-              value={formData.name_destination}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            />
-          </div>
+  {/* Nome destinazione */}
+  <div className={wrapperClass}>
+    <Label htmlFor="name_destination" className="text-gray-700 font-medium mb-2">Name</Label>
+    <Input
+      id="name_destination"
+      type="text"
+      name="name_destination"
+      value={formData.name_destination}
+      onChange={handleChange}
+      required
+      className={inputClass}
+    />
+  </div>
 
-          {/* Continente */}
-          <div className={wrapperClass}>
-            <Label htmlFor="continent" className="text-gray-700 font-medium mb-2">
-              Continent
-            </Label>
-            {/* <Input
-              id="continent"
-              type="text"
-              name="continent"
-              value={formData.continent}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            /> */}
-            <Select value={formData.continent ?? ""} onValueChange={value => setFormData(prev => ({...prev, continent: value}))}>
-              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
-                <SelectValue placeholder="Select continent" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Europe">Europe</SelectItem>
-                <SelectItem value="Asia">Asia</SelectItem>
-                <SelectItem value="North America">North America</SelectItem>
-                <SelectItem value="Africa">Africa</SelectItem>
-                <SelectItem value="Oceania">Oceania</SelectItem>
-                <SelectItem value="Central America">Central America</SelectItem>
-                <SelectItem value="South America">South America</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+  {/* Continente */}
+  <div className={wrapperClass}>
+    <Label htmlFor="continent" className="text-gray-700 font-medium mb-2">Continent</Label>
+    <Select value={formData.continent ?? ""} onValueChange={value => setFormData(prev => ({...prev, continent: value}))}>
+      <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
+        <SelectValue placeholder="Select continent" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="Europe">Europe</SelectItem>
+        <SelectItem value="Asia">Asia</SelectItem>
+        <SelectItem value="North America">North America</SelectItem>
+        <SelectItem value="Africa">Africa</SelectItem>
+        <SelectItem value="Oceania">Oceania</SelectItem>
+        <SelectItem value="Central America">Central America</SelectItem>
+        <SelectItem value="South America">South America</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
 
-          {/* Latitudine */}
-          <div className={wrapperClass}>
-            <Label htmlFor="latitude" className="text-gray-700 font-medium mb-2">
-              Latitude
-            </Label>
-            <Input
-              id="latitude"
-              type="number"
-              step="any"
-              name="latitude"
-              value={formData.latitude}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            />
-          </div>
+  {/* Latitudine */}
+  <div className={wrapperClass}>
+    <Label htmlFor="latitude" className="text-gray-700 font-medium mb-2">Latitude</Label>
+    <Input
+      id="latitude"
+      type="number"
+      step="any"
+      name="latitude"
+      value={formData.latitude}
+      onChange={handleChange}
+      required
+      className={inputClass}
+    />
+  </div>
 
-          {/* Longitudine */}
-          <div className={wrapperClass}>
-            <Label htmlFor="longitude" className="text-gray-700 font-medium mb-2">
-              Longitude
-            </Label>
-            <Input
-              id="longitude"
-              type="number"
-              step="any"
-              name="longitude"
-              value={formData.longitude}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            />
-          </div>
+  {/* Longitudine */}
+  <div className={wrapperClass}>
+    <Label htmlFor="longitude" className="text-gray-700 font-medium mb-2">Longitude</Label>
+    <Input
+      id="longitude"
+      type="number"
+      step="any"
+      name="longitude"
+      value={formData.longitude}
+      onChange={handleChange}
+      required
+      className={inputClass}
+    />
+  </div>
 
-          {/* Tipo destinazione */}
-          <div className={wrapperClass}>
-            <Label htmlFor="type_destination" className="text-gray-700 font-medium mb-2">
-              Type
-            </Label>
-            <Select
-              value={formData.type_destination ?? ''}
-              onValueChange={value => setFormData(prev => ({ ...prev, type_destination: value as newDestination["type_destination"] }))}
-            >
-              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
-                <SelectValue placeholder="Select type destination" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Divertente">Divertente</SelectItem>
-                <SelectItem value="Romantica">Romantica</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+  <div className={wrapperClass}>
+    <Label htmlFor="type_destination" className="text-gray-700 font-medium mb-2">Type</Label>
+    <Select
+      value={formData.type_destination ?? ''}
+      onValueChange={value => setFormData(prev => ({ ...prev, type_destination: value as newDestination["type_destination"] }))}
+    >
+      <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
+        <SelectValue placeholder="Select type destination" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="Divertente">Divertente</SelectItem>
+        <SelectItem value="Romantica">Romantica</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
 
-        </CardContent>
+  {/* Pulsante accanto a Tipo destinazione */}
+  <div className={wrapperClass} >
+    <Button
+      type="submit"
+      className="w-full md:w-auto bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold mt-6  rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+    >
+      Save Destination
+    </Button>
+  </div>
 
-        <CardFooter className="flex flex-col space-y-3 mt-4">
-          <Button
+</CardContent>
+
+{/* Rimuoviamo CardFooter, il pulsante è già dentro la griglia */}
+
+        <CardFooter className="flex flex-col space-y-3 mt-6">
+          {/* <Button
             type="submit"
-            className="cursor-pointer w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 px-8 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
-            Add Destination
-          </Button>
+            Save Destination
+          </Button> */}
 
           {mutation.isError && (
             <p className="text-red-600 text-center font-medium">{mutation.error?.message}</p>

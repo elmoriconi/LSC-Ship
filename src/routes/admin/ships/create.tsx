@@ -54,54 +54,60 @@ function RouteComponent() {
   const wrapperClass = "flex flex-col space-y-2 relative"
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full">
-      <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
+<form onSubmit={handleSubmit} className="p-6 flex flex-col h-100 w-full items-center">
+  <Card className="p-8 flex flex-col h-full sm:w-[900px] shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
+    
+    <CardHeader className="mb-6">
+      <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
+        New Ship
+      </CardTitle>
+      <CardDescription className='text-center text-gray-500'>
+        The following fields are required, make sure to fill them all.
+      </CardDescription>
+    </CardHeader>
 
-        <CardHeader className="mb-6">
-          <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
-            New Ship
-          </CardTitle>
-          <CardDescription className='text-center text-gray-500'>
-            The following fields are required, make sure to fill them all.
-          </CardDescription>
-        </CardHeader>
+    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <CardContent className="space-y-6">
-          <div className={wrapperClass}>
-            <Label htmlFor="name_ship" className="text-gray-700 font-medium mb-2">Name</Label>
-            <Input
-              id="name_ship"
-              type="text"
-              name="name_ship"
-              value={formData.name_ship}
-              onChange={handleChange}
-              required
-              className={inputClass}
-            />
-          </div>
+      {/* Nome nave */}
+      <div className={wrapperClass}>
+        <Label htmlFor="name_ship" className="text-gray-700 font-medium mb-2">Name</Label>
+        <Input
+          id="name_ship"
+          type="text"
+          name="name_ship"
+          value={formData.name_ship}
+          onChange={handleChange}
+          required
+          className={inputClass}
+        />
+      </div>
 
-          <div className={wrapperClass}>
-            <Label htmlFor="gradoconf" className="text-gray-700 font-medium mb-2">Comfort</Label>
-            <Select
-              aria-label="Comfort" //per collegarlo alla label sopra
-              value={formData.gradoconf ?? ''}
-              onValueChange={value => setFormData(prev => ({ ...prev, gradoconf: value as newShip["gradoconf"] }))}
-            >
-              <SelectTrigger className={`${inputClass} w-full cursor-pointer`}>
-                <SelectValue placeholder="Select comfort level" />
-              </SelectTrigger>
-              <SelectContent className="rounded-xl shadow-md">
-                <SelectItem value="1">1</SelectItem>
-                <SelectItem value="2">2</SelectItem>
-                <SelectItem value="3">3</SelectItem>
-                <SelectItem value="4">4</SelectItem>
-                <SelectItem value="5">5</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </CardContent>
+      {/* Comfort */}
+      <div className={wrapperClass}>
+        <Label htmlFor="gradoconf" className="text-gray-700 font-medium mb-2">Comfort</Label>
+        <Select
+          aria-label="Comfort"
+          value={formData.gradoconf ?? ''}
+          onValueChange={value => setFormData(prev => ({ ...prev, gradoconf: value as newShip["gradoconf"] }))}
+        >
+          <SelectTrigger className={`${inputClass} w-full cursor-pointer`}>
+            <SelectValue placeholder="Select comfort level" />
+          </SelectTrigger>
+          <SelectContent className="rounded-xl shadow-md">
+            <SelectItem value="1">1</SelectItem>
+            <SelectItem value="2">2</SelectItem>
+            <SelectItem value="3">3</SelectItem>
+            <SelectItem value="4">4</SelectItem>
+            <SelectItem value="5">5</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
-        <CardFooter className="flex flex-col space-y-3 mt-4">
+
+
+    </CardContent>
+
+            <CardFooter className="flex flex-col space-y-3 mt-4">
           <Button
             type="submit"
             className="w-full bg-gradient-to-r cursor-pointer from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
@@ -117,7 +123,8 @@ function RouteComponent() {
           )}
         </CardFooter>
 
-      </Card>
-    </form>
+  </Card>
+</form>
+
   )
 }

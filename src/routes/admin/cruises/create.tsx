@@ -75,8 +75,8 @@ function RouteComponent() {
   const wrapperClass = "flex flex-col space-y-3 relative"
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 flex flex-col h-full w-full">
-      <Card className="p-8 flex flex-col h-full w-full shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
+    <form onSubmit={handleSubmit} className="p-6 flex flex-col py-10 w-full items-center">
+      <Card className="p-8 flex flex-col h-full   sm:w-[900px] shadow-2xl rounded-3xl bg-white border border-gray-100 transition-transform hover:scale-[1.01] hover:shadow-3xl">
         <CardHeader className="mb-6">
           <CardTitle className="text-center text-3xl font-extrabold text-blue-700 tracking-wide">
             New Cruise
@@ -85,7 +85,7 @@ function RouteComponent() {
             The following fields are required, make sure to fill them all.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className={wrapperClass}>
             <Label htmlFor="name_cruise" className="text-gray-700 font-medium mb-2">
               Name
@@ -100,6 +100,25 @@ function RouteComponent() {
               className={inputClass}
             />
           </div> 
+           <div className={wrapperClass}>
+            <Label htmlFor="type_cruise" className="text-gray-700 font-medium mb-2">
+              Type
+            </Label>
+            <Select
+              value={formData.type_cruise ?? ''}
+              onValueChange={value => setFormData(prev => ({ ...prev, type_cruise: value as newCruise["type_cruise"] }))}
+            >
+              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
+                <SelectValue placeholder="Seleziona tipo crociera" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Per famiglia e bambini">Per famiglia e bambini</SelectItem>
+                <SelectItem value="Luna di miele tradizionale">Luna di miele tradizionale</SelectItem>
+                <SelectItem value="Per famiglia">Per famiglia</SelectItem>
+                <SelectItem value="Luna di miele alternativa">Luna di miele alternativa</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>   
           <div className={wrapperClass}>
             <Label htmlFor="date_start" className="text-gray-700 font-medium mb-2">
               Date Start
@@ -128,25 +147,7 @@ function RouteComponent() {
               className={inputClass}
             />
           </div>
-          <div className={wrapperClass}>
-            <Label htmlFor="type_cruise" className="text-gray-700 font-medium mb-2">
-              Type
-            </Label>
-            <Select
-              value={formData.type_cruise ?? ''}
-              onValueChange={value => setFormData(prev => ({ ...prev, type_cruise: value as newCruise["type_cruise"] }))}
-            >
-              <SelectTrigger className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
-                <SelectValue placeholder="Seleziona tipo crociera" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Per famiglia e bambini">Per famiglia e bambini</SelectItem>
-                <SelectItem value="Luna di miele tradizionale">Luna di miele tradizionale</SelectItem>
-                <SelectItem value="Per famiglia">Per famiglia</SelectItem>
-                <SelectItem value="Luna di miele alternativa">Luna di miele alternativa</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>          
+       
           <div className={wrapperClass}>
             <Label htmlFor="ship_id" className="text-gray-700 font-medium mb-2">
               Ship
@@ -156,7 +157,7 @@ function RouteComponent() {
                 <Button
                   variant="outline"
                   role="combobox"
-                  className=" w-100 bg-white cursor-pointer text-[#1b2a41] font-bold tracking-wide border border-slate-100 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 ">
+                  className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
                   <span className="truncate text-[#1b2a41]">
                     {formData.ship_id 
                       ? ships?.find((ship: Ship) => ship.id === formData.ship_id)?.name_ship
@@ -165,7 +166,7 @@ function RouteComponent() {
                   <ChevronsDown className="opacity-80" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-full p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2">
+              <PopoverContent className="w-full p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2 ">
                 {ships.map((ship: Ship) => (
                   <button key={ship.id} type="button" onClick={() => {{setFormData(prev => ({ ...prev, ship_id: ship.id}))}; setOpenShip(false)}}>
                     {ship.name_ship}
@@ -183,7 +184,7 @@ function RouteComponent() {
                 <Button
                   variant="outline"
                   role="combobox"
-                  className=" w-100 bg-white cursor-pointer text-[#1b2a41] font-bold tracking-wide border border-slate-100 shadow-[0_4px_15px_rgba(255,255,255,0.4)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_20px_rgba(255,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-300 ">
+                  className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
                   <span className="truncate text-[#1b2a41]">
                     {formData.itinerary_id 
                       ? itineraries?.find((it: Itinerary) => it.id === formData.itinerary_id)?.name_itinerary
@@ -202,10 +203,10 @@ function RouteComponent() {
             </Popover>
           </div>
         </CardContent>
-        <CardFooter className="flex flex-col space-y-3 mt-4">
+        <CardFooter className="flex flex-col space-y-3 mt-4 mb-4">
           <Button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+            className="w-60 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
           >
             Create Cruise
           </Button>

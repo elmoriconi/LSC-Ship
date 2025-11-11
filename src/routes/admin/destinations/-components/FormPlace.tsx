@@ -206,54 +206,62 @@ function UploadPlace({ placeId }: { placeId: string }) {
       }
     )
   }
-  return (
-    <div className="flex flex-col gap-3 mt-2">
-      <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">Upload Image</Label>
-      <Input
-        type="file"
-        accept="image/*"
-        onChange={handleFileChange}
-        className="border-gray-300 dark:border-gray-600 cursor-pointer"
-      />
-      {previewUrl && (
-        <div className="flex flex-col gap-2 mt-2">
-          <div className="flex gap-4 items-start">
-            {/* Anteprima */}
-            <div className="flex flex-col gap-1">
-              <p className="text-sm text-gray-500">Image Preview:</p>
-              <img
-                src={previewUrl}
-                alt="Preview"
-                className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-              />
-            </div>
+return (
+  <div className="flex flex-col gap-3">
+    <Label className="block text-gray-700 dark:text-gray-300 font-semibold">
+      Upload Image
+    </Label>
+    <Input
+      type="file"
+      accept="image/*"
+      onChange={handleFileChange}
+      className="border-gray-300 dark:border-gray-600 cursor-pointer"
+    />
+    {previewUrl && (
+      <div className="flex flex-col gap-2 mt-2">
+        <div className="flex gap-4 items-start">
+          {/* Anteprima */}
+          <div className="flex flex-col gap-1">
+            <p className="text-sm text-gray-700">Image Preview:</p>
+            <img
+              src={previewUrl}
+              alt="Preview"
+              className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+            />
+
             {/* Upload completato */}
             {mutation.isSuccess && mutation.data?.url && (
               <div className="flex flex-col items-center gap-1">
-                <p className="text-green-600 font-medium">Upload completed successfully!</p>
-                <img
+                <p className="text-green-600 font-medium">
+                  Uploaded Successfully!
+                </p>
+                {/* <img
                   src={mutation.data.url}
                   alt="Uploaded Place"
                   className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-                />
+                /> */}
               </div>
             )}
           </div>
-          <Button
-            type="button"
-            onClick={handleUpload}
-            className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-            disabled={mutation.isPending}
-          >
-            Confirm
-          </Button>
         </div>
-      )}
-      {mutation.isError && (
-        <p className="text-red-500 text-sm mt-1">
-          {mutation.error instanceof Error ? mutation.error.message : 'Error uploading'}
-        </p>
-      )}
-    </div>
-  )
+        <Button
+          type="button"
+          onClick={handleUpload}
+          className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+          disabled={mutation.isPending}
+        >
+          Confirm
+        </Button>
+      </div>
+    )}
+    {mutation.isError && (
+      <p className="text-red-500 text-sm mt-1">
+        {mutation.error instanceof Error
+          ? mutation.error.message
+          : 'Error uploading'}
+      </p>
+    )}
+  </div>
+)
+
 }

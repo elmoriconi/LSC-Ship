@@ -75,17 +75,25 @@ function Homepage() {
       <div className="flex justify-start items-center mt-7 px-10">
         <CruiseSearchbar onDataUpdate={handleDataUpdate} />
       </div>
-      <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
-        {activeCruises.map(cruise => (
-          <div
-            key={cruise.id}
-            className="flex-none w-[450px] flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105">
-            <div className="flex-1 flex flex-col ">
-              <CruiseCard cruise={cruise} />
+        <div className="flex gap-8 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
+          {activeCruises.length === 0 ? (
+            <div className="w-full text-center text-xl text-slate-600 py-20">
+              No cruises available
             </div>
-          </div>
-        ))}
-      </div>
+          ) : (
+            activeCruises.map(cruise => (
+              <div
+                key={cruise.id}
+                className="flex-none w-[450px] flex flex-col justify-between transition-all duration-300 overflow-hidden hover:scale-105"
+              >
+                <div className="flex-1 flex flex-col ">
+                  <CruiseCard cruise={cruise} />
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
       <div className="w-full h-full mt-10">
         <MapDestinations /> 
       </div>       

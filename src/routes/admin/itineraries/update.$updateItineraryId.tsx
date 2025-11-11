@@ -103,9 +103,21 @@ export function RouteComponent() {
     >
       <Card className="p-6 flex flex-col h-full w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all hover:scale-[1.01] hover:shadow-2xl">
         <CardHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
-          <CardTitle className="text-center text-3xl font-extrabold text-blue-600 dark:text-blue-400">
-            Update Itinerary
-          </CardTitle>
+          <div className="flex items-center justify-between">
+            <Button
+              type="button"
+              onClick={() => {
+                toast.success("Ritorno alla dashboard")
+                setTimeout(() => navigate({ to: "/admin/itineraries" }), 1000)
+              }}
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
+            >
+              Itineraries Dashboard
+            </Button>
+            <CardTitle className="absolute left-1/2 transform -translate-x-1/2 text-4xl font-extrabold text-blue-600 dark:text-blue-400">
+              Update Itinerary
+            </CardTitle>
+          </div>
           <CardDescription className="text-center text-gray-600 dark:text-gray-300 mt-1">
             Update name, add and remove destinations
           </CardDescription>
