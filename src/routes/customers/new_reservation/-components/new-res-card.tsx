@@ -50,10 +50,10 @@ export function NewResCard({cruiseId}: {cruiseId: string}) {
     onSubmit: async ({value}) => {
     try {
       const response = await makeReservationQuery({adults: value.adults, kids: value.kids, cruise_id: value.cruise_id, cabins: value.cabins})
-      removeItemFromCart(cartItem!.cruise.id)
       navigate({
         to: `/customers/reservations/${response}`
       })
+      setTimeout(() => {removeItemFromCart(cartItem!.cruise.id)}, 250)
       } catch(error) {
         setShowModal(true)
       }
