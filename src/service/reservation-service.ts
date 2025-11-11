@@ -16,6 +16,9 @@ async function fetchReservations() {
         method: 'GET',
         credentials: "include",
     })
+    if (!response.ok) {
+        return []
+    }
     return await response.json();
 }
 
