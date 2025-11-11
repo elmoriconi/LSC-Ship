@@ -1,6 +1,7 @@
 import { parseStringToDate } from "@/lib/utils";
 import type { Cruise } from "@/routes/_guestLayout";
 import { Card, CardContent, CardFooter, CardHeader} from "./ui/card";
+import { Link } from "@tanstack/react-router";
 
 type CardListProps = {
   cruise: Cruise;
@@ -53,11 +54,14 @@ export function CruiseCard({ cruise }: CardListProps) {
       </CardHeader>
       <CardContent className="px-4 py-0 mt-0 flex justify-between">
         <h2 className="text-lg font-bold text-[#1b2a41] truncate">{cruise.name_cruise}</h2>
-        <a 
-          href={`/cruises/${cruise.id}`} 
-          className="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300">
-            See Cruise ➜
-        </a>
+        <Link
+              to="/cruises/$cruiseId"
+              params={{ cruiseId: cruise.id }}
+              preload="intent"
+            className="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300">
+              See Cruise ➜
+            </Link>
+
       </CardContent>
       <CardFooter className="border-t border-gray-200 flex justify-between px-4 py-3 text-sm text-gray-700 relative mt-0 mb-2">
         <div className="space-y-1 text-left">
