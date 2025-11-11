@@ -6,10 +6,10 @@ import {customerDetailQuery} from "@/service/customer-admin";
 import { useState } from "react";
 import { queryClient } from "@/integrations/tanstack-query/root-provider";
 import { deleteReservationMutationOptions } from "@/service/reservation-admin";
-import { DeactivateAlert } from "../../-components/DeactivateAlert";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { formatDateString } from "@/lib/utils";
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter } from "@/components/ui/alert-dialog";
 
 export type CabinAllInfo = {
   id: string;
@@ -53,28 +53,28 @@ function DialogCabin({ cabin, onClose }: DialogCabinProps) {
     <Dialog open={!!cabin} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Dettagli Cabina</DialogTitle>
+          <DialogTitle>Cabin Details</DialogTitle>
         </DialogHeader>
 
-        {!cabin && <p>Seleziona una cabina per vedere i dettagli</p>}
+        {!cabin && <p>Select a cabin to see more details</p>}
 
         {cabin && (
           <div className="space-y-2">
-            <p><strong>Numero:</strong> {cabin.num}</p>
+            <p><strong>Number:</strong> {cabin.num}</p>
             <p>
               <Link to= '/admin/ships/$shipId' params={{ shipId: cabin.ship_id }}
                 className="text-blue-600 hover:underline"
                 onClick={onClose}>
-                <strong>Visualizza nave</strong>
+                <strong>See Ship</strong>
               </Link>
             </p>
-            <p><strong>Tipo:</strong> {cabin.type_cabin}</p>
-            <p><strong>Posti:</strong> {cabin.num_places}</p>
-            <p><strong>Prezzo:</strong> €{cabin.price ? cabin.price : "N/A"}</p>
+            <p><strong>Type:</strong> {cabin.type_cabin}</p>
+            <p><strong>Places:</strong> {cabin.num_places}</p>
+            <p><strong>Price:</strong> €{cabin.price ? cabin.price : "N/A"}</p>
           </div>
         )}
         <DialogFooter>
-          <Button onClick={onClose}>Chiudi</Button>
+          <Button onClick={onClose}>Close</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -88,17 +88,20 @@ export const Route = createFileRoute("/admin/users/customer/$customerId")({
     return { customerId };
   },
   component: RouteComponent,
-      staticData: {
+  staticData: {
     bread: {
-      title: "Customer details"
-    } }
+      title: "Customer Details"
+    } 
+  }
 });
 
 function RouteComponent() {
   const { customerId } = Route.useLoaderData();
   const { data: customer, isLoading, error } = useQuery(customerDetailQuery(customerId));
   const deleteMutation = useMutation(deleteReservationMutationOptions());
-  const [showDeleteAlertId, setShowDeleteAlertId] = useState<string | null>(null);
+  const [resId, setResId] = useState<string | null>(null);
+  const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
+
   const [selectedCabinId, setSelectedCabinId] = useState<string | null>(null);
     // Trova la cabina selezionata dai dati delle prenotazioni
   const selectedCabin: CabinAllInfo | null = selectedCabinId
@@ -111,33 +114,35 @@ function RouteComponent() {
       { reservation_id: reservationId },
       {
         onSuccess: () => {
-          setShowDeleteAlertId(null);
+          queryClient.invalidateQueries(customerDetailQuery(customerId));
+          setShowDeleteAlert(false);
+          setResId(null)
           queryClient.invalidateQueries({
             queryKey: ["customer-list-reservation", customerId],
           });
-          toast.success("Prenotazione eliminata con successo!");
+          toast.success("Reservation deleted successfully!");
         },
         onError: (error: any) => {
-          toast.error(error.message || "Errore durante l'eliminazione");
+          toast.error(error.message || "Error deleting");
         },
       }
     );
   };
 // border border-gray-200
 
-  const onCancel = () => setShowDeleteAlertId(null);
-  if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
-  if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore utente: {(error as Error).message}</div>;
+  const onCancel = () => {setShowDeleteAlert(false), setResId(null)};
+  if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Loading...</div>;
+  if (error) return <div className="text-center py-10 text-red-600 font-semibold">Error: {(error as Error).message}</div>;
 
   return (
-    <div className="p-6 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 space-y-6">
-      <Card className="max-w-7xl mx-auto shadow-xl border border-gray-200 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
-        <CardHeader className="bg-gradient-to-r from-blue-100 to-indigo-400 text-white p-6">
+   <div className="p-8 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800">
+      <Card className="max-w-5xl mx-auto shadow-2xl border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
+        <CardHeader className="bg-gradient-to-r from-blue-300 via-indigo-400 to-blue-600 text-white p-8">
           <CardTitle className="text-center text-3xl font-extrabold tracking-wide drop-shadow-lg">
-            {customer.email}
+           {customer.email}
           </CardTitle>
-          <CardDescription className="text-center text-lg opacity-90">
-            Dettagli utente
+          <CardDescription className="text-center text-2xl text-white font-semibold mt-2">
+            User Details
           </CardDescription>
           <div className="flex justify-center items-center gap-4 mt-4">
             <div
@@ -158,39 +163,39 @@ function RouteComponent() {
                   : "bg-red-100 text-red-800"
               }`}
             >
-              {customer.is_enabled ? "Attivo" : "Disattivato"}
+              {customer.is_enabled ? "Active" : "Inactive"}
             </div>
           </div>
         </CardHeader>
-        <CardContent className="p-8 text-gray-700 dark:text-gray-200 space-y-8">
+        <CardContent className="p-8 pt-0 text-gray-700 dark:text-gray-200 space-y-8">
           <div>
             <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
-              Informazioni Cliente
+              Client Info
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-3">
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                 <strong>ID:</strong> {customer.id}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Nome:</strong> {customer.name_customer} {customer.surname}
+                <strong>Full Name:</strong> {customer.name_customer} {customer.surname}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Data di nascita:</strong> {customer.date_birth}
+                <strong>Date of Birth:</strong> {customer.date_birth}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Indirizzo:</strong> {customer.address_customer}
+                <strong>Address:</strong> {customer.address_customer}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Creato il:</strong> {formatDateString(customer.created_at)}
+                <strong>Created:</strong> {formatDateString(customer.created_at)}
               </div>
               <div className="px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                <strong>Aggiornato il:</strong> {formatDateString(customer.updated_at)}
+                <strong>Updated:</strong> {formatDateString(customer.updated_at)}
               </div>
             </div>
           </div>
           <div>
             <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 border-b border-gray-300 dark:border-gray-700 pb-2 mb-4">
-              Prenotazioni Cliente
+              Client Reservations
             </h2>
 
             {Array.isArray(customer.reservations) && customer.reservations.length > 0 ? (
@@ -201,10 +206,10 @@ function RouteComponent() {
                     className="p-3 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all flex flex-col justify-between "
                   >
                     <div className="flex flex-col gap-1.5 text-gray-700 dark:text-gray-200">
-                      <p><strong>Crociera:</strong> {res.name_cruise}</p>
-                      <p><strong>Prezzo:</strong> €{res.price}</p>
+                      <p><strong>Cruise:</strong> {res.name_cruise}</p>
+                      <p><strong>Price:</strong> €{res.price}</p>
                       <div className="flex flex-col gap-0.5">
-                        <strong>Cabine:</strong>
+                        <strong>Cabins:</strong>
                         {res.cabins && res.cabins.length > 0 ? (
                           res.cabins.map((cabin) => (
                             <p
@@ -212,18 +217,18 @@ function RouteComponent() {
                               className="cursor-pointer hover:underline text-blue-600 "
                               onClick={() => setSelectedCabinId(cabin.id)}
                             >
-                              Cabina n° {cabin.num}
+                              n° {cabin.num}
                             </p>
                           ))
                         ) : (
-                          <p className="text-gray-500 ">Nessuna cabina</p>
+                          <p className="text-gray-500 ">No cabins</p>
                         )}
                       </div>
 
                       <p><strong>ID:</strong> {res.reservation_id}</p>
 
                       <p>
-                        <strong>Stato:</strong>{" "}
+                        <strong>Status:</strong>{" "}
                         <span
                           className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
                             res.cancelled
@@ -231,34 +236,20 @@ function RouteComponent() {
                               : "bg-green-100 text-green-800"
                           }`}
                         >
-                          {res.cancelled ? "Disattivata" : "Attiva"}
+                          {res.cancelled ? "Inactive" : "Active"}
                         </span>
                       </p>
 
                       {res.cancelled_at && (
                         <p className="text-xs text-gray-500 dark:text-gray-400">
-                          <strong>Cancellata:</strong>{" "}
+                          <strong>Cancelled:</strong>{" "}
                           {formatDateString(res.cancelled_at)}
                         </p>
                       )}
                     </div>
                     {!(res.cancelled) 
                       ? <div className="flex justify-end mt-3">
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          className="h-7 px-2 text-xs"
-                          onClick={() => setShowDeleteAlertId(res.reservation_id)}
-                        >
-                          Elimina
-                        </Button>
-                        {showDeleteAlertId === res.reservation_id && (
-                          <DeactivateAlert
-                            message={`Sei sicuro di eliminare la prenotazione "${res.name_cruise}"?`}
-                            onCancel={onCancel}
-                            onConfirm={() => onConfirmDelete(res.reservation_id)}
-                          />
-                        )}
+                        <button type="button" className="h-7 px-2 text-xs text-white font-bold cursor-pointer bg-red-600 rounded-md" onClick={() => {setShowDeleteAlert(true), setResId(res.reservation_id)}}>Delete</button>
                       </div> : null
                     }
                   </Card>
@@ -266,12 +257,27 @@ function RouteComponent() {
               </div>
             ) : (
               <p className="text-center text-gray-500 dark:text-gray-400">
-                Nessuna prenotazione trovata
+                No reservations found
               </p>
             )}
           </div>
         </CardContent>
       </Card>
+      <AlertDialog open={showDeleteAlert} onOpenChange={setShowDeleteAlert}>
+        <AlertDialogContent>
+          <AlertDialogDescription className="font-bold text-red-500">
+            <p className="text-gray-800 text-lg font-medium break-words whitespace-normal">
+              Are you sure you want to delete this reservation: {customer.email}, {resId}?
+            </p>
+          </AlertDialogDescription>
+          <AlertDialogFooter>
+            <div className="flex justify-end gap-3 mt-6">
+              <button onClick={onCancel} className="px-4 py-2 cursor-pointer rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300 transition font-bold">Cancel</button>
+              <button onClick={() => onConfirmDelete(resId!)} className="px-4 py-2 rounded-lg cursor-pointer bg-red-500 text-white font-semibold hover:bg-red-600 transition">Confirm</button>
+            </div>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <DialogCabin cabin={selectedCabin} onClose={() => setSelectedCabinId(null)} />
     </div>
   )

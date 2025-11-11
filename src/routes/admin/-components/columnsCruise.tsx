@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { type ColumnDef, type RowData } from "@tanstack/react-table";
 import { useState } from "react";
 import { DeactivateAlert } from "./DeactivateAlert";
+import { parseStringToDate } from "@/lib/utils";
 
 declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> {
@@ -31,16 +32,14 @@ export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
     accessorKey: "date_start",
     header: "Date Start",
     cell: ({ row }) => {
-      const date_start = Date.parse(row.getValue("date_start"));
-      return <div>{new Intl.DateTimeFormat("it-IT", { dateStyle: "medium" }).format(date_start)}</div>;
+      return <div>{parseStringToDate(row.getValue("date_start"), "medium")}</div>;
     },
   },
   {
     accessorKey: "date_end",
     header: "Date End",
     cell: ({ row }) => {
-      const date_end = Date.parse(row.getValue("date_end"));
-      return <div>{new Intl.DateTimeFormat("it-IT", { dateStyle: "medium" }).format(date_end)}</div>;
+      return <div>{parseStringToDate(row.getValue("date_end"), "medium")}</div>;
     },
   },
   {
@@ -116,7 +115,7 @@ cell: ({ row, column }) => {
       <ActionsDropdown items={actions} />
       {showCancelAlert && (
         <DeactivateAlert
-          message={`Are you sure you want to delete "${name}"?`}
+          message={`Are you sure you want to delete ${name}?`}
           onCancel={() => setShowCancelAlert(false)}
           onConfirm={onConfirmDelete}
         />

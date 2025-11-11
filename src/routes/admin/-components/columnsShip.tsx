@@ -105,7 +105,7 @@ export const columnsShip: ColumnDef<GeneralShip, any>[] = [
           <ActionsDropdown items={actions} />
           {showCancelAlert && (
             <DeactivateAlert
-              message={`Are you sure you want to delete "${name}"?`}
+              message={`Are you sure you want to delete ${name}?`}
               onCancel={() => setShowCancelAlert(false)}
               onConfirm={onConfirmDelete}
             />

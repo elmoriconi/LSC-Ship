@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 export function parseStringToDate(dateString?: string, style: "full" | "long" | "medium" | "short" = "medium") {
   if (!dateString) return ""
   const date = Date.parse(dateString)
-  const formattedDate = new Intl.DateTimeFormat("it-IT", {
+  const formattedDate = new Intl.DateTimeFormat("en-IT", {
     dateStyle: style
   }).format(date)
   return formattedDate
@@ -17,10 +17,9 @@ export function parseStringToDate(dateString?: string, style: "full" | "long" | 
 export function formatDateString(dateString?: string | Date, timeStyle: "full" | "long" | "medium" | "short" = "short", dateStyle: "full" | "long" | "medium" | "short" = "medium") {
   if (!dateString) return ""
   const date = new Date(dateString)
-  return Intl.DateTimeFormat("it-IT", {
+  return Intl.DateTimeFormat("en-IT", {
     dateStyle: dateStyle,
     timeStyle: timeStyle,
-  }
-  ).format(date)
+  }).format(date)
 }
 
