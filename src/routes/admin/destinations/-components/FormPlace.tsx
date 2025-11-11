@@ -27,6 +27,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
   const [newName, setNewName] = useState("")
   const [open, setOpen] = useState(false)
   const [placeId, setPlaceId] = useState("")
+  const [deleteAlert, setDeleteAlert] = useState<boolean>(false);
   if (isLoading) return <div className="text-center mt-6 text-gray-500">Loading...</div>
   if (error) return <div className="text-center mt-6 text-red-500">Error loading: {(error as Error).message}</div>
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,20 +68,18 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
     }
   }
   const handleDelete = async (place_id: string) => {
-    if (confirm("Are you sure you want to delete this place?")) {
-      deleteMutation.mutate(
-        { place_id },
-        {
-          onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
-            toast.success("Place successfully deleted!")
-          },
-          onError: (err: any) => {
-            toast.error(err?.message ?? "Error deleting")
-          }
+    deleteMutation.mutate(
+      { place_id },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['destination-list-place', destinationId] })
+          toast.success("Place successfully deleted!")
+        },
+        onError: (err: any) => {
+          toast.error(err?.message ?? "Error deleting")
         }
-      )
-    }
+      }
+    )
   }
   return (
     <Card className="mt-6 border-0 shadow-none p-6 ">
@@ -126,8 +125,8 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                 <div className="flex justify-between items-center">
                   <span className="flex-1">
                     {place.name_place}
-                    <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
-                      ({place.is_enabled ? "✅ Active" : "❌ Inactive"})
+                    <span className="ml-2 text-sm text-gray-500 dark:text-gray-400 font-semibold">
+                      ({place.is_enabled ? "Active" : "Inactive"})
                     </span>
                   </span>
                   <div className="flex gap-2">
@@ -142,10 +141,10 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                     <Button
                       type="button"
                       variant="destructive"
-                      onClick={() => handleDelete(place.id)}
+                      onClick={() => {setPlaceId(place.id), setDeleteAlert(true)}}
                       className="text-sm px-2 py-1 cursor-pointer"
                     >
-                      ❌ Delete
+                      Delete
                     </Button>
                   </div>
                 </div>
@@ -180,6 +179,19 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
+    <AlertDialog open={deleteAlert} onOpenChange={setDeleteAlert}>
+        <AlertDialogContent>
+          <AlertDialogDescription className="font-bold text-red-500">
+            <p className="text-gray-800 text-lg font-medium break-words whitespace-normal">
+              Are you sure you want to delete this place?
+            </p>
+          </AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setOpen(false)}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => {handleDelete(placeId)}} className='bg-red-600 font-bold'>Confirm</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }
@@ -206,62 +218,61 @@ function UploadPlace({ placeId }: { placeId: string }) {
       }
     )
   }
-return (
-  <div className="flex flex-col gap-3">
-    <Label className="block text-gray-700 dark:text-gray-300 font-semibold">
-      Upload Image
-    </Label>
-    <Input
-      type="file"
-      accept="image/*"
-      onChange={handleFileChange}
-      className="border-gray-300 dark:border-gray-600 cursor-pointer"
-    />
-    {previewUrl && (
-      <div className="flex flex-col gap-2 mt-2">
-        <div className="flex gap-4 items-start">
-          {/* Anteprima */}
-          <div className="flex flex-col gap-1">
-            <p className="text-sm text-gray-700">Image Preview:</p>
-            <img
-              src={previewUrl}
-              alt="Preview"
-              className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-            />
+  return (
+    <div className="flex flex-col gap-3">
+      <Label className="block text-gray-700 dark:text-gray-300 font-semibold">
+        Upload Image
+      </Label>
+      <Input
+        type="file"
+        accept="image/*"
+        onChange={handleFileChange}
+        className="border-gray-300 dark:border-gray-600 cursor-pointer"
+      />
+      {previewUrl && (
+        <div className="flex flex-col gap-2 mt-2">
+          <div className="flex gap-4 items-start">
+            {/* Anteprima */}
+            <div className="flex flex-col gap-1">
+              <p className="text-sm text-gray-700">Image Preview:</p>
+              <img
+                src={previewUrl}
+                alt="Preview"
+                className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+              />
 
-            {/* Upload completato */}
-            {mutation.isSuccess && mutation.data?.url && (
-              <div className="flex flex-col items-center gap-1">
-                <p className="text-green-600 font-medium">
-                  Uploaded Successfully!
-                </p>
-                {/* <img
-                  src={mutation.data.url}
-                  alt="Uploaded Place"
-                  className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-                /> */}
-              </div>
-            )}
+              {/* Upload completato */}
+              {mutation.isSuccess && mutation.data?.url && (
+                <div className="flex flex-col items-center gap-1">
+                  <p className="text-green-600 font-medium">
+                    Uploaded Successfully!
+                  </p>
+                  {/* <img
+                    src={mutation.data.url}
+                    alt="Uploaded Place"
+                    className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
+                  /> */}
+                </div>
+              )}
+            </div>
           </div>
+          <Button
+            type="button"
+            onClick={handleUpload}
+            className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            disabled={mutation.isPending}
+          >
+            Confirm
+          </Button>
         </div>
-        <Button
-          type="button"
-          onClick={handleUpload}
-          className="w-fit mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-          disabled={mutation.isPending}
-        >
-          Confirm
-        </Button>
-      </div>
-    )}
-    {mutation.isError && (
-      <p className="text-red-500 text-sm mt-1">
-        {mutation.error instanceof Error
-          ? mutation.error.message
-          : 'Error uploading'}
-      </p>
-    )}
-  </div>
-)
-
+      )}
+      {mutation.isError && (
+        <p className="text-red-500 text-sm mt-1">
+          {mutation.error instanceof Error
+            ? mutation.error.message
+            : 'Error uploading'}
+        </p>
+      )}
+    </div>
+  )
 }
