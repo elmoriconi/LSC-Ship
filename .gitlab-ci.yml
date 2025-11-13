@@ -46,8 +46,8 @@ sonarqube-check:
   image:
     name: sonarsource/sonar-scanner-cli:latest
     entrypoint: [""]
-  before_script:
-  - npm install -g sonar-scanner
+  dependencies:
+    - test  
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/"
     GIT_DEPTH: "0"
