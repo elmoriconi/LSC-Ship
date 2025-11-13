@@ -30,7 +30,11 @@ export default defineConfig({
         include: ['src/**/*.{ts,tsx}'],
         provider: 'v8',
         reportOnFailure: true,
-      }
+      },
+    reporters: [
+      'default',
+      ['junit', { outputFile: './coverage/sonar-report.xml', toConsole: false }]
+    ],
     },
   }),
 })
