@@ -137,14 +137,14 @@ describe('Create Ship RouteComponent', () => {
         render(<Component />)
     
         const emailInput = await screen.findByLabelText('Email')
-        const typeInput = await screen.findByLabelText('Tipo utente')
+        const typeInput = await screen.findByLabelText('User Type')
         const passwordInput = await screen.findByLabelText('Password')
     
         expect(emailInput).toBeInTheDocument()
         expect(typeInput).toBeInTheDocument()
         expect(passwordInput).toBeInTheDocument()
     
-        const submitBtn = await screen.findByRole('button', { name: /Crea Utente/i })
+        const submitBtn = await screen.findByRole('button', { name: /Create User/i })
         expect(submitBtn).toBeInTheDocument()
         })
 
@@ -156,7 +156,7 @@ describe('Create Ship RouteComponent', () => {
         const mutateSpy = vi.fn()
         const onSubmit = vi.fn((data) => {
             mutateSpy(data)
-            toast.success('Utente creato con successo!')
+            toast.success('User created successfully!')
             navigateMock({ to: '/admin/users' })
         })
 
@@ -164,7 +164,7 @@ describe('Create Ship RouteComponent', () => {
 
     await waitFor(() => {
         expect(mutateSpy).toHaveBeenCalledWith({  email: 'mock@test.com', type_user: 'admin', password: '123456'})
-        expect(toast.success).toHaveBeenCalledWith('Utente creato con successo!')
+        expect(toast.success).toHaveBeenCalledWith('User created successfully!')
         expect(navigateMock).toHaveBeenCalledWith({ to: '/admin/users' })
     })
     })

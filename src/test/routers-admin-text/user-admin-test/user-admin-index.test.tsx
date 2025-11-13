@@ -96,7 +96,7 @@ describe('Users Route Component', () => {
 
     it('should have correct static data for breadcrumbs', () => {
       expect(Route.options.staticData).toEqual({
-        bread: { title: 'Users dashboard' }
+        bread: { title: 'Users Dashboard' }
       })
     })
 

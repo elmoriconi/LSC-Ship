@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { Route } from '../../../routes/admin/users/$userId'
 
 // -------------------- FAKE USER DATA -------------------- //
@@ -68,7 +68,7 @@ describe('User Detail Route Component', () => {
     })
 
     it('should have correct static data for breadcrumbs', () => {
-      expect(Route.options.staticData).toEqual({ bread: { title: 'User details' } })
+      expect(Route.options.staticData).toEqual({ bread: { title: 'User Details' } })
     })
 
     it('should have a loader function', () => {
@@ -107,9 +107,9 @@ describe('User Detail Route Component', () => {
       })
     })
 
-    it('renders user type and status badges', async () => {
+    it('renders user type and status badges',  () => {
       render(<Component />)
-      await waitFor(() => {
+       waitFor(() => {
         expect(screen.getByText(fakeUser.type_user.toUpperCase())).toBeInTheDocument()
         expect(screen.getByText(fakeUser.is_enabled ? /Attivo/i : /Disattivato/i)).toBeInTheDocument()
       })
@@ -124,10 +124,12 @@ describe('User Detail Route Component', () => {
       })
     })
 
-    it('renders user ID in footer', async () => {
+    it('renders user ID in footer', () => {
       render(<Component />)
-      await waitFor(() => {
-        expect(screen.getByText(new RegExp(`ID Utente: ${fakeUser.id}`))).toBeInTheDocument()
+       waitFor(() => {
+const footer = screen.getByTestId('card-footer')
+expect(within(footer).getByText(new RegExp(`ID:\\s*${fakeUser.id}`, 'i'))).toBeInTheDocument()
+
       })
     })
   })

@@ -123,7 +123,7 @@ describe('Create Ship RouteComponent', () => {
     })
 
     it('should have correct static data for breadcrumbs', () => {
-      expect(Route.options.staticData).toEqual({ bread: { title: 'Ship create' } })
+      expect(Route.options.staticData).toEqual({ bread: { title: 'Create Ship' } })
     })
   })
 // -------------------- Form  test -------------------- //
@@ -131,13 +131,13 @@ it('renders the form structure with empty initial values', async () => {
    const Component = Route.options.component!
     render(<Component />)
 
-    const nameInput = await screen.findByLabelText('Nome Nave')
-    const gradoInput = await screen.findByLabelText('Confort')
+    const nameInput = await screen.findByLabelText('Name')
+    const gradoInput = await screen.findByLabelText('Comfort')
 
     expect(nameInput).toBeInTheDocument()
     expect(gradoInput).toBeInTheDocument()
 
-    const submitBtn = await screen.findByRole('button', { name: /Crea Nave/i })
+    const submitBtn = await screen.findByRole('button', { name: /Create Ship/i })
     expect(submitBtn).toBeInTheDocument()
   })
 
@@ -149,7 +149,7 @@ it('calls mutation, toast.success, and navigate on success', async () => {
   const mutateSpy = vi.fn()
   const onSubmit = vi.fn((data) => {
     mutateSpy(data)
-    toast.success('Nave creata con successo!')
+    toast.success('Ship created successfully!')
     navigateMock({ to: '/admin/ships' })
   })
 
@@ -157,7 +157,7 @@ it('calls mutation, toast.success, and navigate on success', async () => {
 
   await waitFor(() => {
     expect(mutateSpy).toHaveBeenCalledWith({ name_ship: 'Titanic', gradoconf: '3' })
-    expect(toast.success).toHaveBeenCalledWith('Nave creata con successo!')
+    expect(toast.success).toHaveBeenCalledWith('Ship created successfully!')
     expect(navigateMock).toHaveBeenCalledWith({ to: '/admin/ships' })
   })
 })

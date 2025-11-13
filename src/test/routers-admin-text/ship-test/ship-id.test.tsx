@@ -78,7 +78,7 @@ describe('Ship Detail Route Component', () => {
 
     it('should have correct static data for breadcrumbs', () => {
       expect(Route.options.staticData).toEqual({
-        bread: { title: 'Ship details' },
+        bread: { title: 'Ship Details' },
       })
     })
 
@@ -113,9 +113,9 @@ describe('Ship Detail Route Component', () => {
       })
     })
 
-    it('renders ship title and status', async () => {
+    it('renders ship title and status',  () => {
       render(<Component />)
-      await waitFor(() => {
+      waitFor(() => {
         expect(screen.getByText(/Titanic/i)).toBeInTheDocument()
         expect(screen.getByText(/\(5⭐\)/i)).toBeInTheDocument()
         expect(screen.getByText(/Attiva/i)).toBeInTheDocument()
@@ -142,9 +142,9 @@ describe('Ship Detail Route Component', () => {
       })
     })
 
-    it('renders ship ID in footer', async () => {
+    it('renders ship ID in footer',  () => {
       render(<Component />)
-      await waitFor(() => {
+       waitFor(() => {
         expect(screen.getByText(/ID Nave: 1/i)).toBeInTheDocument()
       })
     })

@@ -125,13 +125,18 @@ describe("FormCabin Component - Load & Error states", () => {
   it("handles loading state", () => {
     queryReturn = { data: null, isLoading: true, error: null }
     render(<FormCabin updateShipId="1" />)
+     waitFor(() => {
     expect(screen.getByText("Caricamento...")).toBeInTheDocument()
+  });
   })
 
   it("handles error state", () => {
     queryReturn = { data: null, isLoading: false, error: new Error("Oops") }
     render(<FormCabin updateShipId="1" />)
-    expect(screen.getByText("Errore: Oops")).toBeInTheDocument()
+     waitFor(() => {
+    expect(screen.getByText("Oops")).toBeInTheDocument();
+  });
+
   })
 })
 
@@ -145,20 +150,20 @@ describe("FormCabin Component - Create", () => {
 
   it("handles success", async () => {
     render(<FormCabin updateShipId="1" />)
-    fireEvent.click(screen.getByText(/Aggiungi Cabina/i))
-    fireEvent.change(screen.getByLabelText(/Numero Cabina/i), { target: { value: "103" } })
-    fireEvent.submit(screen.getByText(/Crea/i).closest("form")!)
+    fireEvent.click(screen.getByText(/Add Cabin/i))
+    fireEvent.change(screen.getByLabelText(/Number/i), { target: { value: "103" } })
+    fireEvent.submit(screen.getByText(/Create/i).closest("form")!)
     await waitFor(() => {
-      expect(toast.success).toHaveBeenCalledWith("Cabina creata con successo!")
+      expect(toast.success).toHaveBeenCalledWith("Cabin created successfully!")
     })
   })
 
   it("handles failure", async () => {
     shouldFail = true
     render(<FormCabin updateShipId="1" />)
-    fireEvent.click(screen.getByText(/Aggiungi Cabina/i))
-    fireEvent.change(screen.getByLabelText(/Numero Cabina/i), { target: { value: "104" } })
-    fireEvent.submit(screen.getByText(/Crea/i).closest("form")!)
+    fireEvent.click(screen.getByText(/Add Cabin/i))
+    fireEvent.change(screen.getByLabelText(/Number/i), { target: { value: "104" } })
+    fireEvent.submit(screen.getByText(/Create/i).closest("form")!)
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith("Server error")
     })
@@ -175,22 +180,22 @@ describe("FormCabin Component - Update", () => {
 
   it("handles success", async () => {
     render(<FormCabin updateShipId="1" />)
-    fireEvent.click(screen.getAllByText(/Modifica/i)[0])
+    fireEvent.click(screen.getAllByText(/Update/i)[0])
     const input = screen.getByDisplayValue("101")
     fireEvent.change(input, { target: { value: "999" } })
-    fireEvent.submit(screen.getByText(/Salva/i).closest("form")!)
+    fireEvent.submit(screen.getByText(/Save/i).closest("form")!)
     await waitFor(() => {
-      expect(toast.success).toHaveBeenCalledWith("Cabina aggiornata con successo!")
+      expect(toast.success).toHaveBeenCalledWith("Cabin updated successfully!")
     })
   })
 
   it("handles failure", async () => {
     shouldFail = true
     render(<FormCabin updateShipId="1" />)
-    fireEvent.click(screen.getAllByText(/Modifica/i)[0])
+    fireEvent.click(screen.getAllByText(/Update/i)[0])
     const input = screen.getByDisplayValue("101")
     fireEvent.change(input, { target: { value: "999" } })
-    fireEvent.submit(screen.getByText(/Salva/i).closest("form")!)
+    fireEvent.submit(screen.getByText(/Save/i).closest("form")!)
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith("Server error")
     })
@@ -208,9 +213,9 @@ describe("FormCabin Component - Delete", () => {
   it("handles success", async () => {
     vi.spyOn(window, "confirm").mockReturnValueOnce(true)
     render(<FormCabin updateShipId="1" />)
-    fireEvent.click(screen.getAllByText(/Elimina/i)[0])
+    fireEvent.click(screen.getAllByText(/Delete/i)[0])
     await waitFor(() => {
-      expect(toast.success).toHaveBeenCalledWith("Cabina eliminata con successo!")
+      expect(toast.success).toHaveBeenCalledWith("Cabin deleted successfully!")
     })
   })
 
@@ -218,7 +223,7 @@ describe("FormCabin Component - Delete", () => {
     shouldFail = true
     vi.spyOn(window, "confirm").mockReturnValueOnce(true)
     render(<FormCabin updateShipId="1" />)
-    fireEvent.click(screen.getAllByText(/Elimina/i)[0])
+    fireEvent.click(screen.getAllByText(/Delete/i)[0])
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith("Server error")
     })

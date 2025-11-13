@@ -3,19 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { Route } from "../../../routes/admin/users/customer/$customerId";
 import { toast } from "sonner";
 // -------------------- FAKE DATA -------------------- //
-const fakeCustomer = {
-  id: '1',
-  email: 'customer@test.com',
-  password: '123456',
-  type_user: 'customer',
-  is_enabled: true,
-  created_at: '2025-01-01T12:00:00Z',
-  updated_at: '2025-01-02T12:00:00Z',
-  name_customer: 'Mario',
-  surname: 'Rossi',
-  date_birth: '1990-01-01',
-  address_customer: 'Via Roma 1',
-};
+
 
 const fakeReservations = [
   {
@@ -42,7 +30,20 @@ const fakeReservations = [
     cancelled_at: '2025-02-01T12:00:00Z',
   },
 ];
-
+const fakeCustomer = {
+  id: '1',
+  email: 'customer@test.com',
+  password: '123456',
+  type_user: 'customer',
+  is_enabled: true,
+  created_at: '2025-01-01T12:00:00Z',
+  updated_at: '2025-01-02T12:00:00Z',
+  name_customer: 'Mario',
+  surname: 'Rossi',
+  date_birth: '1990-01-01',
+  address_customer: 'Via Roma 1',
+   reservations: fakeReservations
+};
 let shouldFail = false;
 
 // -------------------- MOCKS -------------------- //
@@ -110,7 +111,7 @@ vi.mock('@tanstack/react-router', async () => {
     })
 
     it('should have correct static data for breadcrumbs', () => {
-      expect(Route.options.staticData).toEqual({ bread: { title: 'Customer details' } })
+      expect(Route.options.staticData).toEqual({ bread: { title: 'Customer Details' } })
     })
 
     it('should have a loader function', () => {
@@ -152,24 +153,24 @@ describe('Customer Detail Route Component - Delete', () => {
     fireEvent.click(deleteButton);
 
     // aspetta che il pulsante Conferma appaia nel DeactivateAlert
-    const confirmButton = await screen.findByText("Sì");
+    const confirmButton = await screen.findByText("Confirm");
 
     // clicca su Conferma per chiamare onConfirmDelete
     fireEvent.click(confirmButton);
 
     // verifica che toast.success sia stato chiamato
     await waitFor(() => {
-      expect(toast.success).toHaveBeenCalledWith("Prenotazione eliminata con successo!");
+      expect(toast.success).toHaveBeenCalledWith("Reservation deleted successfully!");
     });
   });
   it('handles error toast on deletion', async () => {
     shouldFail = true; 
     render(<Component />);
 
-    const deleteButton = screen.getAllByText("Delete")[0];
-    fireEvent.click(deleteButton);
+    const deleteButtons = await screen.findAllByText("Delete");
+    fireEvent.click(deleteButtons[0]);
 
-    const confirmButton = await screen.findByText("Sì");
+    const confirmButton = await screen.findByText("Confirm");
     fireEvent.click(confirmButton);
 
     await waitFor(() => {

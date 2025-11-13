@@ -5,8 +5,17 @@ import { vi, describe, it, expect } from "vitest";
 
 // Mock Link di Tanstack Router
 vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children, to }: any) => <a href={to}>{children}</a>,
+  Link: ({ children, to, params }: any) => {
+    let href = to;
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        href = href.replace(`$${key}`, value);
+      });
+    }
+    return <a href={href}>{children}</a>;
+  },
 }));
+
 
 const fakeCruise = {
   id: "cruise-1",
