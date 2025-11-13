@@ -122,20 +122,22 @@ describe("FormCabin Component - Load & Error states", () => {
     expect(screen.getByText("#102")).toBeInTheDocument()
   })
 
-  it("handles loading state", () => {
+  it("handles loading state", async () => {
     queryReturn = { data: null, isLoading: true, error: null }
     render(<FormCabin updateShipId="1" />)
-     waitFor(() => {
-    expect(screen.getByText("Caricamento...")).toBeInTheDocument()
-  });
+    await waitFor(() => {
+      expect(screen.getByText(/loading/i)).toBeInTheDocument();
+    });
+
   })
 
-  it("handles error state", () => {
+  it("handles error state", async () => {
     queryReturn = { data: null, isLoading: false, error: new Error("Oops") }
     render(<FormCabin updateShipId="1" />)
-     waitFor(() => {
-    expect(screen.getByText("Oops")).toBeInTheDocument();
-  });
+    await waitFor(() => {
+      expect(screen.getByText(/oops/i)).toBeInTheDocument();
+    });
+
 
   })
 })
