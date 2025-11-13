@@ -66,9 +66,7 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
       if (item.href === "/admin") {
         return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
       }
-      if (item.label.startsWith("/_")) return null
-      if (/\/update$/.test(item.href)) return null
-      if (/\/customer$/.test(item.href)) return null
+      if (item.label.startsWith("/_")  || /\/update$/.test(item.href) || /\/customer$/.test(item.href)) return null
     }
     
     // parte guest
@@ -90,14 +88,13 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
         return null
       }
     }
+
     if (item.label.startsWith("/_")) return null
 
     //filtri type customer
     if (type === "customer") {
-     if (/\/reservations$/.test(item.href)) return null
-     if (/\/cruises$/.test(item.href)) return null
+     if (/\/reservations$/.test(item.href) || /\/cruises$/.test(item.href) ) return null
     }
-
     return { label: item.label, href: item.href, isCurrent: idx === arr.length - 1 }
   }).filter(Boolean) as ItemType[]
 
