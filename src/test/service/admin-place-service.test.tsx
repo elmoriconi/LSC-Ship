@@ -123,7 +123,8 @@ describe("updatePlaceMutationOptions", () => {
     }) as any;
 
     const options = updatePlaceMutationOptions();
-    const result = await options.mutationFn!({ place_id, data: updatedData });
+    const mutationFn = options.mutationFn! as (args: {place_id: string, data: any }) => Promise<any>;
+    const result = await mutationFn!({ place_id, data: updatedData });
     expect(place_id).toEqual("1");
 
     expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/${place_id}`, {
@@ -141,10 +142,8 @@ describe("updatePlaceMutationOptions", () => {
 
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
     const options = updatePlaceMutationOptions();
-
-    await expect(
-      options.mutationFn!({ place_id, data: updatedData })
-    ).rejects.toThrow("Network error");
+    const mutationFn = options.mutationFn! as (args: {place_id: string, data: any }) => Promise<any>;
+    await expect(mutationFn!({ place_id, data: updatedData })).rejects.toThrow("Network error");
   });
 });
 
@@ -174,7 +173,8 @@ describe("createPlaceMutationOptions", () => {
     }) as any;
 
     const options = createPlaceMutationOptions();
-    const result = await options.mutationFn!({ data });
+    const mutationFn = options.mutationFn! as (args: {data: any }) => Promise<any>;
+    const result = await mutationFn!({ data });
     
 
     const bodySent = JSON.parse((global.fetch as any).mock.calls[0][1].body);
@@ -196,8 +196,8 @@ describe("createPlaceMutationOptions", () => {
 
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
     const options = createPlaceMutationOptions();
-
-    await expect(options.mutationFn!({ data })).rejects.toThrow("Network error");
+    const mutationFn = options.mutationFn! as (args: {data: any }) => Promise<any>;
+    await expect(mutationFn!({ data })).rejects.toThrow("Network error");
   });
 });
 
@@ -230,7 +230,8 @@ describe("deletePlaceMutationOptions", () => {
     }) as any;
 
     const options = deletePlaceMutationOptions();
-    const result = await options.mutationFn!({ place_id });
+    const mutationFn = options.mutationFn! as (args: { place_id: string }) => Promise<any>;
+    const result = await mutationFn!({ place_id });
     expect(place_id).toEqual("1");
 
     expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/${place_id}`, {
@@ -249,7 +250,7 @@ describe("deletePlaceMutationOptions", () => {
 
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
     const options = deletePlaceMutationOptions();
-
-    await expect(options.mutationFn!({ place_id })).rejects.toThrow("Network error");
+    const mutationFn = options.mutationFn! as (args: { place_id: string }) => Promise<any>;
+    await expect(mutationFn!({ place_id })).rejects.toThrow("Network error");
   });
 });

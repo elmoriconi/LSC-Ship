@@ -197,7 +197,6 @@ export function SearchAndSelect({ label, options, onOptionSelected }:
   { label: string, options: Array<{ label: string; value: string }>, onOptionSelected?: () => void 
 }) {
   const field = useFieldContext<string>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
   return (
     <Command>
       <CommandInput placeholder={label} className="h-9" />
@@ -231,7 +230,6 @@ export function SearchAndSelect({ label, options, onOptionSelected }:
 
 export function SingleDateSelection({disablePreviousDates}: {disablePreviousDates: boolean}) {
   const field = useFieldContext<Date | undefined>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
   const now = new Date()
   now.setHours(0, 0, 0, 0)
   return (

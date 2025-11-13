@@ -115,7 +115,7 @@ const fakeCruise = {
       id: 'dest-1',
       arrive: '2099-01-02',
       departure: '2099-01-03',
-      destination: { name_destination: 'Rome', continent: 'Europe', destination_type: 'Divertente'as const },
+      destination: { id: 'dest-1', name_destination: 'Rome', continent: 'Europe', destination_type: 'Divertente'as const },
     },
   ],
 }

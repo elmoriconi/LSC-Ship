@@ -16,7 +16,7 @@ function AuthHeader() {
   )
 }
 
-export const Route = createFileRoute('/_guestLayout/login/')({
+export const Route : any = createFileRoute('/_guestLayout/login/')({
   component: RouteComponent,
   beforeLoad: async ({ context, search }) => {
     const isAuthenticated = await context.auth.isAuthenticated

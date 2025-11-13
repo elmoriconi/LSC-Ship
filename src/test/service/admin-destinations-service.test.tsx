@@ -101,7 +101,8 @@ describe("createDestinationMutationOptions", () => {
         });
 
         const options = createDestinationMutationOptions();
-        const result = await options.mutationFn!({data});
+        const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
+        const result = await mutationFn!({data});
         expect(data).toHaveProperty("name");
 
         expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/destination", {
@@ -116,7 +117,9 @@ describe("createDestinationMutationOptions", () => {
         const data = { name: "New York" };
         global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
         const options = createDestinationMutationOptions();
-        await expect(options.mutationFn!({data})).rejects.toThrow("Network error");
+
+        const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
+        await expect(mutationFn!({data})).rejects.toThrow("Network error");
     });
 });
 
@@ -146,7 +149,8 @@ describe("updateDestinationMutationOptions", () => {
 
     const options = updateDestinationMutationOptions();
     const input = { destination_id, data };
-    const result = await options.mutationFn!(input);
+    const mutationFn = options.mutationFn! as (args: { destination_id: string; data: any }) => Promise<any>;
+    const result = await mutationFn!(input);
 
     // Controllo input "staccato"
     expect(input.destination_id).toBe("1");
@@ -172,7 +176,8 @@ describe("updateDestinationMutationOptions", () => {
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
 
     const options = updateDestinationMutationOptions();
-    await expect(options.mutationFn!({ destination_id, data })).rejects.toThrow("Network error");
+    const mutationFn = options.mutationFn! as (args: { destination_id: string; data: any }) => Promise<any>;
+    await expect(mutationFn!({ destination_id, data })).rejects.toThrow("Network error");
   });
 });
 
@@ -207,7 +212,8 @@ describe("deleteDestinationMutationOptions", () => {
 
     const options = deleteDestinationMutationOptions();
     const input = "1";
-    const result = await options.mutationFn!({ destination_id });
+    const mutationFn = options.mutationFn! as (args: { destination_id: string }) => Promise<any>;
+    const result = await mutationFn!({ destination_id });
 
     expect(input).toEqual(destination_id );
 
@@ -232,7 +238,8 @@ describe("deleteDestinationMutationOptions", () => {
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
 
     const options = deleteDestinationMutationOptions();
-    await expect(options.mutationFn!(input)).rejects.toThrow("Network error");
+    const mutationFn = options.mutationFn! as (args: { destination_id: string }) => Promise<any>;
+    await expect(mutationFn!(input)).rejects.toThrow("Network error");
   });
 });
 
@@ -302,7 +309,8 @@ describe("filterDestinationMutationOptions", () => {
     }) as any;
 
     const options = filterDestinationMutationOptions();
-    const result = await options.mutationFn!({ data: input });
+    const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
+    const result = await mutationFn!({ data: input });
 
     expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/destination/filter", {
       method: "POST",
@@ -320,6 +328,8 @@ describe("filterDestinationMutationOptions", () => {
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error")) as any;
 
     const options = filterDestinationMutationOptions();
-    await expect(options.mutationFn!({ data: input })).rejects.toThrow("Network error");
+
+    const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
+    await expect(mutationFn!({ data: input })).rejects.toThrow("Network error");
   });
 });
