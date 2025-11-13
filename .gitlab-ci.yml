@@ -37,7 +37,6 @@ test:
   artifacts:
     paths:
       - coverage/lcov.info
-      - coverage/sonar-report.xml
   only:
     - test
 

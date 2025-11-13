@@ -31,10 +31,7 @@ export default defineConfig({
         provider: 'v8',
         reportOnFailure: true,
       },
-    reporters: [
-      'default',
-      ['junit', { outputFile: './coverage/sonar-report.xml', toConsole: false }]
-    ],
+
     },
   }),
 })
