@@ -210,8 +210,8 @@ function FiltersRecap({filters}: {filters:(number | string | number[])[]}) {
                     </span>
                 ) : null
             }
-            {filters.filter((f) => typeof(f) === "string").map((f, index)=> (
-                <span key={index} className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
+            {filters.filter((f) => typeof(f) === "string").map((f, _index)=> (
+                <span className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
                     {f}
                 </span>
             ))}

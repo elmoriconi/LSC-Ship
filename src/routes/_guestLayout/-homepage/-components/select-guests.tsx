@@ -9,15 +9,14 @@ import { searchFormParams } from "./search-form";
 const SelectGuestsComponent = ({ form }: { form: any }) => {
   const [open, setOpen] = React.useState(false);
 
-  const guestLabel =
-    form.state.values.adults && form.state.values.kids
-      ? `${form.state.values.adults} Adults - ${form.state.values.kids} Kids`
-      : form.state.values.adults
-      ? `${form.state.values.adults} Adults`
-      : "Select guests";
+  let guestLabel = "Select guests";
 
-  const showKidsField =
-    !form.state.values.cruise_type ||
+  if (form.state.values.adults && form.state.values.kids) {
+    guestLabel = `${form.state.values.adults} Adults - ${form.state.values.kids} Kids`;
+  } else if (form.state.values.adults) {
+    guestLabel = `${form.state.values.adults} Adults`;
+  }
+  const showKidsField = !form.state.values.cruise_type ||
     form.state.values.cruise_type.includes("Per famiglia") ||
     form.state.values.cruise_type.includes("Per famiglia e bambini");
 

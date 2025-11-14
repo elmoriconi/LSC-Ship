@@ -156,7 +156,7 @@ function RouteComponent() {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  role="combobox"
+                  
                   className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
                   <span className="truncate text-[#1b2a41]">
                     {formData.ship_id 
@@ -183,7 +183,7 @@ function RouteComponent() {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  role="combobox"
+                  
                   className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
                   <span className="truncate text-[#1b2a41]">
                     {formData.itinerary_id 

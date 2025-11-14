@@ -101,7 +101,7 @@ function CruiseSelect({ form, cruises }: { form: any; cruises: Cruise[] }) {
       <PopoverTrigger asChild>
         <Button
           variant="outline"
-          role="combobox"
+          
           aria-expanded={open}
           className="w-[250px] bg-white cursor-pointer text-[#1b2a41] font-bold tracking-wide border border-white/30 shadow rounded-xl flex justify-between items-center"
         >
