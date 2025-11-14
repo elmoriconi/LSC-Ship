@@ -73,25 +73,26 @@ export function RegistrationForm() {
                         e.stopPropagation()
                         form.handleSubmit()
                     }}>
-                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Name</label>
+                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Name
                         <div className="mb-4">
                             <form.AppField name="name_customer">
                                 {(field) => <field.TextField placeholder="Name" />}
                             </form.AppField>
-                        </div>
-                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Surname</label>
+                        </div></label>
+
+                        <label className="inline-block  w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Surname
                         <div className="mb-4">
                             <form.AppField name="surname">
                                 {(field) => <field.TextField placeholder="Surname" />}
                             </form.AppField>
-                        </div>
-                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Address</label>
+                        </div> </label>
+                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Address
                         <div className="mb-4">
                             <form.AppField name="address_customer">
                                 {(field) => <field.TextField placeholder="Address" />}
                             </form.AppField>
-                        </div>
-                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Date of Birth</label>
+                        </div></label>
+                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Date of Birth
                         <div className="mb-4">    
                             <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
@@ -112,18 +113,19 @@ export function RegistrationForm() {
                                 </PopoverContent>
                             </Popover>
                         </div>
-                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Email</label>
+                        </label>
+                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Email
                         <div className="mb-4">
                             <form.AppField name="email">
                                 {(field) => <field.TextField placeholder="Email" />}
                             </form.AppField>
-                        </div>
-                        <label className="inline-block mb-2 ml-1 font-bold text-slate-700 text-xs">Password</label>
+                        </div></label>
+                        <label className="inline-block  w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Password
                         <div className="mb-4">
                             <form.AppField name="password">
                                 {(field) => <field.TextField placeholder="Password" type="password"/>}
                             </form.AppField>
-                        </div>
+                        </div></label>
                         <div className="min-h-6 pl-7 mb-0.5 block">
                             <Checkbox id="terms" className="w-5 h-5 ease-soft -ml-7 rounded-1.4 checked:bg-gradient-to-tl checked:from-gray-900 checked:to-slate-800 after:text-xxs after:font-awesome after:duration-250 after:ease-soft-in-out duration-250 relative float-left mt-1 cursor-pointer appearance-none border border-solid border-slate-200 bg-white bg-contain bg-center bg-no-repeat align-top transition-all after:absolute after:flex after:h-full after:w-full after:items-center after:justify-center after:text-white after:opacity-0 after:transition-all after:content-['\f00c'] checked:border-0 checked:border-transparent checked:bg-transparent checked:after:opacity-100"/>
                             <Label className="mb-2 ml-1 font-normal text-left cursor-pointer select-none text-sm text-slate-700" htmlFor="terms">Accept terms and conditions</Label>

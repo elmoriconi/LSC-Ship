@@ -59,25 +59,25 @@ export function CruiseCard({ cruise }: CardListProps) {
               params={{ cruiseId: cruise.id }}
               preload="intent"
             className="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 font-semibold text-sm hover:bg-blue-100 hover:shadow-md transition-all duration-300">
-              See Cruise ➜
+            See Cruise ➜
             </Link>
 
       </CardContent>
       <CardFooter className="border-t border-gray-200 flex justify-between px-4 py-3 text-sm text-gray-700 relative mt-0 mb-2">
         <div className="space-y-1 text-left">
-          <p className="font-semibold ">Itinerary: <span className="font-normal">{cruise.name_itinerary}</span></p>
-          <p className="font-semibold">Lowest Price: <span className="font-normal">{formattedPrice}</span></p>
-          <p className="font-semibold">Dates: <span className="font-normal">{formattedStart} - {formattedEnd}</span></p>
+          <p className="font-semibold ">Itinerary:{" "}<span className="font-normal">{cruise.name_itinerary}</span></p>
+          <p className="font-semibold">Lowest Price:{" "}<span className="font-normal">{formattedPrice}</span></p>
+          <p className="font-semibold">Dates:{" "}<span className="font-normal">{formattedStart}{" "}-{" "}{formattedEnd}</span></p>
         </div>
         <div className="space-y-1 text-right">
-          <p className="font-semibold">Ship: <span className="font-normal">{cruise.ship.name_ship}</span></p>
+          <p className="font-semibold">Ship:{" "}<span className="font-normal">{cruise.ship.name_ship}</span></p>
           <p className="font-semibold flex items-center justify-end gap-1">
             Grade:
             <span className="font-normal flex items-center">
-              {cruise.ship.gradoconf} {renderStars(Number(cruise.ship.gradoconf))}
+              {cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}
             </span>
           </p>
-          <p className="font-semibold">Cruise type: <span className="font-normal">{cruise.type_cruise}</span></p>
+          <p className="font-semibold">Cruise type:{" "}<span className="font-normal">{cruise.type_cruise}</span></p>
         </div>
       </CardFooter>
     </Card>

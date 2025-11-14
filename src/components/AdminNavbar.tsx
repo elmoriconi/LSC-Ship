@@ -101,11 +101,15 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
     return { label: item.label, href: item.href, isCurrent: idx === arr.length - 1 }
   }).filter(Boolean) as ItemType[]
 
-  const navPadding = type === "admin"
-  ? "p-4"
-  : isHomepage
-    ? "py-5"
-    : "py-1";
+    let navPadding: string;
+
+    if (type === "admin") {
+      navPadding = "p-4";
+    } else if (isHomepage) {
+      navPadding = "py-5";
+    } else {
+      navPadding = "py-1";
+    }
 
 
   return (

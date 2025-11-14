@@ -7,12 +7,22 @@ type BreadcrumbEntry = {
   href?: string
   isCurrent?: boolean
 }
-//modifiche per sonar manca fare commit , merge da test e poi da test push
 export function GenericBreadcrumb({ items }: { items: BreadcrumbEntry[] }) {
+
   const getClassName = (href?: string, idx?: number, isPage?: boolean) => {
-    const base = href?.includes("/admin") ? "mt-0" : idx === 0 ? "mt-0" : "-mb-10"
-    return isPage ? `font-bold ${base}` : `${base} flex items-center`
+  let base: string;
+
+  if (href?.includes("/admin")) {
+    base = "mt-0";
+  } else if (idx === 0) {
+    base = "mt-0";
+  } else {
+    base = "-mb-10";
   }
+
+  return isPage ? `font-bold ${base}` : `${base} flex items-center`;
+};
+
 
   const getSeparatorClass = (href?: string) =>
     href?.includes("/admin") ? "font-bold mt-0 ml-2" : "font-bold -mb-10 ml-2"
