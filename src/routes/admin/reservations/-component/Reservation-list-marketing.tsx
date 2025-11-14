@@ -57,7 +57,7 @@ export default function ReservationListMarketing({
 
           <Button
             variant="outline"
-            disabled={!reservations || Math.floor(total / limit)  === page}
+            disabled={!reservations || Math.round(total / limit)  === page}
             onClick={() => onPageChange(page + 1)}
             className="hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors duration-200"
           >

@@ -19,14 +19,14 @@ export async function deleteReservation(reservation_id: string) {
   return await response.json();
 }
 
-export const reservationsMarketing = (skip = 0, limit = 12) => {
+export const reservationsMarketing = (skip = 0, limit = 9) => {
   return queryOptions({
     queryKey: ["reservations-marketing", skip, limit], 
     queryFn: () => fetchReservationsMarketing(skip, limit)
     
   });
 };
-async function fetchReservationsMarketing(skip = 0, limit = 12) {
+async function fetchReservationsMarketing(skip = 0, limit = 9) {
   const response = await fetch(`http://localhost/api/v0/reservation?skip=${skip}&limit=${limit}`, {
     method: "GET",
     credentials: "include",

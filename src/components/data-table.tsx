@@ -12,13 +12,7 @@ interface DataTableProps<TData, TValue> {
 export function DataTable<TData, TValue>({
   columns, data, filters = {}
 }: DataTableProps<TData, TValue>) {
-  // const filterMutation = useMutation(filterReservationsMutationOptions())
-  // const [activeFilters, setActiveFilters] = useState<{
-  //   column_search?: string;
-  //   text?: string;
-  //   column_sort?: string;
-  //   order?: "asc" | "desc";
-  // }>();
+
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
   const handlePageChange = (page: number) => {

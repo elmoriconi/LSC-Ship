@@ -66,8 +66,11 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
       if (item.href === "/admin") {
         return { label: "Homepage", href: item.href, isCurrent: idx === arr.length - 1 }
       }
-      if (item.label.startsWith("/_")  || /\/update$/.test(item.href) || /\/customer$/.test(item.href)) return null
-    }
+    if (
+      item.label.startsWith("/_") ||
+      item.href.endsWith("/update") ||
+      item.href.endsWith("/customer")
+    ) return null}
     
     // parte guest
     if (item.href === "") {
@@ -93,15 +96,21 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
 
     //filtri type customer
     if (type === "customer") {
-     if (/\/reservations$/.test(item.href) || /\/cruises$/.test(item.href) ) return null
+     if (item.href.endsWith("/reservations")|| item.href.endsWith("/cruises") ) return null
     }
     return { label: item.label, href: item.href, isCurrent: idx === arr.length - 1 }
   }).filter(Boolean) as ItemType[]
 
+  const navPadding = type === "admin"
+  ? "p-4"
+  : isHomepage
+    ? "py-5"
+    : "py-1";
+
+
   return (
     <div className="flex flex-col min-h-screen w-full dark:bg-gray-950 transition-colors duration-500">
-      <nav className={`relative flex items-center justify-between px-4 } ${type === "admin" ? "p-4" : (isHomepage ? "py-5" : "py-1")} bg-gradient-to-r from-blue-100 to-blue-400 shadow-lg transition-colors duration-500`}>
-        {/* Sinistra: cart o sidebar + titolo */}
+<nav className={`relative flex items-center justify-between px-4 ${navPadding} bg-gradient-to-r from-blue-100 to-blue-400 shadow-lg transition-colors duration-500`}>  {/* Sinistra: cart o sidebar + titolo */}
         <div className="flex items-center gap-4 z-20">
           <div className="flex flex-col gap-4">
             {type === "admin" ? <SidebarTrigger /> : null}
