@@ -72,10 +72,8 @@ export function CruiseCard({ cruise }: CardListProps) {
         <div className="space-y-1 text-right">
           <p className="font-semibold">Ship:{" "}<span className="font-normal">{cruise.ship.name_ship}</span></p>
           <p className="font-semibold flex items-center justify-end gap-1">
-            Grade:
-            <span className="font-normal flex items-center">
-              {cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}
-            </span>
+            Grade:{" "}
+            <span className="font-normal flex items-center">{cruise.ship.gradoconf}{renderStars(Number(cruise.ship.gradoconf))}</span>
           </p>
           <p className="font-semibold">Cruise type:{" "}<span className="font-normal">{cruise.type_cruise}</span></p>
         </div>

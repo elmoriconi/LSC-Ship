@@ -62,16 +62,16 @@ function RouteComponent() {
               </p>
               <CardDescription className='ml-2 space-y-15 w-full py-11'>
                 <p className="text-xl">
-                  Type:
-                  <strong className="text-[#1b2a41] dark:text-gray-100 text-xl ml-3">{data.type_destination}</strong>
+                  Type:{/*
+                  */}<strong className="text-[#1b2a41] dark:text-gray-100 text-xl ml-3">{data.type_destination}</strong>
                 </p>
                 <p className="text-xl">
-                  Continent:
-                  <strong className="text-[#1b2a41] dark:text-gray-100 text-xl ml-3">{data.continent}</strong>
+                  Continent:{/*
+                  */}<strong className="text-[#1b2a41] dark:text-gray-100 text-xl ml-3">{data.continent}</strong>
                 </p>
                 <p className="text-xl">
-                  ID:
-                  <strong className="text-[#1b2a41] dark:text-gray-100 text-xl ml-3">{data.id}</strong>
+                  ID:{/*
+                  */}<strong className="text-[#1b2a41] dark:text-gray-100 text-xl ml-3">{data.id}</strong>
                 </p>
               </CardDescription>
             </div>
@@ -86,9 +86,9 @@ function RouteComponent() {
             <div className="mt-6 overflow-x-auto">
               <ul className="flex flex-row gap-8 pb-6 text-gray-700 dark:text-gray-300">
                 
-                {data.places.length > 0 ? data.places.map((place: any, index: number) => (
+                {data.places.length > 0 ? data.places.map((place: any) => (
                   <li
-                    key={index}
+                    key={place.id}
                     className="flex-shrink-0 w-[300px] flex flex-col gap-3 items-center"
                   >
                     <span className="font-semibold text-xl text-center">
@@ -115,4 +115,3 @@ function RouteComponent() {
     </div>
   )
 }
-

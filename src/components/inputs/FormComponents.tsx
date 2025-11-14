@@ -270,11 +270,11 @@ export function MultipleOptsSelection({ options }: { options: ({ value: string |
   return (
     <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#1b2a41] font-bold">
       <div className='flex flex-col'>
-        {options.map((opt) => (
+        {options.map((opt, idx) => (
           <div className='inline-flex gap-3 p-1'>
             <Checkbox 
             className='cursor-pointer'
-            key={opt.value}
+            key={idx}
             disabled={opt.disabled}
             checked={value?.includes(opt.value)}
             onCheckedChange={(checked: boolean) => {

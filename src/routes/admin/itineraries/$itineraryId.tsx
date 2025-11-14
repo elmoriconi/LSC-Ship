@@ -51,8 +51,8 @@ function RouteComponent() {
             {data.name_itinerary}
           </CardTitle>
           <CardDescription className="text-center text-lg mt-2 text-white font-bold">
-            Status:
-            <span
+            Status:{/*
+            */}<span
               className={`px-3 py-1 rounded-full ml-3 text-sm font-semibold ${
                 data.is_enabled
                   ? "bg-green-300 text-green-800"

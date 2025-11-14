@@ -18,11 +18,11 @@ export const Route = createFileRoute('/admin/itineraries/update/$updateItinerary
     return { updateItineraryId }
   },
   component: RouteComponent,
-    staticData: {
-      bread: {
-        title: "Itinerary update"
-      } 
-    }
+  staticData: {
+    bread: {
+      title: "Itinerary update"
+    } 
+  }
 })
 
 export function RouteComponent() {
@@ -49,7 +49,6 @@ export function RouteComponent() {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['itineraries', updateItineraryId] })
             toast.success("Itinerary successfully updated!")
-            // setTimeout(() => navigate({ to: "/admin/itineraries" }), 2000)
           },
           onError: (err: any) => {
             toast.error(err?.message ?? "Error updating")
@@ -69,8 +68,8 @@ export function RouteComponent() {
       updateDestinationMutation.mutate(
         { itinerary_id: updateItineraryId, destination_id: destId },
         {onSuccess: () => {
-          toast.success("Destination added successfully!"),
-          queryClient.invalidateQueries({queryKey: ["itinerary"]}),
+          toast.success("Destination added successfully!");
+          queryClient.invalidateQueries({queryKey: ["itinerary"]});
           queryClient.invalidateQueries({queryKey: ["destinations"]})
         },
         onError: (err) => console.error('Error adding destination', err)}
@@ -85,8 +84,8 @@ export function RouteComponent() {
     removeDestinationMutation.mutate(
       { itinerary_id: updateItineraryId, destination_id: destination_id },
       {onSuccess: () => {
-        toast.success("Destination removed successfully!"),
-        queryClient.invalidateQueries({queryKey: ["itinerary"]}),
+        toast.success("Destination removed successfully!");
+        queryClient.invalidateQueries({queryKey: ["itinerary"]});
         queryClient.invalidateQueries({queryKey: ["destinations"]})
       },
       onError: (err) => console.error('Error removing destination', err)}
@@ -253,7 +252,7 @@ export function RouteComponent() {
         <CardFooter className="flex flex-col gap-3 mt-4">
           <Button
             type="button"
-            onClick={() => {toast.success("Ritorno alla dashboard"), setTimeout(() => navigate({ to: "/admin/itineraries" }), 1000)}}  
+            onClick={() => {toast.success("Ritorno alla dashboard"); setTimeout(() => navigate({ to: "/admin/itineraries" }), 1000)}}  
             className="bg-blue-600 text-white px-6 py-3 cursor-pointer rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
           > 
             Itineraries Dashboard
