@@ -18,13 +18,13 @@ interface Itinerary {
   destinations: Destination[];
 }
 
-interface UpdateDesArrProps {
+interface UpdateDepArrProps {
   updateCruiseId: string;
   itinerary_id: string;
   itiList: Itinerary[];
 }
 
-export function UpdateDesArr({ updateCruiseId, itinerary_id, itiList }: UpdateDesArrProps) {
+export function UpdateDepArr({ updateCruiseId, itinerary_id, itiList }: UpdateDepArrProps) {
 
   const { data: depArrList } = useSuspenseQuery(depArrQuery(updateCruiseId));
   const mutationAdd = useMutation(addDestinationMutationOptions());
@@ -151,29 +151,29 @@ return (
                       ❌
                     </Button>
                   </div>
-                  <div className="mt-5 flex flex-col  gap-2">
-                    <Label className="text-gray-500 dark:text-gray-400">
-                      Arrival:
+                  <div className="mt-5 flex flex-col gap-2">
+                    <div className="inline-flex items-center">
+                      <Label className="text-gray-500 dark:text-gray-400">Arrival:</Label>
                       <input
                         type="datetime-local"
                         value={date?.arrive || ""}
                         onChange={e =>
                           setDatesMap(prev => ({ ...prev, [id]: { ...prev[id], arrive: e.target.value } }))
                         }
-                        className="ml-7 border rounded px-2 py-1 w-50 cursor-pointer"
+                        className="ml-7 border rounded px-1 w-50 cursor-pointer"
                       />
-                    </Label>
-                    <Label className="text-gray-500 dark:text-gray-400">
-                      Departure:
+                    </div>
+                    <div className="inline-flex items-center">
+                      <Label className="text-gray-500 dark:text-gray-400">Departure:</Label>
                       <input
                         type="datetime-local"
                         value={date?.departure || ""}
                         onChange={e =>
                           setDatesMap(prev => ({ ...prev, [id]: { ...prev[id], departure: e.target.value } }))
                         }
-                        className="ml-1 border rounded px-2 py-1 w-50 cursor-pointer"
+                        className="ml-1 border rounded px-1 w-50 cursor-pointer"
                       />
-                    </Label>
+                    </div>
                   </div>
                 </li>
               );
