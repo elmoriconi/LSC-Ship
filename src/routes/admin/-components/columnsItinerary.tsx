@@ -8,7 +8,7 @@ import { parseStringToDate } from "@/lib/utils";
 declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> {
     filterVariant?: 'text' | 'range' | 'select';
-    handleDelete?: (id: string) => void; // delete centralizzato
+    handleDelete?: (id: string) => void;
   }
 }
 
@@ -19,6 +19,78 @@ export type GeneralItinerary = {
   created_at: string;
   updated_at: string;
 };
+function ActionsCell({ row, column }: { row: any; column: any }) {
+  const id = row.original.id;
+  const name = row.getValue("name_itinerary") as string;
+  const [showCancelAlert, setShowCancelAlert] = useState(false);
+  const handleDelete = column.columnDef.meta?.handleDelete;
+
+  const onConfirmDelete = () => {
+    if (!handleDelete) {
+      console.error("handleDelete non è definito");
+      return;
+    }
+    handleDelete(id);
+    setShowCancelAlert(false);
+  };
+
+  const status = row.getValue("is_enabled") ? "Active" : "Inactive";
+
+  const actions = [
+    {
+      id: `${id}-see`,
+      component: (
+        <Link
+          to="/admin/itineraries/$itineraryId"
+          params={{ itineraryId: id }}
+          className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
+          See Itinerary
+        </Link>
+      ),
+    },
+    {
+      id: `${id}-update`,
+      component: (
+        <Link
+          to="/admin/itineraries/update/$updateItineraryId"
+          params={{ updateItineraryId: id }}
+          className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
+          Update Itinerary
+        </Link>
+      ),
+    },
+  ];
+  
+  if (status === "Active") {
+    actions.push({
+      id: `${id}-delete`,
+      component: (
+        <button
+          type="button"
+          onClick={() => setShowCancelAlert(true)}
+          className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
+          Delete Itinerary
+        </button>
+      ),
+    });
+  }
+
+  return (
+    <>
+      <ActionsDropdown items={actions} />
+      {showCancelAlert && (
+        <DeactivateAlert
+          message={`Are you sure you want to delete ${name}?`}
+          onCancel={() => setShowCancelAlert(false)}
+          onConfirm={onConfirmDelete}
+        />
+      )}
+    </>
+  );
+}
 
 export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
   {
@@ -54,77 +126,6 @@ export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
   {
     accessorKey: "actions",
     header: "Info",
-    cell: ({ row, column }) => {
-      const id = row.original.id;
-      const name = row.getValue<string>("name_itinerary");
-      const [showCancelAlert, setShowCancelAlert] = useState(false);
-      const handleDelete = column.columnDef.meta?.handleDelete;
-
-      const onConfirmDelete = () => {
-        if (!handleDelete) {
-          console.error("handleDelete non è definito");
-          return;
-        }
-        handleDelete(id);
-        setShowCancelAlert(false);
-      };
-
-      const status = row.getValue<boolean>("is_enabled") ? "Active" : "Inactive";
-
-      const actions = [
-        {
-          id: `${id}-see`,
-          component: (
-            <Link
-              to="/admin/itineraries/$itineraryId"
-              params={{ itineraryId: id }}
-              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
-            >
-              See Itinerary
-            </Link>
-          ),
-        },
-        {
-          id: `${id}-update`,
-          component: (
-            <Link
-              to="/admin/itineraries/update/$updateItineraryId"
-              params={{ updateItineraryId: id }}
-              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
-            >
-              Update Itinerary
-            </Link>
-          ),
-        },
-      ];
-
-      if (status === "Active") {
-        actions.push({
-          id: `${id}-delete`,
-          component: (
-            <button
-              type="button"
-              onClick={() => setShowCancelAlert(true)}
-              className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
-            >
-              Delete Itinerary
-            </button>
-          ),
-        });
-      }
-
-      return (
-        <>
-          <ActionsDropdown items={actions} />
-          {showCancelAlert && (
-            <DeactivateAlert
-              message={`Are you sure you want to delete ${name}?`}
-              onCancel={() => setShowCancelAlert(false)}
-              onConfirm={onConfirmDelete}
-            />
-          )}
-        </>
-      );
-    },
+    cell: (props) => <ActionsCell {...props} />,
   },
 ];

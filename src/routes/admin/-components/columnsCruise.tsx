@@ -78,7 +78,11 @@ cell: ({ row, column }) => {
   const isEnabled = row.getValue<boolean>("is_enabled");
   const dateEnd = new Date(Date.parse(row.getValue("date_end")));
   const now = new Date();
-  const status = !isEnabled ? "Cancelled" : now < dateEnd ? "Active" : "Passed";
+  let status: "Cancelled" | "Active" | "Passed";
+  if (!isEnabled) status = "Cancelled";
+  else if (now < dateEnd) status = "Active";
+  else status = "Passed";
+
 
   const actions = [
     {
