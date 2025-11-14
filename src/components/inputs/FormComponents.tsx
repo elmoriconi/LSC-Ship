@@ -209,8 +209,8 @@ export function SearchAndSelect({ label, options, onOptionSelected }:
               key={option.label}
               value={option.value}
               onSelect={(currentValue) => {
-                field.handleChange((prev) => currentValue === prev ? "" : currentValue)
-                onOptionSelected && onOptionSelected()
+                field.handleChange((prev) => currentValue === prev ? "" : currentValue);
+                onOptionSelected?.()
               }}
             >
               {option.label}
@@ -270,11 +270,11 @@ export function MultipleOptsSelection({ options }: { options: ({ value: string |
   return (
     <div className="shadow-md p-4 w-fit shadow-soft-3xl rounded-lg bg-white text-[#1b2a41] font-bold">
       <div className='flex flex-col'>
-        {options.map((opt, idx) => (
-          <div className='inline-flex gap-3 p-1'>
+        {options.map((opt) => (
+          <div key={opt.value} className='inline-flex gap-3 p-1'>
             <Checkbox 
             className='cursor-pointer'
-            key={idx}
+            key={opt.value}
             disabled={opt.disabled}
             checked={value?.includes(opt.value)}
             onCheckedChange={(checked: boolean) => {

@@ -81,8 +81,8 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
 
   const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
     columns,
-    ["customer_email"], // colonne ordinabili
     filterTableWrapper,
+    ["customer_email"], // colonne ordinabili
     initialData
   );
 

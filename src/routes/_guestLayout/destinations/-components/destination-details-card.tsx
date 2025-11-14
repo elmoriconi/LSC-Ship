@@ -60,7 +60,7 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
                                 </div>
                                 <CollapsibleContent className="flex flex-col -mt-1 ml-5 mb-1">
                                     {destination.itineraries.map((itinerary, _index) => (
-                                        <div  className="px-1 py-0.5 text-sm list-item">
+                                        <div key={itinerary.id} className="px-1 py-0.5 text-sm list-item">
                                             <Link className="text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline"
                                                 to="/itineraries/$itineraryId" params={{itineraryId:itinerary.id}}>{itinerary.name_itinerary}</Link>
                                         </div>
@@ -74,7 +74,7 @@ export function DestinationDetailsCard({destination}: DestinationDetailsProps) {
                                     <TableCell className="bg-white">
                                         <div className="inline-flex gap-5 p-2">
                                             {destination.places.map((place, _index) => (
-                                                <Card  className="w-50 rounded-2xl p-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                                                <Card key={place.name_place} className="w-50 rounded-2xl p-0 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col">
                                                     <CardHeader className="p-0 h-full overflow-hidden relative">
                                                         <img
                                                             loading="lazy"

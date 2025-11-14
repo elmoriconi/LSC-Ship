@@ -52,7 +52,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
     )
   }
   const handleUpdate = async (place_id: string, newName: string) => {
-    if (newName && newName.trim()) {
+    if (newName?.trim()) {
       updateMutation.mutate(
         { place_id, data: { name_place: newName } },
         {

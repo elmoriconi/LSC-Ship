@@ -22,4 +22,3 @@ export function formatDateString(dateString?: string | Date, timeStyle: "full" |
     timeStyle: timeStyle,
   }).format(date)
 }
-

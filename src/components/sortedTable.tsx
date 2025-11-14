@@ -11,8 +11,8 @@ type FilterTableFn = (params: {
 
 export function sortedTable<TData>(
   columns: ColumnDef<TData>[],
-  sortableColumnIds: string[] = [],
   filterTable: FilterTableFn,
+  sortableColumnIds: string[] = [],
   initialData: TData[] = []
 ) {
   const [tableData, setTableData] = useState<TData[]>(initialData);
