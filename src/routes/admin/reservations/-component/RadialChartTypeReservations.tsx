@@ -38,7 +38,6 @@ export function ChartRadialGeneric({
     ])
   )
 
-  // Creiamo un singolo oggetto per lo stack
   const stackedData = React.useMemo(() => {
     const obj: Record<string, number | string> = { name: "Stack" }
     data.forEach((item) => {
@@ -46,6 +45,30 @@ export function ChartRadialGeneric({
     })
     return [obj]
   }, [data])
+
+  type CenterRadialLabelProps = {
+  viewBox?: any
+  total: number
+}
+
+function CenterRadialLabel({ viewBox, total }: CenterRadialLabelProps) {
+  if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
+  return (
+    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
+      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground text-2xl font-bold">
+        {total.toLocaleString()}
+      </tspan>
+    <tspan
+      x={viewBox.cx}
+      y={(viewBox.cy ?? 0) + 25} 
+      className="fill-muted-foreground"
+    >
+      {label}
+    </tspan>
+      </text>
+  )
+}
+
 
   return (
     <Card className="flex flex-col border-none shadow-none bg-transparent">
@@ -63,29 +86,9 @@ export function ChartRadialGeneric({
           <RadialBarChart data={stackedData} endAngle={180} innerRadius={80} outerRadius={100}>
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel className="w-[200px]"/>} />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-              <Label
-                content={({ viewBox }) =>
-                  viewBox && "cx" in viewBox && "cy" in viewBox ? (
-                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
-                      <tspan
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        className="fill-foreground text-2xl font-bold"
-                      >
-                        {totalValue.toLocaleString()}
-                      </tspan>
-                      <tspan
-                        x={viewBox.cx}
-                        y={(viewBox.cy ?? 0) + 20} // viewBox.cy + 4}
-                        className="fill-muted-foreground"
-                      >
-                        {label}
-                      </tspan>
-                    </text>
-                  ) : null
-                }
-              />
+              <Label content={(props) => <CenterRadialLabel viewBox={props.viewBox} total={totalValue} />} />
             </PolarRadiusAxis>
+
 
             {data.map((item) => (
               <RadialBar

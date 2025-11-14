@@ -27,9 +27,9 @@ export function ReservationCardMarketing({ reservation , handleDelete }: Reserva
           <div className="flex flex-col gap-0.5">
             <strong>Cabins:</strong>
             {reservation.cabins && reservation.cabins.length > 0 ? (
-              reservation.cabins.map((cabin, idx) => (
+              reservation.cabins.map((cabin, _idx) => (
                 // @ts-ignore
-                <p key={idx}>n° {cabin}</p>
+                <p>n° {cabin}</p>
               ))
             ) : (
               <p className="text-gray-500">No cabins</p>

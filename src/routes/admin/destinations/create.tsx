@@ -43,7 +43,7 @@ function RouteComponent() {
     const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
-      [name]: name === "latitude" || name === "longitude" ? parseFloat(value) : value,
+      [name]: name === "latitude" || name === "longitude" ? Number.parseFloat(value) : value,
     }))
   }
 
@@ -170,8 +170,6 @@ function RouteComponent() {
   </div>
 
 </CardContent>
-
-{/* Rimuoviamo CardFooter, il pulsante è già dentro la griglia */}
 
         <CardFooter className="flex flex-col space-y-3 mt-6">
           {/* <Button

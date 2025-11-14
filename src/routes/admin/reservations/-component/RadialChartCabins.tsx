@@ -45,6 +45,26 @@ export function ChartRadialShape({
     },
   } satisfies ChartConfig
 
+  // Componente esterno per Label centrata
+type CenterRadialLabelProps = {
+  viewBox?: any
+  percent: number
+  label: string
+}
+function CenterRadialLabel({ viewBox, percent, label }: CenterRadialLabelProps) {
+  if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
+  return (
+    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground text-3xl font-bold">
+        {`${Math.round(percent)}%`}
+      </tspan>
+      <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="fill-muted-foreground text-sm">
+        {label}
+      </tspan>
+    </text>
+  )
+}
+
   return (
     <Card className="flex flex-col border-none shadow-none bg-transparent ">
       <CardHeader className="items-center  text-center">
@@ -84,35 +104,8 @@ export function ChartRadialShape({
             cornerRadius={10}  
           />
           <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-            <Label
-              content={({ viewBox }) => {
-                if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                  return (
-                    <text
-                      x={viewBox.cx}
-                      y={viewBox.cy}
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                    >
-                      <tspan
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        className="fill-foreground text-3xl font-bold" 
-                      >
-                        {`${Math.round(percent)}%`}
-                      </tspan>
-                      <tspan
-                        x={viewBox.cx}
-                        y={(viewBox.cy || 0) + 24} 
-                        className="fill-muted-foreground text-sm" 
-                      >
-                        {label}
-                      </tspan>
-                    </text>
-                  )
-                }
-              }}
-            />
+          <Label content={(props) => <CenterRadialLabel viewBox={props.viewBox} percent={percent} label={label} />} />
+
           </PolarRadiusAxis>
         </RadialBarChart>
         </ChartContainer>

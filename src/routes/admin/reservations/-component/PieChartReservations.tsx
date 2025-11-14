@@ -1,25 +1,51 @@
-import * as React from "react"
-import { Label, Pie, PieChart, Sector } from "recharts"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import * as React from "react";
+import { Pie, PieChart, Sector, Label } from "recharts";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChartContainer, type ChartConfig, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
 export type PieDataItem = {
-  name: string
-  value: number
-  fill?: string
-}
+  name: string;
+  value: number;
+  fill?: string;
+};
 
 type ChartPieDonutProps = {
-  title?: string
-  subtitle?: string
-  data: PieDataItem[]
-  highlightName?: string
-  label?: string
+  title?: string;
+  subtitle?: string;
+  data: PieDataItem[];
+  highlightName?: string;
+  label?: string;
+};
+
+// Componente per evidenziare segmento attivo
+function CustomActiveShape({ outerRadius = 0, ...props }: any) {
+  return (
+    <g>
+      <Sector {...props} outerRadius={outerRadius + 10} />
+      <Sector {...props} outerRadius={outerRadius + 25} innerRadius={outerRadius + 12} />
+    </g>
+  );
 }
 
-type PieSectorDataItem = {
-  outerRadius?: number
-  [key: string]: any
+// Componente per il label al centro
+type CenterLabelProps = {
+  viewBox?: { cx: number; cy: number };
+  total: number;
+  label: string;
+};
+
+function CenterLabel({ viewBox, total, label }: CenterLabelProps) {
+  if (!viewBox) return null;
+  return (
+    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground text-3xl font-bold">
+        {total.toLocaleString()}
+      </tspan>
+      <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="fill-muted-foreground">
+        {label}
+      </tspan>
+    </text>
+  );
 }
 
 export function ChartPieDonut({
@@ -28,39 +54,32 @@ export function ChartPieDonut({
   data,
   label = "Valori",
   highlightName,
-}: 
+}: ChartPieDonutProps) {
+  const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
-ChartPieDonutProps) {
-  
-  const [activeIndex, setActiveIndex] = React.useState<number | undefined>()  // Se highlightName è passato evidenzia quel segmento
+  // Evidenzia segmento se highlightName è passato
   React.useEffect(() => {
     if (highlightName) {
-      const index = data.findIndex((d) => d.name === highlightName)
-      setActiveIndex(index >= 0 ? index : undefined)
+      const index = data.findIndex((d) => d.name === highlightName);
+      setActiveIndex(index >= 0 ? index : undefined);
     } else {
-      setActiveIndex(undefined)
+      setActiveIndex(undefined);
     }
-  }, [highlightName, data])  
-  const totalValue = React.useMemo(
-    () => data.reduce((acc, curr) => acc + curr.value, 0),
-    [data]
-  )
-  // per i mesi che hanno 0 reservations
-    const normalizedData = data.map(d => ({
-    ...d,
-    value: d.value === 0 ? 0.0001 : d.value,
-  }))  
+  }, [highlightName, data]);
+
+  const totalValue = React.useMemo(() => data.reduce((acc, curr) => acc + curr.value, 0), [data]);
+
+  const normalizedData = data.map((d) => ({ ...d, value: d.value === 0 ? 0.0001 : d.value }));
+
   return (
     <Card className="flex flex-col border-none shadow-none bg-transparent">
-      <CardHeader className="items-center ">
+      <CardHeader className="items-center">
         <CardTitle>{title}</CardTitle>
         {subtitle && <CardDescription>{subtitle}</CardDescription>}
-      </CardHeader>      
+      </CardHeader>
+
       <CardContent className="flex-1 pb-0">
-        <ChartContainer
-          config={{} as ChartConfig}
-          className="mx-auto aspect-square "
-        >
+        <ChartContainer config={{} as ChartConfig} className="mx-auto aspect-square">
           <PieChart>
             <ChartTooltip
               cursor={false}
@@ -72,63 +91,26 @@ ChartPieDonutProps) {
               nameKey="name"
               innerRadius={60}
               strokeWidth={5}
-              activeIndex={activeIndex} // Indice del segmento attivo
-              activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
-              
-                <g>
-                  <Sector {...props} outerRadius={outerRadius + 10} />
-                  <Sector
-                    {...props}
-                    outerRadius={outerRadius + 25}
-                    innerRadius={outerRadius + 12}
-                  />
-                </g>
-              )}
-              onMouseEnter={(_, index) => {
-              setActiveIndex(index)
-            }}
-
+              activeIndex={activeIndex}
+              activeShape={CustomActiveShape}
+              onMouseEnter={(_, index) => setActiveIndex(index)}
               onMouseLeave={() => {
-                if (!highlightName) setActiveIndex(-1)
+                if (!highlightName) setActiveIndex(-1);
                 else {
-                  const index = data.findIndex((d) => d.name === highlightName)
-                  setActiveIndex(index >= 0 ? index : -1)
+                  const index = data.findIndex((d) => d.name === highlightName);
+                  setActiveIndex(index >= 0 ? index : -1);
                 }
               }}
             >
               <Label
-                content={({ viewBox }) => {
-                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                    return (
-                      <text
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                      >
-                        <tspan
-                          x={viewBox.cx}
-                          y={viewBox.cy}
-                          className="fill-foreground text-3xl font-bold"
-                        >
-                          {totalValue.toLocaleString()}
-                        </tspan>
-                        <tspan
-                          x={viewBox.cx}
-                          y={(viewBox.cy || 0) + 24}
-                          className="fill-muted-foreground"
-                        >
-                          {label}
-                        </tspan>
-                      </text>
-                    )
-                  }
-                }}
+                content={(props: any) => (
+                  <CenterLabel viewBox={props.viewBox} total={totalValue} label={label} />
+                )}
               />
             </Pie>
           </PieChart>
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }

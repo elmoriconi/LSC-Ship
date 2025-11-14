@@ -51,20 +51,20 @@ return (
     <Card className="max-w-5xl mx-auto shadow-2xl border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
       <CardHeader className="bg-gradient-to-r from-blue-300 via-indigo-400 to-blue-600 text-white p-8">
         <CardTitle className="justify-center text-5xl font-extrabold tracking-wide drop-shadow-lg inline-flex items-center">
-          {data.name_ship} ({data.gradoconf}<StarIcon size={45}/>)
+          {data.name_ship}{" "}({data.gradoconf}<StarIcon size={45}/>)
         </CardTitle>
-        <CardDescription className="text-lg text-center text-white font-semibold mt-2">
-          Status:
-          <span
-            className={`px-3 py-1 ml-3 rounded-full text-sm font-semibold ${
-              data.is_enabled
-                ? "bg-green-300 text-green-800"
-                : "bg-red-300 text-red-800"
-            }`}
-          >
-            {data.is_enabled ? "Active" : "Inactive"}
-          </span>
-        </CardDescription>
+          <CardDescription className="text-lg text-center text-white font-semibold mt-2 flex justify-center items-center gap-3">
+            Status:
+            <span
+              className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                data.is_enabled
+                  ? "bg-green-300 text-green-800"
+                  : "bg-red-300 text-red-800"
+              }`}
+            >
+              {data.is_enabled ? "Active" : "Inactive"}
+            </span>
+          </CardDescription>
       </CardHeader>
       <CardContent className="p-8 text-gray-700 dark:text-gray-200 space-y-8">
         <div>
@@ -112,9 +112,9 @@ return (
 
           {data.cabins && data.cabins.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {data.cabins.map((cabin: any, index: number) => (
+              {data.cabins.map((cabin: any) => (
                 <Card
-                  key={index}
+                  key={cabin.id}
                   className="p-4 shadow-sm rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all text-sm"
                 >
                   <div className="flex flex-col gap-1.5 text-gray-700 dark:text-gray-200">

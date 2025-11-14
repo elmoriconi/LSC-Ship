@@ -2,22 +2,6 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
 
-// export const CabinsQueryOptions = () => {
-//     return queryOptions({
-//         queryKey: ["cabins"],
-//         queryFn: fetchCabins,
-//     });
-// }
-
-// async function fetchCabins() {
-    
-//     const response = await fetch("http://localhost/api/v0/cabin", {
-//         method: 'GET',
-//         credentials: "include",
-//     })
-//     return await response.json();
-
-// }
 
 
 export const cabinDetailQuery = (id: string | null) => {
