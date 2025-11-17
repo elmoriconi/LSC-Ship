@@ -86,12 +86,6 @@ function RouteComponent() {
       filterMutation.mutate({ data: newFilters });
     }
   };
-  // let currentData: any[] = initialData;
-  // if (activeFilters.text && activeFilters.text.length > 0) {
-  //   currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-  //    }else {
-  //   currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : initialData;
-  // }
 
   let currentData = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
