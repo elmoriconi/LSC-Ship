@@ -34,6 +34,23 @@ function RouteComponent() {
   if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore: {(error as Error).message}</div>;
 
+  function TypeUser(type_user: string) {
+    switch (type_user) {
+      case "marketing":
+        return (
+          <div className="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-300 text-yellow-800">
+            {type_user.toUpperCase()}
+          </div>
+        );
+      default:
+        return (
+          <div className="px-3 py-1 rounded-full text-sm font-semibold bg-sky-300 text-blue-800">
+            {type_user.toUpperCase()}
+          </div>
+        );
+    }
+  }
+
   return (
     <div className="p-8 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800">
       <Card className="max-w-5xl mx-auto shadow-2xl border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transition-transform hover:scale-[1.01] hover:shadow-2xl">
@@ -46,15 +63,7 @@ function RouteComponent() {
           </CardDescription>
 
           <div className="flex justify-center items-center gap-4 mt-4">
-            <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
-              data.type_user === "admin"
-                ? "bg-sky-300 text-blue-800"
-                : data.type_user === "marketing"
-                ? "bg-yellow-300 text-yellow-800"
-                : "bg-gray-300 text-gray-800"
-            }`}>
-              {data.type_user.toUpperCase()}
-            </div>
+            {TypeUser(data.type_user)}
             <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
               data.is_enabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
             }`}>

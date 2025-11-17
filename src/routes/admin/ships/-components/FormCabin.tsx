@@ -42,27 +42,36 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target
+    let parsedValue
+    switch (name) {
+      case "num_places":
+        parsedValue = parseInt(value);
+        break;
+      case "price":
+        parsedValue = parseFloat(value);
+        break;
+      default:
+        parsedValue = value;
+    }
     setFormData(prev => ({
       ...prev,
-      [name]: name === "num_places" ? Number.parseInt(value) : name === "price" ? Number.parseFloat(value) : value
+      [name]: parsedValue
     }))
   }
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault()
     if (!formData.num.trim()) return
-
-      createMutation.mutate({ data: formData }, {
-        onSuccess: () => {
-          queryClient.refetchQueries({ queryKey: ['ship-list-cabin', updateShipId] })
-          toast.success("Cabin created successfully!")
-          setFormData({ num: '', ship_id: updateShipId, type_cabin: 'singola', num_places: 1, price: 0 })
-        },
-        onError: (err: any) => {
-    toast.error(err?.message ?? "Error creating cabin")
-  } }
-      )
-
+    createMutation.mutate({ data: formData }, {
+      onSuccess: () => {
+        queryClient.refetchQueries({ queryKey: ['ship-list-cabin', updateShipId] })
+        toast.success("Cabin created successfully!")
+        setFormData({ num: '', ship_id: updateShipId, type_cabin: 'singola', num_places: 1, price: 0 })
+      },
+      onError: (err: any) => {
+        toast.error(err?.message ?? "Error creating cabin")
+      } 
+    })
   }
 
   async function handleUpdate(e: React.FormEvent) {

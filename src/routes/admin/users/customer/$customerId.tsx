@@ -130,7 +130,7 @@ function RouteComponent() {
   };
 // border border-gray-200
 
-  const onCancel = () => {setShowDeleteAlert(false), setResId(null)};
+  const onCancel = () => {setShowDeleteAlert(false); setResId(null)};
   if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Loading...</div>;
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Error: {(error as Error).message}</div>;
 
@@ -146,13 +146,7 @@ function RouteComponent() {
           </CardDescription>
           <div className="flex justify-center items-center gap-4 mt-4">
             <div
-              className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                customer.type_user === "admin"
-                  ? "bg-blue-100 text-blue-800"
-                  : customer.type_user === "marketing"
-                  ? "bg-yellow-100 text-yellow-800"
-                  : "bg-gray-100 text-gray-800"
-              }`}
+              className="px-3 py-1 rounded-full text-sm font-semibold bg-gray-100 text-gray-800"
             >
               {customer.type_user.toUpperCase()}
             </div>
@@ -249,7 +243,7 @@ function RouteComponent() {
                     </div>
                     {!(res.cancelled) 
                       ? <div className="flex justify-end mt-3">
-                        <button type="button" className="h-7 px-2 text-xs text-white font-bold cursor-pointer bg-red-600 rounded-md" onClick={() => {setShowDeleteAlert(true), setResId(res.reservation_id)}}>Delete</button>
+                        <button type="button" className="h-7 px-2 text-xs text-white font-bold cursor-pointer bg-red-600 rounded-md" onClick={() => {setShowDeleteAlert(true); setResId(res.reservation_id)}}>Delete</button>
                       </div> : null
                     }
                   </Card>
