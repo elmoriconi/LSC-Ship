@@ -19,6 +19,80 @@ export type GeneralDestination = {
   is_enabled: boolean;
 };
 
+function DestinationActionsCell({ row, column }: { row: any; column: any }) {
+  const id = row.original.id;
+  const name = row.original.name_destination;
+  const [showCancelAlert, setShowCancelAlert] = useState(false);
+
+  const handleDelete = column.columnDef.meta?.handleDelete;
+
+  const onConfirmDelete = () => {
+    if (!handleDelete) {
+      console.error("handleDelete non è definito");
+      return;
+    }
+    handleDelete(id);
+    setShowCancelAlert(false);
+  };
+
+  const status = row.original.is_enabled ? "Active" : "Inactive";
+
+  const actions = [
+    {
+      id: `${id}-see`,
+      component: (
+        <Link
+          to="/admin/destinations/$destinationId"
+          params={{ destinationId: id }}
+          className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
+          See Destination
+        </Link>
+      ),
+    },
+    {
+      id: `${id}-update`,
+      component: (
+        <Link
+          to="/admin/destinations/update/$updateDestinationId"
+          params={{ updateDestinationId: id }}
+          className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
+          Update Destination
+        </Link>
+      ),
+    },
+  ];
+
+  if (status === "Active") {
+    actions.push({
+      id: `${id}-delete`,
+      component: (
+        <button
+          type="button"
+          onClick={() => setShowCancelAlert(true)}
+          className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
+          Delete Destination
+        </button>
+      ),
+    });
+  }
+
+  return (
+    <>
+      <ActionsDropdown items={actions} />
+      {showCancelAlert && (
+        <DeactivateAlert
+          message={`Are you sure you want to delete ${name}?`}
+          onCancel={() => setShowCancelAlert(false)}
+          onConfirm={onConfirmDelete}
+        />
+      )}
+    </>
+  );
+}
+
 export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
   {
     accessorKey: "name_destination",
@@ -35,84 +109,12 @@ export const columnsDestination: ColumnDef<GeneralDestination, any>[] = [
     header: "Status",
     meta: { filterVariant: "select" },
     cell: ({ row }) => {
-      const enabled: boolean = row.getValue("is_enabled");
-      return <div>{enabled ? "Active" : "Inactive"}</div>;
+      return <div>{row.original.is_enabled ? "Active" : "Inactive"}</div>;
     },
   },
   {
     accessorKey: "actions",
     header: "Info",
-    cell: ({ row, column }) => {
-      const id = row.original.id;
-      const name = row.getValue<string>("name_destination");
-      const [showCancelAlert, setShowCancelAlert] = useState(false);
-      const handleDelete = column.columnDef.meta?.handleDelete;
-      const onConfirmDelete = () => {
-        if (!handleDelete) {
-          console.error("handleDelete non è definito");
-          return;
-        }
-        handleDelete(id);
-        setShowCancelAlert(false);
-      };
-
-      const isEnabled = row.getValue<boolean>("is_enabled");
-      const status = isEnabled ? "Active" : "Inactive";
-
-      const actions = [
-        {
-          id: `${id}-see`,
-          component: (
-            <Link
-              to="/admin/destinations/$destinationId"
-              params={{ destinationId: id }}
-              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
-            >
-              See Destination
-            </Link>
-          ),
-        },
-        {
-          id: `${id}-update`,
-          component: (
-            <Link
-              to="/admin/destinations/update/$updateDestinationId"
-              params={{ updateDestinationId: id }}
-              className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
-            >
-              Update Destination
-            </Link>
-          ),
-        },
-      ];
-
-      if (status === "Active") {
-        actions.push({
-          id: `${id}-delete`,
-          component: (
-            <button
-              type="button"
-              onClick={() => setShowCancelAlert(true)}
-              className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
-            >
-              Delete Destination
-            </button>
-          ),
-        });
-      }
-
-      return (
-        <>
-          <ActionsDropdown items={actions} />
-          {showCancelAlert && (
-            <DeactivateAlert
-              message={`Are you sure you want to delete ${name}?`}
-              onCancel={() => setShowCancelAlert(false)}
-              onConfirm={onConfirmDelete}
-            />
-          )}
-        </>
-      );
-    },
+    cell: (props) => <DestinationActionsCell {...props} />, 
   },
 ];

@@ -1,6 +1,6 @@
 import ActionsDropdown from "@/components/action-dropdown";
 import { Link } from "@tanstack/react-router";
-import { type ColumnDef, type RowData } from "@tanstack/react-table";
+import { type ColumnDef, type Row, type RowData } from "@tanstack/react-table";
 import { useState } from "react";
 import { DeactivateAlert } from "./DeactivateAlert";
 import { parseStringToDate } from "@/lib/utils";
@@ -11,7 +11,6 @@ declare module '@tanstack/react-table' {
     handleDelete?: (id: string) => void; 
   }
 }
-// https://overview.tremor.so/workflow
 
 export type GeneralCruise = {
   id: string;
@@ -22,48 +21,12 @@ export type GeneralCruise = {
   date_end: string;
 };
 
-export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
-  {
-    accessorKey: "name_cruise",
-    header: "Name",
-    filterFn: 'includesString'
-  },
-  {
-    accessorKey: "date_start",
-    header: "Date Start",
-    cell: ({ row }) => {
-      return <div>{parseStringToDate(row.getValue("date_start"), "medium")}</div>;
-    },
-  },
-  {
-    accessorKey: "date_end",
-    header: "Date End",
-    cell: ({ row }) => {
-      return <div>{parseStringToDate(row.getValue("date_end"), "medium")}</div>;
-    },
-  },
-  {
-    accessorKey: "is_enabled",
-    header: "Status",
-    meta: { filterVariant: 'select' },
-    cell: ({ row }) => {
-      const cruiseSt: boolean = row.getValue("is_enabled");
-      if (!cruiseSt) return <div>Cancelled</div>;
-      const dateEnd = new Date(Date.parse(row.getValue("date_end")));
-      const now = new Date();
-      return <div>{now < dateEnd ? "Active" : "Passed"}</div>;
-    },
-  },
-
-{
-  accessorKey: "actions",
-  header: "Info",
-cell: ({ row, column }) => {
+//  cella "actions"
+function CruiseActionsCell({ row, column }: { row: Row<GeneralCruise>; column: any }) {
   const id = row.original.id;
   const name = row.getValue<string>("name_cruise");
   const [showCancelAlert, setShowCancelAlert] = useState(false);
 
-  // recupera la funzione dal meta della colonna
   const handleDelete = column.columnDef.meta?.handleDelete;
 
   const onConfirmDelete = () => {
@@ -71,24 +34,28 @@ cell: ({ row, column }) => {
       console.error("handleDelete non è definito");
       return;
     }
-    handleDelete(id); // chiama la mutation centrale
+    handleDelete(id);
     setShowCancelAlert(false);
   };
 
   const isEnabled = row.getValue<boolean>("is_enabled");
   const dateEnd = new Date(Date.parse(row.getValue("date_end")));
   const now = new Date();
+
   let status: "Cancelled" | "Active" | "Passed";
   if (!isEnabled) status = "Cancelled";
   else if (now < dateEnd) status = "Active";
   else status = "Passed";
 
-
   const actions = [
     {
       id: `${id}-see`,
       component: (
-        <Link to="/admin/cruises/$cruiseId" params={{ cruiseId: id }} className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+        <Link
+          to="/admin/cruises/$cruiseId"
+          params={{ cruiseId: id }}
+          className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
           See Cruise
         </Link>
       ),
@@ -96,7 +63,11 @@ cell: ({ row, column }) => {
     {
       id: `${id}-update`,
       component: (
-        <Link to="/admin/cruises/update/$updateCruiseId" params={{ updateCruiseId: id }} className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+        <Link
+          to="/admin/cruises/update/$updateCruiseId"
+          params={{ updateCruiseId: id }}
+          className="hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
           Update Cruise
         </Link>
       ),
@@ -107,7 +78,11 @@ cell: ({ row, column }) => {
     actions.push({
       id: `${id}-delete`,
       component: (
-        <button type="button" onClick={() => setShowCancelAlert(true)} className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium">
+        <button
+          type="button"
+          onClick={() => setShowCancelAlert(true)}
+          className="text-red-600 hover:bg-accent w-full hover:text-accent-foreground dark:hover:bg-accent/50 text-sm font-medium"
+        >
           Delete Cruise
         </button>
       ),
@@ -128,6 +103,38 @@ cell: ({ row, column }) => {
   );
 }
 
-}
-
+// --- Definizione delle colonne
+export const columnsCruise: ColumnDef<GeneralCruise, any>[] = [
+  {
+    accessorKey: "name_cruise",
+    header: "Name",
+    filterFn: 'includesString'
+  },
+  {
+    accessorKey: "date_start",
+    header: "Date Start",
+    cell: ({ row }) => <div>{parseStringToDate(row.getValue("date_start"), "medium")}</div>,
+  },
+  {
+    accessorKey: "date_end",
+    header: "Date End",
+    cell: ({ row }) => <div>{parseStringToDate(row.getValue("date_end"), "medium")}</div>,
+  },
+  {
+    accessorKey: "is_enabled",
+    header: "Status",
+    meta: { filterVariant: 'select' },
+    cell: ({ row }) => {
+      const cruiseSt: boolean = row.getValue("is_enabled");
+      if (!cruiseSt) return <div>Cancelled</div>;
+      const dateEnd = new Date(Date.parse(row.getValue("date_end")));
+      const now = new Date();
+      return <div>{now < dateEnd ? "Active" : "Passed"}</div>;
+    },
+  },
+  {
+    accessorKey: "actions",
+    header: "Info",
+    cell: (props) => <CruiseActionsCell {...props} />, 
+  },
 ];
