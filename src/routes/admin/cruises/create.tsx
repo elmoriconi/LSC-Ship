@@ -17,11 +17,11 @@ import { shipsLimitInfoQueryOptions } from '@/service/ship-admin'
 
 export const Route = createFileRoute('/admin/cruises/create')({
   component: RouteComponent,
-    staticData: {
-      bread: {
-        title: "Create Cruise"
-      }
+  staticData: {
+    bread: {
+      title: "Create Cruise"
     }
+  }
 })
 
 type Ship = {
@@ -168,7 +168,7 @@ function RouteComponent() {
               </PopoverTrigger>
               <PopoverContent className="w-full p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2 ">
                 {ships.map((ship: Ship) => (
-                  <button key={ship.id} type="button" onClick={() => {{setFormData(prev => ({ ...prev, ship_id: ship.id}))}; setOpenShip(false)}}>
+                  <button key={ship.id} type="button" onClick={() => {setFormData(prev => ({ ...prev, ship_id: ship.id})); setOpenShip(false)}}>
                     {ship.name_ship}
                   </button>
                 ))}
@@ -195,7 +195,7 @@ function RouteComponent() {
               </PopoverTrigger>
               <PopoverContent className="w-full p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2">
                 {itineraries.map((it: Itinerary) => (
-                  <button key={it.id} type="button" onClick={() => {{setFormData(prev => ({ ...prev, itinerary_id: it.id}))}; setOpenItinerary(false)}}>
+                  <button key={it.id} type="button" onClick={() => {setFormData(prev => ({ ...prev, itinerary_id: it.id})); setOpenItinerary(false)}}>
                     {it.name_itinerary}
                   </button>
                 ))}

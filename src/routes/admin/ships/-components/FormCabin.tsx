@@ -45,10 +45,10 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
     let parsedValue
     switch (name) {
       case "num_places":
-        parsedValue = parseInt(value);
+        parsedValue = Number.parseInt(value);
         break;
       case "price":
-        parsedValue = parseFloat(value);
+        parsedValue = Number.parseFloat(value);
         break;
       default:
         parsedValue = value;

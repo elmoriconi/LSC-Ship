@@ -52,7 +52,7 @@ export function GenericBreadcrumb({ items }: { items: BreadcrumbEntry[] }) {
                 )}
               </BreadcrumbItem>
 
-              {!isLast && (!(idx === 0) || item.label === "Homepage") && (
+              {!isLast && (idx !== 0 || item.label === "Homepage") && (
                 <BreadcrumbSeparator className={getSeparatorClass(item.href)} />
               )}
             </div>

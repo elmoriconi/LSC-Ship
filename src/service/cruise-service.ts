@@ -25,12 +25,13 @@ function isNull(value: (string | number)[] | string | null) {
     }
 }
 
+function endOfDay(d: Date) {
+    const end = new Date(d);
+    end.setHours(23, 59, 59, 999);
+    return end;
+}
+
 export async function fetchFilteredCruises({params}: {params: searchCruiseSchemaType}) {
-    function endOfDay(d: Date) {
-        const end = new Date(d);
-        end.setHours(23, 59, 59, 999);
-        return end;
-    }
     const date_start = !!params.period.from ? params.period.from.toISOString() : null
     const date_end = !!params.period.to ? endOfDay(params.period.to).toISOString() : null
     const response = await fetch(`http://localhost/api/v0/cruise/filtered_cruises`, {
