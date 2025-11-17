@@ -55,8 +55,8 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
         onSubmit: async ({value}) => {
             mutation.mutate(
                 value,
-                {onSuccess: () => {setUpdate(false), 
-                    queryClient.invalidateQueries({ queryKey: ['customer-details'] }),
+                {onSuccess: () => {setUpdate(false); 
+                    queryClient.invalidateQueries({ queryKey: ['customer-details'] });
                     navigate({ to: "/customers/customer_page" })
                 },
                 onError: (err: any) => toast.error(err?.message ?? "Error updating")}

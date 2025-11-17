@@ -104,7 +104,7 @@ function RouteComponent() {
     initialData
   );
 
-  let currentData: any[] = tableData;
+  let currentData: any[];
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data?.length ? filterMutation.data : tableData;
   } else {
