@@ -14,7 +14,7 @@ export const searchCruiseSchema = z.object({
     return !(data.adults == 0 && data.kids > 0) 
 }, { message: "Kids can't travel alone", path: ["adults"] })
 .refine((data) => {
-    return !(data.adults < data.num_cabins) 
+    return (data.adults >= data.num_cabins) 
     }, { message: "Too many cabins", path: ["num_cabins"] }) 
 .refine((data) => {
     return !(data.adults > 0 && data.num_cabins == 0)

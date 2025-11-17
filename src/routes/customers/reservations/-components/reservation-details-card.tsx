@@ -57,30 +57,30 @@ type ReservationsDetailsProps = {
     reservation: ReservationDetails
 }
 
+function Status(status: string) {
+    switch (status) {
+        case "Cancelled":
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-red-300 text-red-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+        case "Passed": 
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-yellow-300 text-yellow-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+        default:
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-green-300 text-green-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+    }
+}
 
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
-    function Status(status: string) {
-        switch (status) {
-            case "Cancelled":
-                return (
-                    <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-red-300 text-red-800">
-                        {status.toUpperCase()}
-                    </p>
-                );
-            case "Passed": 
-                return (
-                    <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-yellow-300 text-yellow-800">
-                        {status.toUpperCase()}
-                    </p>
-                );
-            default:
-                return (
-                    <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-green-300 text-green-800">
-                        {status.toUpperCase()}
-                    </p>
-                );
-        }
-    }
     const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium")
     const formattedPrice = new Intl.NumberFormat("it-IT", {

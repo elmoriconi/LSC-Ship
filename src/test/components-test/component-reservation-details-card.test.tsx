@@ -71,7 +71,7 @@ describe("ReservationDetailsCard", () => {
     // Controllo prezzo
     expect(
   screen.getByText((content) =>
-    content.replace(/\u00A0/g, " ").includes("1.200,00")
+    content.replace(/\u00A0/g, " ").includes("1200,00")
   )
 ).toBeInTheDocument();
 

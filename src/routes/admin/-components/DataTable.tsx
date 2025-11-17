@@ -1,10 +1,9 @@
-import {type ColumnDef, type VisibilityState, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable, type SortingState} from "@tanstack/react-table";
+import { type PaginationState, type ColumnDef, type VisibilityState, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable, type SortingState } from "@tanstack/react-table";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import {DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { type PaginationState } from "@tanstack/react-table";
 
 type DataTableProps<TData, TValue> = {
   columns: ColumnDef<TData, TValue>[];
