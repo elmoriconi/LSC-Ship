@@ -97,18 +97,18 @@ function RouteComponent() {
     }
   };
 
-  const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
+  const {  sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
     ["gradoconf"],
     filterTableWrapper,
     initialData
   );
 
-  let currentData: any[] = tableData;
+  let currentData: any[] = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data?.length ? filterMutation.data : tableData;
-  } else {
-    currentData = filterMutation.data?.length ? filterMutation.data : tableData;
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
+     }else {
+    currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : initialData;
   }
 
   if (isLoading) return <div>Loading...</div>;
