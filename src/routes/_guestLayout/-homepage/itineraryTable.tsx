@@ -1,5 +1,5 @@
 import { summaryItineraryMutationOptions, summaryQueryItineraries } from "@/service/itinerary-service";
-import { sortedTable } from "@/components/sortedTable";
+import { useSortedTable } from "@/components/useSortedTable";
 import { columnsItinerary } from "./-components/columnsItenerary";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -38,7 +38,7 @@ export function ItineraryTable() {
     filterMutation.mutate({ text: activeFilters.text });
   }, []);
 
-  const { tableData, updatedColumns } = sortedTable(
+  const { tableData, updatedColumns } = useSortedTable(
     columnsItinerary,
     filterTable,
     [],

@@ -9,7 +9,7 @@ type FilterTableFn = (params: {
   order?: "asc" | "desc";
 }) => void;
 
-export function sortedTable<TData>(
+export function useSortedTable<TData>(
   columns: ColumnDef<TData>[],
   filterTable: FilterTableFn,
   sortableColumnIds: string[] = [],

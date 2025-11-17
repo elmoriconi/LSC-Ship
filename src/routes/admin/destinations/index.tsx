@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsDestination } from '../-components/columnsDestinations';
-import { sortedTable } from '@/components/sortedTable';
+import { useSortedTable } from '@/components/useSortedTable';
 import { destinationsQueryOptions, filterDestinationMutationOptions, deleteDestinationMutationOptions } from '@/service/destination-admin';
 import { useEffect, useRef, useState } from 'react';
 import { queryClient } from '@/integrations/tanstack-query/root-provider';
@@ -105,7 +105,7 @@ function RouteComponent() {
     }
   };
 
-  const { sorting, setSorting, updatedColumns } = sortedTable(
+  const { sorting, setSorting, updatedColumns } = useSortedTable(
     columnsWithDelete,
     filterTableWrapper,
     ['continent', 'is_enabled'],
