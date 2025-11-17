@@ -59,16 +59,6 @@ type ReservationsDetailsProps = {
 
 
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
-    const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
-    const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium")
-    const formattedPrice = new Intl.NumberFormat("it-IT", {
-        style: "currency",
-        currency: "EUR",
-    }).format(reservation.price)
-    if (!(reservation.status === "Cancelled")) {
-        const now = new Date();
-        reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
-    }
     function Status(status: string) {
         switch (status) {
             case "Cancelled":
@@ -90,6 +80,16 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                     </p>
                 );
         }
+    }
+    const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
+    const formattedEnd = parseStringToDate(reservation.cruise.date_end as string, "medium")
+    const formattedPrice = new Intl.NumberFormat("it-IT", {
+        style: "currency",
+        currency: "EUR",
+    }).format(reservation.price)
+    if (!(reservation.status === "Cancelled")) {
+        const now = new Date();
+        reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
     }
     return (
         <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
