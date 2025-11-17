@@ -50,8 +50,8 @@ export function TablePagination<TData>({table, currentPage, totalPages, onPageCh
               )}
             />
           </PaginationItem>
-          {pageItems.map((item, index) => (
-            <PaginationItem key={index}>
+          {pageItems.map((item) => (
+            <PaginationItem key={item}>
               {typeof item === "number" ? (
                 <PaginationLink
                   href="#"

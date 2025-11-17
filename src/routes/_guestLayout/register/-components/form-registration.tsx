@@ -1,10 +1,9 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useAppForm } from "@/hooks/form";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { z } from "zod";
-import { useNavigate } from '@tanstack/react-router';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { ChevronsDown } from "lucide-react";
@@ -73,30 +72,29 @@ export function RegistrationForm() {
                         e.stopPropagation()
                         form.handleSubmit()
                     }}>
-                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Name
-                        <div className="mb-4">
+                        <Label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Name</Label>
+                        <div className="mb-4 bg-white">
                             <form.AppField name="name_customer">
                                 {(field) => <field.TextField placeholder="Name" />}
                             </form.AppField>
-                        </div></label>
-
-                        <label className="inline-block  w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Surname
-                        <div className="mb-4">
+                        </div>
+                        <Label className="inline-block  w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Surname</Label>
+                        <div className="mb-4 bg-white">
                             <form.AppField name="surname">
                                 {(field) => <field.TextField placeholder="Surname" />}
                             </form.AppField>
-                        </div> </label>
-                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Address
-                        <div className="mb-4">
+                        </div>
+                        <Label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Address</Label>
+                        <div className="mb-4 bg-white">
                             <form.AppField name="address_customer">
                                 {(field) => <field.TextField placeholder="Address" />}
                             </form.AppField>
-                        </div></label>
-                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Date of Birth
+                        </div>
+                        <Label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Date of Birth</Label>
                         <div className="mb-4">    
                             <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
-                                    <Button variant="outline" aria-expanded={open} className="justify-between  cursor-pointer w-[205px] text-[#1b2a41] font-bold">
+                                    <Button variant="outline" aria-expanded={open} className="justify-between cursor-pointer w-[205px] text-[#1b2a41] font-bold">
                                         <span>    
                                             {!!form.state.values.date_birth 
                                                 ? parseStringToDate(form.state.values.date_birth.toDateString())
@@ -113,19 +111,18 @@ export function RegistrationForm() {
                                 </PopoverContent>
                             </Popover>
                         </div>
-                        </label>
-                        <label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Email
-                        <div className="mb-4">
+                        <Label className="inline-block w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Email</Label>
+                        <div className="mb-4 bg-white">
                             <form.AppField name="email">
                                 {(field) => <field.TextField placeholder="Email" />}
                             </form.AppField>
-                        </div></label>
-                        <label className="inline-block  w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Password
-                        <div className="mb-4">
+                        </div>
+                        <Label className="inline-block  w-full mb-2 ml-1 font-bold text-slate-700 text-xs">Password</Label>
+                        <div className="mb-4 bg-white">
                             <form.AppField name="password">
                                 {(field) => <field.TextField placeholder="Password" type="password"/>}
                             </form.AppField>
-                        </div></label>
+                        </div>
                         <div className="min-h-6 pl-7 mb-0.5 block">
                             <Checkbox id="terms" className="w-5 h-5 ease-soft -ml-7 rounded-1.4 checked:bg-gradient-to-tl checked:from-gray-900 checked:to-slate-800 after:text-xxs after:font-awesome after:duration-250 after:ease-soft-in-out duration-250 relative float-left mt-1 cursor-pointer appearance-none border border-solid border-slate-200 bg-white bg-contain bg-center bg-no-repeat align-top transition-all after:absolute after:flex after:h-full after:w-full after:items-center after:justify-center after:text-white after:opacity-0 after:transition-all after:content-['\f00c'] checked:border-0 checked:border-transparent checked:bg-transparent checked:after:opacity-100"/>
                             <Label className="mb-2 ml-1 font-normal text-left cursor-pointer select-none text-sm text-slate-700" htmlFor="terms">Accept terms and conditions</Label>

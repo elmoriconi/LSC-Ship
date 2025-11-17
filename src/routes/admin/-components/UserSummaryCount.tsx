@@ -60,9 +60,9 @@ export function CardUserCount({ data, isLoading, error }: Props) {
     <div className="p-6">
     <h1 className="text-3xl font-bold mb-8 text-blue-800 text-center">USERS OVERVIEW</h1>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 p-6">
-      {cards.map((c, i) => (
+      {cards.map((c) => (
         <Card
-          key={i}
+          key={c.title}
           className="w-full relative overflow-hidden rounded-2xl shadow-lg backdrop-blur-lg 
           bg-gradient-to-br from-blue-800/90 to-cyan-400/90 text-white 
           transition-transform duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl"

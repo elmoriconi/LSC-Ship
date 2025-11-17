@@ -13,7 +13,7 @@ import { uploadCruiseMutationOptions } from '@/service/cruise-service'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { UpdateDesArr } from './-component/UpdateDepArr'
+import { UpdateDepArr } from './-component/UpdateDepArr'
 
 export const Route = createFileRoute('/admin/cruises/update/$updateCruiseId')({
   loader: async ({ params, context }) => {
@@ -199,7 +199,7 @@ useEffect(() => {
 
             {/* --- COLONNA DESTRA---- */}
             <div className="space-y-4 p-0 border-l border-gray-400 dark:border-gray-700">
-              <UpdateDesArr updateCruiseId={updateCruiseId} itinerary_id={selectedItinerary} itiList={iti} />
+              <UpdateDepArr updateCruiseId={updateCruiseId} itinerary_id={selectedItinerary} itiList={iti} />
             </div>
           </CardContent>
 

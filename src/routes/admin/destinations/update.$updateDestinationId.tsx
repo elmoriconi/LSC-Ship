@@ -135,7 +135,7 @@ export function RouteComponent() {
         </CardContent>
         <Button
           type="button"
-          onClick={() => {toast.success("Returning to dashboard"), setTimeout(() => navigate({ to: "/admin/destinations" }), 1000)}}  
+          onClick={() => {toast.success("Returning to dashboard"); setTimeout(() => navigate({ to: "/admin/destinations" }), 1000)}}  
           className="bg-blue-600 cursor-pointer text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
         > 
           Destinations Dashboard

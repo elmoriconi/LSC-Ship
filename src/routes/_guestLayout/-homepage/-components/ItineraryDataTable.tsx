@@ -94,7 +94,6 @@ export function ItineraryDataTable<TData, TValue>({
   })
 
   return (
-    <>
       <div className="w-full py-10">
         {/* Header con titolo e ricerca */}
         <div className="flex justify-between items-center px-10 mb-3 ">
@@ -211,7 +210,6 @@ export function ItineraryDataTable<TData, TValue>({
           </Button>
         </div>
       </div>
-    </>
   )
 }
 

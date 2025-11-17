@@ -67,8 +67,9 @@ function Homepage() {
           title="Off Season" description="Discover popular destinations at amazing prices." buttonText="Our Offers" items={activeCruises} path="cruises" />
       </div>
       <div className="flex justify-start items-center px-10 mt-10">
-        <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">Find your next cruise
-          <img src="/cruise-icon.svg" className="w-12 h-12 drop-shadow-sm" />
+        <div className="font-extrabold text-5xl text-[#1b2a41] inline-flex items-center gap-3 drop-shadow-sm">
+          Find your next cruise{/*
+          */}<img src="/cruise-icon.svg" className="w-12 h-12 drop-shadow-sm" />
         </div>
       </div>
       <div className="flex justify-start items-center mt-7 px-10">

@@ -11,9 +11,7 @@ interface MyRouterContext {
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   component: () => (
-    <>
-      <Outlet />
-    </>
+    <Outlet />
   ),
   pendingComponent : () => <div>Loading...</div>,
 })

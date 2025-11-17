@@ -25,6 +25,7 @@ export type ReservationFilters = {
   order?: 'asc' | 'desc'
 }
 
+
 function RouteComponent() {
   const [layout, setLayout] = useState<'list' | 'grid'>('list')
   const [statusFilter, setStatusFilter] = useState<string>('') // Solo frontend
@@ -35,7 +36,7 @@ function RouteComponent() {
   const { data: initialReservations } = useSuspenseQuery(reservationQueryOptions(user))
   useEffect(() => {
     if (initialReservations) setReservations(initialReservations)
-  }, [initialReservations])
+    }, [initialReservations])
   const mutation = useMutation(filterReservationMutationOptions())
   // chiamata backend quando cambia sorting
   useEffect(() => {
@@ -54,9 +55,29 @@ function RouteComponent() {
   }, [sortBy, sortOrder])
   //gestione filtro status
   const filteredReservations = statusFilter
-    ? reservations.filter(r => r.status === statusFilter)
-    : reservations
-
+  ? reservations.filter(r => r.status === statusFilter)
+  : reservations
+  
+  function Layout(layout: string) {
+    if (layout === "grid") {
+      return (
+        <div className="w-full px-8">
+            <DataTable
+              columns={columns} 
+              data={filteredReservations}
+            />
+          </div>
+      )
+    } else {
+      return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-2xl shadow-inner transition-all duration-300 mx-8 mb-10">
+          {filteredReservations?.map(reservation => (
+            <ReservationCard key={reservation.id} reservation={reservation} />
+          ))}
+        </div>
+      )
+    }
+  }
   return (
     <>
     
@@ -118,22 +139,7 @@ function RouteComponent() {
         <div className="w-full text-center py-20 text-gray-500 dark:text-gray-400 font-semibold text-lg">
           No results.
         </div>
-      ) : layout === 'grid' ? (
-        <div className="w-full px-8">
-          <DataTable
-            columns={columns} 
-            data={filteredReservations}
-          />
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-2xl shadow-inner transition-all duration-300 mx-8">
-          {filteredReservations?.map(reservation => (
-            <ReservationCard key={reservation.id} reservation={reservation} />
-          ))}
-        </div>
-      )}
+      ) : Layout(layout)}
     </>
   )
 }
-
-

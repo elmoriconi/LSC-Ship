@@ -52,7 +52,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
     )
   }
   const handleUpdate = async (place_id: string, newName: string) => {
-    if (newName && newName.trim()) {
+    if (newName?.trim()) {
       updateMutation.mutate(
         { place_id, data: { name_place: newName } },
         {
@@ -133,7 +133,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                     <Button
                       type="button"
                       variant="outline"
-                      onClick={() => {setPlaceId(place.id), setOpen(true)}}
+                      onClick={() => {setPlaceId(place.id); setOpen(true)}}
                       className="text-sm px-2 py-1 cursor-pointer"
                     >
                       Update
@@ -141,7 +141,7 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                     <Button
                       type="button"
                       variant="destructive"
-                      onClick={() => {setPlaceId(place.id), setDeleteAlert(true)}}
+                      onClick={() => {setPlaceId(place.id); setDeleteAlert(true)}}
                       className="text-sm px-2 py-1 cursor-pointer"
                     >
                       Delete

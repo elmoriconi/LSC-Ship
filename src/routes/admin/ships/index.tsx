@@ -99,15 +99,15 @@ function RouteComponent() {
 
   const {  sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
-    ["gradoconf"],
     filterTableWrapper,
+    ["gradoconf"],
     initialData
   );
 
-  let currentData: any[] = initialData;
+  let currentData: any[];
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
-     }else {
+  } else {
     currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : initialData;
   }
 

@@ -104,12 +104,12 @@ const columnsWithDelete = columnsCruise.map(col => {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
-    ['date_start', 'is_enabled'],
     filterTableWrapper,
+    ['date_start', 'is_enabled'],
     initialData
   );
 
-  let currentData: any[] = initialData;
+  let currentData: any[];
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
   }else {

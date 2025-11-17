@@ -9,7 +9,7 @@ export const searchCabinsSchema = z.object({
     price_range: z.array(z.number().min(0)).nullable()
 }).refine((data) => {
     const total_cabins = data.singola + data.doppia + data.famigliare;
-    return !(data.adults < total_cabins)
+    return (data.adults >= total_cabins)
     }, {message: "Too many cabins", path: ["adults"]}
 ).refine((data) => {
     return !(data.adults == 0 && data.kids > 0) 

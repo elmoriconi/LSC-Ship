@@ -22,9 +22,9 @@ export function CruiseList({ data, isLoading, error }: Props) {
       <h1 className="text-3xl font-bold mb-8 text-blue-800 text-center p-6 pb-0">CRUISES OVERVIEW</h1>
       <div className="h-120 overflow-auto">
         <div className="grid grid-cols-2 grid-rows-2 py-6 gap-10 sm:grid-cols-1 md:grid-cols-2 overflow-hidden">
-          {data.map((cruise, index) => (
+          {data.map((cruise) => (
             <Card
-              key={index}
+              key={cruise.cruise_name}
               className="relative rounded-2xl col-span-1 row-span-1 shadow-md hover:shadow-lg bg-gradient-to-br from-blue-100 to-cyan-100">
               <div className="absolute bg-gradient-to-tr from-white/20 via-transparent to-transparent opacity-30 blur-2xl"></div>
               <CardHeader className="-mb-3.5">

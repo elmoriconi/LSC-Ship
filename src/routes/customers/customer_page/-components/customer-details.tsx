@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
 import { useAppForm } from "@/hooks/form"
@@ -55,8 +56,8 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
         onSubmit: async ({value}) => {
             mutation.mutate(
                 value,
-                {onSuccess: () => {setUpdate(false), 
-                    queryClient.invalidateQueries({ queryKey: ['customer-details'] }),
+                {onSuccess: () => {setUpdate(false); 
+                    queryClient.invalidateQueries({ queryKey: ['customer-details'] });
                     navigate({ to: "/customers/customer_page" })
                 },
                 onError: (err: any) => toast.error(err?.message ?? "Error updating")}
@@ -115,7 +116,7 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
                                     {(field) => <field.TextField label="Surname" />}
                                 </form.AppField>
                             </div>
-                            <label className="font-bold text-[#1b2a41] text-xl">Date of Birth</label>
+                            <Label className="font-bold text-[#1b2a41] text-xl">Date of Birth</Label>
                             <div className="text-lg mt-2">   
                                 <Popover open={open} onOpenChange={setOpen}>
                                     <PopoverTrigger asChild>

@@ -27,6 +27,23 @@ export const Route = createFileRoute("/admin/users/$userId")({
   }
 });
 
+function TypeUser(type_user: string) {
+  switch (type_user) {
+    case "marketing":
+      return (
+        <div className="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-300 text-yellow-800">
+          {type_user.toUpperCase()}
+        </div>
+      );
+    default:
+      return (
+        <div className="px-3 py-1 rounded-full text-sm font-semibold bg-sky-300 text-blue-800">
+          {type_user.toUpperCase()}
+        </div>
+      );
+  }
+}
+
 function RouteComponent() {
   const { userId } = Route.useLoaderData();
   const { data, isLoading, error } = useQuery(userDetailQuery(userId));
@@ -46,15 +63,7 @@ function RouteComponent() {
           </CardDescription>
 
           <div className="flex justify-center items-center gap-4 mt-4">
-            <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
-              data.type_user === "admin"
-                ? "bg-sky-300 text-blue-800"
-                : data.type_user === "marketing"
-                ? "bg-yellow-300 text-yellow-800"
-                : "bg-gray-300 text-gray-800"
-            }`}>
-              {data.type_user.toUpperCase()}
-            </div>
+            {TypeUser(data.type_user)}
             <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
               data.is_enabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
             }`}>

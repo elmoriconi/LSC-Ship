@@ -3,11 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsDestination } from '../-components/columnsDestinations';
 import { sortedTable } from '@/components/sortedTable';
-import {
-  destinationsQueryOptions,
-  filterDestinationMutationOptions,
-  deleteDestinationMutationOptions,
-} from '@/service/destination-admin';
+import { destinationsQueryOptions, filterDestinationMutationOptions, deleteDestinationMutationOptions } from '@/service/destination-admin';
 import { useEffect, useRef, useState } from 'react';
 import { queryClient } from '@/integrations/tanstack-query/root-provider';
 
@@ -111,12 +107,12 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
-    ['continent', 'is_enabled'],
     filterTableWrapper,
+    ['continent', 'is_enabled'],
     initialData
   );
 
-  let currentData: any[] = initialData;
+  let currentData: any[]
   if (activeFilters.text && activeFilters.text.length > 0) {
     currentData = filterMutation.data && filterMutation.data.length > 0 ? filterMutation.data : [];
   } else {

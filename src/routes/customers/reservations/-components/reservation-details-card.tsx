@@ -4,6 +4,31 @@ import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { CalendarDays } from "lucide-react"
 
+export function renderStars(count: number) {
+  const maxStars = 5;
+  const filledStars = Array.from({ length: count }, (_, i) => (
+    <img
+      key={`filled-${i}`}
+      className="ml-1"
+      src="/star-icon-filled.svg"
+      width="16"
+      height="16"
+      alt="filled star"
+    />
+  ))
+  const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
+    <img
+      key={`empty-${i}`}
+      className="ml-1"
+      src="/star-icon.svg"
+      width="16"
+      height="16"
+      alt="empty star"
+    />
+  ))
+  return [...filledStars, ...emptyStars]
+}
+
 export type ReservationDetails = {
     id: string
     cruise: {
@@ -32,6 +57,28 @@ type ReservationsDetailsProps = {
     reservation: ReservationDetails
 }
 
+function Status(status: string) {
+    switch (status) {
+        case "Cancelled":
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-red-300 text-red-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+        case "Passed": 
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-yellow-300 text-yellow-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+        default:
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-green-300 text-green-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+    }
+}
 
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
     const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
@@ -44,30 +91,6 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         const now = new Date();
         reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
     }
-    function renderStars(count: number) {
-        const maxStars = 5;
-        const filledStars = Array.from({ length: count }, (_, i) => (
-            <img
-                key={`filled-${i}`}
-                className="ml-1"
-                src="/star-icon-filled.svg"
-                width="16"
-                height="16"
-                alt="filled star"
-            />
-        ))
-        const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
-            <img
-                key={`empty-${i}`}
-                className="ml-1"
-                src="/star-icon.svg"
-                width="16"
-                height="16"
-                alt="empty star"
-            />
-        ))
-        return [...filledStars, ...emptyStars]
-    }
     return (
         <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
             <CardContent className="p-6">
@@ -77,7 +100,7 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                             loading="lazy"
                             className="w-full h-[240px] lg:h-[450px] object-cover rounded-xl shadow-md"
                             src={reservation.cruise.img_url ?? "public/placeholder.png"}
-                            alt={`Image of ${reservation.cruise.name_cruise}`}
+                            alt={`${reservation.cruise.name_cruise}`}
                             onError={(e) => { e.currentTarget.src = "/placeholder.png"; e.currentTarget.onerror = null }}
                         />
                     </div>
@@ -92,12 +115,7 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
                                 <h6 className="text-xs text-gray-500 uppercase font-semibold">Price</h6>
                                 <span className="text-xl font-bold text-blue-700">{formattedPrice}</span>
                             </div>
-                            <p className={`inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold
-                                ${reservation.status === 'Active' ? 'bg-green-300 text-green-800' 
-                                : reservation.status === 'Passed' ? 'bg-yellow-300 text-yellow-800' 
-                                : 'bg-red-300 text-red-800'}`}>
-                                {reservation.status.toUpperCase()}
-                            </p>                            
+                            {Status(reservation.status)}                         
                             <CardTitle className="mt-3.5 mb-2 text-xs font-bold text-slate-700">Description</CardTitle>
                             <CardDescription className="text-gray-700 text-sm">
                                 <ul className="pl-6 list-disc space-y-1">

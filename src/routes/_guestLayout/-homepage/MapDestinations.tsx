@@ -79,7 +79,7 @@ export default function MapDestinations() {
                 style={{ height: "100%", minHeight: "800px", width: "100%" }}
                 zoomControl={false}     
                 maxBounds={bounds}      
-                maxBoundsViscosity={1.0} 
+                maxBoundsViscosity={1} 
               >
               <ZoomControl position="topright" />
               <TileLayer

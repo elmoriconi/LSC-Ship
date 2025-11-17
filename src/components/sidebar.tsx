@@ -1,5 +1,5 @@
-import {Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem} from "@/components/ui/sidebar"
-import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/ui/collapsible"
+import {Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar"
+import {Collapsible, CollapsibleTrigger} from "@/components/ui/collapsible"
 import { useAuth } from "@/integrations/auth/auth-provider"
 import { Link } from "@tanstack/react-router"
 import type { SidebarItem } from "@/routes/customers/-navigation-links-customer"
@@ -26,67 +26,37 @@ function ItemSidebar({ item, basePath }: { item: SidebarItem, basePath: string }
   const itemClasses = `flex items-center rounded-lg transition-all duration-300 
     hover:bg-gradient-to-r hover:from-white-500 hover:via-white-300 hover:to-blue-500 
     hover:text-white transform hover:scale-105 px-2 py-5`
-
+  if (!(!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === "admin")) return null
   return (
-    (!item.visibility || item.visibility.includes(user?.type_user!) || user?.type_user === 'admin') ? (
-      item.children && item.children.length > 0 ? (
-        <Collapsible key={item.title} className="group/collapsible">
-          <SidebarMenuItem className="cursor-pointer">
-            <CollapsibleTrigger asChild>
-              <div className="py-2">
-                <SidebarMenuButton className={itemClasses}>
-                  <WrapItem icon={item.icon} title={item.title} />
-                </SidebarMenuButton>
-              </div>
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarMenuSub>
-                {item.children.map((subItem: any) =>
-                  (!subItem.visibility || subItem.visibility.includes(user?.type_user) || user?.type_user === 'admin') ? (
-                    <SidebarMenuSubItem
-                      key={subItem.title}
-                      className="rounded-md px-2 py-1 hover:bg-blue-100 transition-colors duration-300"
-                    >
-                      <Link
-                        activeOptions={{ exact: true }}
-                        activeProps={{ className: "link-active" }}
-                        to={subItem.url}
-                      >
-                        <WrapItem icon={item.icon} title={item.title} />
-                      </Link>
-                      {/* <Link
-                        activeOptions={{ exact: true }}
-                        activeProps={{ className: "link-active" }}
-                        to={subItem.url}
-                      >
-                        {subItem.title}
-                      </Link> */}
-                    </SidebarMenuSubItem>
-                  ) : null
-                )}
-              </SidebarMenuSub>
-            </CollapsibleContent>
-          </SidebarMenuItem>
-        </Collapsible>
-      ) : (
-        <SidebarMenuItem key={item.title}>
-          <div className="py-2">
-            <SidebarMenuButton asChild className={itemClasses}>
-              <Link
-                activeOptions={{ exact: item.url === basePath }}
-                activeProps={{ className: "link-active" }}
-                to={item.url}
-              >
+    item.children?.length ? (
+      <Collapsible key={item.title} className="group/collapsible">
+        <SidebarMenuItem className="cursor-pointer">
+          <CollapsibleTrigger asChild>
+            <div className="py-2">
+              <SidebarMenuButton className={itemClasses}>
                 <WrapItem icon={item.icon} title={item.title} />
-              </Link>
-            </SidebarMenuButton>
-          </div>
+              </SidebarMenuButton>
+            </div>
+          </CollapsibleTrigger>
         </SidebarMenuItem>
-      )
-    ) : null
-  );
+      </Collapsible>                
+    ) : (
+      <SidebarMenuItem key={item.title}>
+        <div className="py-2">
+          <SidebarMenuButton asChild className={itemClasses}>
+            <Link
+              activeOptions={{ exact: item.url === basePath }}
+              activeProps={{ className: "link-active" }}
+              to={item.url}
+            >
+              <WrapItem icon={item.icon} title={item.title} />
+            </Link>
+          </SidebarMenuButton>
+        </div>
+      </SidebarMenuItem>
+    )
+  )
 }
-
 export function AppSidebar({items, basePath}: AppSidebarProps) {
   return (
     <Sidebar className="border-none">
