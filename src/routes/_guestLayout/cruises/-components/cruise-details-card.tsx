@@ -14,6 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Button } from "@/components/ui/button"
 import { queryClient } from "@/integrations/tanstack-query/root-provider"
 import { CalendarDays, Eraser, UsersRound } from "lucide-react"
+import { renderStars } from "@/routes/customers/reservations/-components/reservation-details-card"
 
 export type CruiseDetails = {
     id: string,
@@ -90,35 +91,13 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         searchCabins(params)
     }
     const handleReset = () => {
-        setFilteredCabins([]),
+        setFilters([]);
+        setFilteredCabins([]);
         queryClient.refetchQueries({queryKey: ["cabinsList", cruise.id]})
     }
     const formattedStart = parseStringToDate(cruise.date_start as string, "medium")
     const formattedEnd = parseStringToDate(cruise.date_end as string, "medium")
-    function renderStars(count: number) {
-        const maxStars = 5;
-        const filledStars = Array.from({ length: count }, (_, i) => (
-            <img
-            key={`filled-${i}`}
-            className="ml-1"
-            src="/star-icon-filled.svg"
-            width="16"
-            height="16"
-            alt="filled star"
-            />
-        ));
-        const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
-            <img
-            key={`empty-${i}`}
-            className="ml-1"
-            src="/star-icon.svg"
-            width="16"
-            height="16"
-            alt="empty star"
-            />
-        ));
-        return [...filledStars, ...emptyStars];
-    }  
+    
     return (
         <Card className="p-8">
             <CardContent className="px-0">
@@ -211,7 +190,7 @@ function FiltersRecap({filters}: {filters:(number | string | number[])[]}) {
                 ) : null
             }
             {filters.filter((f) => typeof(f) === "string").map((f, _index)=> (
-                <span className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
+                <span key={f} className="text-orange-800 bg-orange-200 inline-flex items-center px-3 py-1 my-0 rounded-full text-sm gap-2 font-semibold">
                     {f}
                 </span>
             ))}

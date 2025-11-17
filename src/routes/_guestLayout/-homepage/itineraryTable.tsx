@@ -40,8 +40,8 @@ export function ItineraryTable() {
 
   const { tableData, updatedColumns } = sortedTable(
     columnsItinerary,
-    [],
     filterTable,
+    [],
     initialData
   );
 

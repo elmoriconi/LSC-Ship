@@ -126,7 +126,7 @@ function RouteComponent() {
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-2xl shadow-inner transition-all duration-300 mx-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-10 rounded-2xl shadow-inner transition-all duration-300 mx-8 mb-10">
           {filteredReservations?.map(reservation => (
             <ReservationCard key={reservation.id} reservation={reservation} />
           ))}

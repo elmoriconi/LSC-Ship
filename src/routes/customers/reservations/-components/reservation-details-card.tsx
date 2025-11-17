@@ -4,6 +4,31 @@ import { parseStringToDate } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { CalendarDays } from "lucide-react"
 
+export function renderStars(count: number) {
+  const maxStars = 5;
+  const filledStars = Array.from({ length: count }, (_, i) => (
+    <img
+      key={`filled-${i}`}
+      className="ml-1"
+      src="/star-icon-filled.svg"
+      width="16"
+      height="16"
+      alt="filled star"
+    />
+  ))
+  const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
+    <img
+      key={`empty-${i}`}
+      className="ml-1"
+      src="/star-icon.svg"
+      width="16"
+      height="16"
+      alt="empty star"
+    />
+  ))
+  return [...filledStars, ...emptyStars]
+}
+
 export type ReservationDetails = {
     id: string
     cruise: {
@@ -44,30 +69,7 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
         const now = new Date();
         reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
     }
-    function renderStars(count: number) {
-        const maxStars = 5;
-        const filledStars = Array.from({ length: count }, (_, i) => (
-            <img
-                key={`filled-${i}`}
-                className="ml-1"
-                src="/star-icon-filled.svg"
-                width="16"
-                height="16"
-                alt="filled star"
-            />
-        ))
-        const emptyStars = Array.from({ length: maxStars - count }, (_, i) => (
-            <img
-                key={`empty-${i}`}
-                className="ml-1"
-                src="/star-icon.svg"
-                width="16"
-                height="16"
-                alt="empty star"
-            />
-        ))
-        return [...filledStars, ...emptyStars]
-    }
+    
     return (
         <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
             <CardContent className="p-6">

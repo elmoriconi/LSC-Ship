@@ -104,8 +104,8 @@ const columnsWithDelete = columnsCruise.map(col => {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
-    ['date_start', 'is_enabled'],
     filterTableWrapper,
+    ['date_start', 'is_enabled'],
     initialData
   );
 

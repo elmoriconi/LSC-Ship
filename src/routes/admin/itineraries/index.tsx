@@ -107,8 +107,8 @@ function RouteComponent() {
 
   const { sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
-    ['created_at', 'is_enabled'],
     filterTableWrapper,
+    ['created_at', 'is_enabled'],
     initialData
   );
 

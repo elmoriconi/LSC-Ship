@@ -99,8 +99,8 @@ function RouteComponent() {
 
   const {  sorting, setSorting, updatedColumns } = sortedTable(
     columnsWithDelete,
-    ["gradoconf"],
     filterTableWrapper,
+    ["gradoconf"],
     initialData
   );
 

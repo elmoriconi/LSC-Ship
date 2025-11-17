@@ -19,8 +19,8 @@ export default function ActionsDropdown({ items }: { items: ActionsDropdownProps
             </DropdownMenuTrigger>
             <DropdownMenuContent  align="end" sideOffset={8} className="shadow-md -mr-2 absolute top-full right-0 mt-2 z-2 min-w-44 text-sm shadow-soft-3xl origin-top-right rounded-lg bg-slate-50 px-2 py-4 text-slate-500 transition-transform">
                 <DropdownMenuGroup>
-                    {items.map((item, index) => (
-                        <div key={index}>
+                    {items.map((item) => (
+                        <div key={item.id}>
                             <DropdownMenuItem asChild className="hover:bg-slate-100 cursor-pointer">
                                 {item.component}
                             </DropdownMenuItem>
