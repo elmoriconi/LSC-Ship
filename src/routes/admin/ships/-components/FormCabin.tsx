@@ -44,7 +44,7 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
     const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
-      [name]: name === "num_places" ? parseInt(value) : name === "price" ? parseFloat(value) : value
+      [name]: name === "num_places" ? Number.parseInt(value) : name === "price" ? Number.parseFloat(value) : value
     }))
   }
 
@@ -202,7 +202,7 @@ export function FormCabin({ updateShipId }: { updateShipId: string }) {
                           </div>
                           <div className="flex flex-col space-y-1">
                             <Label>Price</Label>
-                            <Input type="number" step="0.01" value={editCabin.price} onChange={(e) => setEditCabin((prev: any) => ({ ...prev, price: parseFloat(e.target.value) }))} className="rounded-lg border-gray-300 dark:border-gray-600 p-2"/>
+                            <Input type="number" step="0.01" value={editCabin.price} onChange={(e) => setEditCabin((prev: any) => ({ ...prev, price: Number.parseFloat(e.target.value) }))} className="rounded-lg border-gray-300 dark:border-gray-600 p-2"/>
                           </div>
                         </div>
                         <DialogFooter className="mt-4 flex justify-end gap-2">
