@@ -91,6 +91,7 @@ export function CruiseDetailsCard({cruise}: CruiseDetailsProps) {
         searchCabins(params)
     }
     const handleReset = () => {
+        setFilters([]);
         setFilteredCabins([]);
         queryClient.refetchQueries({queryKey: ["cabinsList", cruise.id]})
     }
