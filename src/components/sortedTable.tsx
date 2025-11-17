@@ -46,29 +46,21 @@ export function sortedTable<TData>(
         header: ({ column }) => {
           const sort = column.getIsSorted();
           const label = typeof col.header === "string" ? col.header : columnKey.replace(/_/g, " ");
-          
-          //gestione sort
-          let sortIcon: React.ReactNode;
-          if (sort === "asc") {
-            sortIcon = <ChevronUpIcon className="w-4 h-5 text-blue-600" size={1} strokeWidth={2} />;
-          } else if (sort === "desc") {
-            sortIcon = <ChevronDownIcon className="w-4 h-5 text-red-600" size={1} strokeWidth={2} />;
-          } else {
 
-            sortIcon = (
-              <>
-                <ChevronUpIcon className="w-4 h-5 text-slate-900 opacity-50 -mb-1.5" size={1} strokeWidth={2} />
-                <ChevronDownIcon className="w-4 h-5 text-slate-900 opacity-50 -mt-1.5" size={1} strokeWidth={2} />
-              </>
-            );
-          }
+          let sortIcon: React.ReactNode;
+          if (sort === "asc") sortIcon = <ChevronUpIcon className="w-4 h-5 text-blue-600" size={1} strokeWidth={2} />;
+          else if (sort === "desc") sortIcon = <ChevronDownIcon className="w-4 h-5 text-red-600" size={1} strokeWidth={2} />;
+          else sortIcon = (
+            <>
+              <ChevronUpIcon className="w-4 h-5 text-slate-900 opacity-50 -mb-1.5" size={1} strokeWidth={2} />
+              <ChevronDownIcon className="w-4 h-5 text-slate-900 opacity-50 -mt-1.5" size={1} strokeWidth={2} />
+            </>
+          );
 
           return (
             <div className="flex items-center gap-1 cursor-pointer select-none" onClick={() => column.toggleSorting()}>
               {label}
-              <span className="flex flex-col justify-center ml-1">
-                {sortIcon}
-              </span>
+              <span className="flex flex-col justify-center ml-1">{sortIcon}</span>
             </div>
           );
         },
@@ -80,3 +72,4 @@ export function sortedTable<TData>(
 
   return { tableData, sorting, setSorting, updatedColumns };
 }
+
