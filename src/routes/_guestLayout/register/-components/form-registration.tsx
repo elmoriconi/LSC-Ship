@@ -35,7 +35,7 @@ export function RegistrationForm() {
             onChange: schema,
         },
         onSubmit: async ({value}) => {
-            const response = await fetch('http://localhost/api/v0/auth/sign-up', {
+            const response = await fetch('/api/v0/auth/sign-up', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({

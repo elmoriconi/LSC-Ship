@@ -8,7 +8,7 @@ export const destinationsQueryOptions = () => {
 }
 
 async function fetchDestinations() {
-  const response = await fetch("http://localhost/api/v0/destination", {
+  const response = await fetch("/api/v0/destination", {
     method: 'GET',
     credentials: "include",
   })
@@ -23,7 +23,7 @@ export const destinationDetailQuery = (id: string) => {
 }
 
 async function fetchDestination(id : string) {
-  const response = await fetch(`http://localhost/api/v0/destination/${id}`, {
+  const response = await fetch(`/api/v0/destination/${id}`, {
     method: 'GET',
     credentials: "include",
   })
@@ -37,7 +37,7 @@ export const updateDestinationMutationOptions = () =>
   });
 
 export async function updateDestination(destination_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/destination/${destination_id}`, {
+  const response = await fetch(`/api/v0/destination/${destination_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -55,7 +55,7 @@ export const createDestinationMutationOptions = () =>
   });
 
 export async function createDestination(data : any) {
-  const response = await fetch('http://localhost/api/v0/destination', {
+  const response = await fetch('/api/v0/destination', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -75,7 +75,7 @@ export const deleteDestinationMutationOptions = () =>
   });
 
 export async function deleteDestination(destination_id : any) {
-  const response = await fetch(`http://localhost/api/v0/destination/${destination_id}`, {
+  const response = await fetch(`/api/v0/destination/${destination_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -99,7 +99,7 @@ export const destinationsListPlaces = (destination_id : string) => {
 
 export async function fetchListPlace(destination_id: string) {
     
-    const response = await fetch(`http://localhost/api/v0/destination/${destination_id}/places`, {
+    const response = await fetch(`/api/v0/destination/${destination_id}/places`, {
         method: 'GET',
         credentials: "include",
     })
@@ -117,7 +117,7 @@ export const filterDestinationMutationOptions = () =>
   });
 
  async function filterDestination(data : any) {
-  const response = await fetch('http://localhost/api/v0/destination/filter', {
+  const response = await fetch('/api/v0/destination/filter', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -144,7 +144,7 @@ async function uploadDestination(file: File, destination_id: string) {
   formData.append('file', file); 
 
   
-  const response = await fetch(`http://localhost/api/v0/files/upload-destination?destination_id=${destination_id}`, {
+  const response = await fetch(`/api/v0/files/upload-destination?destination_id=${destination_id}`, {
     method: 'POST',
     credentials: "include",
     body: formData,

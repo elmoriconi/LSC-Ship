@@ -13,7 +13,7 @@ export const cabinDetailQuery = (id: string | null) => {
 }
 
 async function fetchCabin(id : string) {
-    const response = await fetch(`http://localhost/api/v0/cabin/${id}`, {
+    const response = await fetch(`/api/v0/cabin/${id}`, {
         method: 'GET',
         credentials: "include",
         })
@@ -30,7 +30,7 @@ export const updateCabinMutationOptions = () =>
   });
 
 export async function updateCabin(cabin_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/cabin/${cabin_id}`, {
+  const response = await fetch(`/api/v0/cabin/${cabin_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -52,7 +52,7 @@ export const createCabinMutationOptions = () =>
   });
 
 export async function createCabin(data : any) {
-  const response = await fetch('http://localhost/api/v0/cabin', {
+  const response = await fetch('/api/v0/cabin', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -75,7 +75,7 @@ export const deleteCabinMutationOptions = () =>
   });
 
 export async function deleteCabin(cabin_id : any) {
-  const response = await fetch(`http://localhost/api/v0/cabin/${cabin_id}`, {
+  const response = await fetch(`/api/v0/cabin/${cabin_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -97,7 +97,7 @@ export const shipListCabins = (ship_id : string) => {
 
 async function fetchListCabin(ship_id: string) {
     
-    const response = await fetch(`http://localhost/api/v0/cabin/ship/${ship_id}/cabins`, {
+    const response = await fetch(`/api/v0/cabin/ship/${ship_id}/cabins`, {
          method: 'GET',
         credentials: "include",
     })

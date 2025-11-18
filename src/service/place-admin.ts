@@ -9,7 +9,7 @@ export const placesQueryOptions = () => {
 
 export async function fetchPlaces() {
     
-    const response = await fetch("http://localhost/api/v0/place", {
+    const response = await fetch("/api/v0/place", {
         method: 'GET',
         credentials: "include",
     })
@@ -26,7 +26,7 @@ export const placeDetailQuery = (id: string) => {
 }
 
 async function fetchPlace(id : string) {
-    const response = await fetch(`http://localhost/api/v0/place/${id}`, {
+    const response = await fetch(`/api/v0/place/${id}`, {
         method: 'GET',
         credentials: "include",
         })
@@ -43,7 +43,7 @@ export const updatePlaceMutationOptions = () =>
   });
 
 export async function updatePlace(place_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/place/${place_id}`, {
+  const response = await fetch(`/api/v0/place/${place_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -63,7 +63,7 @@ export const createPlaceMutationOptions = () =>
   });
 
 export async function createPlace( data: any) {
-  const response = await fetch(`http://localhost/api/v0/place/`, {
+  const response = await fetch(`/api/v0/place/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -83,7 +83,7 @@ export const deletePlaceMutationOptions = () =>
   });
 
 export async function deletePlace(place_id : any) {
-  const response = await fetch(`http://localhost/api/v0/place/${place_id}`, {
+  const response = await fetch(`/api/v0/place/${place_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -110,7 +110,7 @@ async function uploadPlace(file: File, place_id: string) {
   formData.append('file', file); 
 
   
-  const response = await fetch(`http://localhost/api/v0/files/upload-place?place_id=${place_id}`, {
+  const response = await fetch(`/api/v0/files/upload-place?place_id=${place_id}`, {
     method: 'POST',
     credentials: "include",
     body: formData,

@@ -70,7 +70,7 @@ describe("cruisesQueryOptions", () => {
     const result = await options.queryFn!({ queryKey: ["cruises"] } as any);
 
 
-    expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/cruise", {
+    expect(global.fetch).toHaveBeenCalledWith("/api/v0/cruise", {
       method: "GET",
       credentials: "include",
     });
@@ -108,7 +108,7 @@ describe("cruiseDetailQuery", () => {
         const options = cruiseDetailQuery(id);
         const result = await options.queryFn!({ queryKey: ["cruise", id] } as any);
 
-        expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/cruise/${id}`, {
+        expect(global.fetch).toHaveBeenCalledWith(`/api/v0/cruise/${id}`, {
             method: "GET",
             credentials: "include",
         });
@@ -158,7 +158,7 @@ describe("createCruiseMutationOptions", () => {
         expect(data).toHaveProperty("date_start");
         expect(data).toHaveProperty("date_end");
 
-        expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/cruise`, {
+        expect(global.fetch).toHaveBeenCalledWith(`/api/v0/cruise`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
@@ -229,7 +229,7 @@ describe("updateCruiseMutationOptions", () => {
     expect(data).toEqual(input);
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/cruise/${cruise_id}`,
+      `/api/v0/cruise/${cruise_id}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -295,7 +295,7 @@ describe("deleteCruiseMutationOptions", () => {
     expect(input).toEqual( cruise_id );
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/cruise/${cruise_id}`,
+      `/api/v0/cruise/${cruise_id}`,
       {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
@@ -357,7 +357,7 @@ describe("filterCruiseMutationOptions", () => {
     const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
     const result = await mutationFn!({ data: input });
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/cruise/filter`,
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/cruise/filter`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

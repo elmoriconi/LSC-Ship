@@ -12,7 +12,7 @@ export const itinerariesQueryOptions = () => {
 
 async function fetchItineraries() {
     
-    const response = await fetch("http://localhost/api/v0/itinerary", {
+    const response = await fetch("/api/v0/itinerary", {
         method: 'GET',
         credentials: "include",
     })
@@ -32,7 +32,7 @@ export const itineraryDetailQuery = (id: string) => {
 }
 
 async function fetchItinerary(id : string) {
-    const response = await fetch(`http://localhost/api/v0/itinerary/${id}`, {
+    const response = await fetch(`/api/v0/itinerary/${id}`, {
         method: 'GET',
         credentials: "include",
         })
@@ -49,7 +49,7 @@ export const updateItineraryMutationOptions = () =>
   });
 
 export async function updateItinerary(itinerary_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/itinerary/${itinerary_id}`, {
+  const response = await fetch(`/api/v0/itinerary/${itinerary_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -70,7 +70,7 @@ export const createItineraryMutationOptions = () =>
   });
 
 export async function createItinerary( data: any) {
-  const response = await fetch(`http://localhost/api/v0/itinerary`, {
+  const response = await fetch(`/api/v0/itinerary`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -90,7 +90,7 @@ export const deleteItineraryMutationOptions = () =>
   });
 
 export async function deleteItinerary(itinerary_id : any) {
-  const response = await fetch(`http://localhost/api/v0/itinerary/${itinerary_id}`, {
+  const response = await fetch(`/api/v0/itinerary/${itinerary_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -111,7 +111,7 @@ export const removeDestinationMutationOptions = () =>
   })
 
 async function removeDestinationFromItinerary(itinerary_id: string, destination_id: string) {
-  const response = await fetch(`http://localhost/api/v0/itinerary/remove_destination/${itinerary_id}?destination_id=${destination_id}`, {
+  const response = await fetch(`/api/v0/itinerary/remove_destination/${itinerary_id}?destination_id=${destination_id}`, {
     method: 'PUT',
     headers: {'Content-Type': 'application/json'},
      credentials: 'include'
@@ -128,7 +128,7 @@ export const updateItineraryDestinationMutationOptions = () =>
 
 export async function updateItineraryDestination(itinerary_id: string, destination_id: string) {
   const response = await fetch(
-    `http://localhost/api/v0/itinerary/add_destination/${itinerary_id}?destination_id=${destination_id}`,
+    `/api/v0/itinerary/add_destination/${itinerary_id}?destination_id=${destination_id}`,
     {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -145,7 +145,7 @@ export const filterItineraryMutationOptions = () =>
   });
 
 export async function filterItinerary(data : any) {
-  const response = await fetch('http://localhost/api/v0/itinerary/filter', {
+  const response = await fetch('/api/v0/itinerary/filter', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

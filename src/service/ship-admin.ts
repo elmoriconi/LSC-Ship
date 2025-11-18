@@ -11,7 +11,7 @@ export const shipsQueryOptions = () => {
 
 async function fetchShips() {
     
-    const response = await fetch("http://localhost/api/v0/ship", {
+    const response = await fetch("/api/v0/ship", {
         method: 'GET',
          credentials: "include",
     })
@@ -28,7 +28,7 @@ export const shipDetailQuery = (id: string) => {
 }
 
 async function fetchShip(id : string) {
-    const response = await fetch(`http://localhost/api/v0/ship/${id}`, {
+    const response = await fetch(`/api/v0/ship/${id}`, {
         method: 'GET',
         credentials: "include",
         })
@@ -45,7 +45,7 @@ export const updateShipMutationOptions = () =>
   });
 
 export async function updateShip(ship_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/ship/${ship_id}`, {
+  const response = await fetch(`/api/v0/ship/${ship_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -68,7 +68,7 @@ export const createShipMutationOptions = () =>
   });
 
 export async function createShip(data : any) {
-  const response = await fetch('http://localhost/api/v0/ship', {
+  const response = await fetch('/api/v0/ship', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -91,7 +91,7 @@ export const deleteShipMutationOptions = () =>
   });
 
 export async function deleteShip(ship_id : any) {
-  const response = await fetch(`http://localhost/api/v0/ship/${ship_id}`, {
+  const response = await fetch(`/api/v0/ship/${ship_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -115,7 +115,7 @@ export const filterShipMutationOptions = () =>
   });
 
 export async function filterShip(data : any) {
-  const response = await fetch('http://localhost/api/v0/ship/filter', {
+  const response = await fetch('/api/v0/ship/filter', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -136,7 +136,7 @@ export const shipsLimitInfoQueryOptions = () => {
 }
 
 async function fetchShipsLimitInfo() {
-  const response = await fetch("http://localhost/api/v0/ship/limitInfo", {
+  const response = await fetch("/api/v0/ship/limitInfo", {
     method: 'GET',
     credentials: "include",
   })

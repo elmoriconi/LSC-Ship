@@ -28,7 +28,7 @@ describe("destinationsQueryOptions", () => {
         const options = destinationsQueryOptions();
         const result = await options.queryFn!({ queryKey: ["destinations"] } as any);
 
-        expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/destination", {
+        expect(global.fetch).toHaveBeenCalledWith("/api/v0/destination", {
             method: "GET",
             credentials: "include",
         });
@@ -66,7 +66,7 @@ describe("destinationDetailQuery", () => {
         const options = destinationDetailQuery(id);
         const result = await options.queryFn!({ queryKey: ["destination", id] } as any);
 
-        expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/destination/${id}`, {
+        expect(global.fetch).toHaveBeenCalledWith(`/api/v0/destination/${id}`, {
             method: "GET",
             credentials: "include",
         });
@@ -105,7 +105,7 @@ describe("createDestinationMutationOptions", () => {
         const result = await mutationFn!({data});
         expect(data).toHaveProperty("name");
 
-        expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/destination", {
+        expect(global.fetch).toHaveBeenCalledWith("/api/v0/destination", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
@@ -157,7 +157,7 @@ describe("updateDestinationMutationOptions", () => {
     expect(input.data).toEqual({ name: "New York Updated" });
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/destination/${destination_id}`,
+      `/api/v0/destination/${destination_id}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -218,7 +218,7 @@ describe("deleteDestinationMutationOptions", () => {
     expect(input).toEqual(destination_id );
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/destination/${destination_id}`,
+      `/api/v0/destination/${destination_id}`,
       {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
@@ -268,7 +268,7 @@ describe("destinationsListPlaces", () => {
         const options = destinationsListPlaces(destination_id);
         const result = await options.queryFn!({ queryKey: ["destination-list-place", destination_id] } as any);
 
-        expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/destination/${destination_id}/places`, {
+        expect(global.fetch).toHaveBeenCalledWith(`/api/v0/destination/${destination_id}/places`, {
             method: "GET",
             credentials: "include",
         });
@@ -312,7 +312,7 @@ describe("filterDestinationMutationOptions", () => {
     const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
     const result = await mutationFn!({ data: input });
 
-    expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/destination/filter", {
+    expect(global.fetch).toHaveBeenCalledWith("/api/v0/destination/filter", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",

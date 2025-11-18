@@ -32,7 +32,7 @@ describe("placesQueryOptions", () => {
     const options = placesQueryOptions();
     const result = await options.queryFn!({ queryKey: ["places"] } as any);
 
-    expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/place", {
+    expect(global.fetch).toHaveBeenCalledWith("/api/v0/place", {
       method: "GET",
       credentials: "include",
     });
@@ -79,7 +79,7 @@ describe("placeDetailQuery", () => {
     const options = placeDetailQuery(id);
     const result = await options.queryFn!({ queryKey: ["place", id] } as any);
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/${id}`, {
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/place/${id}`, {
       method: "GET",
       credentials: "include",
     });
@@ -127,7 +127,7 @@ describe("updatePlaceMutationOptions", () => {
     const result = await mutationFn!({ place_id, data: updatedData });
     expect(place_id).toEqual("1");
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/${place_id}`, {
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/place/${place_id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedData),
@@ -179,7 +179,7 @@ describe("createPlaceMutationOptions", () => {
 
     const bodySent = JSON.parse((global.fetch as any).mock.calls[0][1].body);
     expect(bodySent).toHaveProperty("name");
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/`, {
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/place/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -234,7 +234,7 @@ describe("deletePlaceMutationOptions", () => {
     const result = await mutationFn!({ place_id });
     expect(place_id).toEqual("1");
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/place/${place_id}`, {
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/place/${place_id}`, {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
     credentials: "include",

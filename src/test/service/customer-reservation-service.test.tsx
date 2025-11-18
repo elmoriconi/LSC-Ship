@@ -41,7 +41,7 @@ describe("reservationQueryOptions", () => {
     const result = await options.queryFn!({ queryKey: ["reservation"] } as any);
 
     expect(global.fetch).toHaveBeenCalledWith(
-      "http://localhost/api/v0/customers/reservations",
+      "/api/v0/customers/reservations",
       { method: "GET", credentials: "include" }
     );
 
@@ -93,7 +93,7 @@ describe("reservationDetailsQuery", () => {
     expect(resId).toEqual("1");
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/reservation/${resId}`,
+      `/api/v0/reservation/${resId}`,
       { method: "GET", credentials: "include" }
     );
     expect(result).toEqual(mockData);

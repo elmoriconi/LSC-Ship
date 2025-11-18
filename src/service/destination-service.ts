@@ -8,7 +8,7 @@ export const destinationDetailsQuery = ( destinationId: string ) => {
 }
 
 async function fetchDestinationDetails( destinationId: string ) {
-    const response = await fetch(`http://localhost/api/v0/destination/details/${destinationId}`, {
+    const response = await fetch(`/api/v0/destination/details/${destinationId}`, {
         method: 'GET',
         credentials: 'include',
     });
@@ -23,7 +23,7 @@ export const searchDestinationMutationOptions = () =>
   })
 
 export async function searchDestination(data: { continent?: string; type?: "Divertente" | "Romantica" }) {
-  const response = await fetch('http://localhost/api/v0/destination/search', {
+  const response = await fetch('/api/v0/destination/search', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: "include",
@@ -42,7 +42,7 @@ export const limitInfoDestination = () =>
   })
 
 export async function fetchLimitInfoDestinations() {
-    const response = await fetch("http://localhost/api/v0/destination/limitInfo", {
+    const response = await fetch("/api/v0/destination/limitInfo", {
         method: 'GET',
         credentials: "include",
     })
@@ -56,7 +56,7 @@ export const mapDestinations = () =>
   })
 
 async function fetchMapDestinations() {
-    const response = await fetch('http://localhost/api/v0/destination/map', {
+    const response = await fetch('/api/v0/destination/map', {
         method: 'GET',
         credentials: 'include',
     })

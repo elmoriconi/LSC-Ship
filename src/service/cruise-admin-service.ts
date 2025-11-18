@@ -10,7 +10,7 @@ export const cruisesQueryOptions = () => {
 }
 
 async function fetchCruises() { 
-  const response = await fetch("http://localhost/api/v0/cruise", {
+  const response = await fetch("/api/v0/cruise", {
     method: 'GET',
     credentials: "include",
   })
@@ -25,7 +25,7 @@ export const cruiseDetailQuery = (id: string) => {
 }
 
 async function fetchCruise(id : string) {
-  const response = await fetch(`http://localhost/api/v0/cruise/${id}`, {
+  const response = await fetch(`/api/v0/cruise/${id}`, {
     method: 'GET',
     credentials: "include",
   })
@@ -39,7 +39,7 @@ export const updateCruiseMutationOptions = () =>
   });
 
 export async function updateCruise(cruise_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/cruise/${cruise_id}`, {
+  const response = await fetch(`/api/v0/cruise/${cruise_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json', 
@@ -57,7 +57,7 @@ export const createCruiseMutationOptions = () =>
   });
 
 export async function createCruise(data : any) {
-  const response = await fetch('http://localhost/api/v0/cruise', {
+  const response = await fetch('/api/v0/cruise', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json', 
@@ -81,7 +81,7 @@ export const deleteCruiseMutationOptions = () =>
   });
 
 export async function deleteCruise(cruise_id : any) {
-  const response = await fetch(`http://localhost/api/v0/cruise/${cruise_id}`, {
+  const response = await fetch(`/api/v0/cruise/${cruise_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',  
@@ -99,7 +99,7 @@ export const filterCruiseMutationOptions = () =>
   });
 
 export async function filterCruise(data : any) {
-  const response = await fetch('http://localhost/api/v0/cruise/filter', {
+  const response = await fetch('/api/v0/cruise/filter', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -121,7 +121,7 @@ export const addDestinationMutationOptions = () =>
   });
 
 async function addDestination(cruise_id : any, data : any) {
-    const response = await fetch(`http://localhost/api/v0/cruise/add_destinations/${cruise_id}`, {
+    const response = await fetch(`/api/v0/cruise/add_destinations/${cruise_id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -142,7 +142,7 @@ export const delDestinationMutationOptions = () =>
   });
 
 async function delDestination(cruise_id: string, data: { deparr_id: string }[]) {
-  const response = await fetch(`http://localhost/api/v0/cruise/remove_destinations/${cruise_id}`, {
+  const response = await fetch(`/api/v0/cruise/remove_destinations/${cruise_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -167,7 +167,7 @@ export const depArrQuery = (cruiseId: string) => {
 }
 
 async function fetchDepArr(cruiseId: string) {
-    const response = await fetch(`http://localhost/api/v0/cruise/depArr/${cruiseId}`, {
+    const response = await fetch(`/api/v0/cruise/depArr/${cruiseId}`, {
         method: 'GET',
         credentials: 'include'
     })

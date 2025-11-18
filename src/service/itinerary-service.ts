@@ -8,7 +8,7 @@ export const itinerariesQuery = () => {
 }
 
 async function fetchItineraries() {
-    const response = await fetch('http://localhost/api/v0/itinerary/limitInfo', {
+    const response = await fetch('/api/v0/itinerary/limitInfo', {
         method: 'GET',
         credentials: 'include',
     })
@@ -24,7 +24,7 @@ export const itineraryDetailsQuery = (itinerary_id: string) => {
 }
 
 async function fetchItinerary(itinerary_id: string) {
-    const response = await fetch(`http://localhost/api/v0/itinerary/${itinerary_id}`, {
+    const response = await fetch(`/api/v0/itinerary/${itinerary_id}`, {
         method: 'GET',
         credentials: 'include',
     })
@@ -41,7 +41,7 @@ export const summaryItineraryMutationOptions = () =>
   });
 
 export async function summaryFilterItinerary(text : string) {
-  const response = await fetch('http://localhost/api/v0/itinerary/summary/search', {
+  const response = await fetch('/api/v0/itinerary/summary/search', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -63,7 +63,7 @@ export const summaryQueryItineraries = () =>
   });
 
 async function summaryItinerary() {
-  const response = await fetch('http://localhost/api/v0/itinerary/summary', {
+  const response = await fetch('/api/v0/itinerary/summary', {
     method: 'GET',
     credentials: 'include',
   })

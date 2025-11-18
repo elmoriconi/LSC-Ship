@@ -32,7 +32,7 @@ export async function getUser(): Promise<User | null> {
 
 async function getMe(): Promise< User | null> {
   try {
-    const res = await fetch('http://localhost/api/v0/auth/me', {
+    const res = await fetch('/api/v0/auth/me', {
         method: 'GET',
         headers: {'Content-Type': 'application/json'},
         credentials: 'include',
@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
     const isAuthenticated: Promise<boolean> = !!!user ? checkUser() : new Promise((resolve) => resolve(!!user))
 
     const logout = React.useCallback(async () =>  {
-        const response = await fetch('http://localhost/api/v0/auth/logout', {
+        const response = await fetch('/api/v0/auth/logout', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             credentials: 'include',
@@ -74,7 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode}) {
 
 
     const login = React.useCallback(async ({email__eq , password }: LoginRequest) => {
-        const response = await fetch('http://localhost/api/v0/auth/sign-in', {
+        const response = await fetch('/api/v0/auth/sign-in', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({email__eq, password}),

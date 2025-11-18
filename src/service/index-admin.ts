@@ -83,7 +83,7 @@ export const filterReservationSummaryMutationOptions = () =>
 
 
 export async function filterReservationSummary(data : any) {
-  const response = await fetch('http://localhost/api/v0/reservation/summary/filter', {
+  const response = await fetch('/api/v0/reservation/summary/filter', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -8,7 +8,7 @@ export const deleteReservationMutationOptions = () =>
     
   });
 export async function deleteReservation(reservation_id: string) {
-  const response = await fetch(`http://localhost/api/v0/reservation/${reservation_id}`, {
+  const response = await fetch(`/api/v0/reservation/${reservation_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -27,7 +27,7 @@ export const reservationsMarketing = (skip = 0, limit = 9) => {
   });
 };
 async function fetchReservationsMarketing(skip = 0, limit = 9) {
-  const response = await fetch(`http://localhost/api/v0/reservation?skip=${skip}&limit=${limit}`, {
+  const response = await fetch(`/api/v0/reservation?skip=${skip}&limit=${limit}`, {
     method: "GET",
     credentials: "include",
   });
@@ -47,7 +47,7 @@ export const statsRes = ()  => {
 }
 
 async function fetchStatsRes() {
-  const response = await fetch("http://localhost/api/v0/reservation/stats", {
+  const response = await fetch("/api/v0/reservation/stats", {
     method: 'GET',
     credentials: "include",
   });
@@ -62,7 +62,7 @@ export const cabinsStatsCruise = (cruise_id: string)  => {
 }
 
 async function fetchCabinsCruise(cruise_id: string) {
-  const response = await fetch(`http://localhost/api/v0/reservation/cabinsStats/${cruise_id}`, {
+  const response = await fetch(`/api/v0/reservation/cabinsStats/${cruise_id}`, {
     method: 'GET',
     credentials: 'include',
   })
@@ -79,7 +79,7 @@ export const reservationsFilter = () => {
 
 
 async function fetchReservationsFilter({ cruise_id , skip = 3, limit = 12 }: { cruise_id: string, skip?: number, limit?: number }) {
-  const response = await fetch('http://localhost/api/v0/reservation/filter', {
+  const response = await fetch('/api/v0/reservation/filter', {
     method: 'POST',
     credentials: "include",
         headers: {
@@ -100,7 +100,7 @@ export const cabinsCruise = (cruise_id: string)  => {
 }
 
 async function fetchCabinsDetailsCruise(cruise_id: string) {
-  const response = await fetch(`http://localhost/api/v0/reservation/cabins/${cruise_id}`, {
+  const response = await fetch(`/api/v0/reservation/cabins/${cruise_id}`, {
     method: 'GET',
     credentials: 'include',
   })

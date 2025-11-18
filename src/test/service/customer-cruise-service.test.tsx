@@ -50,7 +50,7 @@ describe("fetchFilteredCruises", () => {
     expect(bodySent).toHaveProperty("num_cabins");
 
     expect(global.fetch).toHaveBeenCalledWith(
-      "http://localhost/api/v0/cruise/filtered_cruises",
+      "/api/v0/cruise/filtered_cruises",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -133,7 +133,7 @@ describe("availableCabinsQuery", () => {
     const result = await options.queryFn!({ queryKey: ["cabinsList", cruiseId] } as any);
     expect(cruiseId).toEqual("123");
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/cruise/get_available_cabins/${cruiseId}`,
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/cruise/get_available_cabins/${cruiseId}`,
       { method: "GET",
         credentials: "include" 
     });
@@ -192,7 +192,7 @@ describe("fetchFilteredCabins", () => {
 
     // Controllo chiamata fetch
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/cruise/filtered_cabins/${cruiseId}`,
+      `/api/v0/cruise/filtered_cabins/${cruiseId}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

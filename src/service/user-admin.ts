@@ -11,7 +11,7 @@ export const usersQueryOptions = () => {
 
 async function fetchUsers() {
     
-    const response = await fetch("http://localhost/api/v0/users", {
+    const response = await fetch("/api/v0/users", {
         method: 'GET',
         credentials: "include",
     })
@@ -28,7 +28,7 @@ export const userDetailQuery = (id: string) => {
 }
 
 async function fetchUser(id : string) {
-    const response = await fetch(`http://localhost/api/v0/users/${id}`, {
+    const response = await fetch(`/api/v0/users/${id}`, {
         method: 'GET',
         credentials: "include",
         })
@@ -45,7 +45,7 @@ export const updateUserMutationOptions = () =>
   });
 
 export async function updateUser(user_id: string, updatedData: any) {
-  const response = await fetch(`http://localhost/api/v0/users/${user_id}`, {
+  const response = await fetch(`/api/v0/users/${user_id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ export const deleteUserMutationOptions = () =>
   });
 
 export async function deleteUser(user_id : any) {
-  const response = await fetch(`http://localhost/api/v0/users/${user_id}`, {
+  const response = await fetch(`/api/v0/users/${user_id}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -89,7 +89,7 @@ export const createUserMutationOptions = () =>
   });
 
 export async function createUser(data : any) {
-  const response = await fetch('http://localhost/api/v0/users', {
+  const response = await fetch('/api/v0/users', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -121,7 +121,7 @@ export const filterUserMutationOptions = () =>
 
 
 export async function filterUser(data : any) {
-  const response = await fetch('http://localhost/api/v0/users/filter', {
+  const response = await fetch('/api/v0/users/filter', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

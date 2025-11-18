@@ -29,7 +29,7 @@ describe("shipsQueryOptions", () => {
     const result = await options.queryFn!({ queryKey: ["ships"] } as any);
 
 
-    expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/ship", {
+    expect(global.fetch).toHaveBeenCalledWith("/api/v0/ship", {
       method: "GET",
       credentials: "include",
     });
@@ -98,7 +98,7 @@ describe("shipDetailQuery", () => {
     const options = shipDetailQuery(id);
     const result = await options.queryFn!({ queryKey: ["ship", id] } as any);
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/ship/${id}`, {
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/ship/${id}`, {
       method: "GET",
       credentials: "include",
     });
@@ -150,7 +150,7 @@ describe("updateShipMutationOptions", () => {
     expect(updatedData).toEqual({ name_ship: "Bismark", gradoconf: "B" });
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/ship/${ship_id}`,
+      `/api/v0/ship/${ship_id}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -206,7 +206,7 @@ describe("createShipMutationOptions", () => {
     expect(data).toHaveProperty("name_ship");
     expect(data).toHaveProperty("gradoconf");
 
-    expect(global.fetch).toHaveBeenCalledWith(`http://localhost/api/v0/ship`, {
+    expect(global.fetch).toHaveBeenCalledWith(`/api/v0/ship`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -265,7 +265,7 @@ describe("deleteShipMutationOptions", () => {
       expect(ship_id).toEqual( "1" );
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `http://localhost/api/v0/ship/${ship_id}`,
+      `/api/v0/ship/${ship_id}`,
       {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
@@ -321,7 +321,7 @@ describe("filterShipMutationOptions", () => {
     const mutationFn = options.mutationFn! as (args: { data: any }) => Promise<any>;
     const result = await mutationFn!({ data: input });
 
-    expect(global.fetch).toHaveBeenCalledWith("http://localhost/api/v0/ship/filter", {
+    expect(global.fetch).toHaveBeenCalledWith("/api/v0/ship/filter", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",

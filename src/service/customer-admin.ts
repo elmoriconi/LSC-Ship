@@ -8,7 +8,7 @@ export const customersQueryOptions = () => {
 }
 
 async function fetchCustomers() { 
-  const response = await fetch("http://localhost/api/v0/customers", {
+  const response = await fetch("/api/v0/customers", {
     method: 'GET',
     credentials: "include",
   })
@@ -23,7 +23,7 @@ export const customerDetailQuery = (customer_id: string) => {
 }
 
 async function fetchCustomer(customer_id : string) {
-  const response = await fetch(`http://localhost/api/v0/customers/${customer_id}`, {
+  const response = await fetch(`/api/v0/customers/${customer_id}`, {
     method: 'GET',
     credentials: "include",
   })
@@ -38,7 +38,7 @@ export const deleteCustomerMutationOptions = () =>
   });
 
 export async function deleteCustomer(customer_id: string) {
-  const response = await fetch(`http://localhost/api/v0/customers/${customer_id}`, {
+  const response = await fetch(`/api/v0/customers/${customer_id}`, {
     method: 'DELETE',
     headers: {'Content-Type': 'application/json'},
     credentials: "include",

@@ -10,7 +10,7 @@ export const cruisesQuery = () => {
 }
 
 async function fetchCruises() {
-    const response = await fetch('http://localhost/api/v0/cruise', {
+    const response = await fetch('/api/v0/cruise', {
         method: 'GET',
         credentials: 'include',
     })
@@ -34,7 +34,7 @@ function endOfDay(d: Date) {
 export async function fetchFilteredCruises({params}: {params: searchCruiseSchemaType}) {
     const date_start = !!params.period.from ? params.period.from.toISOString() : null
     const date_end = !!params.period.to ? endOfDay(params.period.to).toISOString() : null
-    const response = await fetch(`http://localhost/api/v0/cruise/filtered_cruises`, {
+    const response = await fetch(`/api/v0/cruise/filtered_cruises`, {
         method: "POST",
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
@@ -62,7 +62,7 @@ export const cruiseDetailsQuery = (cruiseId: string) => {
 }
 
 async function fetchCruiseDetails(cruiseId: string) {
-    const response = await fetch(`http://localhost/api/v0/cruise/${cruiseId}`, {
+    const response = await fetch(`/api/v0/cruise/${cruiseId}`, {
         method: 'GET',
         credentials: 'include'
     })
@@ -77,7 +77,7 @@ export const availableCabinsQuery = (cruiseId: string) => {
 }
 
 async function fetchAvailableCabins(cruiseId: string) {
-    const response = await fetch(`http://localhost/api/v0/cruise/get_available_cabins/${cruiseId}`, {
+    const response = await fetch(`/api/v0/cruise/get_available_cabins/${cruiseId}`, {
         method: "GET",
         credentials: "include",
     })
@@ -85,7 +85,7 @@ async function fetchAvailableCabins(cruiseId: string) {
 }
 
 export async function fetchFilteredCabins(cruiseId: string, params: searchCabinsSchemaType) {
-    const response = await fetch(`http://localhost/api/v0/cruise/filtered_cabins/${cruiseId}`, {
+    const response = await fetch(`/api/v0/cruise/filtered_cabins/${cruiseId}`, {
         method: "POST",
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
@@ -112,7 +112,7 @@ export const statQuery = () => {
 }
 
 async function fetchStat(){ 
-    const response = await fetch("http://localhost/api/v0/cruise/stat", {
+    const response = await fetch("/api/v0/cruise/stat", {
         method: "GET",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -132,7 +132,7 @@ async function uploadCruise(file: File, cruise_id: string) {
   formData.append('file', file); 
 
   
-  const response = await fetch(`http://localhost/api/v0/files/upload-cruise?cruise_id=${cruise_id}`, {
+  const response = await fetch(`/api/v0/files/upload-cruise?cruise_id=${cruise_id}`, {
     method: 'POST',
     credentials: "include",
     body: formData,

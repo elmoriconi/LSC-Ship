@@ -12,7 +12,7 @@ export const reservationQueryOptions = ( user: User | null ) => {
 }
 
 async function fetchReservations() {
-    const response = await fetch('http://localhost/api/v0/customers/reservations', {
+    const response = await fetch('/api/v0/customers/reservations', {
         method: 'GET',
         credentials: "include",
     })
@@ -30,7 +30,7 @@ export const reservationDetailsQuery = ( resId: string ) => {
 }
 
 async function fetchReservationDetails( resId: string ) {
-    const response = await fetch(`http://localhost/api/v0/reservation/${resId}`, {
+    const response = await fetch(`/api/v0/reservation/${resId}`, {
         method: 'GET',
         credentials: "include",
     });
@@ -38,7 +38,7 @@ async function fetchReservationDetails( resId: string ) {
 }
 
 export async function makeReservationQuery(params: makeReservationSchemaType) {
-    const response = await fetch(`http://localhost/api/v0/reservation/`, {
+    const response = await fetch(`/api/v0/reservation/`, {
         method: "POST",
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({ 
@@ -79,7 +79,7 @@ export const deleteReservationMutationOptions = () =>
     })
 
 async function deleteReservation(resId: string) {
-    const response = await fetch(`http://localhost/api/v0/reservation/${resId}`, {
+    const response = await fetch(`/api/v0/reservation/${resId}`, {
         method: "DELETE",
         headers: {'Content-Type': 'application/json'},
         credentials: "include",

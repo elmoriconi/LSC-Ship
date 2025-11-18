@@ -9,7 +9,7 @@ export const loggedCustomerQuery = () => {
 }
 
 async function fetchLoggedCustomerDetails() {
-    const response = await fetch('http://localhost/api/v0/customers/me', {
+    const response = await fetch('/api/v0/customers/me', {
         method: 'GET',
         credentials: 'include'
     })
@@ -23,7 +23,7 @@ export const updateCustomerMutationOptions = () =>
     })
 
 export async function updateCustomer(params: updateCustomerSchemaType) {
-    const response = await fetch(`http://localhost/api/v0/customers`, {
+    const response = await fetch(`/api/v0/customers`, {
         method: "PUT",
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({

@@ -8,7 +8,7 @@ type LoginData = { email__eq : string, password: string };
 // tipo ritorno, tipo di errore, tipo di input
 export const loginOptions: MutationOptions<unknown,unknown,LoginData> = {
     mutationFn: async ({email__eq, password} : LoginData) => {
-        const res = await fetch('http://localhost/api/v0/auth/sign-in', {
+        const res = await fetch('/api/v0/auth/sign-in', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

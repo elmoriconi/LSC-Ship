@@ -1,0 +1,15 @@
+[Unit]
+Description=Ship Frontend
+After=docker.service
+Requires=docker.service
+
+[Service]
+Restart=on-failure
+StartLimitInterval=20
+RestartSec=1
+SyslogIdentifier=lsc-ship
+ExecStart=docker run --name lsc-ship -p 3000:80 --rm registry.laserromae.it/lsc/ship:development
+ExecStop=docker stop lsc-ship
+
+[Install]
+WantedBy=multi-user.target
