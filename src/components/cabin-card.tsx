@@ -51,20 +51,20 @@ export function CabinCard({cruise, cabin, className}: {cruise: CruiseDetails | u
             <Button
               variant={"default"}
               className={`w-full rounded-lg py-1.5 px-3 font-bold shadow-md transition-all duration-300 mt-2 cursor-pointer
-                ${!isSelected 
-                  ? "bg-blue-500 text-black hover:bg-cyan-400  hover:shadow-lg"
-                  : "bg-red-600 text-white  hover:bg-orange-500  hover:shadow-lg"
+                ${isSelected 
+                  ? "bg-red-600 text-white  hover:bg-orange-500  hover:shadow-lg"
+                  : "bg-blue-500 text-black hover:bg-cyan-400  hover:shadow-lg"
                 }`
               }
               onClick={() => {
-                if (!isSelected) {
-                  addToCart(cruise!, cabin);
-                } else {
+                if (isSelected) {
                   removeFromCart(cruise!, cabin);
+                } else {
+                  addToCart(cruise!, cabin);
                 }
               }}
             >
-              {!isSelected ? "Select" : "Deselect"}
+              {isSelected ? "Deselect" : "Select" }
             </Button>
           </CardAction>
         </CardFooter>

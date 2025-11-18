@@ -51,9 +51,9 @@ vi.mock('../-components/columnsShip', () => ({
   ]
 }))
 
-// Mock sortedTable hook
-vi.mock('@/components/sortedTable', () => ({
-  sortedTable: vi.fn(() => ({
+// Mock useSortedTable hook
+vi.mock('@/components/useSortedTable', () => ({
+  useSortedTable: vi.fn(() => ({
     sorting: [{ id: 'name_ship', desc: false }],
     setSorting: vi.fn(),
     updatedColumns: [

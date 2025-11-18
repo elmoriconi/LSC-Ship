@@ -29,7 +29,7 @@ export function ReservationCardMarketing({ reservation , handleDelete }: Reserva
             {reservation.cabins && reservation.cabins.length > 0 ? (
               reservation.cabins.map((cabin, _idx) => (
                 // @ts-ignore
-                <p>n° {cabin}</p>
+                <p key={cabin}>n° {cabin}</p>
               ))
             ) : (
               <p className="text-gray-500">No cabins</p>

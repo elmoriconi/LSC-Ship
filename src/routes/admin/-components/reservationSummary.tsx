@@ -3,7 +3,7 @@ import { columnsSummaryReservations as defaultColumns } from "./columnsSummaryIn
 import { DataTable } from "./DataTable";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useRef, useState, useEffect } from "react";
-import { sortedTable } from "@/components/sortedTable";
+import { useSortedTable } from "@/components/useSortedTable";
 
 type Props = {
   columns?: typeof defaultColumns;
@@ -79,7 +79,7 @@ export default function ReservationSummary({ columns = defaultColumns }: Props) 
     }
   };
 
-  const { tableData, sorting, setSorting, updatedColumns } = sortedTable(
+  const { tableData, sorting, setSorting, updatedColumns } = useSortedTable(
     columns,
     filterTableWrapper,
     ["customer_email"], // colonne ordinabili

@@ -27,29 +27,29 @@ export const Route = createFileRoute("/admin/users/$userId")({
   }
 });
 
+function TypeUser(type_user: string) {
+  switch (type_user) {
+    case "marketing":
+      return (
+        <div className="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-300 text-yellow-800">
+          {type_user.toUpperCase()}
+        </div>
+      );
+    default:
+      return (
+        <div className="px-3 py-1 rounded-full text-sm font-semibold bg-sky-300 text-blue-800">
+          {type_user.toUpperCase()}
+        </div>
+      );
+  }
+}
+
 function RouteComponent() {
   const { userId } = Route.useLoaderData();
   const { data, isLoading, error } = useQuery(userDetailQuery(userId));
 
   if (isLoading) return <div className="text-center py-10 text-lg animate-pulse">Caricamento...</div>;
   if (error) return <div className="text-center py-10 text-red-600 font-semibold">Errore: {(error as Error).message}</div>;
-
-  function TypeUser(type_user: string) {
-    switch (type_user) {
-      case "marketing":
-        return (
-          <div className="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-300 text-yellow-800">
-            {type_user.toUpperCase()}
-          </div>
-        );
-      default:
-        return (
-          <div className="px-3 py-1 rounded-full text-sm font-semibold bg-sky-300 text-blue-800">
-            {type_user.toUpperCase()}
-          </div>
-        );
-    }
-  }
 
   return (
     <div className="p-8 flex flex-col h-full w-full dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800">

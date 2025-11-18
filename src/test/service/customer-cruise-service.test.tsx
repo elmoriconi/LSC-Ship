@@ -40,6 +40,12 @@ describe("fetchFilteredCruises", () => {
     const result = await fetchFilteredCruises({ params });
     const bodySent = JSON.parse((global.fetch as any).mock.calls[0][1].body);
 
+    function endOfDay(d: Date) {
+    const end = new Date(d);
+    end.setHours(23, 59, 59, 999);
+    return end;
+  }
+
     expect(bodySent).toHaveProperty("num_guests");
     expect(bodySent).toHaveProperty("num_cabins");
 
@@ -54,7 +60,7 @@ describe("fetchFilteredCruises", () => {
           num_cabins: params.num_cabins,
           name_itinerary: params.itinerary_name,
           date_start: params.period.from?.toISOString() ?? null,
-          date_end: params.period.to?.toISOString() ?? null,
+          date_end: endOfDay(params.period.to)?.toISOString() ?? null,
           cruise_type: params.cruise_type,
           gradoconf: params.gradoConf,
         }),

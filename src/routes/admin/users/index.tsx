@@ -89,7 +89,7 @@ function RouteComponent() {
 
   let currentData = initialData;
   if (activeFilters.text && activeFilters.text.length > 0) {
-    currentData = filterMutation.data?.length ? filterMutation.data : initialData;
+    currentData = filterMutation.data?.length ? filterMutation.data : [];
   } else if (activeFilters.type_user && activeFilters.type_user !== "all") {
     currentData = filterMutation.data?.length ? filterMutation.data : initialData;
   }

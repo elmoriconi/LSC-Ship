@@ -74,22 +74,16 @@ export function AdminNavbar({ text, type }: { text: string, type: string } ) {
     
     // parte guest
     if (item.href === "") {
-      if (!isHomepage) {
-        return {
-          label: (
-            <img
-              src="/logoProvvisorio.png"
-              alt="Logo"
-              className="w-24 h-23 border-0 from-blue-150 to-blue-300 rounded-full drop-shadow-md"
-            />
-          ),
-          href: "/",
-          isCurrent: idx === arr.length - 1,
-        }
-      } else {
-        // se la rotta corrente è homepage
-        return null
-      }
+      return isHomepage ? null :
+      {label: (
+          <img
+            src="/logoProvvisorio.png"
+            alt="Logo"
+            className="w-24 h-23 border-0 from-blue-150 to-blue-300 rounded-full drop-shadow-md"
+          />
+        ),
+      href: "/",
+      isCurrent: idx === arr.length - 1}
     }
 
     if (item.label.startsWith("/_")) return null

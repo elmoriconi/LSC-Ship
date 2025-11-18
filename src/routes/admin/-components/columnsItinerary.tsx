@@ -1,12 +1,12 @@
 import ActionsDropdown from "@/components/action-dropdown";
 import { Link } from "@tanstack/react-router";
-import { type ColumnDef, type RowData } from "@tanstack/react-table";
+import { type ColumnDef, type Row } from "@tanstack/react-table";
 import { useState } from "react";
 import { DeactivateAlert } from "./DeactivateAlert";
 import { parseStringToDate } from "@/lib/utils";
 
 declare module '@tanstack/react-table' {
-  interface ColumnMeta<TData extends RowData, TValue> {
+  interface ColumnMeta<TData, TValue> {
     filterVariant?: 'text' | 'range' | 'select';
     handleDelete?: (id: string) => void;
   }
@@ -19,10 +19,12 @@ export type GeneralItinerary = {
   created_at: string;
   updated_at: string;
 };
-function ActionsCell({ row, column }: { row: any; column: any }) {
+
+function ItineraryActionsCell({ row, column }: { row: Row<GeneralItinerary>; column: any }) {
   const id = row.original.id;
-  const name = row.getValue("name_itinerary") as string;
+  const name = row.getValue<string>("name_itinerary");
   const [showCancelAlert, setShowCancelAlert] = useState(false);
+
   const handleDelete = column.columnDef.meta?.handleDelete;
 
   const onConfirmDelete = () => {
@@ -34,7 +36,8 @@ function ActionsCell({ row, column }: { row: any; column: any }) {
     setShowCancelAlert(false);
   };
 
-  const status = row.getValue("is_enabled") ? "Active" : "Inactive";
+  const isEnabled = row.getValue<boolean>("is_enabled");
+  const status = isEnabled ? "Active" : "Inactive";
 
   const actions = [
     {
@@ -62,7 +65,7 @@ function ActionsCell({ row, column }: { row: any; column: any }) {
       ),
     },
   ];
-  
+
   if (status === "Active") {
     actions.push({
       id: `${id}-delete`,
@@ -102,16 +105,16 @@ export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
     accessorKey: "created_at",
     header: "Created At",
     cell: ({ row }) => {
-      if (!row.getValue("created_at")) return "";
-      return <div>{parseStringToDate(row.getValue("created_at"), "medium")}</div>;
+      const value = row.getValue<string>("created_at");
+      return value ? <div>{parseStringToDate(value, "medium")}</div> : null;
     },
   },
   {
     accessorKey: "updated_at",
     header: "Updated At",
     cell: ({ row }) => {
-      if (!row.getValue("updated_at")) return "";
-      return <div>{parseStringToDate(row.getValue("updated_at"), "medium")}</div>;
+      const value = row.getValue<string>("updated_at");
+      return value ? <div>{parseStringToDate(value, "medium")}</div> : null;
     },
   },
   {
@@ -119,13 +122,13 @@ export const columnsItinerary: ColumnDef<GeneralItinerary, any>[] = [
     header: "Status",
     meta: { filterVariant: "select" },
     cell: ({ row }) => {
-      const enabled: boolean = row.getValue("is_enabled");
+      const enabled = row.getValue<boolean>("is_enabled");
       return <div>{enabled ? "Active" : "Inactive"}</div>;
     },
   },
   {
     accessorKey: "actions",
     header: "Info",
-    cell: (props) => <ActionsCell {...props} />,
+    cell: (props) => <ItineraryActionsCell {...props} />, 
   },
 ];

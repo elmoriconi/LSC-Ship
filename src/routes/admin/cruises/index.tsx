@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { DataTable } from '../-components/DataTable';
 import { columnsCruise } from '../-components/columnsCruise';
-import { sortedTable } from '@/components/sortedTable';
+import { useSortedTable } from '@/components/useSortedTable';
 import {cruisesQueryOptions, deleteCruiseMutationOptions, filterCruiseMutationOptions} from '@/service/cruise-admin-service';
 import { useEffect, useRef, useState } from 'react';
 import { queryClient } from '@/integrations/tanstack-query/root-provider';
@@ -102,7 +102,7 @@ const columnsWithDelete = columnsCruise.map(col => {
     }
   };
 
-  const { sorting, setSorting, updatedColumns } = sortedTable(
+  const { sorting, setSorting, updatedColumns } = useSortedTable(
     columnsWithDelete,
     filterTableWrapper,
     ['date_start', 'is_enabled'],

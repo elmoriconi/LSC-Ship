@@ -49,7 +49,7 @@ export const columns: ColumnDef<Reservations>[] = [
     accessorKey: "price",
     header: "Price",
     cell: ({ row }) => {
-      const price = parseFloat(row.getValue("price"));
+      const price = Number.parseFloat(row.getValue("price"));
       const formatted = new Intl.NumberFormat("it-IT", {
         style: "currency",
         currency: "EUR",

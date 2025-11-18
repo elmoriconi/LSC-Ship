@@ -45,7 +45,7 @@ export function ChartReservations({ data, isLoading, error }: Props) {
             axisLine={false}
             interval={0}
             tickFormatter={(value) => value.length > 15 ? `${value.slice(0, 6)}...` : value }/>
-        <ChartTooltip content={<ChartTooltipContent />} />
+        <ChartTooltip content={<ChartTooltipContent  />} />
         <ChartLegend content={<ChartLegendContent />} className="font-bold text-base"/>
         <Bar dataKey="tot_res" fill="var(--color-tot_res)" radius={4} />
       </BarChart>

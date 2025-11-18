@@ -7,8 +7,7 @@ import { limitInfoDestination } from "@/service/destination-service"
 import { placesQueryOptions } from "@/service/place-admin"
 import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { ChevronsDown, Eraser } from "lucide-react"
-import { useState } from "react"
-import { useEffect } from "react"
+import { useState, useEffect } from "react"
 
 export type Place = {
   destination_id: string

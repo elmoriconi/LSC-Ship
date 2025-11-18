@@ -57,6 +57,28 @@ type ReservationsDetailsProps = {
     reservation: ReservationDetails
 }
 
+function Status(status: string) {
+    switch (status) {
+        case "Cancelled":
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-red-300 text-red-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+        case "Passed": 
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-yellow-300 text-yellow-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+        default:
+            return (
+                <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-green-300 text-green-800">
+                    {status.toUpperCase()}
+                </p>
+            );
+    }
+}
 
 export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps) {
     const formattedStart = parseStringToDate(reservation.cruise.date_start as string, "medium")
@@ -68,28 +90,6 @@ export function ReservationDetailsCard({ reservation }: ReservationsDetailsProps
     if (!(reservation.status === "Cancelled")) {
         const now = new Date();
         reservation.status = now < new Date(reservation.cruise.date_start) ? "Active" : "Passed"
-    }
-    function Status(status: string) {
-        switch (status) {
-            case "Cancelled":
-                return (
-                    <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-red-300 text-red-800">
-                        {status.toUpperCase()}
-                    </p>
-                );
-            case "Passed": 
-                return (
-                    <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-yellow-300 text-yellow-800">
-                        {status.toUpperCase()}
-                    </p>
-                );
-            default:
-                return (
-                    <p className="inline-block px-3 py-1.5 my-0 rounded-lg text-xs font-semibold bg-green-300 text-green-800">
-                        {status.toUpperCase()}
-                    </p>
-                );
-        }
     }
     return (
         <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
