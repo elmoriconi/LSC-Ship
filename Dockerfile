@@ -4,13 +4,15 @@ WORKDIR /app
 
 COPY package*.json ./
 
+RUN echo "LA CACCA PELOSA"
+
 RUN npm ci
 
 COPY . .
 
 RUN npm run build
 
-FROM nginx:stable-alpine
+FROM nginx:1.29-alpine-slim
 COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf
 EXPOSE 80
