@@ -9,7 +9,8 @@ export type SidebarItem = {
   icon: LucideIcon
   visibility?: UserRole[]
   children?: SidebarItem[]
-}
+} 
+
 export const items: SidebarItem[] = [
   {
     title: "Home",
