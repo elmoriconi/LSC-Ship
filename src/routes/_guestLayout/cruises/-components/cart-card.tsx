@@ -62,7 +62,7 @@ export function CartCard({ cartCardItem }: { cartCardItem: CartItem }) {
             <div className="w-full space-y-2">
               {!!cartCardItem.cabins.length &&
                 cartCardItem.cabins.map((cab: Cabin) => (
-                  <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} />
+                  <CabinCard key={cab.id} cruise={cartCardItem.cruise} cabin={cab} className="w-full" />
                 ))}
             </div>
             <CardContent className="font-bold text-xl text-[#1b2a41] w-full text-right">
