@@ -125,9 +125,12 @@ export function FormPlace({ destinationId }: { destinationId: string }) {
                 <div className="flex justify-between items-center">
                   <span className="flex-1">
                     {place.name_place}
-                    <span className="ml-2 text-sm text-gray-500 dark:text-gray-400 font-semibold">
-                      ({place.is_enabled ? "Active" : "Inactive"})
-                    </span>
+                  <span
+                    className={`ml-2 text-sm font-semibold ${
+                      place.is_enabled ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400" }`}>
+                    ({place.is_enabled ? "Active" : "Inactive"})
+                  </span>
+
                   </span>
                   <div className="flex gap-2">
                     <Button

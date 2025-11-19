@@ -4,7 +4,7 @@ import {itineraryDetailQuery, removeDestinationMutationOptions, updateItineraryD
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useAppForm } from "@/hooks/form"
 import { z } from "zod"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { toast } from "sonner"
 import { Button } from '@/components/ui/button'
 import { destinationsQueryOptions } from '@/service/destination-admin'
@@ -249,15 +249,6 @@ export function RouteComponent() {
           </div>
 
         </CardContent>
-        <CardFooter className="flex flex-col gap-3 mt-4">
-          <Button
-            type="button"
-            onClick={() => {toast.success("Ritorno alla dashboard"); setTimeout(() => navigate({ to: "/admin/itineraries" }), 1000)}}  
-            className="bg-blue-600 text-white px-6 py-3 cursor-pointer rounded-lg shadow hover:bg-blue-700 transition disabled:opacity-50"
-          > 
-            Itineraries Dashboard
-          </Button>
-        </CardFooter>
       </Card>
     </form>
   )

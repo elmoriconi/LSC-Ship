@@ -59,7 +59,7 @@ export function UpdateDepArr({ updateCruiseId, itinerary_id, itiList }: UpdateDe
   };
 
   const handleRemoveDepArr = (deparrId: string) => {
-    const data = [{ deparr_id: deparrId }];
+    const data = [ deparrId ];
     mutationRemove.mutate(
       { cruise_id: updateCruiseId, data },
       { onSuccess: () => queryClient.invalidateQueries({ queryKey: ['depArr', updateCruiseId] }) }

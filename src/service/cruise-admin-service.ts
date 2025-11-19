@@ -137,11 +137,11 @@ async function addDestination(cruise_id : any, data : any) {
 export const delDestinationMutationOptions = () =>
   mutationOptions({
     mutationKey: ['del-destination'],
-    mutationFn: ({ cruise_id, data }: { cruise_id: string; data: any[] }) =>
+    mutationFn: ({ cruise_id, data }: { cruise_id: string; data: string[] }) =>
       delDestination(cruise_id, data),
   });
 
-async function delDestination(cruise_id: string, data: { deparr_id: string }[]) {
+async function delDestination(cruise_id: string, data: string[]) {
   const response = await fetch(`/api/v0/cruise/remove_destinations/${cruise_id}`, {
     method: 'DELETE',
     headers: {
