@@ -281,20 +281,11 @@ function UploadCruise({
               className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
             />
           </div>
-
-          {/* Upload completato*/}
-          {mutation.isSuccess && mutation.data?.url && (
-            <div className="flex flex-col items-center gap-1">
-              <p className="text-green-600 font-medium">Uploaded successfully!</p>
-              <img
-                src={mutation.data.url}
-                alt="Uploaded cruise"
-                className="max-w-xs max-h-64 object-contain border rounded-lg shadow-sm"
-              />
-            </div>
-          )}
         </div>
-
+        {/* Upload completato*/}
+        {mutation.isSuccess && mutation.data?.url && (
+          <p className="text-green-600 font-medium">Uploaded successfully!</p>
+        )}
         <Button
           type="button"
           onClick={handleUpload}
