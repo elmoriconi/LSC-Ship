@@ -62,7 +62,7 @@ export const filterReservationMutationOptions = () =>
   });
 
 async function fetchReservationFilter(data: ReservationFilters) {
-  const response = await fetch("http://localhost:8000/api/v0/customers/filter/reservations", {
+  const response = await fetch("/api/v0/customers/filter/reservations", {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
