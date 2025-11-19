@@ -4,8 +4,6 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN echo "LA CACCA PELOSA"
-
 RUN npm ci
 
 COPY . .
