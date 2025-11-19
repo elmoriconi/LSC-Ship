@@ -93,7 +93,7 @@ export default function MapDestinations() {
                   eventHandlers={{ click: () => setSelected(dest) }}
                 >
                   <Popup>
-                    <div className="max-w-xs">
+                    <div className="w-[200px]">
                       <h3 className="font-semibold">{dest.name}</h3>
                       <p className="text-xs text-gray-600">{dest.continent}</p>
                       <img
