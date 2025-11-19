@@ -18,3 +18,7 @@ COPY nginx.conf /etc/nginx/nginx.conf
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
+
+#docker build -t ship-frontend:local .
+#docker run -it --rm --name ship-local -p 3000:80 ship-frontend:local
+
