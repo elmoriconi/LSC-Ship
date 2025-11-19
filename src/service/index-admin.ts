@@ -8,7 +8,7 @@ export const reservationSummaryQueryOptions = () => {
 };
 
 async function fetchReservationSummary() {
-  const response = await fetch("http://localhost:8000/api/v0/reservation/summary", {
+  const response = await fetch("/api/v0/reservation/summary", {
     method: "GET",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
@@ -26,7 +26,7 @@ export const chartReservationsQueryOptions = () => {
 };
 
 async function fetchChartReservations() {
-  const response = await fetch("http://localhost:8000/api/v0/itinerary/reservations_chart", {
+  const response = await fetch("/api/v0/itinerary/reservations_chart", {
     method: "GET",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
@@ -45,7 +45,7 @@ export const userSummaryQueryOptions = () => {
 };
 
 async function fetchUserSummary() {
-  const response = await fetch("http://localhost:8000/api/v0/users/count", {
+  const response = await fetch("/api/v0/users/count", {
     method: "GET",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
@@ -63,7 +63,7 @@ export const cruiseSummaryQueryOptions = () => {
 };
 
 async function fetchCruiseSummary() {
-  const response = await fetch("http://localhost:8000/api/v0/cruise/summary", {
+  const response = await fetch("/api/v0/cruise/summary", {
     method: "GET",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
