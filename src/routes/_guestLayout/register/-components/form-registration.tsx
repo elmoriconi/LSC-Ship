@@ -123,9 +123,9 @@ export function RegistrationForm() {
                                 {(field) => <field.TextField placeholder="Password" type="password"/>}
                             </form.AppField>
                         </div>
-                        <div className="min-h-6 pl-7 mb-0.5 block">
+                        <div className="min-h-6 pl-7 mb-0.5 block inline-flex text-center">
                             <Checkbox id="terms" className="w-5 h-5 ease-soft -ml-7 rounded-1.4 checked:bg-gradient-to-tl checked:from-gray-900 checked:to-slate-800 after:text-xxs after:font-awesome after:duration-250 after:ease-soft-in-out duration-250 relative float-left mt-1 cursor-pointer appearance-none border border-solid border-slate-200 bg-white bg-contain bg-center bg-no-repeat align-top transition-all after:absolute after:flex after:h-full after:w-full after:items-center after:justify-center after:text-white after:opacity-0 after:transition-all after:content-['\f00c'] checked:border-0 checked:border-transparent checked:bg-transparent checked:after:opacity-100"/>
-                            <Label className="mb-2 ml-1 font-normal text-left cursor-pointer select-none text-sm text-slate-700" htmlFor="terms">Accept terms and conditions</Label>
+                            <Label className="mt-1 ml-1 font-normal text-left cursor-pointer select-none text-sm text-slate-700" htmlFor="terms">Accept terms and conditions</Label>
                         </div>
                         <div className="text-center">
                             <form.AppForm> 

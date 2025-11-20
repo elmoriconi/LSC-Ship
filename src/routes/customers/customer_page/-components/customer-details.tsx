@@ -143,7 +143,7 @@ export function CustomerDetails({customer}: CustomerDetailsProps) {
                                 </form.AppField>
                             </div>
                             <form.AppForm>
-                                <form.Button type="submit" className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-[#1b2a41] font-bold shadow-xl hover:text-white">Update</form.Button>
+                                <form.Button type="submit" className="bg-gradient-to-tl from-blue-600 to-cyan-400 text-[#1b2a41] cursor-pointer font-bold shadow-xl hover:text-white">Update</form.Button>
                             </form.AppForm>
                         </CardContent>
                     }
