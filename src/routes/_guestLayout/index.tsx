@@ -106,7 +106,7 @@ function Homepage() {
       <div className="flex justify-start items-center mt-7 px-10">
         <PlaceSearchbar onDataPlaceUpdate={handleDataPlaceUpdate} />
       </div>
-      <div className="flex gap-3 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
+      <div className="flex gap-5 overflow-x-auto no-scrollbar px-10 py-6 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 rounded-3xl shadow-inner mt-6 mx-8">
         {activePlaces.map((desti) => (
           <div
             key={desti.id}
@@ -120,7 +120,7 @@ function Homepage() {
       </div>
       <div className="flex gap-3 px-10 mt-10 mb-10">
         {/* COLONNA SINISTRA */}
-        <div className="flex-1 flex flex-col gap-6">
+        <div className="flex-1 flex flex-col gap-6 pr-3">
           <CruiseReviews />
         </div>
         {/* COLONNA DESTRA */}

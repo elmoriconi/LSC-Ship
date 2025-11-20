@@ -9,11 +9,9 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { queryClient } from '@/integrations/tanstack-query/root-provider'
 import { toast } from 'sonner'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ChevronsDown } from 'lucide-react'
-import { itinerariesQuery } from '@/service/itinerary-service'
-import type { Itinerary } from '@/components/search-itinerary-combobox'
 import { shipsLimitInfoQueryOptions } from '@/service/ship-admin'
+import { itinerariesQueryOptions } from '@/service/itinerary-admin'
 
 export const Route = createFileRoute('/admin/cruises/create')({
   component: RouteComponent,
@@ -40,7 +38,7 @@ type newCruise = {
 
 function RouteComponent() {
   const mutation = useMutation(createCruiseMutationOptions())
-  const { data: itineraries } = useSuspenseQuery(itinerariesQuery());
+  const { data: itineraries } = useSuspenseQuery(itinerariesQueryOptions());
   const { data: ships } = useSuspenseQuery(shipsLimitInfoQueryOptions())
   const navigate = useNavigate()
   const [openItinerary, setOpenItinerary] = useState(false);
@@ -152,55 +150,77 @@ function RouteComponent() {
             <Label htmlFor="ship_id" className="text-gray-700 font-medium mb-2">
               Ship
             </Label>
-            <Popover open={openShip} onOpenChange={setOpenShip}>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  
-                  className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
-                  <span className="truncate text-[#1b2a41]">
-                    {formData.ship_id 
-                      ? ships?.find((ship: Ship) => ship.id === formData.ship_id)?.name_ship
-                      : "Select ship"}
-                  </span>
-                  <ChevronsDown className="opacity-80" />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-full p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2 ">
-                {ships.map((ship: Ship) => (
-                  <button key={ship.id} type="button" onClick={() => {setFormData(prev => ({ ...prev, ship_id: ship.id})); setOpenShip(false)}}>
-                    {ship.name_ship}
-                  </button>
-                ))}
-              </PopoverContent>
-            </Popover>
+            <div className="w-full relative">
+              <button
+                type="button"
+                onClick={() => setOpenShip(prev => !prev)}
+                className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full text-left flex items-center justify-between cursor-pointer"
+              >
+                <span className="truncate text-[#1b2a41]">
+                  {formData.ship_id
+                    ? ships?.find((s: Ship) => s.id === formData.ship_id)?.name_ship
+                    : "Select ship"}
+                </span>
+                <ChevronsDown className="opacity-80" />
+              </button>
+
+              {openShip && (
+                <div className="absolute top-full left-0 w-full mt-2 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2 z-50 max-h-60 overflow-auto">
+                  {ships.map((s: Ship) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className="text-left w-full p-2 rounded hover:bg-gray-100"
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, ship_id: s.id }));
+                        setOpenShip(false);
+                      }}
+                    >
+                      {s.name_ship}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           <div className={wrapperClass}>
             <Label htmlFor="itinerary_id" className="text-gray-700 font-medium mb-2">
               Itinerary
             </Label>
-            <Popover open={openItinerary} onOpenChange={setOpenItinerary}>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  
-                  className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full cursor-pointer">
-                  <span className="truncate text-[#1b2a41]">
-                    {formData.itinerary_id 
-                      ? itineraries?.find((it: Itinerary) => it.id === formData.itinerary_id)?.name_itinerary
-                      : "Select itinerary"}
-                  </span>
-                  <ChevronsDown className="opacity-80" />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-full p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2">
-                {itineraries.map((it: Itinerary) => (
-                  <button key={it.id} type="button" onClick={() => {setFormData(prev => ({ ...prev, itinerary_id: it.id})); setOpenItinerary(false)}}>
-                    {it.name_itinerary}
-                  </button>
-                ))}
-              </PopoverContent>
-            </Popover>
+            <div className="w-full relative">
+              <button
+                type="button"
+                onClick={() => setOpenItinerary(prev => !prev)}
+                className="p-3 rounded-xl border border-gray-300 hover:shadow-sm transition-shadow w-full text-left flex items-center justify-between cursor-pointer"
+              >
+                <span className="truncate text-[#1b2a41]">
+                  {formData.itinerary_id
+                    ? itineraries?.find((it: any) => it.id === formData.itinerary_id)?.name_itinerary
+                    : "Select itinerary"}
+                </span>
+                <ChevronsDown className="opacity-80" />
+              </button>
+
+              {openItinerary && (
+                <div
+                  className="absolute top-full left-0 w-full mt-2 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/30 shadow-xl flex flex-col gap-2 z-50 max-h-60 overflow-auto"
+                >
+                  {itineraries.map((it: any) => (
+                    <button
+                      key={it.id}
+                      type="button"
+                      className="text-left w-full p-2 rounded hover:bg-gray-100"
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, itinerary_id: it.id }));
+                        setOpenItinerary(false);
+                      }}
+                    >
+                      {it.name_itinerary}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </CardContent>
         <CardFooter className="flex flex-col space-y-3 mt-4 mb-4">

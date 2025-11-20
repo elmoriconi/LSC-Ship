@@ -264,7 +264,7 @@ function UploadCruise({
   return (
     <div className="flex flex-col gap-3 mt-4">
       <Label className="block text-gray-700 dark:text-gray-300 font-semibold mb-1">
-        Upload destination image
+        Upload cruise image
       </Label>
 
       <Input type="file" accept="image/*" onChange={handleFileChange} className="border-gray-300 dark:border-gray-600 cursor-pointer"/>
